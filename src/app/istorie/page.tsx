@@ -7,6 +7,8 @@ export const metadata: Metadata = {
   description: "Cronologia Clubului Speologic Cristal Oradea, 1980–2001.",
 };
 
+export const dynamic = "force-dynamic";
+
 function formatAn(an: number, anSfarsit: number | null) {
   if (anSfarsit) {
     return `${an}–${anSfarsit}`;

@@ -51,6 +51,3 @@ export function getPrisma() {
 
   return client;
 }
-
-/** @deprecated Prefer `getPrisma()` in new code. */
-export const prisma = getPrisma();
