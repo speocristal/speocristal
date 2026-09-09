@@ -2,21 +2,13 @@ import "dotenv/config";
 import { PrismaMariaDb } from "@prisma/adapter-mariadb";
 import { PrismaClient } from "../src/generated/prisma/client";
 
-function parseDatabaseUrl(url: string) {
-  const parsed = new URL(url);
+import { getDatabaseConfig } from "../src/lib/prisma";
 
-  return {
-    host: process.env.DATABASE_HOST ?? parsed.hostname,
-    port: parsed.port ? Number(parsed.port) : 3306,
-    user: decodeURIComponent(parsed.username),
-    password: decodeURIComponent(parsed.password),
-    database: parsed.pathname.replace(/^\//, ""),
-    connectTimeout: 15_000,
-    connectionLimit: 5,
-  };
-}
-
-const adapter = new PrismaMariaDb(parseDatabaseUrl(process.env.DATABASE_URL!));
+const adapter = new PrismaMariaDb({
+  ...getDatabaseConfig(),
+  connectTimeout: 15_000,
+  connectionLimit: 5,
+});
 const prisma = new PrismaClient({ adapter });
 
 type IstorieEntry = {

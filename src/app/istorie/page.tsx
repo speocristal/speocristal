@@ -18,10 +18,48 @@ function formatAn(an: number, anSfarsit: number | null) {
 }
 
 export default async function IstoriePage() {
-  const prisma = getPrisma();
-  const entries = await prisma.istorieClub.findMany({
-    orderBy: { an: "asc" },
-  });
+  let entries: Awaited<
+    ReturnType<ReturnType<typeof getPrisma>["istorieClub"]["findMany"]>
+  > = [];
+
+  try {
+    const prisma = getPrisma();
+    entries = await prisma.istorieClub.findMany({
+      orderBy: { an: "asc" },
+    });
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "Eroare necunoscută la baza de date.";
+
+    return (
+      <div className="min-h-full bg-zinc-50 dark:bg-zinc-950">
+        <main className="mx-auto max-w-3xl px-6 py-16 sm:px-8">
+          <Link
+            href="/"
+            className="mb-6 inline-block text-sm text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+          >
+            ← Acasă
+          </Link>
+          <h1 className="text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+            Istoria Clubului Speologic Cristal
+          </h1>
+          <p className="mt-6 rounded-lg border border-red-200 bg-red-50 px-6 py-4 text-red-900 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200">
+            Nu s-a putut încărca istoria din baza de date.
+          </p>
+          <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">{message}</p>
+          <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
+            Pe Hostinger, în <strong>Variabile de mediu</strong>, setează fie{" "}
+            <code className="rounded bg-zinc-100 px-1 dark:bg-zinc-800">DATABASE_URL</code>,
+            fie variabilele separate (recomandat):{" "}
+            <code className="rounded bg-zinc-100 px-1 dark:bg-zinc-800">DATABASE_HOST=127.0.0.1</code>,{" "}
+            <code className="rounded bg-zinc-100 px-1 dark:bg-zinc-800">DATABASE_USER</code>,{" "}
+            <code className="rounded bg-zinc-100 px-1 dark:bg-zinc-800">DATABASE_PASSWORD</code>,{" "}
+            <code className="rounded bg-zinc-100 px-1 dark:bg-zinc-800">DATABASE_NAME</code>.
+          </p>
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-full bg-zinc-50 dark:bg-zinc-950">
@@ -44,11 +82,7 @@ export default async function IstoriePage() {
 
         {entries.length === 0 ? (
           <p className="rounded-lg border border-dashed border-zinc-300 bg-white px-6 py-10 text-center text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400">
-            Nu există încă intrări în baza de date. Rulează{" "}
-            <code className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-sm dark:bg-zinc-800">
-              npm run db:seed
-            </code>
-            .
+            Nu există încă intrări în baza de date.
           </p>
         ) : (
           <ol className="relative space-y-0">
