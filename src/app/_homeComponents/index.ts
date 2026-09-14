@@ -1,12 +1,10 @@
 export { About } from "./About";
-export { CTA } from "./CTA";
 export { Footer } from "./Footer";
 export { Gallery } from "./Gallery";
 export { Header } from "./Header";
 export { Hero } from "./Hero";
 export { HorizontalImage } from "./HorizontalImage";
-export { Faq, Letter } from "./Letter";
+export { Faq } from "./Letter";
 export { Manifesto } from "./Manifesto";
-export { Stats } from "./Stats";
 export { Testimonials } from "./Testimonials";
 export { WhyUs } from "./WhyUs";

@@ -11,10 +11,8 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const FIRST =
-  "Refuzăm un viitor în care muntele e doar conținut, grabă și zgomot.";
-const SECOND =
-  "Introducem Cristal — un club mai atent, mai uman, făcut pentru teren.";
+const LINE =
+  "Un club de speologie din Oradea, gândit pentru atenție, sănătate și teren.";
 
 export function Manifesto() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -72,43 +70,26 @@ export function Manifesto() {
   return (
     <section
       ref={sectionRef}
-      className="bg-paper-100 px-6 py-24 sm:py-32"
-      aria-labelledby="acasa-heading"
+      className="bg-paper-100 px-6 py-20 sm:py-30 lg:py-40 h-[60vh] flex items-center justify-center"
+      aria-labelledby="manifest-heading"
     >
-      <div className="mx-auto max-w-4xl text-center">
-        <h1
-          id="acasa-heading"
+      <div className="mx-auto max-w-3xl text-center">
+      <h2
+          id="manifest-heading"
           data-reveal
           className="font-display text-5xl font-light leading-[0.95] tracking-[-0.05em] text-ink-900 sm:text-6xl lg:text-7xl"
         >
           Peștera, <span className="whitespace-nowrap">redescoperită</span>
-        </h1>
-        <p
-          data-reveal
-          className="mx-auto mt-6 max-w-xl text-base leading-8 text-ink-600 sm:text-lg"
-        >
-          Cunoaște Cristal. Un club de speologie gândit pentru atenție,
-          sănătate și teren.
+        </h2>
+        <p className="manifest-line mx-auto mt-8 max-w-[18em] font-display text-2xl font-light leading-snug tracking-[-0.03em] text-ink-900 [perspective:900px] sm:mt-10 sm:text-3xl">
+          <SplitChars text={LINE} />
         </p>
-        <p data-reveal className="mt-4 text-sm text-ink-500">
-          ✓ Ieșiri deschise · Oradea · Apuseni
-        </p>
-        <div data-reveal className="mt-8">
+        <div data-reveal className="mt-10">
           <Button size="lg" href="/#contact">
             Alătură-te
           </Button>
         </div>
       </div>
-
-      <h2 id="manifest-heading" className="sr-only">
-        Manifest
-      </h2>
-      <p className="manifest-line mx-auto mt-20 max-w-4xl text-center font-display text-3xl font-light leading-snug tracking-[-0.04em] text-ink-900 [perspective:900px] sm:mt-24 sm:text-5xl">
-        <SplitChars text={FIRST} />
-      </p>
-      <p className="manifest-line mx-auto mt-10 max-w-3xl text-center font-display text-3xl font-light leading-snug tracking-[-0.04em] text-ink-900 [perspective:900px] sm:mt-14 sm:text-5xl">
-        <SplitChars text={SECOND} />
-      </p>
     </section>
   );
 }

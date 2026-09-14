@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
 import {
-  CTA,
   Faq,
   Footer,
   Gallery,
   Header,
   Hero,
   HorizontalImage,
-  Letter,
   Manifesto,
-  Stats,
   Testimonials,
   WhyUs,
 } from "./_homeComponents";
@@ -33,10 +30,7 @@ export default function Home() {
         <WhyUs />
         <Gallery />
         <Testimonials />
-        <Letter />
-        <Stats />
         <Faq />
-        <CTA />
       </main>
       <Footer />
     </div>

@@ -20,13 +20,6 @@ export type PracticeItemProps = {
   alt: string;
 };
 
-export type DiveItemProps = {
-  title: string;
-  href: string;
-  imageSrc: string;
-  alt: string;
-};
-
 export type OutdoorBenefitProps = {
   title: string;
   description: string;

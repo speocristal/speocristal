@@ -111,7 +111,30 @@ function PracticesPanel() {
       id="despre"
       className="flex w-full shrink-0 flex-col px-5 py-10 sm:px-8 lg:h-full lg:w-[100cqw] lg:px-10 lg:py-6"
     >
-      <div className="grid shrink-0 items-end gap-6 lg:grid-cols-3 lg:gap-8">
+      <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-4 lg:gap-5">
+        {PRACTICES.map((practice) => (
+          <div key={practice.title} className="min-w-0">
+            <PlaceholderImage
+              src={practice.imageSrc}
+              tone="paper"
+              alt={practice.alt}
+              label={practice.imageLabel}
+              className="aspect-[16/10] w-full rounded-2xl"
+              sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
+            />
+            <div className="mt-4">
+              <h3 className="font-display text-lg text-ink-900 sm:text-xl">
+                {practice.title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-6 text-ink-600">
+                {practice.description}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-12 grid items-end gap-6 lg:mt-auto lg:grid-cols-3 lg:gap-8 lg:pb-2">
         <h2 className="font-display text-3xl font-light leading-[1.08] tracking-[-0.04em] text-ink-900 sm:text-4xl lg:col-span-2 lg:text-5xl">
           Un spațiu fără distrageri pentru învățare și explorare
         </h2>
@@ -124,26 +147,6 @@ function PracticesPanel() {
             cartăm și revenim fără compromisul grabei.
           </p>
         </div>
-      </div>
-      <div className="mt-8 grid min-h-0 flex-1 grid-cols-1 gap-6 sm:grid-cols-3 lg:mt-6 lg:gap-6">
-        {PRACTICES.map((practice) => (
-          <div key={practice.title} className="flex min-h-0 min-w-0 flex-col">
-            <PlaceholderImage
-              src={practice.imageSrc}
-              tone="paper"
-              alt={practice.alt}
-              label={practice.imageLabel}
-              className="min-h-0 w-full flex-1 rounded-[1.5rem] max-lg:aspect-[4/5]"
-              sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
-            />
-            <h3 className="mt-4 shrink-0 font-display text-2xl text-ink-900">
-              {practice.title}
-            </h3>
-            <p className="mt-1.5 shrink-0 max-w-xs text-sm leading-6 text-ink-600">
-              {practice.description}
-            </p>
-          </div>
-        ))}
       </div>
     </article>
   );

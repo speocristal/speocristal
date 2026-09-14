@@ -4,22 +4,20 @@ import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
-import { useScrolled } from "@/hooks/useScrolled";
+import { useOverHero } from "@/hooks/useScrolled";
 import { cn } from "@/lib/utils";
 import { NAV_LINKS } from "./data";
 import { Logo } from "./Logo";
 
 export function Header() {
-  const scrolled = useScrolled(24);
+  const onHero = useOverHero();
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <header
       className={cn(
-        "fixed top-0 z-header w-full transition-[background-color,backdrop-filter] duration-300",
-        scrolled
-          ? "bg-paper-100/88 shadow-[0_1px_0_rgb(24_25_15_/_0.08)] backdrop-blur-md"
-          : "bg-transparent",
+        "fixed top-0 z-header w-full transition-colors duration-300",
+        onHero ? "bg-transparent" : "bg-paper-50",
       )}
     >
       <a
@@ -31,7 +29,7 @@ export function Header() {
       <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
         <Link
           href="/#acasa"
-          className="flex items-center text-ink-900 transition-opacity hover:opacity-80"
+          className="flex items-center transition-opacity hover:opacity-80"
         >
           <Logo className="size-16" priority />
         </Link>
@@ -41,7 +39,12 @@ export function Header() {
             <Link
               key={`${link.href}-${link.label}`}
               href={link.href}
-              className="text-sm text-ink-700 transition-colors hover:text-ink-900"
+              className={cn(
+                "text-sm transition-colors",
+                onHero
+                  ? "text-white/85 hover:text-white"
+                  : "text-ink-700 hover:text-ink-900",
+              )}
             >
               {link.label}
             </Link>
@@ -57,7 +60,12 @@ export function Header() {
         <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
           <Dialog.Trigger
             aria-label="Deschide meniul"
-            className="inline-flex size-10 items-center justify-center rounded-full border border-ink-900/12 bg-paper-50/80 text-ink-900 lg:hidden"
+            className={cn(
+              "inline-flex size-10 items-center justify-center rounded-full lg:hidden",
+              onHero
+                ? "border border-white/25 bg-white/10 text-white"
+                : "border border-ink-900/12 bg-paper-50 text-ink-900",
+            )}
           >
             <svg viewBox="0 0 20 20" fill="none" aria-hidden className="size-5">
               <path

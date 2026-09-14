@@ -1,5 +1,4 @@
 import type {
-  DiveItemProps,
   ExpeditionCardProps,
   FaqItemProps,
   FeatureItemProps,
@@ -77,33 +76,6 @@ export const OUTDOOR_BENEFITS: OutdoorBenefitProps[] = [
     icon: "sleep",
     title: "În ritm cu ziua",
     description: "Ieșim dimineața, revenim înainte de noapte. Somnul rămâne somn.",
-  },
-];
-
-export const DIVE_ITEMS: DiveItemProps[] = [
-  {
-    title: "Expediții",
-    href: "/#expeditii",
-    imageSrc: photos.caveEntrance,
-    alt: "Intrare de peșteră în stâncă de gresie",
-  },
-  {
-    title: "Trasee",
-    href: "/#expeditii",
-    imageSrc: photos.caveForestRiver,
-    alt: "Deschidere de peșteră cu vedere spre râu și vegetație",
-  },
-  {
-    title: "Întrebări",
-    href: "/#intrebari",
-    imageSrc: photos.cavePool,
-    alt: "Lac subteran, cu stalactite deasupra apei",
-  },
-  {
-    title: "Istorie",
-    href: "/istorie",
-    imageSrc: photos.caveCeiling,
-    alt: "Tavan de peșteră cu formațiuni de calcit",
   },
 ];
 
@@ -185,8 +157,7 @@ export const EXPEDITIONS: ExpeditionCardProps[] = [
 export const STATS: StatItemProps[] = [
   { value: 150, suffix: "+", label: "peșteri explorate" },
   { value: 45, suffix: "", label: "ani de activitate" },
-  { value: 500, suffix: "+", label: "participanți" },
-  { value: 80, suffix: "+", label: "membri de-a lungul timpului" },
+  { value: 80, suffix: "+", label: "membri activi" },
 ];
 
 export const GALLERY: GalleryImageProps[] = [
@@ -231,6 +202,27 @@ export const GALLERY: GalleryImageProps[] = [
     tone: "mist",
     label: "Coloane de calcar",
     alt: "Stalagmite și coloane luminate într-o sală de peșteră",
+  },
+  {
+    id: "g7",
+    src: photos.caveEntrance,
+    tone: "paper",
+    label: "Intrare în versant",
+    alt: "Intrare de peșteră în stâncă de gresie",
+  },
+  {
+    id: "g8",
+    src: photos.caveForestRiver,
+    tone: "forest",
+    label: "Gură de peșteră spre râu",
+    alt: "Deschidere de peșteră cu vedere spre râu și vegetație",
+  },
+  {
+    id: "g9",
+    src: photos.cavePool,
+    tone: "mist",
+    label: "Lac subteran",
+    alt: "Lac subteran, cu stalactite deasupra apei",
   },
 ];
 

@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { useInView } from "@/hooks/useInView";
-import { Container } from "./Container";
 import { STATS } from "./data";
 import type { StatItemProps } from "./types";
 
@@ -39,12 +38,12 @@ function AnimatedStat({ stat }: { stat: StatItemProps }) {
   }, [isInView, stat.value]);
 
   return (
-    <article ref={ref} className="text-center">
-      <p className="font-display text-5xl tabular-nums text-ink-900 sm:text-6xl">
+    <article ref={ref} className="min-w-0 text-left">
+      <p className="font-display text-3xl tabular-nums leading-none text-white sm:text-4xl lg:text-5xl">
         {value}
         {stat.suffix}
       </p>
-      <p className="mt-3 text-xs tracking-[0.18em] text-ink-500 uppercase">
+      <p className="mt-1.5 max-w-[9em] text-xs leading-snug text-white/70 sm:text-sm">
         {stat.label}
       </p>
     </article>
@@ -53,20 +52,13 @@ function AnimatedStat({ stat }: { stat: StatItemProps }) {
 
 export function Stats() {
   return (
-    <section className="bg-paper-100 py-24 sm:py-32" aria-labelledby="stats-heading">
-      <Container>
-        <h2
-          id="stats-heading"
-          className="mb-16 text-center font-display text-3xl text-ink-900 sm:text-4xl"
-        >
-          Cristal dintr-o privire
-        </h2>
-        <div className="grid grid-cols-2 gap-10 lg:grid-cols-4 lg:gap-8">
-          {STATS.map((stat) => (
-            <AnimatedStat key={stat.label} stat={stat} />
-          ))}
-        </div>
-      </Container>
-    </section>
+    <div
+      className="mt-auto flex items-end gap-8 sm:gap-12 lg:gap-16"
+      aria-label="Cristal dintr-o privire"
+    >
+      {STATS.map((stat) => (
+        <AnimatedStat key={stat.label} stat={stat} />
+      ))}
+    </div>
   );
 }
