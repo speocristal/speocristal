@@ -23,9 +23,9 @@ export function WhyUs() {
               </p>
             </div>
             <PlaceholderImage
-              src={photos.sunForest}
-              tone="forest"
-              alt="Pădure scăldată în lumină naturală"
+              src={photos.cavePool}
+              tone="navy"
+              alt="Lac subteran, cu stalactite reflectate în apă"
               className="aspect-[4/5] rounded-[2rem]"
               sizes="(min-width: 1024px) 50vw, 100vw"
             />

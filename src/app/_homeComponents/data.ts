@@ -56,9 +56,9 @@ export const PRACTICES: PracticeItemProps[] = [
   {
     title: "Expediție",
     description: "Trasee mai lungi, cu echipă mică. Atenție, protocol și loc destul pentru liniște.",
-    imageSrc: photos.hiking,
-    imageLabel: "Echipă pe traseu montan",
-    alt: "Drumeți pe un traseu de creastă, cu echipament outdoor",
+    imageSrc: photos.caverFlare,
+    imageLabel: "Speolog cu lumină în galerie",
+    alt: "Persoană cu o flacără, stând în gura unei peșteri",
   },
 ];
 
@@ -84,8 +84,8 @@ export const DIVE_ITEMS: DiveItemProps[] = [
   {
     title: "Expediții",
     href: "/#expeditii",
-    imageSrc: photos.meadow,
-    alt: "Pajiște verde în lumină de zi",
+    imageSrc: photos.caveEntrance,
+    alt: "Intrare de peșteră în stâncă de gresie",
   },
   {
     title: "Trasee",
@@ -96,14 +96,14 @@ export const DIVE_ITEMS: DiveItemProps[] = [
   {
     title: "Întrebări",
     href: "/#intrebari",
-    imageSrc: photos.sunForest,
-    alt: "Pădure scăldată în lumină filtrată",
+    imageSrc: photos.cavePool,
+    alt: "Lac subteran, cu stalactite deasupra apei",
   },
   {
     title: "Istorie",
     href: "/istorie",
-    imageSrc: photos.mossyForest,
-    alt: "Traseu de pădure cu mușchi și lumină filtrată",
+    imageSrc: photos.caveCeiling,
+    alt: "Tavan de peșteră cu formațiuni de calcit",
   },
 ];
 
@@ -116,8 +116,8 @@ export const EXPEDITIONS: ExpeditionCardProps[] = [
     duration: "4–6 ore",
     description:
       "Galerii active, lacuri și formațiuni clasice — un traseu-școală pentru ritmul subteran.",
-    imageLabel: "Râu de munte printre stânci umede",
-    imageSrc: photos.alpineLake,
+    imageLabel: "Lac subteran în galerie de peșteră",
+    imageSrc: photos.cavePool,
     tone: "mist",
   },
   {
@@ -140,8 +140,8 @@ export const EXPEDITIONS: ExpeditionCardProps[] = [
     duration: "8–12 ore",
     description:
       "Traversare hidrologică cu sifoane și pasaje tehnice. Doar pentru echipe antrenate.",
-    imageLabel: "Canion îngust de calcar",
-    imageSrc: photos.canyon,
+    imageLabel: "Coloane și stalagmite luminate",
+    imageSrc: photos.caveFormations,
     tone: "forest",
   },
   {
@@ -164,8 +164,8 @@ export const EXPEDITIONS: ExpeditionCardProps[] = [
     duration: "6–9 ore",
     description:
       "Coborâre pe coardă și atmosferă de abis. Expediție de verticală, cu protocol clar.",
-    imageLabel: "Drumeție pe creastă montană",
-    imageSrc: photos.hiking,
+    imageLabel: "Speolog cu lumină în galerie",
+    imageSrc: photos.caverFlare,
     tone: "paper",
   },
   {
@@ -176,8 +176,8 @@ export const EXPEDITIONS: ExpeditionCardProps[] = [
     duration: "1 zi",
     description:
       "Un amfiteatru de stâncă, ponoare și pădure — speologie de suprafață, cu gust de expediție.",
-    imageLabel: "Pădure deasă, lumină filtrată",
-    imageSrc: photos.sunForest,
+    imageLabel: "Gura peșterii, deschisă spre apă și vegetație",
+    imageSrc: photos.caveForestRiver,
     tone: "forest",
   },
 ];
@@ -199,38 +199,38 @@ export const GALLERY: GalleryImageProps[] = [
   },
   {
     id: "g2",
-    src: photos.wildflowers,
-    tone: "paper",
-    label: "Câmp de lalele",
-    alt: "Câmp de lalele în lumină de zi",
+    src: photos.stalactites,
+    tone: "mist",
+    label: "Stalactite în galerie luminată",
+    alt: "Formațiuni de stalactite într-o peșteră",
   },
   {
     id: "g3",
-    src: photos.personGrass,
-    tone: "forest",
-    label: "Odihnă pe iarbă",
-    alt: "Persoană așezată pe iarbă, în aer liber",
+    src: photos.caverSilhouette,
+    tone: "navy",
+    label: "Speolog la lumina gurii peșterii",
+    alt: "Persoană siluetă într-o peșteră, cu lumina zilei pe stâncă",
   },
   {
     id: "g4",
-    src: photos.hiking,
+    src: photos.caverFlare,
     tone: "forest",
-    label: "Echipă pe traseu montan",
-    alt: "Drumeți pe un traseu de creastă, cu echipament outdoor",
+    label: "Explorare cu lumină în galerie",
+    alt: "Speolog cu o flacără, stând în gura unei peșteri",
   },
   {
     id: "g5",
-    src: photos.mossyForest,
+    src: photos.caver,
     tone: "forest",
-    label: "Pădure umedă, mușchi pe stâncă",
-    alt: "Traseu de pădure cu mușchi și lumină filtrată",
+    label: "Speologă între stalactite",
+    alt: "Speologă într-o galerie cu stalactite, cu rucsac de teren",
   },
   {
     id: "g6",
-    src: photos.stalactites,
+    src: photos.caveFormations,
     tone: "mist",
-    label: "Stalactite și stalagmite",
-    alt: "Formațiuni de stalactite și stalagmite într-o peșteră",
+    label: "Coloane de calcar",
+    alt: "Stalagmite și coloane luminate într-o sală de peșteră",
   },
 ];
 

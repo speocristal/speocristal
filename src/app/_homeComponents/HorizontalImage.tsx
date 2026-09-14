@@ -177,9 +177,9 @@ function OutdoorPanel() {
   return (
     <article className="relative w-full shrink-0 overflow-hidden text-white max-lg:min-h-[36rem] lg:h-full lg:w-[120cqw] lg:rounded-[1.5rem]">
       <PlaceholderImage
-        src={photos.fogMountains}
+            src={photos.heroCaveMouth}
         tone="mist"
-        alt="Creste de munte în ceață, sub un cer deschis"
+            alt="Gura unei peșteri, deschisă spre pădure la apus"
         className="absolute inset-0 size-full"
         sizes="(min-width: 1024px) 120vw, 100vw"
       />
