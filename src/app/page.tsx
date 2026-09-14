@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import {
-  About,
   CTA,
   Expeditions,
   Faq,
@@ -8,6 +7,7 @@ import {
   Gallery,
   Header,
   Hero,
+  HorizontalImage,
   Letter,
   Manifesto,
   Stats,
@@ -30,9 +30,9 @@ export default function Home() {
       <main id="continut">
         <Hero />
         <Manifesto />
-        <About />
-        <Expeditions />
+        <HorizontalImage />
         <WhyUs />
+        <Expeditions />
         <Gallery />
         <Testimonials />
         <Letter />

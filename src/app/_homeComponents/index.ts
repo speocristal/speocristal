@@ -5,6 +5,7 @@ export { Footer } from "./Footer";
 export { Gallery } from "./Gallery";
 export { Header } from "./Header";
 export { Hero } from "./Hero";
+export { HorizontalImage } from "./HorizontalImage";
 export { Faq, Letter } from "./Letter";
 export { Manifesto } from "./Manifesto";
 export { Stats } from "./Stats";

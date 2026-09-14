@@ -5,6 +5,7 @@ function unsplash(id: string, width = 1600) {
 export const photos = {
   heroCaveMouth: unsplash("1659990506443-02edbe5eca8c", 2400),
   meadow: unsplash("1500382017468-9049fed747ef", 2000),
+  mountainRidge: unsplash("1469474968028-56623f02e42e", 2400),
   wildflowers: unsplash("1416879595882-3373a0480b5b", 2000),
   personGrass: unsplash("1506126613408-eca07ce68773", 2000),
   personBench: unsplash("1500530855697-b586d89ba3ee", 2000),

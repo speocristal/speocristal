@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   },
   description:
     "Club de speologie din Oradea. Un spațiu mai atent pentru peșterile Munților Apuseni — expediții, cartografie și teren.",
-  themeColor: "#faf5f2",
+  themeColor: "#ffffff",
   keywords: [
     "speologie",
     "peșteri",

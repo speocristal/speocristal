@@ -9,8 +9,8 @@ const config = {
           950: "#12130c",
         },
         paper: {
-          50: "#fbf8f7",
-          100: "#faf5f2",
+          50: "#ffffff",
+          100: "#ffffff",
           200: "#e8ded8",
           300: "#d1c9c3",
         },
