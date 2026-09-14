@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import {
   CTA,
-  Expeditions,
   Faq,
   Footer,
   Gallery,
@@ -32,7 +31,6 @@ export default function Home() {
         <Manifesto />
         <HorizontalImage />
         <WhyUs />
-        <Expeditions />
         <Gallery />
         <Testimonials />
         <Letter />

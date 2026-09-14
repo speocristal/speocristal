@@ -1,6 +1,5 @@
 export { About } from "./About";
 export { CTA } from "./CTA";
-export { Expeditions } from "./Expeditions";
 export { Footer } from "./Footer";
 export { Gallery } from "./Gallery";
 export { Header } from "./Header";

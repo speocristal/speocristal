@@ -5,7 +5,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PlaceholderImage } from "@/components/ui/placeholder-image";
-import { FEATURES, OUTDOOR_BENEFITS, PRACTICES } from "./data";
+import { FEATURES, PRACTICES } from "./data";
 import {
   CalmIcon,
   EyeIcon,
@@ -14,12 +14,11 @@ import {
   HealthIcon,
   NatureIcon,
   SafetyIcon,
-  SleepIcon,
   SmoothIcon,
   SunIcon,
 } from "./icons";
 import { photos } from "./photos";
-import type { FeatureItemProps, OutdoorBenefitProps } from "./types";
+import type { FeatureItemProps } from "./types";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -29,12 +28,6 @@ const FEATURE_ICONS: Record<FeatureItemProps["icon"], typeof SmoothIcon> = {
   smooth: SmoothIcon,
   calm: CalmIcon,
   health: HealthIcon,
-};
-
-const OUTDOOR_ICONS: Record<OutdoorBenefitProps["icon"], typeof EyeIcon> = {
-  eye: EyeIcon,
-  sun: SunIcon,
-  sleep: SleepIcon,
 };
 
 const KIT_ICONS = [
@@ -49,7 +42,7 @@ const KIT_ICONS = [
   SunIcon,
 ];
 
-const PANEL_WIDTHS = [100, 100, 50, 50, 40, 120, 100] as const;
+const PANEL_WIDTHS = [100, 100, 50, 120] as const;
 const TRACK_HEIGHT_VH = PANEL_WIDTHS.reduce(
   (sum, width, index) => sum + width + (index === 0 ? 0 : 20),
   0,
@@ -180,38 +173,6 @@ function KitPanel() {
   );
 }
 
-function SidePhotoPanel() {
-  return (
-    <article className="w-full shrink-0 px-5 py-6 sm:px-6 lg:h-full lg:w-[50cqw] lg:px-0 lg:py-6">
-      <PlaceholderImage
-        src={photos.heroCaveMouth}
-        tone="forest"
-        alt="Priveliște spre o pădure, văzută din gura unei peșteri"
-        className="h-[70vh] rounded-[1.5rem] lg:h-full lg:rounded-[1.5rem]"
-        sizes="(min-width: 1024px) 50vw, 100vw"
-      />
-    </article>
-  );
-}
-
-function VisionPanel() {
-  return (
-    <article className="flex w-full shrink-0 flex-col items-center justify-center gap-10 px-5 py-16 sm:px-8 lg:h-full lg:w-[40cqw] lg:gap-10 lg:px-10 lg:py-6">
-      <PlaceholderImage
-        src={photos.mossyForest}
-        tone="forest"
-        alt="Pădure cu mușchi, în lumină filtrată"
-        className="aspect-square w-[min(80%,18rem)] rounded-full lg:w-[min(70%,16rem)]"
-        sizes="40vw"
-      />
-      <p className="max-w-[20em] text-center font-display text-xl font-light leading-snug text-ink-900 sm:text-2xl">
-        Viziunea Cristal e un club mai sănătos, mai uman, care respectă atenția,
-        corpul și libertatea de a fi pe teren.
-      </p>
-    </article>
-  );
-}
-
 function OutdoorPanel() {
   return (
     <article className="relative w-full shrink-0 overflow-hidden text-white max-lg:min-h-[36rem] lg:h-full lg:w-[120cqw] lg:rounded-[1.5rem]">
@@ -239,40 +200,6 @@ function OutdoorPanel() {
           oricând.
         </p>
       </div>
-    </article>
-  );
-}
-
-function OutdoorFeaturesPanel() {
-  return (
-    <article
-      id="echipa"
-      className="flex w-full shrink-0 flex-col gap-10 px-5 py-16 sm:px-8 lg:h-full lg:w-[100cqw] lg:flex-col-reverse lg:justify-between lg:gap-8 lg:px-10 lg:py-6"
-    >
-      <div className="grid shrink-0 gap-10 sm:grid-cols-3 lg:gap-12">
-        {OUTDOOR_BENEFITS.map((item) => {
-          const Icon = OUTDOOR_ICONS[item.icon];
-
-          return (
-            <div key={item.title} className="lg:max-w-[12em]">
-              <Icon className="size-8" />
-              <h3 className="mt-3 font-display text-xl text-ink-900">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-ink-600">
-                {item.description}
-              </p>
-            </div>
-          );
-        })}
-      </div>
-      <PlaceholderImage
-        src={photos.wildflowers}
-        tone="paper"
-        alt="Câmp de lalele în lumină de zi"
-        className="min-h-0 flex-1 rounded-[1.5rem] max-lg:h-[70vh] lg:rounded-[1.5rem]"
-        sizes="(min-width: 1024px) 100vw, 100vw"
-      />
     </article>
   );
 }
@@ -342,10 +269,7 @@ export function HorizontalImage() {
           <WakeUpPanel />
           <PracticesPanel />
           <KitPanel />
-          <SidePhotoPanel />
-          <VisionPanel />
           <OutdoorPanel />
-          <OutdoorFeaturesPanel />
         </div>
       </div>
     </section>
