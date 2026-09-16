@@ -14,6 +14,7 @@ import { photos } from "./photos";
 export const NAV_LINKS: NavLink[] = [
   { href: "/", label: "Acasă" },
   { href: "/istorie", label: "Istorie" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export const FEATURES: FeatureItemProps[] = [

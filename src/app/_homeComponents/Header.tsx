@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { useOverHero } from "@/hooks/useScrolled";
@@ -10,7 +11,9 @@ import { NAV_LINKS } from "./data";
 import { Logo } from "./Logo";
 
 export function Header() {
-  const onHero = useOverHero();
+  const pathname = usePathname();
+  const overHero = useOverHero();
+  const onHero = pathname === "/" && overHero;
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
