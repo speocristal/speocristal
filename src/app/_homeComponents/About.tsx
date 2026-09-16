@@ -56,9 +56,14 @@ export function About() {
                 <h3 className="mt-6 font-display text-2xl text-ink-900">
                   {practice.title}
                 </h3>
-                <p className="mt-2 text-sm leading-7 text-ink-600">
-                  {practice.description}
-                </p>
+                {practice.paragraphs.map((paragraph) => (
+                  <p
+                    key={paragraph}
+                    className="mt-2 text-sm leading-7 text-ink-600"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
               </article>
             </Reveal>
           ))}

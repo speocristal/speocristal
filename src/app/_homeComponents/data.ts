@@ -19,43 +19,49 @@ export const NAV_LINKS: NavLink[] = [
 
 export const FEATURES: FeatureItemProps[] = [
   {
-    icon: "smooth",
-    title: "Ritm fără grabă",
+    title: "Explorează.",
     description:
-      "Intrăm, ieșim și vorbim pe îndelete. Nu e o cursă. E un traseu pe care îl ții minte.",
+      "Ieși din traseele obișnuite. Intră în necunoscut și ajungi în locuri în care puțini ajung — în siguranță.",
   },
   {
-    icon: "calm",
-    title: "O experiență calmă",
+    title: "Descoperă.",
     description:
-      "Rămâi conectat cu tine și cu ce e în jur — pădurea, apa, tăcerea dintre ele.",
+      "Privește lumea dintr-o perspectivă nouă. Descoperă o pasiune care îți hrănește curiozitatea și dorința de aventură.",
   },
   {
-    icon: "health",
-    title: "Pentru sănătate",
+    title: "Învață.",
     description:
-      "Lumină naturală, aer de munte și un ecran lăsat acasă. Speologie care te odihnește, nu te epuizează.",
+      "Dobândește experiență, cunoștințe și abilități pentru explorare. Află mai multe despre tine și despre lumea care te înconjoară.",
   },
 ];
 
 export const PRACTICES: PracticeItemProps[] = [
   {
     title: "Inițiere",
-    description: "Prima întâlnire cu peștera: pași lenți, echipament de bază, respect pentru gol.",
+    paragraphs: [
+      "Vrei să descoperi dacă speologia este pentru tine? Poți participa la ture dedicate începătorilor, atunci când avem ocazia, sau la stagiul anual de inițiere din luna mai.",
+      "Petrece un weekend „speologic”, descoperă lumea subterană, află cum se desfășoară turele și cunoaște oamenii, valorile și direcția clubului. O primă experiență înainte să faci pasul mai departe.",
+    ],
     imageSrc: photos.caveEntrance,
     imageLabel: "Intrare de peșteră în versant de munte",
     alt: "Intrare de peșteră deschisă spre un versant împădurit",
   },
   {
-    title: "Cartare",
-    description: "Notăm, măsurăm și revenim. Un spațiu de lucru pe hârtie, nu pe notificare.",
+    title: "Explorare",
+    paragraphs: [
+      "Explorarea peșterilor este ceea ce ne aduce împreună și direcția în care mergem. Aici găsim sensul și motivația de a merge mai departe, de a pătrunde în necunoscut și de a ne aventura în locuri și condiții tot mai provocatoare.",
+      "Inițiem oameni pentru a-i pregăti să exploreze alături de noi.",
+    ],
     imageSrc: photos.stalactites,
     imageLabel: "Formațiuni de stalactite",
     alt: "Stalactite și stalagmite într-o galerie de peșteră",
   },
   {
-    title: "Expediție",
-    description: "Trasee mai lungi, cu echipă mică. Atenție, protocol și loc destul pentru liniște.",
+    title: "Tabere",
+    paragraphs: [
+      "Taberele sunt sufletul comunității Cristal. Sunt locul în care ne întâlnim în număr mare, legăm prietenii și transformăm planurile în obiective atinse.",
+      "Colaborăm, explorăm și învățăm unii de la alții, alături de speologi din toată țara. Pentru noi, tabăra înseamnă oameni, aventură și sentimentul că facem parte din ceva mai mare.",
+    ],
     imageSrc: photos.caverFlare,
     imageLabel: "Speolog cu lumină în galerie",
     alt: "Persoană cu o flacără, stând în gura unei peșteri",

@@ -7,28 +7,21 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PlaceholderImage } from "@/components/ui/placeholder-image";
 import { FEATURES, PRACTICES } from "./data";
 import {
-  CalmIcon,
   EyeIcon,
   GearIcon,
   GuidesIcon,
-  HealthIcon,
   NatureIcon,
   SafetyIcon,
   SmoothIcon,
+  CalmIcon,
+  HealthIcon,
   SunIcon,
 } from "./icons";
 import { photos } from "./photos";
-import type { FeatureItemProps } from "./types";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
-
-const FEATURE_ICONS: Record<FeatureItemProps["icon"], typeof SmoothIcon> = {
-  smooth: SmoothIcon,
-  calm: CalmIcon,
-  health: HealthIcon,
-};
 
 const KIT_ICONS = [
   SafetyIcon,
@@ -52,53 +45,35 @@ function WakeUpPanel() {
   return (
     <article className="relative w-full shrink-0 max-lg:min-h-[78vh] lg:h-full lg:w-[100cqw]">
       <div className="h-full px-5 py-5 sm:px-6 lg:px-8 lg:py-6">
-        <div className="relative isolate h-[70vh] overflow-hidden rounded-[1.5rem] text-white lg:h-full lg:rounded-[2rem]">
+        <div className="relative isolate min-h-[70vh] overflow-hidden rounded-[1.5rem] text-white max-lg:min-h-[85vh] lg:h-full lg:rounded-[2rem]">
           <PlaceholderImage
-            src={photos.caveDim}
-            tone="navy"
-            alt="Galerie de peșteră, în lumină joasă"
+            src={photos.stagiu}
+            tone="forest"
+            alt="Participanți la un stagiu al Clubului Speologic Cristal Oradea"
             className="absolute inset-0 size-full"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink-900/70 via-ink-900/25 to-ink-900/20" />
-          <div className="relative flex h-full flex-col justify-between gap-8 p-6 sm:p-10 lg:flex-row lg:items-end lg:p-12 xl:gap-x-[4em]">
-            <h2 className="max-w-[14em] font-display text-4xl font-light leading-[1.05] tracking-[-0.04em] sm:text-5xl lg:text-[3.25rem]">
-              Primul ritm de hârtie,{" "}
-              <span className="whitespace-nowrap">la viteza</span>
-              <br />
-              <span className="italic">terenului</span>
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-gradient-to-t from-ink-900/80 via-ink-900/40 to-transparent"
+          />
+          <div className="relative flex h-full flex-col justify-end gap-8 p-6 sm:p-10 lg:flex-row lg:items-end lg:justify-between lg:gap-x-16 lg:p-12">
+            <h2 className=" font-display text-4xl font-light leading-[1.08] tracking-[-0.04em] text-white sm:text-5xl lg:text-[3.25rem]">
+              De ce Speo Cristal Oradea?
             </h2>
-            <div className="hidden max-w-[20em] grid-cols-1 gap-6 lg:grid">
-              {FEATURES.map((item) => {
-                const Icon = FEATURE_ICONS[item.icon];
-
-                return (
-                  <div key={item.title} className="max-w-[11em]">
-                    <Icon className="size-7 text-white" />
-                    <h3 className="mt-2 font-display text-xl">{item.title}</h3>
-                    <p className="mt-1.5 text-sm leading-6 text-white/80">
-                      {item.description}
-                    </p>
-                  </div>
-                );
-              })}
+            <div className="grid max-w-[20em] gap-5 lg:gap-6">
+              {FEATURES.map((item) => (
+                <div key={item.title}>
+                  <h3 className="font-display text-lg text-white lg:text-xl">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-6 text-white/85">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
-        </div>
-        <div className="mt-10 grid gap-8 px-1 text-ink-900 lg:hidden">
-          {FEATURES.map((item) => {
-            const Icon = FEATURE_ICONS[item.icon];
-
-            return (
-              <div key={`mobile-${item.title}`}>
-                <Icon />
-                <h3 className="mt-3 font-display text-2xl">{item.title}</h3>
-                <p className="mt-2 max-w-sm text-sm leading-7 text-ink-600">
-                  {item.description}
-                </p>
-              </div>
-            );
-          })}
         </div>
       </div>
     </article>
@@ -111,7 +86,7 @@ function PracticesPanel() {
       id="despre"
       className="flex w-full shrink-0 flex-col px-5 py-10 sm:px-8 lg:h-full lg:w-[100cqw] lg:px-10 lg:py-6"
     >
-      <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-4 lg:gap-5">
+      <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-4 lg:gap-12">
         {PRACTICES.map((practice) => (
           <div key={practice.title} className="min-w-0">
             <PlaceholderImage
@@ -126,9 +101,14 @@ function PracticesPanel() {
               <h3 className="font-display text-lg text-ink-900 sm:text-xl">
                 {practice.title}
               </h3>
-              <p className="mt-1.5 text-sm leading-6 text-ink-600">
-                {practice.description}
-              </p>
+              {practice.paragraphs.map((paragraph) => (
+                <p
+                  key={paragraph}
+                  className="mt-2 text-sm leading-6 text-ink-600"
+                >
+                  {paragraph}
+                </p>
+              ))}
             </div>
           </div>
         ))}

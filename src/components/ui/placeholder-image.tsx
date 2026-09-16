@@ -1,10 +1,11 @@
+import type { StaticImageData } from "next/image";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 export type PlaceholderTone = "navy" | "forest" | "mist" | "paper";
 
 export type PlaceholderImageProps = {
-  src: string;
+  src: string | StaticImageData;
   alt: string;
   label?: string;
   tone?: PlaceholderTone;
@@ -31,16 +32,21 @@ export function PlaceholderImage({
   sizes = "100vw",
   priority,
 }: PlaceholderImageProps) {
+  const imageSrc =
+    typeof src === "string" ? src.trim() || null : src?.src ? src : null;
+
   return (
     <div className={cn("relative overflow-hidden", toneStyles[tone], className)}>
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        sizes={sizes}
-        priority={priority}
-        className={cn("object-cover", imageClassName)}
-      />
+      {imageSrc ? (
+        <Image
+          src={imageSrc}
+          alt={alt}
+          fill
+          sizes={sizes}
+          priority={priority}
+          className={cn("object-cover", imageClassName)}
+        />
+      ) : null}
       {label ? <span className="sr-only">{label}</span> : null}
     </div>
   );

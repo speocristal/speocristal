@@ -1,3 +1,5 @@
+import stagiu from "@/assets/imgs/stagiu.jpg";
+
 function unsplash(id: string, width = 1600) {
   return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${width}&q=80`;
 }
@@ -17,4 +19,5 @@ export const photos = {
   caveFormations: unsplash("1774849951056-b8f96100a0dc"),
   caveCeiling: unsplash("1766949205370-34936fbe672b"),
   cavePool: unsplash("1759064094900-92675d259c47"),
+  stagiu,
 } as const;

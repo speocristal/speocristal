@@ -9,12 +9,11 @@ export type NavLink = {
 export type FeatureItemProps = {
   title: string;
   description: string;
-  icon: "smooth" | "calm" | "health";
 };
 
 export type PracticeItemProps = {
   title: string;
-  description: string;
+  paragraphs: string[];
   imageSrc: string;
   imageLabel: string;
   alt: string;
