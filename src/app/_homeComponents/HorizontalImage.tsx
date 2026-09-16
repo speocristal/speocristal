@@ -45,7 +45,7 @@ function WakeUpPanel() {
   return (
     <article className="relative w-full shrink-0 max-lg:min-h-[78vh] lg:h-full lg:w-[100cqw]">
       <div className="h-full px-5 py-5 sm:px-6 lg:px-8 lg:py-6">
-        <div className="relative isolate min-h-[70vh] overflow-hidden rounded-[1.5rem] text-white max-lg:min-h-[85vh] lg:h-full lg:rounded-[2rem]">
+        <div className="relative isolate flex min-h-[85vh] flex-col justify-end overflow-hidden rounded-[1.5rem] text-white lg:h-full lg:min-h-0 lg:rounded-[2rem]">
           <PlaceholderImage
             src={photos.stagiu}
             tone="forest"
@@ -55,10 +55,10 @@ function WakeUpPanel() {
           />
           <div
             aria-hidden
-            className="absolute inset-0 bg-gradient-to-t from-ink-900/80 via-ink-900/40 to-transparent"
+            className="absolute inset-0 bg-gradient-to-t from-ink-900/90 via-ink-900/45 to-transparent"
           />
-          <div className="relative flex h-full flex-col justify-end gap-8 p-6 sm:p-10 lg:flex-row lg:items-end lg:justify-between lg:gap-x-16 lg:p-12">
-            <h2 className=" font-display text-4xl font-light leading-[1.08] tracking-[-0.04em] text-white sm:text-5xl lg:text-[3.25rem]">
+          <div className="relative flex flex-col gap-8 p-6 sm:p-10 lg:flex-row lg:items-end lg:justify-between lg:gap-x-16 lg:p-12">
+            <h2 className="max-w-[9em] font-display text-4xl font-light leading-[1.08] tracking-[-0.04em] text-white sm:text-5xl lg:text-[3.25rem]">
               De ce Speo Cristal Oradea?
             </h2>
             <div className="grid max-w-[20em] gap-5 lg:gap-6">

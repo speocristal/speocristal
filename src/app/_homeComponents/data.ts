@@ -42,9 +42,9 @@ export const PRACTICES: PracticeItemProps[] = [
       "Vrei să descoperi dacă speologia este pentru tine? Poți participa la ture dedicate începătorilor, atunci când avem ocazia, sau la stagiul anual de inițiere din luna mai.",
       "Petrece un weekend „speologic”, descoperă lumea subterană, află cum se desfășoară turele și cunoaște oamenii, valorile și direcția clubului. O primă experiență înainte să faci pasul mai departe.",
     ],
-    imageSrc: photos.caveEntrance,
-    imageLabel: "Intrare de peșteră în versant de munte",
-    alt: "Intrare de peșteră deschisă spre un versant împădurit",
+    imageSrc: photos.initiere,
+    imageLabel: "Grup de inițiere la gura peșterii",
+    alt: "Participanți în combinezoane roșii, cu căști, studiind o hartă la gura peșterii",
   },
   {
     title: "Explorare",

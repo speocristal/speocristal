@@ -1,3 +1,5 @@
+import type { StaticImageData } from "next/image";
+
 export type Difficulty = "usor" | "mediu" | "avansat";
 export type PlaceholderTone = "navy" | "forest" | "mist" | "paper";
 
@@ -14,7 +16,7 @@ export type FeatureItemProps = {
 export type PracticeItemProps = {
   title: string;
   paragraphs: string[];
-  imageSrc: string;
+  imageSrc: string | StaticImageData;
   imageLabel: string;
   alt: string;
 };

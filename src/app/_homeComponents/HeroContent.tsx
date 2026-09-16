@@ -54,7 +54,7 @@ export function HeroContent() {
       >
         {HEADING}
       </h1>
-      <p className="text-2xl text-white [perspective:900px]">
+      <p className="text-base leading-6 text-white [perspective:900px] sm:text-xl sm:leading-7 lg:text-2xl lg:leading-8">
         <SplitChars text={SUBTITLE} />
       </p>
     </div>
