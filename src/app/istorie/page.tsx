@@ -1,38 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Header } from "../_homeComponents";
-import { getPrisma } from "@/lib/prisma";
+import { formatAn, getIstorieEntries, type IstorieEntry } from "@/lib/istorie";
 
 export const metadata: Metadata = {
   title: "Istorie",
-  description: "Cronologia Clubului Speologic Cristal Oradea, 1980–2001.",
+  description: "Cronologia Clubului Speologic Cristal Oradea, din 1980.",
 };
 
-export const dynamic = "force-dynamic";
-
-function formatAn(an: number, anSfarsit: number | null) {
-  if (anSfarsit) {
-    return `${an}–${anSfarsit}`;
-  }
-
-  return String(an);
-}
+// Pagina e servită din cache și regenerată la salvare din admin
+// (revalidatePath) sau cel târziu o dată pe oră.
+export const revalidate = 3600;
 
 export default async function IstoriePage() {
-  let entries: Awaited<
-    ReturnType<ReturnType<typeof getPrisma>["istorieClub"]["findMany"]>
-  > = [];
+  let entries: IstorieEntry[] = [];
   let loadError: string | null = null;
 
   try {
-    const prisma = getPrisma();
-    entries = await prisma.istorieClub.findMany({
-      orderBy: { an: "asc" },
-    });
+    entries = await getIstorieEntries();
   } catch (error) {
     loadError =
       error instanceof Error ? error.message : "Eroare necunoscută la baza de date.";
   }
+
+  const last = entries[entries.length - 1];
+  const lastYear = last ? (last.an_sfarsit ?? last.an) : null;
 
   return (
     <div className="min-h-full bg-paper-100 text-ink-900">
@@ -46,28 +38,21 @@ export default async function IstoriePage() {
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-8 text-ink-600 sm:text-lg">
           Cronologie a activității clubului, de la întâlnirea din Vadu Crișului
-          până în 2001.
+          {lastYear ? ` până în ${lastYear}` : ""}.
         </p>
 
         {loadError ? (
           <div className="mt-12">
             <p className="rounded-2xl border border-red-200 bg-red-50 px-6 py-4 text-red-900">
-              Nu s-a putut încărca istoria din baza de date.
+              Nu s-a putut încărca istoria. Încearcă din nou mai târziu.
             </p>
-            <p className="mt-4 text-sm text-ink-600">{loadError}</p>
-            <p className="mt-4 text-sm leading-7 text-ink-600">
-              Pe Hostinger, în <strong>Variabile de mediu</strong>, setează fie{" "}
-              <code className="rounded bg-paper-200 px-1">DATABASE_URL</code>, fie
-              variabilele separate (recomandat):{" "}
-              <code className="rounded bg-paper-200 px-1">DATABASE_HOST=127.0.0.1</code>,{" "}
-              <code className="rounded bg-paper-200 px-1">DATABASE_USER</code>,{" "}
-              <code className="rounded bg-paper-200 px-1">DATABASE_PASSWORD</code>,{" "}
-              <code className="rounded bg-paper-200 px-1">DATABASE_NAME</code>.
-            </p>
+            {process.env.NODE_ENV !== "production" ? (
+              <p className="mt-4 text-sm text-ink-600">{loadError}</p>
+            ) : null}
           </div>
         ) : entries.length === 0 ? (
           <p className="mt-12 rounded-2xl border border-dashed border-ink-900/15 bg-paper-50 px-6 py-10 text-center text-ink-600">
-            Nu există încă intrări în baza de date.
+            Nu există încă intrări în cronologie.
           </p>
         ) : (
           <ol className="mt-16">
@@ -82,7 +67,7 @@ export default async function IstoriePage() {
                 />
                 <article className="rounded-[1.25rem] bg-paper-50 p-6 shadow-card">
                   <h2 className="font-display text-2xl tabular-nums text-ink-900">
-                    {formatAn(entry.an, entry.anSfarsit)}
+                    {formatAn(entry.an, entry.an_sfarsit)}
                   </h2>
                   <div className="mt-4 whitespace-pre-line text-base leading-8 text-ink-700">
                     {entry.descriere}

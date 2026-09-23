@@ -1,0 +1,186 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  BookOpenIcon,
+  ChevronsUpDownIcon,
+  ExternalLinkIcon,
+  LayoutDashboardIcon,
+  LogOutIcon,
+  PlusIcon,
+} from "lucide-react";
+import { Logo } from "@/app/_homeComponents/Logo";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/admin-ui/dropdown-menu";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuAction,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarRail,
+  useSidebar,
+} from "@/components/admin-ui/sidebar";
+import { logout } from "../actions";
+
+const CONTENT_LINKS = [
+  { href: "/admin", label: "Panou", Icon: LayoutDashboardIcon, exact: true },
+  {
+    href: "/admin/istorie",
+    label: "Istorie",
+    Icon: BookOpenIcon,
+    exact: false,
+    action: { href: "/admin/istorie/nou", label: "Adaugă an" },
+  },
+] as const;
+
+export function AdminSidebar({ email }: { email: string }) {
+  const pathname = usePathname();
+  const { isMobile, setOpenMobile } = useSidebar();
+  const closeMobile = () => setOpenMobile(false);
+  const initials = email.slice(0, 2).toUpperCase();
+
+  return (
+    <Sidebar collapsible="icon">
+      <SidebarHeader>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              size="lg"
+              render={<Link href="/admin" onClick={closeMobile} />}
+            >
+              <Logo className="size-8 shrink-0 rounded-md" />
+              <div className="grid flex-1 text-left leading-tight">
+                <span className="truncate font-medium">Speo Cristal</span>
+                <span className="truncate text-xs text-sidebar-foreground/70">
+                  Administrare
+                </span>
+              </div>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarHeader>
+
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel>Conținut</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {CONTENT_LINKS.map((link) => {
+                const active = link.exact
+                  ? pathname === link.href
+                  : pathname.startsWith(link.href);
+
+                return (
+                  <SidebarMenuItem key={link.href}>
+                    <SidebarMenuButton
+                      isActive={active}
+                      tooltip={link.label}
+                      render={<Link href={link.href} onClick={closeMobile} />}
+                    >
+                      <link.Icon />
+                      <span>{link.label}</span>
+                    </SidebarMenuButton>
+                    {"action" in link ? (
+                      <SidebarMenuAction
+                        showOnHover
+                        render={
+                          <Link
+                            href={link.action.href}
+                            aria-label={link.action.label}
+                            title={link.action.label}
+                            onClick={closeMobile}
+                          />
+                        }
+                      >
+                        <PlusIcon />
+                      </SidebarMenuAction>
+                    ) : null}
+                  </SidebarMenuItem>
+                );
+              })}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup className="mt-auto">
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  tooltip="Vezi site-ul"
+                  render={<a href="/" target="_blank" rel="noreferrer" />}
+                >
+                  <ExternalLinkIcon />
+                  <span>Vezi site-ul</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+
+      <SidebarFooter>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                render={
+                  <SidebarMenuButton
+                    size="lg"
+                    className="data-open:bg-sidebar-accent data-open:text-sidebar-accent-foreground"
+                  />
+                }
+              >
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-sidebar-primary text-xs font-medium text-sidebar-primary-foreground">
+                  {initials}
+                </span>
+                <div className="grid flex-1 text-left leading-tight">
+                  <span className="truncate text-sm font-medium">Administrator</span>
+                  <span className="truncate text-xs text-sidebar-foreground/70">
+                    {email}
+                  </span>
+                </div>
+                <ChevronsUpDownIcon className="ml-auto size-4" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                side={isMobile ? "bottom" : "right"}
+                align="end"
+                sideOffset={8}
+                className="w-56"
+              >
+                <DropdownMenuLabel className="truncate font-normal">
+                  {email}
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  variant="destructive"
+                  onClick={() => {
+                    void logout();
+                  }}
+                >
+                  <LogOutIcon />
+                  Deconectare
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
+      <SidebarRail />
+    </Sidebar>
+  );
+}
