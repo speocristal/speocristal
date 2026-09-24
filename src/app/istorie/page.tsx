@@ -31,7 +31,7 @@ export default async function IstoriePage() {
   return (
     <div className="min-h-full bg-paper-100 text-ink-900">
       <Header />
-      <main id="continut" className="mx-auto max-w-5xl px-5 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-32">
+      <main id="continut" className="content-main">
         <p className="text-sm tracking-[0.18em] text-ink-500 uppercase">
           Din 1980
         </p>

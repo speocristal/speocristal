@@ -11,7 +11,7 @@ export default async function NewNoutatePage() {
   await requireAdmin();
 
   return (
-    <div className="mx-auto w-full max-w-4xl">
+    <>
       <PageHeader
         title="Noutate nouă"
         description="Noutatea apare pe site imediat după salvare."
@@ -21,6 +21,6 @@ export default async function NewNoutatePage() {
           <NoutateForm action={createNoutateEntry} submitLabel="Adaugă" />
         </CardContent>
       </Card>
-    </div>
+    </>
   );
 }

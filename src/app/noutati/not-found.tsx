@@ -8,7 +8,7 @@ export default function NoutateNotFound() {
       <Header />
       <main
         id="continut"
-        className="mx-auto max-w-3xl px-5 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-32"
+        className="content-main"
       >
         <p className="text-sm tracking-[0.18em] text-ink-500 uppercase">404</p>
         <h1 className="mt-4 font-display text-4xl leading-tight text-ink-900 sm:text-5xl">

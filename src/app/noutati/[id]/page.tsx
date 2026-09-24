@@ -66,7 +66,7 @@ export default async function NoutatePage({ params }: PageProps<"/noutati/[id]">
       <Header />
       <main
         id="continut"
-        className="mx-auto max-w-5xl px-5 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-32"
+        className="content-main"
       >
         <p className="text-sm">
           <Link

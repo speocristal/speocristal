@@ -214,6 +214,16 @@ body {
 /* Conținut de articol (noutăți): folosit de editorul Tiptap din admin și de
    pagina publică. Culorile vin din `currentColor`, ca să meargă în ambele teme. */
 @layer components {
+  /* Lățime comună site + admin (formulare, articole, cronologie). */
+  .content-container {
+    @apply mx-auto w-full max-w-6xl;
+  }
+
+  /* Main public sub header fix (h-20). */
+  .content-main {
+    @apply mx-auto w-full max-w-6xl px-5 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-32;
+  }
+
   .articol-continut {
     overflow-wrap: anywhere;
   }

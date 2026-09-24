@@ -38,8 +38,10 @@ export default async function AdminPanelLayout({
                 <ThemeToggle />
               </div>
             </header>
-            <div className="flex flex-1 flex-col gap-6 p-4 sm:p-6 lg:p-8">
-              {children}
+            <div className="flex flex-1 flex-col p-4 sm:p-6 lg:p-8">
+              <div className="content-container flex w-full flex-1 flex-col gap-6">
+                {children}
+              </div>
             </div>
           </SidebarInset>
         </SidebarProvider>

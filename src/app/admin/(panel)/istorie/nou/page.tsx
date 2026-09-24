@@ -11,7 +11,7 @@ export default async function NewIstoriePage() {
   await requireAdmin();
 
   return (
-    <div className="mx-auto w-full max-w-3xl">
+    <>
       <PageHeader
         title="An nou în cronologie"
         description="Intrarea apare pe site imediat după salvare."
@@ -21,6 +21,6 @@ export default async function NewIstoriePage() {
           <IstorieForm action={createIstorieEntry} submitLabel="Adaugă" />
         </CardContent>
       </Card>
-    </div>
+    </>
   );
 }
