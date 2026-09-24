@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { NoutateGalerie } from "@/app/noutati/NoutateGalerie";
 import { Footer, Header } from "../_homeComponents";
-import { formatAn, getIstorieEntries, type IstorieEntry } from "@/lib/istorie";
+import { formatAn, istorieDescriereAsHtml, type IstorieEntry } from "@/lib/istorie";
+import { getIstorieEntries } from "@/lib/istorie-data";
 
 export const metadata: Metadata = {
   title: "Istorie",
@@ -29,7 +31,7 @@ export default async function IstoriePage() {
   return (
     <div className="min-h-full bg-paper-100 text-ink-900">
       <Header />
-      <main id="continut" className="mx-auto max-w-4xl px-5 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-32">
+      <main id="continut" className="mx-auto max-w-5xl px-5 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-32">
         <p className="text-sm tracking-[0.18em] text-ink-500 uppercase">
           Din 1980
         </p>
@@ -56,25 +58,41 @@ export default async function IstoriePage() {
           </p>
         ) : (
           <ol className="mt-16">
-            {entries.map((entry) => (
-              <li
-                key={entry.id}
-                className="relative border-l border-ink-900/10 pb-12 pl-8 last:pb-0"
-              >
-                <span
-                  aria-hidden
-                  className="absolute top-2 -left-1.5 size-3 rounded-full border-2 border-ink-900/15 bg-paper-100"
-                />
-                <article className="rounded-[1.25rem] bg-paper-50 p-6 shadow-card">
-                  <h2 className="font-display text-2xl tabular-nums text-ink-900">
-                    {formatAn(entry.an, entry.an_sfarsit)}
-                  </h2>
-                  <div className="mt-4 whitespace-pre-line text-base leading-8 text-ink-700">
-                    {entry.descriere}
-                  </div>
-                </article>
-              </li>
-            ))}
+            {entries.map((entry) => {
+              const periodLabel = formatAn(entry.an, entry.an_sfarsit);
+
+              return (
+                <li
+                  key={entry.id}
+                  className="relative border-l border-ink-900/10 pb-12 pl-8 last:pb-0"
+                >
+                  <span
+                    aria-hidden
+                    className="absolute top-2 -left-1.5 size-3 rounded-full border-2 border-ink-900/15 bg-paper-100"
+                  />
+                  <article className="rounded-[1.25rem] bg-paper-50 p-6 shadow-card">
+                    <h2 className="font-display text-2xl tabular-nums text-ink-900">
+                      {periodLabel}
+                    </h2>
+                    {entry.galerie.length > 0 ? (
+                      <NoutateGalerie
+                        urls={entry.galerie}
+                        titlu={periodLabel}
+                        showTitle={false}
+                        className="mt-5"
+                      />
+                    ) : null}
+                    {/* HTML curățat la salvare (sanitizeNoutateHtml), scris doar de admini. */}
+                    <div
+                      className={`articol-continut text-base leading-8 text-ink-700 sm:text-lg ${entry.galerie.length > 0 ? "mt-6" : "mt-4"}`}
+                      dangerouslySetInnerHTML={{
+                        __html: istorieDescriereAsHtml(entry.descriere),
+                      }}
+                    />
+                  </article>
+                </li>
+              );
+            })}
           </ol>
         )}
 

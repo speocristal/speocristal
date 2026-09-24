@@ -18,7 +18,9 @@ import {
   CardTitle,
 } from "@/components/admin-ui/card";
 import { requireAdmin } from "@/lib/admin/auth";
-import { formatAn, getIstorieEntries } from "@/lib/istorie";
+import { formatAn } from "@/lib/istorie";
+import { stripHtml } from "@/lib/noutati";
+import { getIstorieEntries } from "@/lib/istorie-data";
 import { getNoutatiEntries } from "@/lib/noutati-data";
 import { PageHeader } from "../_components/PageHeader";
 
@@ -183,7 +185,7 @@ export default async function AdminHomePage() {
                         {formatAn(entry.an, entry.an_sfarsit)}
                       </span>
                       <span className="min-w-0 flex-1 truncate text-muted-foreground">
-                        {entry.descriere.replace(/\s+/g, " ")}
+                        {stripHtml(entry.descriere).replace(/\s+/g, " ")}
                       </span>
                       <span className="hidden shrink-0 text-xs text-muted-foreground sm:block">
                         {dateFormatter.format(new Date(entry.updated_at))}

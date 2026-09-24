@@ -309,7 +309,7 @@ export function NoutateGalerie({
     <section
       aria-label="Galerie foto"
       aria-labelledby={showTitle ? "galerie" : undefined}
-      className={`${showTitle ? "mt-14" : "mt-8"} ${className}`.trim()}
+      className={className || (showTitle ? "mt-14" : "mt-8")}
     >
       {showTitle ? (
         <h2

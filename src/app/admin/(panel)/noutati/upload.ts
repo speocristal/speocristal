@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 export const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 export const ACCEPTED_IMAGE_TYPES = "image/jpeg,image/png,image/webp,image/gif,image/avif";
 
-function extensionFor(file: File) {
+export function extensionFor(file: File) {
   const fromName = file.name.split(".").pop()?.toLowerCase();
   if (fromName && /^[a-z0-9]{2,5}$/.test(fromName)) {
     return fromName === "jpeg" ? "jpg" : fromName;

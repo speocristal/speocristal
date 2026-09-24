@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ExternalLinkIcon, PencilIcon, PlusIcon } from "lucide-react";
+import { ExternalLinkIcon, ImagesIcon, PencilIcon, PlusIcon } from "lucide-react";
 import { Badge } from "@/components/admin-ui/badge";
 import { Button } from "@/components/admin-ui/button";
 import { Card, CardContent } from "@/components/admin-ui/card";
@@ -13,7 +13,9 @@ import {
   TableRow,
 } from "@/components/admin-ui/table";
 import { requireAdmin } from "@/lib/admin/auth";
-import { formatAn, getIstorieEntries } from "@/lib/istorie";
+import { formatAn } from "@/lib/istorie";
+import { stripHtml } from "@/lib/noutati";
+import { getIstorieEntries } from "@/lib/istorie-data";
 import { PageHeader } from "../../_components/PageHeader";
 import { DeleteIstorieButton } from "./DeleteIstorieButton";
 
@@ -26,7 +28,7 @@ const dateFormatter = new Intl.DateTimeFormat("ro-RO", {
 });
 
 function excerpt(text: string, max = 140) {
-  const flat = text.replace(/\s+/g, " ").trim();
+  const flat = stripHtml(text).replace(/\s+/g, " ").trim();
   return flat.length > max ? `${flat.slice(0, max).trimEnd()}…` : flat;
 }
 
@@ -72,6 +74,9 @@ export default async function AdminIstoriePage() {
               <TableRow>
                 <TableHead className="w-32">Perioadă</TableHead>
                 <TableHead>Descriere</TableHead>
+                <TableHead className="hidden w-16 text-right md:table-cell">
+                  <span className="sr-only">Imagini</span>
+                </TableHead>
                 <TableHead className="hidden w-36 lg:table-cell">
                   Actualizat
                 </TableHead>
@@ -98,6 +103,18 @@ export default async function AdminIstoriePage() {
                     </TableCell>
                     <TableCell className="max-w-xl whitespace-normal text-muted-foreground">
                       {excerpt(entry.descriere)}
+                    </TableCell>
+                    <TableCell className="hidden text-right text-muted-foreground md:table-cell">
+                      {entry.galerie.length > 0 ? (
+                        <span
+                          className="inline-flex items-center gap-1 tabular-nums"
+                          title="Imagini în galerie"
+                        >
+                          <ImagesIcon className="size-3.5" aria-hidden />
+                          <span className="sr-only">Imagini: </span>
+                          {entry.galerie.length}
+                        </span>
+                      ) : null}
                     </TableCell>
                     <TableCell className="hidden text-muted-foreground lg:table-cell">
                       {dateFormatter.format(new Date(entry.updated_at))}

@@ -3,14 +3,22 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/admin/auth";
-import { ISTORIE_ADMIN_PATH, ISTORIE_PUBLIC_PATH } from "@/lib/istorie";
+import { ISTORIE_ADMIN_PATH, ISTORIE_LIMITS, ISTORIE_PUBLIC_PATH } from "@/lib/istorie";
+import { NOUTATI_BUCKET } from "@/lib/noutati";
+import { isPublicStorageImageUrl } from "@/lib/storage-images";
+import { isEmptyNoutateHtml, sanitizeNoutateHtml } from "@/lib/noutati-html";
 import { createClient } from "@/lib/supabase/server";
 
 export type IstorieFormState =
   | {
       error?: string;
-      fieldErrors?: Partial<Record<"an" | "anSfarsit" | "descriere", string>>;
-      values?: { an: string; anSfarsit: string; descriere: string };
+      fieldErrors?: Partial<Record<"an" | "anSfarsit" | "descriere" | "galerie", string>>;
+      values?: {
+        an: string;
+        anSfarsit: string;
+        descriere: string;
+        galerie: string[];
+      };
     }
   | undefined;
 
@@ -21,7 +29,8 @@ function parseIstorieForm(formData: FormData) {
   const values = {
     an: String(formData.get("an") ?? "").trim(),
     anSfarsit: String(formData.get("anSfarsit") ?? "").trim(),
-    descriere: String(formData.get("descriere") ?? "").replace(/\r\n/g, "\n"),
+    descriere: sanitizeNoutateHtml(String(formData.get("descriere") ?? "")),
+    galerie: formData.getAll("galerie").map(String).filter(Boolean),
   };
   const fieldErrors: NonNullable<IstorieFormState>["fieldErrors"] = {};
 
@@ -40,15 +49,27 @@ function parseIstorieForm(formData: FormData) {
     }
   }
 
-  if (!values.descriere.trim()) {
+  if (isEmptyNoutateHtml(values.descriere)) {
     fieldErrors.descriere = "Descrierea nu poate fi goală.";
+  }
+
+  const galerie = [...new Set(values.galerie)];
+  if (galerie.length > ISTORIE_LIMITS.galerie) {
+    fieldErrors.galerie = `Galeria poate avea cel mult ${ISTORIE_LIMITS.galerie} imagini.`;
+  } else if (!galerie.every((url) => isPublicStorageImageUrl(url, NOUTATI_BUCKET))) {
+    fieldErrors.galerie = "Galeria conține o adresă de imagine nepermisă.";
   }
 
   return {
     values,
     fieldErrors,
     hasErrors: Object.keys(fieldErrors).length > 0,
-    data: { an, an_sfarsit: anSfarsit, descriere: values.descriere.trim() },
+    data: {
+      an,
+      an_sfarsit: anSfarsit,
+      descriere: values.descriere,
+      galerie,
+    },
   };
 }
 

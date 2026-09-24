@@ -36,6 +36,7 @@ export type Database = {
           an_sfarsit: number | null;
           created_at: string;
           descriere: string;
+          galerie: string[];
           id: number;
           updated_at: string;
         };
@@ -44,6 +45,7 @@ export type Database = {
           an_sfarsit?: number | null;
           created_at?: string;
           descriere: string;
+          galerie?: string[];
           id?: never;
           updated_at?: string;
         };
@@ -52,6 +54,7 @@ export type Database = {
           an_sfarsit?: number | null;
           created_at?: string;
           descriere?: string;
+          galerie?: string[];
           id?: never;
           updated_at?: string;
         };

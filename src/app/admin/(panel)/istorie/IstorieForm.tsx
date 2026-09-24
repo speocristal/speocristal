@@ -1,8 +1,10 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import Link from "next/link";
-import { AlertCircleIcon } from "lucide-react";
+import { AlertCircleIcon, XIcon } from "lucide-react";
+import { GalerieUploader } from "@/app/admin/_components/GalerieUploader";
+import { RichTextEditor } from "@/app/admin/_components/RichTextEditor";
 import { Button } from "@/components/admin-ui/button";
 import {
   Field,
@@ -12,9 +14,10 @@ import {
   FieldLabel,
 } from "@/components/admin-ui/field";
 import { Input } from "@/components/admin-ui/input";
-import { Textarea } from "@/components/admin-ui/textarea";
 import type { IstorieEntry } from "@/lib/istorie";
+import { ISTORIE_LIMITS, istorieDescriereAsHtml } from "@/lib/istorie";
 import type { IstorieFormState } from "./actions";
+import { uploadIstorieImage } from "./upload";
 
 type IstorieFormProps = {
   action: (
@@ -27,12 +30,14 @@ type IstorieFormProps = {
 
 export function IstorieForm({ action, entry, submitLabel }: IstorieFormProps) {
   const [state, formAction, pending] = useActionState(action, undefined);
+  const [uploadError, setUploadError] = useState<string | null>(null);
   const errors = state?.fieldErrors;
 
   const values = state?.values ?? {
     an: entry ? String(entry.an) : "",
     anSfarsit: entry?.an_sfarsit ? String(entry.an_sfarsit) : "",
     descriere: entry?.descriere ?? "",
+    galerie: entry?.galerie ?? [],
   };
   // Câmpurile sunt necontrolate; când serverul returnează valorile, le remontăm
   // ca să nu schimbăm `defaultValue` pe un input deja inițializat (Base UI avertizează).
@@ -85,24 +90,48 @@ export function IstorieForm({ action, entry, submitLabel }: IstorieFormProps) {
 
         <Field data-invalid={Boolean(errors?.descriere) || undefined}>
           <FieldLabel htmlFor="descriere">Descriere</FieldLabel>
-          <Textarea
+          <RichTextEditor
             id="descriere"
             name="descriere"
-            required
-            rows={16}
-            defaultValue={values.descriere}
-            aria-invalid={Boolean(errors?.descriere)}
-            className="min-h-64 font-sans leading-6"
+            defaultValue={istorieDescriereAsHtml(values.descriere)}
+            placeholder="Descrie evenimentele din această perioadă…"
+            invalid={Boolean(errors?.descriere)}
+            uploadImage={uploadIstorieImage}
+            onUploadError={setUploadError}
           />
-          {errors?.descriere ? (
-            <FieldError>{errors.descriere}</FieldError>
-          ) : (
-            <FieldDescription>
-              Text simplu. Paragrafele se separă printr-o linie goală; rândurile
-              noi sunt păstrate așa cum le scrii.
-            </FieldDescription>
-          )}
+          {errors?.descriere ? <FieldError>{errors.descriere}</FieldError> : null}
         </Field>
+
+        <Field data-invalid={Boolean(errors?.galerie) || undefined}>
+          <FieldLabel>Galerie foto</FieldLabel>
+          <FieldDescription>
+            Imagini pentru perioada respectivă, afișate pe cronologia publică.
+          </FieldDescription>
+          <GalerieUploader
+            name="galerie"
+            defaultValue={values.galerie}
+            maxImages={ISTORIE_LIMITS.galerie}
+            uploadImage={uploadIstorieImage}
+            onError={setUploadError}
+          />
+          {errors?.galerie ? <FieldError>{errors.galerie}</FieldError> : null}
+        </Field>
+
+        {uploadError ? (
+          <FieldError className="flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2">
+            <AlertCircleIcon className="size-4 shrink-0" />
+            <span className="flex-1">{uploadError}</span>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-xs"
+              aria-label="Închide"
+              onClick={() => setUploadError(null)}
+            >
+              <XIcon />
+            </Button>
+          </FieldError>
+        ) : null}
 
         {state?.error ? (
           <FieldError className="flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2">

@@ -5,11 +5,13 @@ import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/admin/auth";
 import {
   NOUTATI_ADMIN_PATH,
+  NOUTATI_BUCKET,
   NOUTATI_LIMITS,
   NOUTATI_PUBLIC_PATH,
   NOUTATE_SLUG_RE,
   slugifyTitlu,
 } from "@/lib/noutati";
+import { isPublicStorageImageUrl } from "@/lib/storage-images";
 import { isEmptyNoutateHtml, sanitizeNoutateHtml } from "@/lib/noutati-html";
 import { isYoutubeVideoId } from "@/lib/youtube";
 import { createClient } from "@/lib/supabase/server";
@@ -47,17 +49,7 @@ export type NoutateFormState =
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 function isImageUrl(value: string) {
-  try {
-    const url = new URL(value);
-    const base = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "");
-    return (
-      url.protocol === "https:" &&
-      url.host === base.host &&
-      url.pathname.startsWith("/storage/v1/object/public/noutati/")
-    );
-  } catch {
-    return false;
-  }
+  return isPublicStorageImageUrl(value, NOUTATI_BUCKET);
 }
 
 function parseNoutateForm(formData: FormData) {
