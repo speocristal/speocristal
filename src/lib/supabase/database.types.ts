@@ -57,6 +57,30 @@ export type Database = {
         };
         Relationships: [];
       };
+      noutati: {
+        Row: {
+          id: number;
+          titlu: string;
+          descriere: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: never;
+          titlu: string;
+          descriere: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: never;
+          titlu?: string;
+          descriere?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       [_ in never]: never;

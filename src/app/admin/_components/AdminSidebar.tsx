@@ -8,6 +8,7 @@ import {
   ExternalLinkIcon,
   LayoutDashboardIcon,
   LogOutIcon,
+  NewspaperIcon,
   PlusIcon,
 } from "lucide-react";
 import { Logo } from "@/app/_homeComponents/Logo";
@@ -38,6 +39,13 @@ import { logout } from "../actions";
 
 const CONTENT_LINKS = [
   { href: "/admin", label: "Panou", Icon: LayoutDashboardIcon, exact: true },
+  {
+    href: "/admin/noutati",
+    label: "Noutăți",
+    Icon: NewspaperIcon,
+    exact: false,
+    action: { href: "/admin/noutati/nou", label: "Adaugă noutate" },
+  },
   {
     href: "/admin/istorie",
     label: "Istorie",

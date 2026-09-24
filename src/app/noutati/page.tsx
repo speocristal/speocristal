@@ -1,13 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer, Header } from "../_homeComponents";
+import { getNoutatiEntries } from "@/lib/noutati";
 
 export const metadata: Metadata = {
   title: "Noutăți",
   description: "Ultimele noutăți de la Clubul Speologic Cristal Oradea.",
 };
 
-export default function NoutatiPage() {
+const dateFormatter = new Intl.DateTimeFormat("ro-RO", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+
+export default async function NoutatiPage() {
+  const noutati = await getNoutatiEntries();
+
   return (
     <div className="min-h-full bg-paper-100 text-ink-900">
       <Header />
@@ -22,9 +31,33 @@ export default function NoutatiPage() {
           Ultimele știri și actualizări de la clubul nostru.
         </p>
 
-        <p className="mt-12 rounded-2xl border border-dashed border-ink-900/15 bg-paper-50 px-6 py-10 text-center text-ink-600">
-          În curând vor apărea noutăți aici.
-        </p>
+        {noutati.length === 0 ? (
+          <p className="mt-12 rounded-2xl border border-dashed border-ink-900/15 bg-paper-50 px-6 py-10 text-center text-ink-600">
+            În curând vor apărea noutăți aici.
+          </p>
+        ) : (
+          <div className="mt-12 space-y-8">
+            {noutati.map((noutate) => (
+              <article
+                key={noutate.id}
+                className="rounded-2xl border border-ink-900/10 bg-paper-50 p-6 sm:p-8"
+              >
+                <time
+                  dateTime={noutate.created_at}
+                  className="text-sm text-ink-500"
+                >
+                  {dateFormatter.format(new Date(noutate.created_at))}
+                </time>
+                <h2 className="mt-2 font-display text-2xl leading-tight text-ink-900 sm:text-3xl">
+                  {noutate.titlu}
+                </h2>
+                <div className="mt-4 whitespace-pre-line text-base leading-7 text-ink-600">
+                  {noutate.descriere}
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
 
         <p className="mt-16">
           <Link
