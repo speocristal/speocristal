@@ -11,16 +11,16 @@ export default async function NewNoutatePage() {
   await requireAdmin();
 
   return (
-    <>
+    <div className="mx-auto w-full max-w-3xl">
       <PageHeader
         title="Noutate nouă"
         description="Noutatea apare pe site imediat după salvare."
       />
-      <Card className="max-w-3xl">
+      <Card>
         <CardContent>
           <NoutateForm action={createNoutateEntry} submitLabel="Adaugă" />
         </CardContent>
       </Card>
-    </>
+    </div>
   );
 }

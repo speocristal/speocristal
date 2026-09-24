@@ -11,16 +11,16 @@ export default async function NewIstoriePage() {
   await requireAdmin();
 
   return (
-    <>
+    <div className="mx-auto w-full max-w-3xl">
       <PageHeader
         title="An nou în cronologie"
         description="Intrarea apare pe site imediat după salvare."
       />
-      <Card className="max-w-3xl">
+      <Card>
         <CardContent>
           <IstorieForm action={createIstorieEntry} submitLabel="Adaugă" />
         </CardContent>
       </Card>
-    </>
+    </div>
   );
 }
