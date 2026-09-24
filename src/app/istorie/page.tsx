@@ -58,7 +58,7 @@ export default async function IstoriePage() {
           </p>
         ) : (
           <ol className="mt-16">
-            {entries.map((entry) => {
+            {entries.map((entry, index) => {
               const periodLabel = formatAn(entry.an, entry.an_sfarsit);
 
               return (
@@ -66,14 +66,19 @@ export default async function IstoriePage() {
                   key={entry.id}
                   className="relative border-l border-ink-900/10 pb-12 pl-8 last:pb-0"
                 >
-                  <span
-                    aria-hidden
-                    className="absolute top-2 -left-1.5 size-3 rounded-full border-2 border-ink-900/15 bg-paper-100"
-                  />
-                  <article className="rounded-[1.25rem] bg-paper-50 p-6 shadow-card">
+                  <div
+                    className="sticky top-20 -ml-8 flex items-center gap-3 border-b border-ink-900/5 bg-paper-100/95 py-3 pl-8 backdrop-blur-sm supports-backdrop-filter:bg-paper-100/85"
+                    style={{ zIndex: 20 + index }}
+                  >
+                    <span
+                      aria-hidden
+                      className="-ml-[1.625rem] size-3 shrink-0 rounded-full border-2 border-ink-900/15 bg-paper-100"
+                    />
                     <h2 className="font-display text-2xl tabular-nums text-ink-900">
                       {periodLabel}
                     </h2>
+                  </div>
+                  <article className="mt-4 rounded-[1.25rem] bg-paper-50 p-6 shadow-card">
                     {entry.galerie.length > 0 ? (
                       <NoutateGalerie
                         urls={entry.galerie}
