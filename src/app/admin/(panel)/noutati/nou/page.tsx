@@ -11,7 +11,7 @@ export default async function NewNoutatePage() {
   await requireAdmin();
 
   return (
-    <div className="mx-auto w-full max-w-3xl">
+    <div className="mx-auto w-full max-w-4xl">
       <PageHeader
         title="Noutate nouă"
         description="Noutatea apare pe site imediat după salvare."

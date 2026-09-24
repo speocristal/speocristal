@@ -210,3 +210,93 @@ body {
     @apply border-border outline-ring/50;
   }
 }
+
+/* Conținut de articol (noutăți): folosit de editorul Tiptap din admin și de
+   pagina publică. Culorile vin din `currentColor`, ca să meargă în ambele teme. */
+@layer components {
+  .articol-continut {
+    overflow-wrap: anywhere;
+  }
+  .articol-continut > * + * {
+    margin-top: 1em;
+  }
+  .articol-continut h2 {
+    margin-top: 1.75em;
+    font-size: 1.5em;
+    line-height: 1.25;
+    font-weight: 600;
+  }
+  .articol-continut h3 {
+    margin-top: 1.5em;
+    font-size: 1.2em;
+    line-height: 1.3;
+    font-weight: 600;
+  }
+  .articol-continut ul,
+  .articol-continut ol {
+    padding-left: 1.5em;
+  }
+  .articol-continut ul {
+    list-style: disc;
+  }
+  .articol-continut ol {
+    list-style: decimal;
+  }
+  .articol-continut li + li {
+    margin-top: 0.35em;
+  }
+  .articol-continut blockquote {
+    border-left: 3px solid color-mix(in oklab, currentColor 25%, transparent);
+    padding-left: 1em;
+    font-style: italic;
+    opacity: 0.9;
+  }
+  .articol-continut a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  }
+  .articol-continut a:hover {
+    text-decoration-color: currentColor;
+  }
+  .articol-continut code {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.9em;
+    padding: 0.1em 0.35em;
+    border-radius: 0.3em;
+    background: color-mix(in oklab, currentColor 8%, transparent);
+  }
+  .articol-continut pre {
+    padding: 1em;
+    border-radius: 0.75em;
+    background: color-mix(in oklab, currentColor 8%, transparent);
+    overflow-x: auto;
+  }
+  .articol-continut pre code {
+    padding: 0;
+    background: none;
+  }
+  .articol-continut hr {
+    border: 0;
+    border-top: 1px solid color-mix(in oklab, currentColor 15%, transparent);
+    margin-block: 2em;
+  }
+  .articol-continut img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.75em;
+    margin-block: 1.5em;
+  }
+  .articol-continut img.ProseMirror-selectednode {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+  .articol-continut p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
+    color: var(--muted-foreground);
+  }
+}

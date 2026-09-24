@@ -100,6 +100,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/noutati" className="text-ink-700 hover:text-ink-900">
+                  Noutăți
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact" className="text-ink-700 hover:text-ink-900">
                   Contact
                 </Link>

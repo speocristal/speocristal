@@ -57,7 +57,7 @@ export function DeleteNoutateButton({
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Ștergi noutatea „{label}"?</AlertDialogTitle>
+          <AlertDialogTitle>Ștergi noutatea „{label}”?</AlertDialogTitle>
           <AlertDialogDescription>
             Noutatea dispare imediat de pe site. Acțiunea nu poate fi anulată.
           </AlertDialogDescription>

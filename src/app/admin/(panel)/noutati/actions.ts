@@ -3,46 +3,148 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/admin/auth";
-import { NOUTATI_ADMIN_PATH, NOUTATI_PUBLIC_PATH } from "@/lib/noutati";
+import {
+  NOUTATI_ADMIN_PATH,
+  NOUTATI_LIMITS,
+  NOUTATI_PUBLIC_PATH,
+  NOUTATE_SLUG_RE,
+  slugifyTitlu,
+} from "@/lib/noutati";
+import { isEmptyNoutateHtml, sanitizeNoutateHtml } from "@/lib/noutati-html";
 import { createClient } from "@/lib/supabase/server";
+import type { TablesInsert } from "@/lib/supabase/database.types";
+
+type FieldName =
+  | "titlu"
+  | "slug"
+  | "dataAfisata"
+  | "rezumat"
+  | "continut"
+  | "imagineCoperta"
+  | "galerie";
+
+export type NoutateFormValues = {
+  titlu: string;
+  slug: string;
+  dataAfisata: string;
+  rezumat: string;
+  continut: string;
+  imagineCoperta: string;
+  galerie: string[];
+};
 
 export type NoutateFormState =
   | {
       error?: string;
-      fieldErrors?: Partial<Record<"titlu" | "descriere", string>>;
-      values?: { titlu: string; descriere: string };
+      fieldErrors?: Partial<Record<FieldName, string>>;
+      values?: NoutateFormValues;
     }
   | undefined;
 
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function isImageUrl(value: string) {
+  try {
+    const url = new URL(value);
+    const base = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "");
+    return (
+      url.protocol === "https:" &&
+      url.host === base.host &&
+      url.pathname.startsWith("/storage/v1/object/public/noutati/")
+    );
+  } catch {
+    return false;
+  }
+}
+
 function parseNoutateForm(formData: FormData) {
-  const values = {
+  const values: NoutateFormValues = {
     titlu: String(formData.get("titlu") ?? "").trim(),
-    descriere: String(formData.get("descriere") ?? "").replace(/\r\n/g, "\n"),
+    slug: String(formData.get("slug") ?? "").trim().toLowerCase(),
+    dataAfisata: String(formData.get("dataAfisata") ?? "").trim(),
+    rezumat: String(formData.get("rezumat") ?? "").replace(/\r\n/g, "\n").trim(),
+    continut: sanitizeNoutateHtml(String(formData.get("continut") ?? "")),
+    imagineCoperta: String(formData.get("imagineCoperta") ?? "").trim(),
+    galerie: formData.getAll("galerie").map(String).filter(Boolean),
   };
   const fieldErrors: NonNullable<NoutateFormState>["fieldErrors"] = {};
 
   if (!values.titlu) {
     fieldErrors.titlu = "Titlul nu poate fi gol.";
-  } else if (values.titlu.length > 200) {
-    fieldErrors.titlu = "Titlul nu poate depăși 200 de caractere.";
+  } else if (values.titlu.length > NOUTATI_LIMITS.titlu) {
+    fieldErrors.titlu = `Titlul nu poate depăși ${NOUTATI_LIMITS.titlu} de caractere.`;
   }
 
-  if (!values.descriere.trim()) {
-    fieldErrors.descriere = "Descrierea nu poate fi goală.";
+  if (!values.slug) {
+    values.slug = slugifyTitlu(values.titlu);
   }
+  if (!values.slug) {
+    fieldErrors.slug = "Slug-ul nu poate fi gol.";
+  } else if (!NOUTATE_SLUG_RE.test(values.slug) || values.slug.length > NOUTATI_LIMITS.slug) {
+    fieldErrors.slug =
+      "Slug-ul poate conține doar litere mici, cifre și cratime (max. 80 caractere).";
+  }
+
+  let dataAfisata: string | null = null;
+  if (values.dataAfisata) {
+    const valid =
+      DATE_RE.test(values.dataAfisata) &&
+      !Number.isNaN(new Date(`${values.dataAfisata}T00:00:00Z`).getTime());
+    if (!valid) {
+      fieldErrors.dataAfisata = "Data nu este validă.";
+    } else {
+      dataAfisata = values.dataAfisata;
+    }
+  }
+
+  if (values.rezumat.length > NOUTATI_LIMITS.rezumat) {
+    fieldErrors.rezumat = `Rezumatul nu poate depăși ${NOUTATI_LIMITS.rezumat} de caractere.`;
+  }
+
+  if (isEmptyNoutateHtml(values.continut)) {
+    fieldErrors.continut = "Conținutul nu poate fi gol.";
+  }
+
+  if (values.imagineCoperta && !isImageUrl(values.imagineCoperta)) {
+    fieldErrors.imagineCoperta = "Imaginea de copertă nu este o adresă permisă.";
+  }
+
+  const galerie = [...new Set(values.galerie)];
+  if (galerie.length > NOUTATI_LIMITS.galerie) {
+    fieldErrors.galerie = `Galeria poate avea cel mult ${NOUTATI_LIMITS.galerie} imagini.`;
+  } else if (!galerie.every(isImageUrl)) {
+    fieldErrors.galerie = "Galeria conține o adresă de imagine nepermisă.";
+  }
+
+  const data: TablesInsert<"noutati"> = {
+    titlu: values.titlu,
+    slug: values.slug,
+    data_afisata: dataAfisata,
+    rezumat: values.rezumat || null,
+    continut: values.continut,
+    imagine_coperta: values.imagineCoperta || null,
+    galerie,
+  };
 
   return {
     values,
     fieldErrors,
     hasErrors: Object.keys(fieldErrors).length > 0,
-    data: { titlu: values.titlu, descriere: values.descriere.trim() },
+    data,
   };
 }
 
 function revalidateNoutati() {
-  revalidatePath(NOUTATI_PUBLIC_PATH);
+  revalidatePath(NOUTATI_PUBLIC_PATH, "layout");
   revalidatePath(NOUTATI_ADMIN_PATH, "layout");
   revalidatePath("/admin");
+}
+
+function saveErrorMessage(error: { code?: string; message: string }, slug: string) {
+  if (error.code === "23505") {
+    return `Există deja o noutate cu slug-ul „${slug}”.`;
+  }
+  return `Nu s-a putut salva: ${error.message}`;
 }
 
 export async function createNoutateEntry(
@@ -62,7 +164,7 @@ export async function createNoutateEntry(
   if (error) {
     return {
       values: parsed.values,
-      error: `Nu s-a putut salva: ${error.message}`,
+      error: saveErrorMessage(error, parsed.data.slug),
     };
   }
 
@@ -92,7 +194,7 @@ export async function updateNoutateEntry(
   if (error) {
     return {
       values: parsed.values,
-      error: `Nu s-a putut salva: ${error.message}`,
+      error: saveErrorMessage(error, parsed.data.slug),
     };
   }
 

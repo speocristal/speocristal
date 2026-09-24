@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ExternalLinkIcon, PencilIcon, PlusIcon } from "lucide-react";
+import { ExternalLinkIcon, ImagesIcon, PencilIcon, PlusIcon } from "lucide-react";
+import { Badge } from "@/components/admin-ui/badge";
 import { Button } from "@/components/admin-ui/button";
 import { Card, CardContent } from "@/components/admin-ui/card";
 import {
@@ -12,7 +13,13 @@ import {
   TableRow,
 } from "@/components/admin-ui/table";
 import { requireAdmin } from "@/lib/admin/auth";
-import { getNoutatiEntries } from "@/lib/noutati";
+import {
+  noutateCover,
+  noutateDataAfisata,
+  noutateExcerpt,
+  noutatePublicPath,
+} from "@/lib/noutati";
+import { getNoutatiEntries } from "@/lib/noutati-data";
 import { PageHeader } from "../../_components/PageHeader";
 import { DeleteNoutateButton } from "./DeleteNoutateButton";
 
@@ -23,11 +30,6 @@ const dateFormatter = new Intl.DateTimeFormat("ro-RO", {
   month: "short",
   year: "numeric",
 });
-
-function excerpt(text: string, max = 140) {
-  const flat = text.replace(/\s+/g, " ").trim();
-  return flat.length > max ? `${flat.slice(0, max).trimEnd()}…` : flat;
-}
 
 export default async function AdminNoutatiPage() {
   await requireAdmin();
@@ -69,12 +71,13 @@ export default async function AdminNoutatiPage() {
           <Table>
             <TableHeader>
               <TableRow>
+                <TableHead className="w-32">Data</TableHead>
                 <TableHead>Titlu</TableHead>
-                <TableHead className="hidden w-64 lg:table-cell">Descriere</TableHead>
-                <TableHead className="hidden w-36 lg:table-cell">
-                  Creat
+                <TableHead className="hidden lg:table-cell">Slug</TableHead>
+                <TableHead className="hidden w-16 text-right md:table-cell">
+                  <span className="sr-only">Imagini</span>
                 </TableHead>
-                <TableHead className="w-24 text-right">
+                <TableHead className="w-28 text-right">
                   <span className="sr-only">Acțiuni</span>
                 </TableHead>
               </TableRow>
@@ -82,22 +85,50 @@ export default async function AdminNoutatiPage() {
             <TableBody>
               {entries.map((entry) => (
                 <TableRow key={entry.id}>
-                  <TableCell className="font-medium">
+                  <TableCell className="text-muted-foreground tabular-nums">
+                    {dateFormatter.format(noutateDataAfisata(entry))}
+                  </TableCell>
+                  <TableCell className="max-w-xl whitespace-normal">
                     <Link
                       href={`/admin/noutati/${entry.id}`}
-                      className="hover:underline"
+                      className="font-medium hover:underline"
                     >
-                      {excerpt(entry.titlu, 60)}
+                      {entry.titlu}
                     </Link>
+                    <p className="mt-0.5 line-clamp-1 text-muted-foreground">
+                      {noutateExcerpt(entry, 100)}
+                    </p>
                   </TableCell>
-                  <TableCell className="hidden max-w-xl whitespace-normal text-muted-foreground lg:table-cell">
-                    {excerpt(entry.descriere)}
+                  <TableCell className="hidden lg:table-cell">
+                    <Badge variant="outline" className="font-mono font-normal">
+                      {entry.slug}
+                    </Badge>
                   </TableCell>
-                  <TableCell className="hidden text-muted-foreground lg:table-cell">
-                    {dateFormatter.format(new Date(entry.created_at))}
+                  <TableCell className="hidden text-right text-muted-foreground md:table-cell">
+                    {entry.galerie.length > 0 || noutateCover(entry) ? (
+                      <span className="inline-flex items-center gap-1 tabular-nums">
+                        <ImagesIcon className="size-3.5" />
+                        {entry.galerie.length + (entry.imagine_coperta ? 1 : 0)}
+                      </span>
+                    ) : null}
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end gap-1">
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label={`Vezi pe site: ${entry.titlu}`}
+                        nativeButton={false}
+                        render={
+                          <a
+                            href={noutatePublicPath(entry)}
+                            target="_blank"
+                            rel="noreferrer"
+                          />
+                        }
+                      >
+                        <ExternalLinkIcon />
+                      </Button>
                       <Button
                         variant="ghost"
                         size="icon-sm"

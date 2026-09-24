@@ -34,10 +34,13 @@ export function IstorieForm({ action, entry, submitLabel }: IstorieFormProps) {
     anSfarsit: entry?.an_sfarsit ? String(entry.an_sfarsit) : "",
     descriere: entry?.descriere ?? "",
   };
+  // Câmpurile sunt necontrolate; când serverul returnează valorile, le remontăm
+  // ca să nu schimbăm `defaultValue` pe un input deja inițializat (Base UI avertizează).
+  const fieldsKey = state?.values ? JSON.stringify(state.values) : "initial";
 
   return (
     <form action={formAction}>
-      <FieldGroup>
+      <FieldGroup key={fieldsKey}>
         <div className="grid gap-6 sm:grid-cols-2">
           <Field data-invalid={Boolean(errors?.an) || undefined}>
             <FieldLabel htmlFor="an">An</FieldLabel>

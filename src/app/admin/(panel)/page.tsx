@@ -19,7 +19,7 @@ import {
 } from "@/components/admin-ui/card";
 import { requireAdmin } from "@/lib/admin/auth";
 import { formatAn, getIstorieEntries } from "@/lib/istorie";
-import { getNoutatiEntries } from "@/lib/noutati";
+import { getNoutatiEntries } from "@/lib/noutati-data";
 import { PageHeader } from "../_components/PageHeader";
 
 const dateFormatter = new Intl.DateTimeFormat("ro-RO", {

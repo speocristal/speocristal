@@ -1,8 +1,8 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import Link from "next/link";
-import { AlertCircleIcon } from "lucide-react";
+import { AlertCircleIcon, XIcon } from "lucide-react";
 import { Button } from "@/components/admin-ui/button";
 import {
   Field,
@@ -13,7 +13,10 @@ import {
 } from "@/components/admin-ui/field";
 import { Input } from "@/components/admin-ui/input";
 import { Textarea } from "@/components/admin-ui/textarea";
-import type { NoutateEntry } from "@/lib/noutati";
+import { NOUTATI_LIMITS, slugifyTitlu, type NoutateEntry } from "@/lib/noutati";
+import { CoverUploader } from "./CoverUploader";
+import { GalerieUploader } from "./GalerieUploader";
+import { RichTextEditor } from "./RichTextEditor";
 import type { NoutateFormState } from "./actions";
 
 type NoutateFormProps = {
@@ -27,54 +30,163 @@ type NoutateFormProps = {
 
 export function NoutateForm({ action, entry, submitLabel }: NoutateFormProps) {
   const [state, formAction, pending] = useActionState(action, undefined);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [slugTouched, setSlugTouched] = useState(Boolean(entry?.slug));
+  const [slug, setSlug] = useState(entry?.slug ?? slugifyTitlu(entry?.titlu ?? ""));
   const errors = state?.fieldErrors;
 
   const values = state?.values ?? {
     titlu: entry?.titlu ?? "",
-    descriere: entry?.descriere ?? "",
+    slug: entry?.slug ?? "",
+    rezumat: entry?.rezumat ?? "",
+    dataAfisata: entry?.data_afisata ?? "",
+    imagineCoperta: entry?.imagine_coperta ?? "",
+    continut: entry?.continut ?? "",
+    galerie: entry?.galerie ?? [],
   };
+  const fieldsKey = state?.values ? JSON.stringify(state.values) : "initial";
 
   return (
     <form action={formAction}>
-      <FieldGroup>
+      <FieldGroup key={fieldsKey}>
         <Field data-invalid={Boolean(errors?.titlu) || undefined}>
           <FieldLabel htmlFor="titlu">Titlu</FieldLabel>
           <Input
             id="titlu"
             name="titlu"
             type="text"
-            maxLength={200}
+            maxLength={NOUTATI_LIMITS.titlu}
             required
+            autoFocus={!entry}
             defaultValue={values.titlu}
             aria-invalid={Boolean(errors?.titlu)}
+            onChange={(event) => {
+              if (!slugTouched) {
+                setSlug(slugifyTitlu(event.target.value));
+              }
+            }}
           />
-          {errors?.titlu ? (
-            <FieldError>{errors.titlu}</FieldError>
-          ) : (
-            <FieldDescription>Titlul noutății, maxim 200 caractere.</FieldDescription>
-          )}
+          {errors?.titlu ? <FieldError>{errors.titlu}</FieldError> : null}
         </Field>
 
-        <Field data-invalid={Boolean(errors?.descriere) || undefined}>
-          <FieldLabel htmlFor="descriere">Descriere</FieldLabel>
-          <Textarea
-            id="descriere"
-            name="descriere"
+        <Field data-invalid={Boolean(errors?.slug) || undefined}>
+          <FieldLabel htmlFor="slug">Slug</FieldLabel>
+          <Input
+            id="slug"
+            name="slug"
+            type="text"
+            maxLength={NOUTATI_LIMITS.slug}
             required
-            rows={12}
-            defaultValue={values.descriere}
-            aria-invalid={Boolean(errors?.descriere)}
-            className="min-h-48 font-sans leading-6"
+            value={slug}
+            aria-invalid={Boolean(errors?.slug)}
+            onChange={(event) => {
+              setSlugTouched(true);
+              setSlug(event.target.value);
+            }}
           />
-          {errors?.descriere ? (
-            <FieldError>{errors.descriere}</FieldError>
+          {errors?.slug ? (
+            <FieldError>{errors.slug}</FieldError>
           ) : (
             <FieldDescription>
-              Text simplu. Paragrafele se separă printr-o linie goală; rândurile
-              noi sunt păstrate așa cum le scrii.
+              Adresa pe site: /noutati/{slug || "…"}
             </FieldDescription>
           )}
         </Field>
+
+        <Field data-invalid={Boolean(errors?.rezumat) || undefined}>
+          <FieldLabel htmlFor="rezumat">Rezumat</FieldLabel>
+          <Textarea
+            id="rezumat"
+            name="rezumat"
+            rows={3}
+            maxLength={NOUTATI_LIMITS.rezumat}
+            defaultValue={values.rezumat}
+            aria-invalid={Boolean(errors?.rezumat)}
+          />
+          {errors?.rezumat ? (
+            <FieldError>{errors.rezumat}</FieldError>
+          ) : (
+            <FieldDescription>
+              Apare pe card. Dacă lipsește, se folosește începutul conținutului.
+            </FieldDescription>
+          )}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.dataAfisata) || undefined}>
+          <FieldLabel htmlFor="dataAfisata">Data publicării</FieldLabel>
+          <Input
+            id="dataAfisata"
+            name="dataAfisata"
+            type="date"
+            defaultValue={values.dataAfisata}
+            aria-invalid={Boolean(errors?.dataAfisata)}
+            className="w-fit"
+          />
+          {errors?.dataAfisata ? (
+            <FieldError>{errors.dataAfisata}</FieldError>
+          ) : (
+            <FieldDescription>
+              Dacă lași gol, se folosește data creării.
+            </FieldDescription>
+          )}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.imagineCoperta) || undefined}>
+          <FieldLabel>Imagine de copertă</FieldLabel>
+          <FieldDescription>
+            Imaginea de pe cardul din listă și la share. Opțional.
+          </FieldDescription>
+          <CoverUploader
+            name="imagineCoperta"
+            defaultValue={values.imagineCoperta}
+            onError={setUploadError}
+          />
+          {errors?.imagineCoperta ? (
+            <FieldError>{errors.imagineCoperta}</FieldError>
+          ) : null}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.continut) || undefined}>
+          <FieldLabel htmlFor="continut">Detalii / Conținut</FieldLabel>
+          <RichTextEditor
+            id="continut"
+            name="continut"
+            defaultValue={values.continut}
+            invalid={Boolean(errors?.continut)}
+            onUploadError={setUploadError}
+          />
+          {errors?.continut ? <FieldError>{errors.continut}</FieldError> : null}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.galerie) || undefined}>
+          <FieldLabel>Galerie foto</FieldLabel>
+          <FieldDescription>
+            Imaginile apar la finalul articolului. Pentru imagini în text, folosește
+            butonul din editor.
+          </FieldDescription>
+          <GalerieUploader
+            name="galerie"
+            defaultValue={values.galerie}
+            onError={setUploadError}
+          />
+          {errors?.galerie ? <FieldError>{errors.galerie}</FieldError> : null}
+        </Field>
+
+        {uploadError ? (
+          <FieldError className="flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2">
+            <AlertCircleIcon className="size-4 shrink-0" />
+            <span className="flex-1">{uploadError}</span>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-xs"
+              aria-label="Închide"
+              onClick={() => setUploadError(null)}
+            >
+              <XIcon />
+            </Button>
+          </FieldError>
+        ) : null}
 
         {state?.error ? (
           <FieldError className="flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2">

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Card, CardContent } from "@/components/admin-ui/card";
 import { requireAdmin } from "@/lib/admin/auth";
-import { getNoutateEntryById } from "@/lib/noutati";
+import { getNoutateEntryById } from "@/lib/noutati-data";
 import { PageHeader } from "../../../_components/PageHeader";
 import { updateNoutateEntry } from "../actions";
 import { DeleteNoutateButton } from "../DeleteNoutateButton";
@@ -52,7 +52,7 @@ export default async function EditNoutatePage({
   const action = updateNoutateEntry.bind(null, entry.id);
 
   return (
-    <div className="mx-auto w-full max-w-3xl">
+    <div className="mx-auto w-full max-w-4xl">
       <PageHeader
         title={`Editează: ${entry.titlu}`}
         description={`Ultima modificare: ${dateFormatter.format(new Date(entry.updated_at))}`}

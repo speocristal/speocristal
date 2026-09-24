@@ -61,21 +61,42 @@ export type Database = {
         Row: {
           id: number;
           titlu: string;
-          descriere: string;
+          slug: string;
+          subtitlu: string | null;
+          etichete: string[];
+          data_afisata: string | null;
+          rezumat: string | null;
+          continut: string;
+          imagine_coperta: string | null;
+          galerie: string[];
           created_at: string;
           updated_at: string;
         };
         Insert: {
           id?: never;
           titlu: string;
-          descriere: string;
+          slug: string;
+          subtitlu?: string | null;
+          etichete?: string[];
+          data_afisata?: string | null;
+          rezumat?: string | null;
+          continut?: string;
+          imagine_coperta?: string | null;
+          galerie?: string[];
           created_at?: string;
           updated_at?: string;
         };
         Update: {
           id?: never;
           titlu?: string;
-          descriere?: string;
+          slug?: string;
+          subtitlu?: string | null;
+          etichete?: string[];
+          data_afisata?: string | null;
+          rezumat?: string | null;
+          continut?: string;
+          imagine_coperta?: string | null;
+          galerie?: string[];
           created_at?: string;
           updated_at?: string;
         };
@@ -87,6 +108,7 @@ export type Database = {
     };
     Functions: {
       is_admin: { Args: never; Returns: boolean };
+      slugify_titlu: { Args: { input: string }; Returns: string };
     };
     Enums: {
       [_ in never]: never;
