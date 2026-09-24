@@ -52,6 +52,22 @@ export function noutateCover(entry: Pick<NoutateEntry, "imagine_coperta" | "gale
   return entry.imagine_coperta || entry.galerie[0] || null;
 }
 
+/** Imagini pentru galeria articolului: copertă (dacă există) + galerie, fără duplicate. */
+export function noutateGalerieUrls(
+  entry: Pick<NoutateEntry, "imagine_coperta" | "galerie">,
+) {
+  const urls: string[] = [];
+  if (entry.imagine_coperta) {
+    urls.push(entry.imagine_coperta);
+  }
+  for (const url of entry.galerie) {
+    if (!urls.includes(url)) {
+      urls.push(url);
+    }
+  }
+  return urls;
+}
+
 /** Data afișată public: cea aleasă de admin sau, în lipsă, data creării. */
 export function noutateDataAfisata(entry: Pick<NoutateEntry, "data_afisata" | "created_at">) {
   return entry.data_afisata

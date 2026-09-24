@@ -5,6 +5,7 @@ import { Footer, Header } from "@/app/_homeComponents";
 import {
   NOUTATI_PUBLIC_PATH,
   noutateCover,
+  noutateGalerieUrls,
   noutateDataAfisata,
   noutateDateFormatter,
   noutateExcerpt,
@@ -55,7 +56,7 @@ export default async function NoutatePage({ params }: PageProps<"/noutati/[id]">
   }
 
   const data = noutateDataAfisata(entry);
-  const cover = noutateCover(entry);
+  const galerieUrls = noutateGalerieUrls(entry);
   const altele = (await getNoutatiEntries())
     .filter((n) => n.id !== entry.id)
     .slice(0, 3);
@@ -89,15 +90,8 @@ export default async function NoutatePage({ params }: PageProps<"/noutati/[id]">
             </h1>
           </header>
 
-          {cover ? (
-            <div className="mt-8 overflow-hidden rounded-[1.25rem] bg-ink-900/5 shadow-card">
-              {/* eslint-disable-next-line @next/next/no-img-element -- dimensiuni necunoscute, imagine din storage */}
-              <img
-                src={cover}
-                alt=""
-                className="aspect-[16/9] size-full object-cover"
-              />
-            </div>
+          {galerieUrls.length > 0 ? (
+            <NoutateGalerie urls={galerieUrls} titlu={entry.titlu} showTitle={false} />
           ) : null}
 
           {/* HTML curățat la salvare (sanitizeNoutateHtml), scris doar de admini. */}
@@ -105,10 +99,6 @@ export default async function NoutatePage({ params }: PageProps<"/noutati/[id]">
             className="articol-continut mt-8 text-base leading-8 text-ink-700 sm:text-lg"
             dangerouslySetInnerHTML={{ __html: entry.continut }}
           />
-
-          {entry.galerie.length > 0 ? (
-            <NoutateGalerie urls={entry.galerie} titlu={entry.titlu} />
-          ) : null}
 
           {entry.videouri_youtube.length > 0 ? (
             <NoutateVideoGalerie videoIds={entry.videouri_youtube} titlu={entry.titlu} />

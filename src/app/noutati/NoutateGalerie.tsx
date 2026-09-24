@@ -6,6 +6,9 @@ import { Dialog } from "@/components/ui/dialog";
 type NoutateGalerieProps = {
   urls: string[];
   titlu: string;
+  /** false = mosaic hero (fără titlu), ex. sub titlul articolului */
+  showTitle?: boolean;
+  className?: string;
 };
 
 function Lightbox({
@@ -70,7 +73,198 @@ function Lightbox({
   );
 }
 
-export function NoutateGalerie({ urls, titlu }: NoutateGalerieProps) {
+function MosaicTile({
+  url,
+  alt,
+  className,
+  overlayLabel,
+  onClick,
+}: {
+  url: string;
+  alt: string;
+  className?: string;
+  overlayLabel?: string;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`group relative min-h-0 cursor-pointer overflow-hidden bg-ink-900/5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-900 focus-visible:ring-offset-2 focus-visible:ring-offset-paper-100 ${className ?? ""}`}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element -- dimensiuni necunoscute, storage */}
+      <img
+        src={url}
+        alt={alt}
+        loading="lazy"
+        className="size-full cursor-pointer object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+      />
+      {overlayLabel ? (
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-ink-900/25 transition-colors group-hover:bg-ink-900/35"
+        />
+      ) : null}
+      {overlayLabel ? (
+        <span className="pointer-events-none absolute right-3 bottom-3 rounded-full border border-ink-900/10 bg-paper-100 px-3.5 py-1.5 text-sm font-medium text-ink-900 shadow-card">
+          {overlayLabel}
+        </span>
+      ) : null}
+    </button>
+  );
+}
+
+function seeAllLabel(count: number) {
+  return count === 1 ? "Vezi fotografia" : `Vezi ${count} fotografii`;
+}
+
+/** Mosaic tip Airbnb: previzualizare + lightbox la click. */
+function GalleryMosaic({
+  urls,
+  titlu,
+  onOpen,
+}: {
+  urls: string[];
+  titlu: string;
+  onOpen: (index: number) => void;
+}) {
+  const count = urls.length;
+  const alt = (index: number) => `${titlu} – imagine ${index + 1}`;
+  const moreThanPreview = count > 4;
+  const overlayOnLastPreview = moreThanPreview ? seeAllLabel(count) : undefined;
+
+  if (count === 1) {
+    return (
+      <MosaicTile
+        url={urls[0]}
+        alt={alt(0)}
+        className="aspect-[4/3] w-full rounded-xl sm:aspect-[16/10]"
+        onClick={() => onOpen(0)}
+      />
+    );
+  }
+
+  if (count === 2) {
+    return (
+      <div className="grid grid-cols-2 gap-2 sm:h-[min(52vh,420px)]">
+        {urls.map((url, index) => (
+          <MosaicTile
+            key={url}
+            url={url}
+            alt={alt(index)}
+            className="aspect-[4/3] rounded-xl sm:aspect-auto sm:h-full"
+            onClick={() => onOpen(index)}
+          />
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <>
+      {/* Mobile: 1–2 imagini vizibile sau hero + pill */}
+      <div className="sm:hidden">
+        {count === 3 ? (
+          <div className="grid grid-cols-2 gap-2">
+            <MosaicTile
+              url={urls[0]}
+              alt={alt(0)}
+              className="col-span-2 aspect-[16/10] rounded-xl"
+              onClick={() => onOpen(0)}
+            />
+            <MosaicTile
+              url={urls[1]}
+              alt={alt(1)}
+              className="aspect-square rounded-xl"
+              onClick={() => onOpen(1)}
+            />
+            <MosaicTile
+              url={urls[2]}
+              alt={alt(2)}
+              className="aspect-square rounded-xl"
+              onClick={() => onOpen(2)}
+            />
+          </div>
+        ) : (
+          <div className="relative">
+            <MosaicTile
+              url={urls[0]}
+              alt={alt(0)}
+              className="aspect-[4/3] w-full rounded-xl"
+              overlayLabel={seeAllLabel(count)}
+              onClick={() => onOpen(0)}
+            />
+          </div>
+        )}
+      </div>
+
+      {/* Desktop: mosaic 3 / 4+ */}
+      <div
+        className={`hidden gap-2 sm:grid sm:h-[min(52vh,440px)] ${
+          count === 3 ? "sm:grid-cols-4 sm:grid-rows-2" : "sm:grid-cols-4 sm:grid-rows-2"
+        }`}
+      >
+        {count === 3 ? (
+          <>
+            <MosaicTile
+              url={urls[0]}
+              alt={alt(0)}
+              className="rounded-l-xl sm:col-span-2 sm:row-span-2 sm:rounded-l-xl sm:rounded-r-none"
+              onClick={() => onOpen(0)}
+            />
+            <MosaicTile
+              url={urls[1]}
+              alt={alt(1)}
+              className="sm:col-span-2 sm:row-span-1 sm:rounded-tr-xl"
+              onClick={() => onOpen(1)}
+            />
+            <MosaicTile
+              url={urls[2]}
+              alt={alt(2)}
+              className="sm:col-span-2 sm:col-start-3 sm:row-span-1 sm:row-start-2 sm:rounded-br-xl"
+              onClick={() => onOpen(2)}
+            />
+          </>
+        ) : (
+          <>
+            <MosaicTile
+              url={urls[0]}
+              alt={alt(0)}
+              className="sm:col-span-2 sm:row-span-2 sm:rounded-l-xl sm:rounded-r-none"
+              onClick={() => onOpen(0)}
+            />
+            <MosaicTile
+              url={urls[1]}
+              alt={alt(1)}
+              className="sm:col-span-1 sm:row-span-2"
+              onClick={() => onOpen(1)}
+            />
+            <MosaicTile
+              url={urls[2]}
+              alt={alt(2)}
+              className="sm:col-span-1 sm:row-span-1 sm:rounded-tr-xl"
+              onClick={() => onOpen(2)}
+            />
+            <MosaicTile
+              url={urls[3]}
+              alt={alt(3)}
+              className="sm:col-span-1 sm:row-span-1 sm:rounded-br-xl sm:rounded-tr-none"
+              overlayLabel={overlayOnLastPreview}
+              onClick={() => onOpen(moreThanPreview ? 0 : 3)}
+            />
+          </>
+        )}
+      </div>
+    </>
+  );
+}
+
+export function NoutateGalerie({
+  urls,
+  titlu,
+  showTitle = true,
+  className = "",
+}: NoutateGalerieProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const goPrev = () => {
@@ -112,32 +306,22 @@ export function NoutateGalerie({ urls, titlu }: NoutateGalerieProps) {
   }
 
   return (
-    <section aria-labelledby="galerie" className="mt-14">
-      <h2
-        id="galerie"
-        className="text-sm tracking-[0.18em] text-ink-500 uppercase"
-      >
-        Galerie foto
-      </h2>
-      <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {urls.map((url, index) => (
-          <li key={url} className="overflow-hidden rounded-xl bg-ink-900/5 shadow-card">
-            <button
-              type="button"
-              onClick={() => setActiveIndex(index)}
-              className="group block w-full overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-900 focus-visible:ring-offset-2 focus-visible:ring-offset-paper-100"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element -- dimensiuni necunoscute, storage */}
-              <img
-                src={url}
-                alt={`${titlu} – imagine ${index + 1}`}
-                loading="lazy"
-                className="aspect-square size-full cursor-pointer object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-              />
-            </button>
-          </li>
-        ))}
-      </ul>
+    <section
+      aria-label="Galerie foto"
+      aria-labelledby={showTitle ? "galerie" : undefined}
+      className={`${showTitle ? "mt-14" : "mt-8"} ${className}`.trim()}
+    >
+      {showTitle ? (
+        <h2
+          id="galerie"
+          className="text-sm tracking-[0.18em] text-ink-500 uppercase"
+        >
+          Galerie foto
+        </h2>
+      ) : null}
+      <div className={`overflow-hidden rounded-xl ${showTitle ? "mt-5" : ""}`.trim()}>
+        <GalleryMosaic urls={urls} titlu={titlu} onOpen={setActiveIndex} />
+      </div>
 
       <Dialog.Root
         open={activeIndex !== null}
