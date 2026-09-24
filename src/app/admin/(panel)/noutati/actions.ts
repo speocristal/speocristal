@@ -11,6 +11,7 @@ import {
   slugifyTitlu,
 } from "@/lib/noutati";
 import { isEmptyNoutateHtml, sanitizeNoutateHtml } from "@/lib/noutati-html";
+import { isYoutubeVideoId } from "@/lib/youtube";
 import { createClient } from "@/lib/supabase/server";
 import type { TablesInsert } from "@/lib/supabase/database.types";
 
@@ -21,7 +22,8 @@ type FieldName =
   | "rezumat"
   | "continut"
   | "imagineCoperta"
-  | "galerie";
+  | "galerie"
+  | "videouriYoutube";
 
 export type NoutateFormValues = {
   titlu: string;
@@ -31,6 +33,7 @@ export type NoutateFormValues = {
   continut: string;
   imagineCoperta: string;
   galerie: string[];
+  videouriYoutube: string[];
 };
 
 export type NoutateFormState =
@@ -66,6 +69,7 @@ function parseNoutateForm(formData: FormData) {
     continut: sanitizeNoutateHtml(String(formData.get("continut") ?? "")),
     imagineCoperta: String(formData.get("imagineCoperta") ?? "").trim(),
     galerie: formData.getAll("galerie").map(String).filter(Boolean),
+    videouriYoutube: formData.getAll("videouriYoutube").map(String).filter(Boolean),
   };
   const fieldErrors: NonNullable<NoutateFormState>["fieldErrors"] = {};
 
@@ -116,6 +120,13 @@ function parseNoutateForm(formData: FormData) {
     fieldErrors.galerie = "Galeria conține o adresă de imagine nepermisă.";
   }
 
+  const videouriYoutube = [...new Set(values.videouriYoutube)];
+  if (videouriYoutube.length > NOUTATI_LIMITS.videouriYoutube) {
+    fieldErrors.videouriYoutube = `Poți adăuga cel mult ${NOUTATI_LIMITS.videouriYoutube} video-uri.`;
+  } else if (!videouriYoutube.every(isYoutubeVideoId)) {
+    fieldErrors.videouriYoutube = "Lista conține un link YouTube invalid.";
+  }
+
   const data: TablesInsert<"noutati"> = {
     titlu: values.titlu,
     slug: values.slug,
@@ -124,6 +135,7 @@ function parseNoutateForm(formData: FormData) {
     continut: values.continut,
     imagine_coperta: values.imagineCoperta || null,
     galerie,
+    videouri_youtube: videouriYoutube,
   };
 
   return {

@@ -12,6 +12,7 @@ import {
 } from "@/lib/noutati";
 import { getNoutateByParam, getNoutatiEntries } from "@/lib/noutati-data";
 import { NoutateGalerie } from "../NoutateGalerie";
+import { NoutateVideoGalerie } from "../NoutateVideoGalerie";
 
 export const revalidate = 3600;
 
@@ -107,6 +108,10 @@ export default async function NoutatePage({ params }: PageProps<"/noutati/[id]">
 
           {entry.galerie.length > 0 ? (
             <NoutateGalerie urls={entry.galerie} titlu={entry.titlu} />
+          ) : null}
+
+          {entry.videouri_youtube.length > 0 ? (
+            <NoutateVideoGalerie videoIds={entry.videouri_youtube} titlu={entry.titlu} />
           ) : null}
         </article>
 

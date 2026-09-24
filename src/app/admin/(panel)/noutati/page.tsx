@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ExternalLinkIcon, ImagesIcon, PencilIcon, PlusIcon } from "lucide-react";
+import {
+  ExternalLinkIcon,
+  ImagesIcon,
+  PencilIcon,
+  PlusIcon,
+  VideoIcon,
+} from "lucide-react";
 import { Badge } from "@/components/admin-ui/badge";
 import { Button } from "@/components/admin-ui/button";
 import { Card, CardContent } from "@/components/admin-ui/card";
@@ -14,7 +20,6 @@ import {
 } from "@/components/admin-ui/table";
 import { requireAdmin } from "@/lib/admin/auth";
 import {
-  noutateCover,
   noutateDataAfisata,
   noutateExcerpt,
   noutatePublicPath,
@@ -74,8 +79,8 @@ export default async function AdminNoutatiPage() {
                 <TableHead className="w-32">Data</TableHead>
                 <TableHead>Titlu</TableHead>
                 <TableHead className="hidden lg:table-cell">Slug</TableHead>
-                <TableHead className="hidden w-16 text-right md:table-cell">
-                  <span className="sr-only">Imagini</span>
+                <TableHead className="hidden w-24 text-right md:table-cell">
+                  <span className="sr-only">Imagini și video</span>
                 </TableHead>
                 <TableHead className="w-28 text-right">
                   <span className="sr-only">Acțiuni</span>
@@ -105,12 +110,28 @@ export default async function AdminNoutatiPage() {
                     </Badge>
                   </TableCell>
                   <TableCell className="hidden text-right text-muted-foreground md:table-cell">
-                    {entry.galerie.length > 0 || noutateCover(entry) ? (
-                      <span className="inline-flex items-center gap-1 tabular-nums">
-                        <ImagesIcon className="size-3.5" />
-                        {entry.galerie.length + (entry.imagine_coperta ? 1 : 0)}
-                      </span>
-                    ) : null}
+                    <div className="inline-flex items-center justify-end gap-3">
+                      {entry.galerie.length > 0 || entry.imagine_coperta ? (
+                        <span
+                          className="inline-flex items-center gap-1 tabular-nums"
+                          title="Imagini (copertă + galerie)"
+                        >
+                          <ImagesIcon className="size-3.5" aria-hidden />
+                          <span className="sr-only">Imagini: </span>
+                          {entry.galerie.length + (entry.imagine_coperta ? 1 : 0)}
+                        </span>
+                      ) : null}
+                      {entry.videouri_youtube.length > 0 ? (
+                        <span
+                          className="inline-flex items-center gap-1 tabular-nums"
+                          title="Video YouTube"
+                        >
+                          <VideoIcon className="size-3.5" aria-hidden />
+                          <span className="sr-only">Video: </span>
+                          {entry.videouri_youtube.length}
+                        </span>
+                      ) : null}
+                    </div>
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end gap-1">
