@@ -11,6 +11,7 @@ import {
   noutatePublicPath,
 } from "@/lib/noutati";
 import { getNoutateByParam, getNoutatiEntries } from "@/lib/noutati-data";
+import { NoutateGalerie } from "../NoutateGalerie";
 
 export const revalidate = 3600;
 
@@ -63,7 +64,7 @@ export default async function NoutatePage({ params }: PageProps<"/noutati/[id]">
       <Header />
       <main
         id="continut"
-        className="mx-auto max-w-3xl px-5 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-32"
+        className="mx-auto max-w-5xl px-5 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-32"
       >
         <p className="text-sm">
           <Link
@@ -105,32 +106,7 @@ export default async function NoutatePage({ params }: PageProps<"/noutati/[id]">
           />
 
           {entry.galerie.length > 0 ? (
-            <section aria-labelledby="galerie" className="mt-14">
-              <h2
-                id="galerie"
-                className="text-sm tracking-[0.18em] text-ink-500 uppercase"
-              >
-                Galerie foto
-              </h2>
-              <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                {entry.galerie.map((url, index) => (
-                  <li
-                    key={url}
-                    className="overflow-hidden rounded-xl bg-ink-900/5 shadow-card"
-                  >
-                    <a href={url} target="_blank" rel="noreferrer" className="block">
-                      {/* eslint-disable-next-line @next/next/no-img-element -- dimensiuni necunoscute, imagine din storage */}
-                      <img
-                        src={url}
-                        alt={`${entry.titlu} – imagine ${index + 1}`}
-                        loading="lazy"
-                        className="aspect-square size-full object-cover transition-transform duration-500 hover:scale-[1.03]"
-                      />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </section>
+            <NoutateGalerie urls={entry.galerie} titlu={entry.titlu} />
           ) : null}
         </article>
 

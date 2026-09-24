@@ -59,7 +59,7 @@ export function CoverUploader({
               <Button
                 type="button"
                 variant="secondary"
-                size="icon-xs"
+                size="icon-sm"
                 aria-label="Scoate imaginea de copertă"
                 className="absolute top-1 right-1 shadow-sm"
                 onClick={() => setUrl("")}

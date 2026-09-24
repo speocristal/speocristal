@@ -67,7 +67,7 @@ export function GalerieUploader({ name, defaultValue = [], onError }: GalerieUpl
       {urls.length > 0 || pending > 0 ? (
         <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
           {urls.map((url, index) => (
-            <li key={url} className="group relative aspect-square overflow-hidden rounded-md border bg-muted">
+            <li key={url} className="relative aspect-square overflow-hidden rounded-md border bg-muted">
               {/* eslint-disable-next-line @next/next/no-img-element -- previzualizare, dimensiuni necunoscute */}
               <img
                 src={url}
@@ -78,9 +78,9 @@ export function GalerieUploader({ name, defaultValue = [], onError }: GalerieUpl
               <Button
                 type="button"
                 variant="secondary"
-                size="icon-xs"
+                size="icon-sm"
                 aria-label={`Scoate imaginea ${index + 1}`}
-                className="absolute top-1 right-1 opacity-0 shadow-sm transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+                className="absolute top-1 right-1 shadow-sm cursor-pointer"
                 onClick={() => remove(url)}
               >
                 <XIcon />
