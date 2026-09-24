@@ -53,18 +53,18 @@ export default async function EditIstoriePage({
   const action = updateIstorieEntry.bind(null, entry.id);
 
   return (
-    <>
+    <div className="mx-auto w-full max-w-3xl">
       <PageHeader
         title={`Editează ${label}`}
         description={`Ultima modificare: ${dateFormatter.format(new Date(entry.updated_at))}`}
       >
         <DeleteIstorieButton id={entry.id} label={label} appearance="full" />
       </PageHeader>
-      <Card className="max-w-3xl">
+      <Card>
         <CardContent>
           <IstorieForm action={action} entry={entry} submitLabel="Salvează" />
         </CardContent>
       </Card>
-    </>
+    </div>
   );
 }

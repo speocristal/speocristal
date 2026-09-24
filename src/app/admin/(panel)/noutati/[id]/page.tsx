@@ -52,18 +52,18 @@ export default async function EditNoutatePage({
   const action = updateNoutateEntry.bind(null, entry.id);
 
   return (
-    <>
+    <div className="mx-auto w-full max-w-3xl">
       <PageHeader
         title={`Editează: ${entry.titlu}`}
         description={`Ultima modificare: ${dateFormatter.format(new Date(entry.updated_at))}`}
       >
         <DeleteNoutateButton id={entry.id} label={entry.titlu} appearance="full" />
       </PageHeader>
-      <Card className="max-w-3xl">
+      <Card>
         <CardContent>
           <NoutateForm action={action} entry={entry} submitLabel="Salvează" />
         </CardContent>
       </Card>
-    </>
+    </div>
   );
 }
