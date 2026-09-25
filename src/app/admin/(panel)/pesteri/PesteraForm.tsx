@@ -1,0 +1,199 @@
+"use client";
+
+import { useActionState, useState } from "react";
+import Link from "next/link";
+import { AlertCircleIcon } from "lucide-react";
+import { Button } from "@/components/admin-ui/button";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/admin-ui/field";
+import { Input } from "@/components/admin-ui/input";
+import { Textarea } from "@/components/admin-ui/textarea";
+import {
+  PESTERI_LIMITS,
+  slugifyTitlu,
+  type PesteraEntry,
+} from "@/lib/pesteri";
+import { CoverUploader } from "./CoverUploader";
+import { GalerieUploader } from "./GalerieUploader";
+import { RichTextEditor } from "./RichTextEditor";
+import type { PesteraFormState } from "./actions";
+
+type PesteraFormProps = {
+  action: (
+    previous: PesteraFormState,
+    formData: FormData,
+  ) => Promise<PesteraFormState>;
+  entry?: PesteraEntry;
+  submitLabel: string;
+};
+
+export function PesteraForm({ action, entry, submitLabel }: PesteraFormProps) {
+  const [state, formAction, pending] = useActionState(action, undefined);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [slugTouched, setSlugTouched] = useState(Boolean(entry?.slug));
+  const [slug, setSlug] = useState(entry?.slug ?? slugifyTitlu(entry?.titlu ?? ""));
+  const errors = state?.fieldErrors;
+
+  const values = state?.values ?? {
+    titlu: entry?.titlu ?? "",
+    slug: entry?.slug ?? "",
+    rezumat: entry?.rezumat ?? "",
+    locatie: entry?.locatie ?? "",
+    descriere: entry?.descriere ?? "",
+    imagineCoperta: entry?.imagine_coperta ?? "",
+    galerie: entry?.galerie ?? [],
+  };
+  const fieldsKey = state?.values ? JSON.stringify(state.values) : "initial";
+
+  return (
+    <form action={formAction}>
+      <FieldGroup key={fieldsKey}>
+        {state?.error ? (
+          <p className="flex items-start gap-2 rounded-md border border-destructive/40 bg-destructive/5 px-3 py-2 text-sm text-destructive">
+            <AlertCircleIcon className="mt-0.5 size-4 shrink-0" />
+            {state.error}
+          </p>
+        ) : null}
+
+        <Field data-invalid={Boolean(errors?.titlu) || undefined}>
+          <FieldLabel htmlFor="titlu">Nume peșteră</FieldLabel>
+          <Input
+            id="titlu"
+            name="titlu"
+            type="text"
+            maxLength={PESTERI_LIMITS.titlu}
+            required
+            autoFocus={!entry}
+            defaultValue={values.titlu}
+            aria-invalid={Boolean(errors?.titlu)}
+            onChange={(event) => {
+              if (!slugTouched) {
+                setSlug(slugifyTitlu(event.target.value));
+              }
+            }}
+          />
+          {errors?.titlu ? <FieldError>{errors.titlu}</FieldError> : null}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.slug) || undefined}>
+          <FieldLabel htmlFor="slug">Slug</FieldLabel>
+          <Input
+            id="slug"
+            name="slug"
+            type="text"
+            maxLength={PESTERI_LIMITS.slug}
+            required
+            value={slug}
+            aria-invalid={Boolean(errors?.slug)}
+            onChange={(event) => {
+              setSlugTouched(true);
+              setSlug(event.target.value);
+            }}
+          />
+          {errors?.slug ? (
+            <FieldError>{errors.slug}</FieldError>
+          ) : (
+            <FieldDescription>
+              Adresa pe site: /pesteri/{slug || "…"}
+            </FieldDescription>
+          )}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.locatie) || undefined}>
+          <FieldLabel htmlFor="locatie">Locație</FieldLabel>
+          <Input
+            id="locatie"
+            name="locatie"
+            type="text"
+            maxLength={PESTERI_LIMITS.locatie}
+            defaultValue={values.locatie}
+            aria-invalid={Boolean(errors?.locatie)}
+            placeholder="ex. Munții Apuseni, Bihor"
+          />
+          {errors?.locatie ? <FieldError>{errors.locatie}</FieldError> : null}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.rezumat) || undefined}>
+          <FieldLabel htmlFor="rezumat">Rezumat</FieldLabel>
+          <Textarea
+            id="rezumat"
+            name="rezumat"
+            rows={3}
+            maxLength={PESTERI_LIMITS.rezumat}
+            defaultValue={values.rezumat}
+            aria-invalid={Boolean(errors?.rezumat)}
+          />
+          {errors?.rezumat ? (
+            <FieldError>{errors.rezumat}</FieldError>
+          ) : (
+            <FieldDescription>
+              Apare pe card. Dacă lipsește, se folosește începutul descrierii.
+            </FieldDescription>
+          )}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.imagineCoperta) || undefined}>
+          <FieldLabel>Imagine copertă</FieldLabel>
+          <CoverUploader
+            name="imagineCoperta"
+            defaultValue={values.imagineCoperta || null}
+            onError={setUploadError}
+          />
+          {errors?.imagineCoperta ? (
+            <FieldError>{errors.imagineCoperta}</FieldError>
+          ) : null}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.descriere) || undefined}>
+          <FieldLabel htmlFor="descriere">Descriere</FieldLabel>
+          <FieldDescription>
+            Text formatat și imagini inline. Pentru galeria de sus a paginii, folosește
+            secțiunea de mai jos.
+          </FieldDescription>
+          <RichTextEditor
+            id="descriere"
+            name="descriere"
+            defaultValue={values.descriere}
+            invalid={Boolean(errors?.descriere)}
+            onUploadError={setUploadError}
+          />
+          {errors?.descriere ? <FieldError>{errors.descriere}</FieldError> : null}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.galerie) || undefined}>
+          <FieldLabel>Galerie foto</FieldLabel>
+          <FieldDescription>
+            Mosaicul de la începutul paginii. Pentru imagini în text, folosește butonul din
+            editor.
+          </FieldDescription>
+          <GalerieUploader
+            name="galerie"
+            defaultValue={values.galerie}
+            onError={setUploadError}
+          />
+          {errors?.galerie ? <FieldError>{errors.galerie}</FieldError> : null}
+        </Field>
+
+        {uploadError ? (
+          <p className="text-sm text-destructive" role="alert">
+            {uploadError}
+          </p>
+        ) : null}
+
+        <div className="flex flex-wrap items-center gap-3 pt-2">
+          <Button type="submit" disabled={pending}>
+            {pending ? "Se salvează…" : submitLabel}
+          </Button>
+          <Button variant="ghost" nativeButton={false} render={<Link href="/admin/pesteri" />}>
+            Renunță
+          </Button>
+        </div>
+      </FieldGroup>
+    </form>
+  );
+}

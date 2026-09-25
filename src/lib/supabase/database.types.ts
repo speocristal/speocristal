@@ -108,6 +108,45 @@ export type Database = {
         };
         Relationships: [];
       };
+      pesteri: {
+        Row: {
+          id: number;
+          titlu: string;
+          slug: string;
+          rezumat: string | null;
+          locatie: string | null;
+          descriere: string;
+          imagine_coperta: string | null;
+          galerie: string[];
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: never;
+          titlu: string;
+          slug: string;
+          rezumat?: string | null;
+          locatie?: string | null;
+          descriere?: string;
+          imagine_coperta?: string | null;
+          galerie?: string[];
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: never;
+          titlu?: string;
+          slug?: string;
+          rezumat?: string | null;
+          locatie?: string | null;
+          descriere?: string;
+          imagine_coperta?: string | null;
+          galerie?: string[];
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       [_ in never]: never;

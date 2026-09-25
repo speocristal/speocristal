@@ -12,6 +12,11 @@ const LINKS = [
     match: (path: string) => path.startsWith("/admin/noutati"),
   },
   {
+    href: "/admin/pesteri",
+    label: "Peșteri",
+    match: (path: string) => path.startsWith("/admin/pesteri"),
+  },
+  {
     href: "/admin/istorie",
     label: "Istorie",
     match: (path: string) => path.startsWith("/admin/istorie"),

@@ -8,6 +8,7 @@ import {
   ExternalLinkIcon,
   LayoutDashboardIcon,
   LogOutIcon,
+  MountainIcon,
   NewspaperIcon,
   PlusIcon,
 } from "lucide-react";
@@ -45,6 +46,13 @@ const CONTENT_LINKS = [
     Icon: NewspaperIcon,
     exact: false,
     action: { href: "/admin/noutati/nou", label: "Adaugă noutate" },
+  },
+  {
+    href: "/admin/pesteri",
+    label: "Peșteri",
+    Icon: MountainIcon,
+    exact: false,
+    action: { href: "/admin/pesteri/nou", label: "Adaugă peșteră" },
   },
   {
     href: "/admin/istorie",

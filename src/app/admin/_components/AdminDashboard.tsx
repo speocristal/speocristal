@@ -3,6 +3,7 @@ import {
   ArrowRightIcon,
   BookOpenIcon,
   ExternalLinkIcon,
+  MountainIcon,
   NewspaperIcon,
   PlusIcon,
   SparklesIcon,
@@ -176,8 +177,10 @@ export function AdminDashboard({ istorie, noutati }: AdminDashboardProps) {
           <div className="grid flex-1 gap-2">
             {[
               { href: "/admin/noutati/nou", label: "Adaugă noutate", icon: NewspaperIcon },
+              { href: "/admin/pesteri/nou", label: "Adaugă peșteră", icon: MountainIcon },
               { href: "/admin/istorie/nou", label: "Adaugă an", icon: BookOpenIcon },
               { href: "/noutati", label: "Preview noutăți", icon: ExternalLinkIcon },
+              { href: "/pesteri", label: "Preview peșteri", icon: ExternalLinkIcon },
               { href: "/istorie", label: "Preview istorie", icon: ExternalLinkIcon },
             ].map((item) => (
               <Button

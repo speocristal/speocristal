@@ -15,6 +15,7 @@ import {
 const LABELS: Record<string, string> = {
   istorie: "Istorie",
   noutati: "Noutăți",
+  pesteri: "Peșteri",
   nou: "Adaugă",
 };
 
