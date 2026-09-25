@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ExternalLinkIcon, ImagesIcon, PencilIcon, PlusIcon } from "lucide-react";
+import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
+import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
+import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { Badge } from "@/components/admin-ui/badge";
 import { Button } from "@/components/admin-ui/button";
-import { Card, CardContent } from "@/components/admin-ui/card";
 import {
   Table,
   TableBody,
@@ -16,7 +18,6 @@ import { requireAdmin } from "@/lib/admin/auth";
 import { formatAn } from "@/lib/istorie";
 import { stripHtml } from "@/lib/noutati";
 import { getIstorieEntries } from "@/lib/istorie-data";
-import { PageHeader } from "../../_components/PageHeader";
 import { DeleteIstorieButton } from "./DeleteIstorieButton";
 
 export const metadata: Metadata = { title: "Istorie" };
@@ -37,13 +38,19 @@ export default async function AdminIstoriePage() {
   const entries = await getIstorieEntries();
 
   return (
-    <>
-      <PageHeader
+    <AdminShell
+      toolbar={
+        <Button nativeButton={false} render={<Link href="/admin/istorie/nou" />}>
+          <PlusIcon />
+          Adaugă an
+        </Button>
+      }
+    >
+      <AdminPageIntro
         title="Istorie"
         description={
           <>
-            {entries.length} {entries.length === 1 ? "intrare" : "intrări"} ·
-            afișate public pe{" "}
+            {entries.length} {entries.length === 1 ? "intrare" : "intrări"} · afișate public pe{" "}
             <Link
               href="/istorie"
               target="_blank"
@@ -54,33 +61,24 @@ export default async function AdminIstoriePage() {
             </Link>
           </>
         }
-      >
-        <Button nativeButton={false} render={<Link href="/admin/istorie/nou" />}>
-          <PlusIcon />
-          Adaugă an
-        </Button>
-      </PageHeader>
+      />
 
       {entries.length === 0 ? (
-        <Card className="border-dashed shadow-none">
-          <CardContent className="py-12 text-center text-sm text-muted-foreground">
-            Nu există încă intrări. Adaugă primul an.
-          </CardContent>
-        </Card>
+        <AdminBentoTile className="items-center py-16 text-center text-sm text-muted-foreground">
+          Nu există încă intrări. Adaugă primul an.
+        </AdminBentoTile>
       ) : (
-        <div className="overflow-hidden rounded-xl border">
-          <Table>
+        <AdminBentoTile className="gap-0 overflow-hidden p-0 sm:p-0">
+          <Table className="admin-bento-table">
             <TableHeader>
-              <TableRow>
-                <TableHead className="w-32">Perioadă</TableHead>
-                <TableHead>Descriere</TableHead>
-                <TableHead className="hidden w-16 text-right md:table-cell">
+              <TableRow className="hover:bg-transparent">
+                <TableHead className="h-11 px-5">Perioadă</TableHead>
+                <TableHead className="px-5">Descriere</TableHead>
+                <TableHead className="hidden px-5 text-right md:table-cell">
                   <span className="sr-only">Imagini</span>
                 </TableHead>
-                <TableHead className="hidden w-36 lg:table-cell">
-                  Actualizat
-                </TableHead>
-                <TableHead className="w-24 text-right">
+                <TableHead className="hidden px-5 lg:table-cell">Actualizat</TableHead>
+                <TableHead className="w-24 px-5 text-right">
                   <span className="sr-only">Acțiuni</span>
                 </TableHead>
               </TableRow>
@@ -90,36 +88,35 @@ export default async function AdminIstoriePage() {
                 const label = formatAn(entry.an, entry.an_sfarsit);
 
                 return (
-                  <TableRow key={entry.id}>
-                    <TableCell className="font-medium">
+                  <TableRow key={entry.id} className="hover:bg-muted/30">
+                    <TableCell className="px-5 font-medium">
                       <Link
                         href={`/admin/istorie/${entry.id}`}
                         className="hover:underline"
                       >
-                        <Badge variant="outline" className="tabular-nums">
+                        <Badge variant="secondary" className="rounded-full tabular-nums">
                           {label}
                         </Badge>
                       </Link>
                     </TableCell>
-                    <TableCell className="max-w-xl whitespace-normal text-muted-foreground">
+                    <TableCell className="max-w-xl px-5 whitespace-normal text-muted-foreground">
                       {excerpt(entry.descriere)}
                     </TableCell>
-                    <TableCell className="hidden text-right text-muted-foreground md:table-cell">
+                    <TableCell className="hidden px-5 text-right text-muted-foreground md:table-cell">
                       {entry.galerie.length > 0 ? (
                         <span
                           className="inline-flex items-center gap-1 tabular-nums"
                           title="Imagini în galerie"
                         >
                           <ImagesIcon className="size-3.5" aria-hidden />
-                          <span className="sr-only">Imagini: </span>
                           {entry.galerie.length}
                         </span>
                       ) : null}
                     </TableCell>
-                    <TableCell className="hidden text-muted-foreground lg:table-cell">
+                    <TableCell className="hidden px-5 text-muted-foreground lg:table-cell">
                       {dateFormatter.format(new Date(entry.updated_at))}
                     </TableCell>
-                    <TableCell className="text-right">
+                    <TableCell className="px-5 text-right">
                       <div className="flex items-center justify-end gap-1">
                         <Button
                           variant="ghost"
@@ -138,8 +135,8 @@ export default async function AdminIstoriePage() {
               })}
             </TableBody>
           </Table>
-        </div>
+        </AdminBentoTile>
       )}
-    </>
+    </AdminShell>
   );
 }

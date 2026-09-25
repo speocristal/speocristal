@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Card, CardContent } from "@/components/admin-ui/card";
+import { AdminFormPanel } from "@/app/admin/_components/AdminFormPanel";
+import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
+import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { requireAdmin } from "@/lib/admin/auth";
-import { PageHeader } from "../../../_components/PageHeader";
 import { createNoutateEntry } from "../actions";
 import { NoutateForm } from "../NoutateForm";
 
@@ -11,16 +12,14 @@ export default async function NewNoutatePage() {
   await requireAdmin();
 
   return (
-    <>
-      <PageHeader
+    <AdminShell>
+      <AdminPageIntro
         title="Noutate nouă"
         description="Noutatea apare pe site imediat după salvare."
       />
-      <Card>
-        <CardContent>
-          <NoutateForm action={createNoutateEntry} submitLabel="Adaugă" />
-        </CardContent>
-      </Card>
-    </>
+      <AdminFormPanel>
+        <NoutateForm action={createNoutateEntry} submitLabel="Adaugă" />
+      </AdminFormPanel>
+    </AdminShell>
   );
 }

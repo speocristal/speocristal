@@ -29,8 +29,8 @@ export default async function AdminPanelLayout({
       <div className="bg-background font-sans text-foreground">
         <SidebarProvider defaultOpen={sidebarOpen}>
           <AdminSidebar email={session.email} />
-          <SidebarInset>
-            <header className="flex h-14 shrink-0 items-center gap-2 border-b px-4">
+          <SidebarInset className="bg-muted/35">
+            <header className="flex h-14 shrink-0 items-center gap-2 border-b border-border/60 bg-background/80 px-4 backdrop-blur-md supports-backdrop-filter:bg-background/70">
               <SidebarTrigger className="-ml-1" />
               <Separator orientation="vertical" className="mr-2 h-4!" />
               <AdminBreadcrumb />
@@ -39,7 +39,7 @@ export default async function AdminPanelLayout({
               </div>
             </header>
             <div className="flex flex-1 flex-col p-4 sm:p-6 lg:p-8">
-              <div className="content-container flex w-full flex-1 flex-col gap-6">
+              <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6">
                 {children}
               </div>
             </div>

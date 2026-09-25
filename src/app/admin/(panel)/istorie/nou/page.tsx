@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Card, CardContent } from "@/components/admin-ui/card";
+import { AdminFormPanel } from "@/app/admin/_components/AdminFormPanel";
+import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
+import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { requireAdmin } from "@/lib/admin/auth";
-import { PageHeader } from "../../../_components/PageHeader";
 import { createIstorieEntry } from "../actions";
 import { IstorieForm } from "../IstorieForm";
 
@@ -11,16 +12,14 @@ export default async function NewIstoriePage() {
   await requireAdmin();
 
   return (
-    <>
-      <PageHeader
+    <AdminShell>
+      <AdminPageIntro
         title="An nou în cronologie"
         description="Intrarea apare pe site imediat după salvare."
       />
-      <Card>
-        <CardContent>
-          <IstorieForm action={createIstorieEntry} submitLabel="Adaugă" />
-        </CardContent>
-      </Card>
-    </>
+      <AdminFormPanel>
+        <IstorieForm action={createIstorieEntry} submitLabel="Adaugă" />
+      </AdminFormPanel>
+    </AdminShell>
   );
 }

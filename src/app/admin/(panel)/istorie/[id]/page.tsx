@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Card, CardContent } from "@/components/admin-ui/card";
+import { AdminFormPanel } from "@/app/admin/_components/AdminFormPanel";
+import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
+import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { requireAdmin } from "@/lib/admin/auth";
 import { formatAn } from "@/lib/istorie";
 import { getIstorieEntryById } from "@/lib/istorie-data";
-import { PageHeader } from "../../../_components/PageHeader";
 import { updateIstorieEntry } from "../actions";
 import { DeleteIstorieButton } from "../DeleteIstorieButton";
 import { IstorieForm } from "../IstorieForm";
@@ -54,18 +55,15 @@ export default async function EditIstoriePage({
   const action = updateIstorieEntry.bind(null, entry.id);
 
   return (
-    <>
-      <PageHeader
+    <AdminShell>
+      <AdminPageIntro
         title={`Editează ${label}`}
         description={`Ultima modificare: ${dateFormatter.format(new Date(entry.updated_at))}`}
-      >
-        <DeleteIstorieButton id={entry.id} label={label} appearance="full" />
-      </PageHeader>
-      <Card>
-        <CardContent>
-          <IstorieForm action={action} entry={entry} submitLabel="Salvează" />
-        </CardContent>
-      </Card>
-    </>
+        actions={<DeleteIstorieButton id={entry.id} label={label} appearance="full" />}
+      />
+      <AdminFormPanel>
+        <IstorieForm action={action} entry={entry} submitLabel="Salvează" />
+      </AdminFormPanel>
+    </AdminShell>
   );
 }
