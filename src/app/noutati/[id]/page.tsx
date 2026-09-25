@@ -11,6 +11,8 @@ import {
   noutateExcerpt,
   noutatePublicPath,
 } from "@/lib/noutati";
+import { LinkedPesteriSection } from "@/app/_components/LinkedPesteriSection";
+import { getPesteriForNoutate } from "@/lib/noutati-pesteri-data";
 import { getNoutateByParam, getNoutatiEntries } from "@/lib/noutati-data";
 import { NoutateGalerie } from "../NoutateGalerie";
 import { NoutateVideoGalerie } from "../NoutateVideoGalerie";
@@ -57,9 +59,10 @@ export default async function NoutatePage({ params }: PageProps<"/noutati/[id]">
 
   const data = noutateDataAfisata(entry);
   const galerieUrls = noutateGalerieUrls(entry);
-  const altele = (await getNoutatiEntries())
-    .filter((n) => n.id !== entry.id)
-    .slice(0, 3);
+  const [pesteriLegate, altele] = await Promise.all([
+    getPesteriForNoutate(entry.id),
+    getNoutatiEntries().then((all) => all.filter((n) => n.id !== entry.id).slice(0, 3)),
+  ]);
 
   return (
     <div className="min-h-full bg-paper-100 text-ink-900">
@@ -104,6 +107,8 @@ export default async function NoutatePage({ params }: PageProps<"/noutati/[id]">
             <NoutateVideoGalerie videoIds={entry.videouri_youtube} titlu={entry.titlu} />
           ) : null}
         </article>
+
+        <LinkedPesteriSection pesteri={pesteriLegate} className="mt-20 border-t border-ink-900/10 pt-10" />
 
         {altele.length > 0 ? (
           <aside className="mt-20 border-t border-ink-900/10 pt-10">

@@ -3,13 +3,16 @@ import { AdminFormPanel } from "@/app/admin/_components/AdminFormPanel";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { requireAdmin } from "@/lib/admin/auth";
+import { getPesteriEntries } from "@/lib/pesteri-data";
 import { createNoutateEntry } from "../actions";
 import { NoutateForm } from "../NoutateForm";
+import { toPesteraOptions } from "../pestera-options";
 
 export const metadata: Metadata = { title: "Adaugă noutate" };
 
 export default async function NewNoutatePage() {
   await requireAdmin();
+  const pesteraOptions = toPesteraOptions(await getPesteriEntries());
 
   return (
     <AdminShell>
@@ -18,7 +21,11 @@ export default async function NewNoutatePage() {
         description="Noutatea apare pe site imediat după salvare."
       />
       <AdminFormPanel>
-        <NoutateForm action={createNoutateEntry} submitLabel="Adaugă" />
+        <NoutateForm
+          action={createNoutateEntry}
+          pesteraOptions={pesteraOptions}
+          submitLabel="Adaugă"
+        />
       </AdminFormPanel>
     </AdminShell>
   );

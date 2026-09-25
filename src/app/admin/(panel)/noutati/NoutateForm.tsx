@@ -17,6 +17,7 @@ import { NOUTATI_LIMITS, slugifyTitlu, type NoutateEntry } from "@/lib/noutati";
 import { CoverUploader } from "./CoverUploader";
 import { GalerieUploader } from "./GalerieUploader";
 import { YoutubeVideosEditor } from "./YoutubeVideosEditor";
+import { PesteriMultiSelect, type PesteraOption } from "./PesteriMultiSelect";
 import { RichTextEditor } from "./RichTextEditor";
 import type { NoutateFormState } from "./actions";
 
@@ -26,10 +27,18 @@ type NoutateFormProps = {
     formData: FormData,
   ) => Promise<NoutateFormState>;
   entry?: NoutateEntry;
+  pesteraOptions: PesteraOption[];
+  defaultPesteraIds?: number[];
   submitLabel: string;
 };
 
-export function NoutateForm({ action, entry, submitLabel }: NoutateFormProps) {
+export function NoutateForm({
+  action,
+  entry,
+  pesteraOptions,
+  defaultPesteraIds = [],
+  submitLabel,
+}: NoutateFormProps) {
   const [state, formAction, pending] = useActionState(action, undefined);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [slugTouched, setSlugTouched] = useState(Boolean(entry?.slug));
@@ -45,6 +54,7 @@ export function NoutateForm({ action, entry, submitLabel }: NoutateFormProps) {
     continut: entry?.continut ?? "",
     galerie: entry?.galerie ?? [],
     videouriYoutube: entry?.videouri_youtube ?? [],
+    pesteraIds: defaultPesteraIds,
   };
   const fieldsKey = state?.values ? JSON.stringify(state.values) : "initial";
 
@@ -186,6 +196,19 @@ export function NoutateForm({ action, entry, submitLabel }: NoutateFormProps) {
           {errors?.videouriYoutube ? (
             <FieldError>{errors.videouriYoutube}</FieldError>
           ) : null}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.pesteraIds) || undefined}>
+          <FieldLabel>Peșteri legate</FieldLabel>
+          <FieldDescription>
+            Alege peșterile despre care vorbește anunțul. Apar la finalul paginii publice.
+          </FieldDescription>
+          <PesteriMultiSelect
+            name="pesteraIds"
+            options={pesteraOptions}
+            defaultValue={values.pesteraIds}
+          />
+          {errors?.pesteraIds ? <FieldError>{errors.pesteraIds}</FieldError> : null}
         </Field>
 
         {uploadError ? (

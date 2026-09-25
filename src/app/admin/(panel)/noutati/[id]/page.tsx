@@ -4,8 +4,11 @@ import { AdminFormPanel } from "@/app/admin/_components/AdminFormPanel";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { requireAdmin } from "@/lib/admin/auth";
+import { getPesteraIdsForNoutate } from "@/lib/noutati-pesteri-data";
 import { getNoutateEntryById } from "@/lib/noutati-data";
+import { getPesteriEntries } from "@/lib/pesteri-data";
 import { updateNoutateEntry } from "../actions";
+import { toPesteraOptions } from "../pestera-options";
 import { DeleteNoutateButton } from "../DeleteNoutateButton";
 import { NoutateForm } from "../NoutateForm";
 
@@ -45,7 +48,12 @@ export default async function EditNoutatePage({
     notFound();
   }
 
-  const entry = await getNoutateEntryById(parsed);
+  const [entry, pesteraOptions, defaultPesteraIds] = await Promise.all([
+    getNoutateEntryById(parsed),
+    getPesteriEntries().then(toPesteraOptions),
+    getPesteraIdsForNoutate(parsed),
+  ]);
+
   if (!entry) {
     notFound();
   }
@@ -62,7 +70,13 @@ export default async function EditNoutatePage({
         }
       />
       <AdminFormPanel>
-        <NoutateForm action={action} entry={entry} submitLabel="Salvează" />
+        <NoutateForm
+          action={action}
+          entry={entry}
+          pesteraOptions={pesteraOptions}
+          defaultPesteraIds={defaultPesteraIds}
+          submitLabel="Salvează"
+        />
       </AdminFormPanel>
     </AdminShell>
   );

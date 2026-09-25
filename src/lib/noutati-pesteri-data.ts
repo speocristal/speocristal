@@ -1,0 +1,87 @@
+import "server-only";
+
+import { createClient } from "@/lib/supabase/server";
+import { noutateDataAfisata, type NoutateEntry } from "@/lib/noutati";
+import type { PesteraEntry } from "@/lib/pesteri";
+
+export async function getPesteraIdsForNoutate(noutateId: number): Promise<number[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("noutati_pesteri")
+    .select("pestera_id")
+    .eq("noutate_id", noutateId);
+
+  if (error) {
+    throw new Error(`Nu s-au putut încărca peșterile legate: ${error.message}`);
+  }
+
+  return data.map((row) => row.pestera_id);
+}
+
+export async function getPesteriForNoutate(noutateId: number): Promise<PesteraEntry[]> {
+  const ids = await getPesteraIdsForNoutate(noutateId);
+  if (ids.length === 0) {
+    return [];
+  }
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("pesteri").select("*").in("id", ids);
+
+  if (error) {
+    throw new Error(`Nu s-au putut încărca peșterile legate: ${error.message}`);
+  }
+
+  return data.sort((a, b) => a.titlu.localeCompare(b.titlu, "ro"));
+}
+
+export async function getNoutatiForPestera(pesteraId: number): Promise<NoutateEntry[]> {
+  const supabase = await createClient();
+  const { data: links, error: linkError } = await supabase
+    .from("noutati_pesteri")
+    .select("noutate_id")
+    .eq("pestera_id", pesteraId);
+
+  if (linkError) {
+    throw new Error(`Nu s-au putut încărca noutățile legate: ${linkError.message}`);
+  }
+
+  const ids = links.map((row) => row.noutate_id);
+  if (ids.length === 0) {
+    return [];
+  }
+
+  const { data, error } = await supabase.from("noutati").select("*").in("id", ids);
+
+  if (error) {
+    throw new Error(`Nu s-au putut încărca noutățile legate: ${error.message}`);
+  }
+
+  return data.sort(
+    (a, b) => noutateDataAfisata(b).getTime() - noutateDataAfisata(a).getTime(),
+  );
+}
+
+/** Înlocuiește legăturile unei noutăți cu setul dat (validat în acțiune). */
+export async function setNoutatePesteri(noutateId: number, pesteraIds: number[]) {
+  const supabase = await createClient();
+
+  const { error: deleteError } = await supabase
+    .from("noutati_pesteri")
+    .delete()
+    .eq("noutate_id", noutateId);
+
+  if (deleteError) {
+    throw new Error(`Nu s-au putut actualiza peșterile: ${deleteError.message}`);
+  }
+
+  if (pesteraIds.length === 0) {
+    return;
+  }
+
+  const rows = pesteraIds.map((pestera_id) => ({ noutate_id: noutateId, pestera_id }));
+  const { error: insertError } = await supabase.from("noutati_pesteri").insert(rows);
+
+  if (insertError) {
+    throw new Error(`Nu s-au putut salva peșterile: ${insertError.message}`);
+  }
+}

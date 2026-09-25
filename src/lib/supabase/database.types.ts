@@ -60,6 +60,24 @@ export type Database = {
         };
         Relationships: [];
       };
+      noutati_pesteri: {
+        Row: {
+          created_at: string;
+          noutate_id: number;
+          pestera_id: number;
+        };
+        Insert: {
+          created_at?: string;
+          noutate_id: number;
+          pestera_id: number;
+        };
+        Update: {
+          created_at?: string;
+          noutate_id?: number;
+          pestera_id?: number;
+        };
+        Relationships: [];
+      };
       noutati: {
         Row: {
           id: number;

@@ -14,6 +14,8 @@ import {
 import { isPublicStorageImageUrl } from "@/lib/storage-images";
 import { isEmptyNoutateHtml, sanitizeNoutateHtml } from "@/lib/noutati-html";
 import { isYoutubeVideoId } from "@/lib/youtube";
+import { setNoutatePesteri } from "@/lib/noutati-pesteri-data";
+import { PESTERI_PUBLIC_PATH } from "@/lib/pesteri";
 import { createClient } from "@/lib/supabase/server";
 import type { TablesInsert } from "@/lib/supabase/database.types";
 
@@ -25,7 +27,8 @@ type FieldName =
   | "continut"
   | "imagineCoperta"
   | "galerie"
-  | "videouriYoutube";
+  | "videouriYoutube"
+  | "pesteraIds";
 
 export type NoutateFormValues = {
   titlu: string;
@@ -36,6 +39,7 @@ export type NoutateFormValues = {
   imagineCoperta: string;
   galerie: string[];
   videouriYoutube: string[];
+  pesteraIds: number[];
 };
 
 export type NoutateFormState =
@@ -62,6 +66,14 @@ function parseNoutateForm(formData: FormData) {
     imagineCoperta: String(formData.get("imagineCoperta") ?? "").trim(),
     galerie: formData.getAll("galerie").map(String).filter(Boolean),
     videouriYoutube: formData.getAll("videouriYoutube").map(String).filter(Boolean),
+    pesteraIds: [
+      ...new Set(
+        formData
+          .getAll("pesteraIds")
+          .map((value) => Number(value))
+          .filter((id) => Number.isInteger(id) && id > 0),
+      ),
+    ],
   };
   const fieldErrors: NonNullable<NoutateFormState>["fieldErrors"] = {};
 
@@ -119,6 +131,10 @@ function parseNoutateForm(formData: FormData) {
     fieldErrors.videouriYoutube = "Lista conține un link YouTube invalid.";
   }
 
+  if (values.pesteraIds.length > NOUTATI_LIMITS.pesteriLegate) {
+    fieldErrors.pesteraIds = `Poți lega cel mult ${NOUTATI_LIMITS.pesteriLegate} peșteri.`;
+  }
+
   const data: TablesInsert<"noutati"> = {
     titlu: values.titlu,
     slug: values.slug,
@@ -135,12 +151,35 @@ function parseNoutateForm(formData: FormData) {
     fieldErrors,
     hasErrors: Object.keys(fieldErrors).length > 0,
     data,
+    pesteraIds: values.pesteraIds,
   };
+}
+
+async function validatePesteraIds(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  pesteraIds: number[],
+) {
+  if (pesteraIds.length === 0) {
+    return null;
+  }
+
+  const { data, error } = await supabase.from("pesteri").select("id").in("id", pesteraIds);
+
+  if (error) {
+    return `Nu s-au putut verifica peșterile: ${error.message}`;
+  }
+
+  if (data.length !== pesteraIds.length) {
+    return "Una sau mai multe peșteri selectate nu există.";
+  }
+
+  return null;
 }
 
 function revalidateNoutati() {
   revalidatePath(NOUTATI_PUBLIC_PATH, "layout");
   revalidatePath(NOUTATI_ADMIN_PATH, "layout");
+  revalidatePath(PESTERI_PUBLIC_PATH, "layout");
   revalidatePath("/admin");
 }
 
@@ -163,12 +202,36 @@ export async function createNoutateEntry(
   }
 
   const supabase = await createClient();
-  const { error } = await supabase.from("noutati").insert(parsed.data);
+  const pesteraError = await validatePesteraIds(supabase, parsed.pesteraIds);
+  if (pesteraError) {
+    return {
+      values: parsed.values,
+      fieldErrors: { pesteraIds: pesteraError },
+    };
+  }
+
+  const { data: created, error } = await supabase
+    .from("noutati")
+    .insert(parsed.data)
+    .select("id")
+    .single();
 
   if (error) {
     return {
       values: parsed.values,
       error: saveErrorMessage(error, parsed.data.slug),
+    };
+  }
+
+  try {
+    await setNoutatePesteri(created.id, parsed.pesteraIds);
+  } catch (linkError) {
+    return {
+      values: parsed.values,
+      fieldErrors: {
+        pesteraIds:
+          linkError instanceof Error ? linkError.message : "Nu s-au putut salva peșterile.",
+      },
     };
   }
 
@@ -189,6 +252,14 @@ export async function updateNoutateEntry(
   }
 
   const supabase = await createClient();
+  const pesteraError = await validatePesteraIds(supabase, parsed.pesteraIds);
+  if (pesteraError) {
+    return {
+      values: parsed.values,
+      fieldErrors: { pesteraIds: pesteraError },
+    };
+  }
+
   const { error, data } = await supabase
     .from("noutati")
     .update(parsed.data)
@@ -206,6 +277,18 @@ export async function updateNoutateEntry(
     return {
       values: parsed.values,
       error: "Noutatea nu a fost găsită sau nu ai drepturi să o modifici.",
+    };
+  }
+
+  try {
+    await setNoutatePesteri(id, parsed.pesteraIds);
+  } catch (linkError) {
+    return {
+      values: parsed.values,
+      fieldErrors: {
+        pesteraIds:
+          linkError instanceof Error ? linkError.message : "Nu s-au putut salva peșterile.",
+      },
     };
   }
 

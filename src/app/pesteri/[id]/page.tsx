@@ -10,6 +10,8 @@ import {
   pesteraGalerieUrls,
   pesteraPublicPath,
 } from "@/lib/pesteri";
+import { LinkedNoutatiSection } from "@/app/_components/LinkedNoutatiSection";
+import { getNoutatiForPestera } from "@/lib/noutati-pesteri-data";
 import { getPesteraByParam } from "@/lib/pesteri-data";
 
 export const revalidate = 3600;
@@ -52,6 +54,7 @@ export default async function PesteraPage({ params }: PageProps<"/pesteri/[id]">
   }
 
   const galerieUrls = pesteraGalerieUrls(entry);
+  const noutatiLegate = await getNoutatiForPestera(entry.id);
 
   return (
     <div className="min-h-full bg-paper-100 text-ink-900">
@@ -90,6 +93,11 @@ export default async function PesteraPage({ params }: PageProps<"/pesteri/[id]">
             dangerouslySetInnerHTML={{ __html: entry.descriere }}
           />
         </article>
+
+        <LinkedNoutatiSection
+          noutati={noutatiLegate}
+          className="mt-20 border-t border-ink-900/10 pt-10"
+        />
       </main>
       <Footer />
     </div>

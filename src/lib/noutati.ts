@@ -26,6 +26,7 @@ export const NOUTATI_LIMITS = {
   slug: 80,
   galerie: 30,
   videouriYoutube: 10,
+  pesteriLegate: 20,
 } as const;
 
 export const NOUTATE_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
