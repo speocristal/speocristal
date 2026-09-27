@@ -38,8 +38,13 @@ import {
   SidebarRail,
   useSidebar,
 } from "@/components/admin-ui/sidebar";
-import type { AdminContentCounts } from "./AdminCountsContext";
 import { logout } from "../actions";
+
+type AdminContentCounts = {
+  noutati: number;
+  pesteri: number;
+  istorie: number;
+};
 
 const CONTENT_LINKS = [
   { href: "/admin", label: "Panou", Icon: LayoutDashboardIcon, exact: true },
