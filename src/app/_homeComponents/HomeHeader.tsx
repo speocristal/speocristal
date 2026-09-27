@@ -18,8 +18,6 @@ const mainLinks = [
   { href: "/evenimente", label: "Evenimente" },
 ] as const;
 
-const menuLinks = [...mainLinks, { href: "/contact", label: "Contact" }] as const;
-
 export function HomeHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { facebookHref, instagramHref, whatsappHref } = useClubSocial();
@@ -36,7 +34,7 @@ export function HomeHeader() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className={cn("sticky top-0 h-0 px-4 sm:px-8", menuOpen ? "z-[110]" : "z-50")}>
+    <header className="sticky top-0 z-50 h-0 px-4 sm:px-8">
       <a
         href="#continut"
         className="sr-only focus:not-sr-only focus:absolute focus:left-6 focus:top-4 focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-[#22251c]"
@@ -105,78 +103,101 @@ export function HomeHeader() {
         </div>
 
         <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
-          {menuOpen ? (
-            <Dialog.Close
-              aria-label="Închide meniul"
-              className="site-header-glass flex size-11 shrink-0 items-center justify-center rounded-full border-white/26 text-white hover:bg-white/10 md:hidden"
-            >
-              <X className="size-5" aria-hidden strokeWidth={1.75} />
-            </Dialog.Close>
-          ) : (
-            <Dialog.Trigger
-              aria-label="Deschide meniul"
-              className="site-header-glass flex size-11 shrink-0 items-center justify-center rounded-full text-white md:hidden"
-            >
-              <Menu className="size-5" aria-hidden strokeWidth={1.75} />
-            </Dialog.Trigger>
-          )}
+          <Dialog.Trigger
+            aria-label="Deschide meniul"
+            className="site-header-glass flex size-11 shrink-0 items-center justify-center rounded-full text-white md:hidden"
+          >
+            <Menu className="size-5" aria-hidden strokeWidth={1.75} />
+          </Dialog.Trigger>
           <Dialog.Portal>
-            <Dialog.Backdrop className="bg-[#283025]/95 backdrop-blur-md" />
+            <Dialog.Backdrop className="bg-[#1b271d]/60 backdrop-blur-md motion-reduce:transition-none" />
             <Dialog.Popup
               className={cn(
-                "fixed inset-0 z-modal flex h-dvh w-full max-w-none translate-x-0 translate-y-0 flex-col",
-                "rounded-none border-0 bg-[#283025] p-0 text-white shadow-none outline-none",
-                "transition-opacity duration-300",
+                "site-mobile-menu-panel fixed inset-0 z-modal h-dvh w-auto max-w-none translate-x-0 translate-y-0 overflow-x-hidden overflow-y-auto",
+                "rounded-none border-0 bg-[#f1f0e8] p-0 text-[#283025] shadow-none outline-none",
+                "transition-[clip-path,opacity] duration-500 ease-[cubic-bezier(.22,1,.36,1)]",
                 "data-[starting-style]:scale-100 data-[ending-style]:scale-100",
-                "data-[starting-style]:opacity-0 data-[ending-style]:opacity-0",
+                "motion-reduce:transition-none",
               )}
             >
-              <nav
-                aria-label="Navigare mobilă"
-                className="flex flex-1 flex-col justify-start gap-0 overflow-y-auto px-4 pb-6 pt-[calc(1rem+3.5rem+0.75rem)] sm:px-8 sm:pt-[calc(1.5rem+3.5rem+0.75rem)]"
-              >
-                {menuLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    aria-current={isCurrent(link.href) ? "page" : undefined}
-                    onClick={closeMenu}
-                    className={cn(
-                      "rounded-xl px-1 py-2.5 text-xl font-semibold tracking-[-.03em] transition sm:text-[1.35rem]",
-                      isCurrent(link.href) ? "text-[#e0e5ba]" : "text-white hover:text-[#dce1b0]",
-                    )}
+              <Dialog.Title className="sr-only">Meniu principal</Dialog.Title>
+              <Dialog.Description className="sr-only">Navighează între paginile Clubului Speologic Cristal.</Dialog.Description>
+              <div aria-hidden className="pointer-events-none absolute -right-40 -top-28 size-[26rem] rounded-full border border-[#a6b199]/35" />
+              <div aria-hidden className="pointer-events-none absolute -right-20 -top-8 size-72 rounded-full border border-[#a6b199]/35" />
+              <div className="relative flex min-h-full flex-col px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))] sm:px-10">
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <Logo className="size-14" />
+                    <div className="text-[10px] font-bold uppercase leading-4 tracking-[.18em] text-[#596a52]">
+                      Club Speologic<br />Cristal · Oradea
+                    </div>
+                  </div>
+                  <Dialog.Close
+                    aria-label="Închide meniul"
+                    className="size-12 border-[#adb8a4] bg-transparent text-[#283025] hover:bg-[#dfe6d6] focus-visible:ring-[#283025]"
                   >
-                    {link.label}
+                    <X className="size-5" aria-hidden strokeWidth={1.75} />
+                  </Dialog.Close>
+                </div>
+
+                <nav aria-label="Navigare mobilă" className="mt-10 sm:mt-12">
+                  <p className="text-xs font-bold uppercase tracking-[.22em] text-[#78896b]">Explorează</p>
+                  <ol className="mt-4 border-t border-[#cbd4c1]">
+                    {mainLinks.map((link, index) => (
+                      <li
+                        key={link.href}
+                        data-menu-item
+                        style={{ transitionDelay: `${120 + index * 55}ms` }}
+                        className="border-b border-[#cbd4c1]"
+                      >
+                        <Link
+                          href={link.href}
+                          aria-current={isCurrent(link.href) ? "page" : undefined}
+                          onClick={closeMenu}
+                          className="group flex min-h-16 items-center gap-4 py-2 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#293328]"
+                        >
+                          <span className="w-6 shrink-0 self-center text-[10px] font-bold tracking-[.12em] text-[#8b9b7f]">0{index + 1}</span>
+                          <span className={cn(
+                            "flex-1 text-[clamp(1.9rem,7.5vw,3.4rem)] font-semibold leading-[1.05] tracking-[-.065em] transition-[transform,color] duration-300 group-hover:translate-x-1",
+                            isCurrent(link.href) ? "text-[#617a50]" : "text-[#283025] group-hover:text-[#617a50]",
+                          )}>
+                            {link.label}
+                          </span>
+                          <span aria-hidden className="text-2xl text-[#91a287] transition-transform duration-300 group-hover:translate-x-1">↗</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+
+                <div data-menu-item style={{ transitionDelay: "420ms" }} className="mt-auto pt-9">
+                  <Link
+                    href="/contact"
+                    aria-current={isCurrent("/contact") ? "page" : undefined}
+                    onClick={closeMenu}
+                    className="flex min-h-14 items-center justify-between gap-4 rounded-full bg-[#29372c] px-6 text-sm font-bold text-white transition hover:bg-[#4c6248] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#29372c]"
+                  >
+                    Hai să vorbim <span aria-hidden className="text-xl font-normal">↗</span>
                   </Link>
-                ))}
-                <div className="mt-auto border-t border-white/15 pt-6">
-                <p className="text-xs leading-6 text-white/65 sm:text-sm">
-                  Explorăm peșteri, învățăm împreună și descoperim lumea subterană din Oradea.
-                </p>
-                <Link
-                  href="/contact"
-                  onClick={closeMenu}
-                  className="mt-4 inline-flex min-h-10 w-full items-center justify-center rounded-full bg-[#e0e5ba] px-5 text-xs font-bold text-[#273023] transition hover:bg-white sm:w-auto sm:text-sm"
-                >
-                  Contactează-ne <span aria-hidden className="ml-2">↗</span>
-                </Link>
-                <div className="mt-5 flex flex-wrap items-center gap-2" aria-label="Rețele sociale">
-                  {socialActions.map(({ href, label, Icon }) => (
-                    <a
-                      key={label}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={label}
-                      className="flex size-10 items-center justify-center rounded-full border border-white/20 text-white transition hover:bg-white/10"
-                    >
-                      <Icon className="size-4" />
-                    </a>
-                  ))}
+                  <div className="mt-7 flex items-center justify-between gap-4 border-t border-[#cbd4c1] pt-5">
+                    <p className="text-[10px] font-bold uppercase leading-5 tracking-[.16em] text-[#71816b]">Sub munte,<br />împreună.</p>
+                    <div className="flex items-center gap-2" aria-label="Rețele sociale">
+                      {socialActions.map(({ href, label, Icon }) => (
+                        <a
+                          key={label}
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={label}
+                          className="flex size-10 items-center justify-center rounded-full border border-[#b9c5b0] text-[#40543d] transition hover:bg-[#dfe6d6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#293328]"
+                        >
+                          <Icon className="size-4" />
+                        </a>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-                <p className="mt-5 text-[11px] text-white/45">Club Speologic Cristal · Oradea</p>
-                </div>
-              </nav>
+              </div>
             </Dialog.Popup>
           </Dialog.Portal>
         </Dialog.Root>
