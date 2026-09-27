@@ -186,6 +186,25 @@ export function InstagramIcon({ className }: IconProps) {
   );
 }
 
+export function WhatsAppIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden className={cn("size-5", className)}>
+      <path
+        d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.2A10 10 0 1 0 12 2Z"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M8.8 9.1c.2-.5.4-.5.6-.5h.5c.2 0 .4 0 .5.3l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.2-.1.3 0 .5.3.5.8 1 1.4 1.3.2.1.3.1.5 0l.5-.4c.2-.1.4-.1.6 0l1.6.7c.3.1.3.3.3.5v.5c0 .2-.1.4-.5.6-1 .5-2.1.4-3.2-.2-1.4-.8-2.5-1.9-3.3-3.3-.6-1.1-.7-2.2-.2-3.2Z"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function YoutubeIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden className={cn("size-5", className)}>
