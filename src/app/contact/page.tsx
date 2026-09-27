@@ -33,7 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: hero.meta_title?.trim() || "Contact",
     description:
       hero.meta_description?.trim() ||
-      "Scrie Clubului Speologic Cristal din Oradea.",
+      "Scrie Clubului de Speologie Cristal Oradea.",
   };
 }
 

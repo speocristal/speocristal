@@ -122,7 +122,7 @@ export function Footer() {
               Cine suntem
             </h2>
             <address className="mt-4 space-y-2 text-sm leading-7 text-ink-700 not-italic">
-              <p>Club Speologic Cristal</p>
+              <p>Clubul de Speologie Cristal Oradea</p>
               <p>Oradea, România</p>
               <p>
                 <a
@@ -159,7 +159,7 @@ export function Footer() {
         </div>
 
         <p className="mt-12 border-t border-ink-900/8 pt-6 text-xs text-ink-500">
-          © {new Date().getFullYear()} · Club Speologic Cristal · Un club cu
+          © {new Date().getFullYear()} · Clubul de Speologie Cristal Oradea · Un club cu
           grijă publică
         </p>
       </Container>

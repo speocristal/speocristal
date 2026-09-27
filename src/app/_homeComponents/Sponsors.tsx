@@ -35,7 +35,7 @@ export function Sponsors({ sponsors }: SponsorsProps) {
           <p className="mt-2 text-base text-white/80">Vrei să susții activitatea clubului?</p>
         </div>
         <a
-          href="mailto:contact@speocristal.ro?subject=Parteneriat%20-%20Club%20Speologic%20Cristal"
+          href="mailto:contact@speocristal.ro?subject=Parteneriat%20-%20Clubul%20de%20Speologie%20Cristal%20Oradea"
           className="inline-flex min-h-12 w-fit items-center gap-5 rounded-full bg-[#dce1b0] px-6 text-sm font-bold text-[#293328] transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
         >
           Hai să vorbim <ArrowUpRight aria-hidden className="size-4" />

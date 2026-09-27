@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useClubSocial } from "@/app/_components/ClubSocialProvider";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "./icons";
+import { CLUB_NAME } from "@/lib/club";
 import { Logo } from "./Logo";
 
 export function HomeFooter() {
@@ -40,12 +41,12 @@ export function HomeFooter() {
           <div data-home-reveal className="flex flex-col gap-4">
             <Link
               href="/"
-              aria-label="Club Speologic Cristal — acasă"
+              aria-label={`${CLUB_NAME} — acasă`}
               className="inline-flex w-fit transition hover:opacity-90"
             >
               <Logo className="size-[100px]" />
             </Link>
-            <p className="text-sm text-white/60">Club Speologic Cristal · Oradea</p>
+            <p className="text-sm text-white/60">{CLUB_NAME}</p>
             <div className="flex flex-wrap items-center gap-2" aria-label="Rețele sociale">
               {socialActions.map(({ href, label, Icon }) => (
                 <a
@@ -80,7 +81,7 @@ export function HomeFooter() {
           </nav>
         </div>
 
-        <p className="mt-12 text-xs text-white/45">© {new Date().getFullYear()} Club Speologic Cristal</p>
+        <p className="mt-12 text-xs text-white/45">© {new Date().getFullYear()} {CLUB_NAME}</p>
       </div>
     </footer>
   );

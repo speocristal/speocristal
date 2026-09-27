@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: hero.meta_title?.trim() || "Peșteri",
     description:
       hero.meta_description?.trim() ||
-      "Peșteri explorate și documentate de Clubul Speologic Cristal Oradea.",
+      "Peșteri explorate și documentate de Clubul de Speologie Cristal Oradea.",
   };
 }
 

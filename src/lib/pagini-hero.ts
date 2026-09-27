@@ -1,4 +1,5 @@
 import { photos } from "@/app/_homeComponents/photos";
+import { CLUB_NAME } from "@/lib/club";
 import { NOUTATI_BUCKET } from "@/lib/noutati";
 import type { Tables } from "@/lib/supabase/database.types";
 
@@ -89,7 +90,7 @@ type PaginaHeroDefaults = Omit<PaginaHeroRow, "updated_at" | "imagine_url"> & {
 const DEFAULTS: Record<PaginaHeroSlug, PaginaHeroDefaults> = {
   acasa: {
     slug: "acasa",
-    eticheta: "Club Speologic Cristal · Oradea",
+    eticheta: CLUB_NAME,
     titlu: "Clubul de Speologie",
     titlu_linie2: "Cristal Oradea",
     titlu_sufix: ".",
@@ -103,9 +104,9 @@ const DEFAULTS: Record<PaginaHeroSlug, PaginaHeroDefaults> = {
     imagine_alt: "Speolog în lumina caldă de la intrarea unei peșteri",
     card_eticheta: "În peșteră",
     card_text: "Curiozitatea ne duce mai departe.",
-    meta_title: "Club Speologic Cristal",
+    meta_title: CLUB_NAME,
     meta_description:
-      "Clubul Speologic Cristal din Oradea. Explorăm peșteri, învățăm împreună și descoperim lumea subterană.",
+      `${CLUB_NAME}. Explorăm peșteri, învățăm împreună și descoperim lumea subterană.`,
     imagineDefault: photos.caverFlare,
   },
   noutati: {
@@ -115,7 +116,7 @@ const DEFAULTS: Record<PaginaHeroSlug, PaginaHeroDefaults> = {
     titlu_linie2: null,
     titlu_sufix: ".",
     descriere:
-      "Ieșiri, descoperiri și oameni. Însemnări din viața Clubului Speologic Cristal.",
+      "Ieșiri, descoperiri și oameni. Însemnări din viața Clubului de Speologie Cristal Oradea.",
     cta_text: "Explorează articolele",
     cta_href: "#articole",
     cta2_text: null,
@@ -126,7 +127,7 @@ const DEFAULTS: Record<PaginaHeroSlug, PaginaHeroDefaults> = {
     card_text: null,
     meta_title: "Noutăți",
     meta_description:
-      "Noutăți, explorări și viața Clubului Speologic Cristal Oradea.",
+      "Noutăți, explorări și viața Clubului de Speologie Cristal Oradea.",
     imagineDefault: photos.heroCaveMouth,
   },
   pesteri: {
@@ -147,12 +148,12 @@ const DEFAULTS: Record<PaginaHeroSlug, PaginaHeroDefaults> = {
     card_text: null,
     meta_title: "Peșteri",
     meta_description:
-      "Peșteri explorate și documentate de Clubul Speologic Cristal Oradea.",
+      "Peșteri explorate și documentate de Clubul de Speologie Cristal Oradea.",
     imagineDefault: photos.hero,
   },
   istorie: {
     slug: "istorie",
-    eticheta: "Club Speologic Cristal · Oradea",
+    eticheta: CLUB_NAME,
     titlu: "Urmele noastre",
     titlu_linie2: null,
     titlu_sufix: ".",
@@ -168,12 +169,12 @@ const DEFAULTS: Record<PaginaHeroSlug, PaginaHeroDefaults> = {
     card_text: null,
     meta_title: "Despre noi",
     meta_description:
-      "Povestea Clubului Speologic Cristal Oradea — context, oameni și cronologie.",
+      "Povestea Clubului de Speologie Cristal Oradea — context, oameni și cronologie.",
     imagineDefault: photos.caverSilhouette,
   },
   contact: {
     slug: "contact",
-    eticheta: "Club Speologic Cristal · Oradea",
+    eticheta: CLUB_NAME,
     titlu: "Hai să vorbim",
     titlu_linie2: null,
     titlu_sufix: ".",
@@ -188,7 +189,7 @@ const DEFAULTS: Record<PaginaHeroSlug, PaginaHeroDefaults> = {
     card_eticheta: null,
     card_text: null,
     meta_title: "Contact",
-    meta_description: "Scrie Clubului Speologic Cristal din Oradea.",
+    meta_description: "Scrie Clubului de Speologie Cristal Oradea.",
     imagineDefault: photos.heroCaveMouth,
   },
 };

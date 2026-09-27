@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: hero.meta_title?.trim() || "Noutăți",
     description:
       hero.meta_description?.trim() ||
-      "Noutăți, explorări și viața Clubului Speologic Cristal Oradea.",
+      "Noutăți, explorări și viața Clubului de Speologie Cristal Oradea.",
   };
 }
 

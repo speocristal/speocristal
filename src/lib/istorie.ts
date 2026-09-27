@@ -20,7 +20,7 @@ const ISTORIE_INTRO_DEFAULTS: Pick<IstorieSectiuneIntroRow, "eticheta" | "titlu"
   eticheta: "Înainte de cronologie",
   titlu: "O poveste subterană",
   continut:
-    "<p>Clubul Speologic Cristal din Oradea are o tradiție de explorare, documentare și formare. Mai jos găsești reperele care au marcat drumul nostru — an de an, ieșire cu ieșire.</p>",
+    "<p>Clubul de Speologie Cristal Oradea are o tradiție de explorare, documentare și formare. Mai jos găsești reperele care au marcat drumul nostru — an de an, ieșire cu ieșire.</p>",
 };
 
 export function mergeIstorieIntro(

@@ -29,7 +29,7 @@ export default function AdminLoginPage() {
             </Link>
             <CardTitle className="text-xl">Administrare</CardTitle>
             <CardDescription>
-              Club Speologic Cristal · acces doar pentru administratori
+              Clubul de Speologie Cristal Oradea · acces doar pentru administratori
             </CardDescription>
           </CardHeader>
           <CardContent>

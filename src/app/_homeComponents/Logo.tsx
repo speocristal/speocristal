@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CLUB_NAME } from "@/lib/club";
 import { cn } from "@/lib/utils";
 
 type LogoProps = {
@@ -10,7 +11,7 @@ export function Logo({ className, priority }: LogoProps) {
   return (
     <Image
       src="/logo.png"
-      alt="Club Speologic Cristal"
+      alt={CLUB_NAME}
       width={64}
       height={64}
       priority={priority}

@@ -8,6 +8,7 @@ import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "./icons";
 import { Logo } from "./Logo";
 import { useClubSocial } from "@/app/_components/ClubSocialProvider";
 import { Dialog } from "@/components/ui/dialog";
+import { CLUB_NAME } from "@/lib/club";
 import { cn } from "@/lib/utils";
 
 const mainLinks = [
@@ -47,7 +48,7 @@ export function HomeHeader() {
       >
         <Link
           href="/"
-          aria-label="Club Speologic Cristal — acasă"
+          aria-label={`${CLUB_NAME} — acasă`}
           className="z-10 flex size-14 shrink-0 items-center justify-center rounded-full transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:hidden"
         >
           <Logo className="size-14" priority />
@@ -71,7 +72,7 @@ export function HomeHeader() {
 
         <Link
           href="/"
-          aria-label="Club Speologic Cristal — acasă"
+          aria-label={`${CLUB_NAME} — acasă`}
           className="z-10 hidden size-20 shrink-0 items-center justify-center rounded-full transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:flex"
         >
           <Logo className="size-20" priority />
@@ -121,17 +122,12 @@ export function HomeHeader() {
               )}
             >
               <Dialog.Title className="sr-only">Meniu principal</Dialog.Title>
-              <Dialog.Description className="sr-only">Navighează între paginile Clubului Speologic Cristal.</Dialog.Description>
+              <Dialog.Description className="sr-only">Navighează între paginile {CLUB_NAME}.</Dialog.Description>
               <div aria-hidden className="pointer-events-none absolute -right-40 -top-28 size-[26rem] rounded-full border border-[#a6b199]/35" />
               <div aria-hidden className="pointer-events-none absolute -right-20 -top-8 size-72 rounded-full border border-[#a6b199]/35" />
               <div className="relative flex min-h-full flex-col px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))] sm:px-10">
                 <div className="flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <Logo className="size-14" />
-                    <div className="text-[10px] font-bold uppercase leading-4 tracking-[.18em] text-[#596a52]">
-                      Club Speologic<br />Cristal · Oradea
-                    </div>
-                  </div>
+                  <Logo className="size-14" />
                   <Dialog.Close
                     aria-label="Închide meniul"
                     className="size-12 border-[#adb8a4] bg-transparent text-[#283025] hover:bg-[#dfe6d6] focus-visible:ring-[#283025]"
@@ -180,7 +176,11 @@ export function HomeHeader() {
                     Hai să vorbim <span aria-hidden className="text-xl font-normal">↗</span>
                   </Link>
                   <div className="mt-7 flex items-center justify-between gap-4 border-t border-[#cbd4c1] pt-5">
-                    <p className="text-[10px] font-bold uppercase leading-5 tracking-[.16em] text-[#71816b]">Sub munte,<br />împreună.</p>
+                    <p className="min-w-0 text-[10px] font-bold uppercase leading-4 tracking-[.18em] text-[#596a52]">
+                      Clubul de Speologie
+                      <br />
+                      Cristal Oradea
+                    </p>
                     <div className="flex items-center gap-2" aria-label="Rețele sociale">
                       {socialActions.map(({ href, label, Icon }) => (
                         <a

@@ -44,7 +44,7 @@ export function Letter() {
             </p>
           </div>
           <p className="mt-10 text-sm text-ink-500">
-            Club Speologic Cristal
+            Clubul de Speologie Cristal Oradea
             <br />
             Oradea · din 1980
           </p>

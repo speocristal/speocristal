@@ -3,6 +3,7 @@ import { Fraunces, Manrope } from "next/font/google";
 import { ClubSocialProvider } from "@/app/_components/ClubSocialProvider";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { contactWhatsAppForProvider, getContactPublicInfo } from "@/lib/contact-data";
+import { CLUB_NAME } from "@/lib/club";
 import { DEFAULT_WHATSAPP_MESAJ } from "@/lib/whatsapp";
 import "./globals.css";
 
@@ -20,8 +21,8 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   title: {
-    default: "Club Speologic Cristal",
-    template: "%s | Club Speologic Cristal",
+    default: CLUB_NAME,
+    template: `%s | ${CLUB_NAME}`,
   },
   description:
     "Club de speologie din Oradea. Un spațiu mai atent pentru peșterile Munților Apuseni — expediții, cartografie și teren.",

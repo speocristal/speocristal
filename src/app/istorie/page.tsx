@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: hero.meta_title?.trim() || ISTORIE_PAGE_TITLE,
     description:
       hero.meta_description?.trim() ||
-      "Cronologia Clubului Speologic Cristal Oradea.",
+      "Cronologia Clubului de Speologie Cristal Oradea.",
   };
 }
 

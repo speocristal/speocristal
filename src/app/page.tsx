@@ -11,17 +11,18 @@ import { HomeFooter } from "./_homeComponents/HomeFooter";
 import { HomeHeader } from "./_homeComponents/HomeHeader";
 import { HomeMotion } from "./_homeComponents/HomeMotion";
 import { getHomeFaqForPublic, getHomeSponsorsForPublic } from "@/lib/home-data";
+import { CLUB_NAME } from "@/lib/club";
 import { getPaginaHero } from "@/lib/pagini-hero-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   const hero = await getPaginaHero("acasa");
   return {
     title: {
-      absolute: hero.meta_title?.trim() || "Club Speologic Cristal",
+      absolute: hero.meta_title?.trim() || CLUB_NAME,
     },
     description:
       hero.meta_description?.trim() ||
-      "Clubul Speologic Cristal din Oradea. Explorăm peșteri, învățăm împreună și descoperim lumea subterană.",
+      `${CLUB_NAME}. Explorăm peșteri, învățăm împreună și descoperim lumea subterană.`,
   };
 }
 

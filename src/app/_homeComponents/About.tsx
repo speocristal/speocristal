@@ -32,7 +32,7 @@ export function About() {
                 Arată și se simte ca hârtia. Rulează în ritmul tău.
               </h2>
               <p className="mt-6 text-base leading-8 text-ink-600">
-                Clubul Speologic Cristal a pornit din Oradea din întâlnirea dintre
+                Clubul de Speologie Cristal Oradea a pornit din întâlnirea dintre
                 meșteșugul echipamentului și nevoia de a intra mai adânc. De atunci
                 cartăm, coborâm și revenim — nu ca să cucerim peștera, ci ca să o
                 înțelegem, fără compromisul grabei.

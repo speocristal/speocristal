@@ -5,6 +5,7 @@ import { HomeFooter } from "@/app/_homeComponents/HomeFooter";
 import { HomeHeader } from "@/app/_homeComponents/HomeHeader";
 import { HomeMotion } from "@/app/_homeComponents/HomeMotion";
 import { LinkedPesteriSection } from "@/app/_components/LinkedPesteriSection";
+import { CLUB_NAME } from "@/lib/club";
 import { PublicArticleHero } from "@/app/_components/PublicArticleHero";
 import {
   NOUTATI_PUBLIC_PATH,
@@ -75,7 +76,7 @@ export default async function NoutatePage({ params }: PageProps<"/noutati/[id]">
             </div>
             <h1 data-hero-reveal className="mt-6 max-w-5xl text-[clamp(3rem,7vw,7rem)] font-semibold leading-[.98] tracking-[-.075em]">{entry.titlu}</h1>
             {entry.subtitlu ? <p data-hero-reveal className="mt-8 max-w-2xl text-lg leading-8 text-white/75 sm:text-xl">{entry.subtitlu}</p> : null}
-            <div data-hero-reveal className="mt-14 flex items-center justify-between border-t border-white/25 pt-5 text-xs font-semibold uppercase tracking-[.17em] text-white/65"><span>Club Speologic Cristal · Oradea</span><span aria-hidden>↓</span></div>
+            <div data-hero-reveal className="mt-14 flex items-center justify-between border-t border-white/25 pt-5 text-xs font-semibold uppercase tracking-[.17em] text-white/65"><span>{CLUB_NAME}</span><span aria-hidden>↓</span></div>
           </PublicArticleHero>
 
           <div className="mx-auto max-w-6xl px-5 pb-24 pt-16 sm:px-8 sm:pt-24">

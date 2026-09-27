@@ -34,7 +34,7 @@ Deno.serve(async (req) => {
   const resendKey = Deno.env.get("RESEND_API_KEY");
   const toEmail = Deno.env.get("CONTACT_TO_EMAIL") ?? "speocristal@gmail.com";
   const fromEmail =
-    Deno.env.get("CONTACT_FROM_EMAIL") ?? "Club Speologic Cristal <onboarding@resend.dev>";
+    Deno.env.get("CONTACT_FROM_EMAIL") ?? "Clubul de Speologie Cristal Oradea <onboarding@resend.dev>";
 
   if (!resendKey) {
     return json({ error: "RESEND_API_KEY is not configured" }, 503);

@@ -14,7 +14,7 @@ export function whatsappPhoneDigits(telefon: string): string {
 }
 
 export const DEFAULT_WHATSAPP_MESAJ =
-  "Bună! Aș vrea să aflu mai multe despre Clubul Speologic Cristal.";
+  "Bună! Aș vrea să aflu mai multe despre Clubul de Speologie Cristal Oradea.";
 
 /** Elimină ghilimele goale din admin și normalizează diacriticele. */
 export function normalizeWhatsAppMessage(mesaj: string): string {

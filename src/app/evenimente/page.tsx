@@ -6,7 +6,7 @@ import { HomeMotion } from "@/app/_homeComponents/HomeMotion";
 
 export const metadata: Metadata = {
   title: "Evenimente",
-  description: "Evenimente și ieșiri ale Clubului Speologic Cristal Oradea.",
+  description: "Evenimente și ieșiri ale Clubului de Speologie Cristal Oradea.",
 };
 
 export default function EvenimentePage() {
