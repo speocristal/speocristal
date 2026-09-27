@@ -40,7 +40,7 @@ export function PublicHomeHero({ hero }: PublicHomeHeroProps) {
   return (
     <section
       id="acasa"
-      className="relative mx-3 h-svh overflow-hidden rounded-[1.75rem] bg-[#333728] text-white sm:mx-5 sm:rounded-[2.25rem] lg:mx-7"
+      className="relative h-svh w-full overflow-hidden bg-[#333728] text-white"
       aria-labelledby="acasa-heading"
     >
       <PlaceholderImage

@@ -65,7 +65,7 @@ export default async function NoutatePage({ params }: PageProps<"/noutati/[id]">
       <HomeHeader />
       <main id="continut">
         <article>
-          <header className="mx-3 overflow-hidden rounded-[1.75rem] bg-[#293328] px-6 pb-14 pt-36 text-white sm:mx-5 sm:rounded-[2.25rem] sm:px-10 sm:pb-20 sm:pt-44 lg:mx-7 lg:px-16">
+          <header className="w-full overflow-hidden bg-[#293328] px-6 pb-14 pt-36 text-white sm:px-10 sm:pb-20 sm:pt-44 lg:px-16">
             <div className="mx-auto max-w-6xl">
               <Link data-hero-reveal href={NOUTATI_PUBLIC_PATH} className="inline-flex items-center gap-3 text-sm font-semibold text-[#e0e5ba] transition hover:gap-5">← Toate noutățile</Link>
               <div data-hero-reveal className="mt-16 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[.17em] text-[#dce1b7] sm:mt-24">

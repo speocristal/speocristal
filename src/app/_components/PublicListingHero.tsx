@@ -69,7 +69,7 @@ export function PublicListingHero({ slug, hero, headingId }: PublicListingHeroPr
 
   return (
     <section
-      className={`relative mx-3 min-h-[620px] overflow-hidden rounded-[1.75rem] text-white sm:mx-5 sm:min-h-[680px] sm:rounded-[2.25rem] lg:mx-7 ${variant.sectionClass}`}
+      className={`relative min-h-[620px] w-full overflow-hidden text-white sm:min-h-[680px] ${variant.sectionClass}`}
       aria-labelledby={headingId}
     >
       <PlaceholderImage
