@@ -2,6 +2,7 @@ import "server-only";
 
 import { createClient } from "@/lib/supabase/server";
 import type { PesteraEntry } from "@/lib/pesteri";
+import { paginatePublicList, PUBLIC_LIST_PAGE_SIZE } from "@/lib/public-list";
 
 export async function getPesteriEntries(): Promise<PesteraEntry[]> {
   const supabase = await createClient();
@@ -15,6 +16,14 @@ export async function getPesteriEntries(): Promise<PesteraEntry[]> {
   }
 
   return data;
+}
+
+export async function getPesteriEntriesPage(
+  offset: number,
+  limit = PUBLIC_LIST_PAGE_SIZE,
+) {
+  const all = await getPesteriEntries();
+  return paginatePublicList(all, offset, limit);
 }
 
 export async function getPesteraEntryById(id: number): Promise<PesteraEntry | null> {

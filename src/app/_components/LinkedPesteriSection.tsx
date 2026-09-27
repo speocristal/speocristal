@@ -14,8 +14,7 @@ export function LinkedPesteriSection({ pesteri, className }: LinkedPesteriSectio
 
   return (
     <aside data-home-reveal className={className}>
-      <p className="text-xs font-bold uppercase tracking-[.2em] text-[#778262]">Din arhiva clubului</p>
-      <h2 className="mt-4 text-3xl font-semibold tracking-[-.06em] sm:text-5xl">Peșteri menționate</h2>
+      <h2 className="text-3xl font-semibold tracking-[-.06em] sm:text-5xl">Peșteri menționate</h2>
       <ul className="mt-10 grid gap-5 sm:grid-cols-2">
         {pesteri.map((pestera) => {
           const cover = pesteraCover(pestera);

@@ -7,6 +7,7 @@ import { ReactLenis } from "lenis/react";
 import type { LenisRef } from "lenis/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { prefersNativeScroll } from "@/lib/native-scroll-paths";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -19,11 +20,11 @@ type SmoothScrollProps = {
 
 export function SmoothScroll({ children }: SmoothScrollProps) {
   const pathname = usePathname();
-  const isAdmin = pathname.startsWith("/admin");
+  const nativeScroll = prefersNativeScroll(pathname);
   const lenisRef = useRef<LenisRef>(null);
 
   useEffect(() => {
-    if (isAdmin) {
+    if (nativeScroll) {
       return;
     }
     let cancelled = false;
@@ -74,9 +75,9 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
         gsap.ticker.remove(ticker);
       }
     };
-  }, [isAdmin]);
+  }, [nativeScroll]);
 
-  if (isAdmin) {
+  if (nativeScroll) {
     return children;
   }
 

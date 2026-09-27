@@ -5,6 +5,7 @@ import {
   noutateDataAfisata,
   type NoutateEntry,
 } from "@/lib/noutati";
+import { paginatePublicList, PUBLIC_LIST_PAGE_SIZE } from "@/lib/public-list";
 
 export async function getNoutatiEntries(): Promise<NoutateEntry[]> {
   const supabase = await createClient();
@@ -20,6 +21,14 @@ export async function getNoutatiEntries(): Promise<NoutateEntry[]> {
   return data.sort(
     (a, b) => noutateDataAfisata(b).getTime() - noutateDataAfisata(a).getTime(),
   );
+}
+
+export async function getNoutatiEntriesPage(
+  offset: number,
+  limit = PUBLIC_LIST_PAGE_SIZE,
+) {
+  const all = await getNoutatiEntries();
+  return paginatePublicList(all, offset, limit);
 }
 
 export async function getNoutateEntryById(
