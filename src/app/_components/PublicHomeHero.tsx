@@ -57,16 +57,10 @@ export function PublicHomeHero({ hero }: PublicHomeHeroProps) {
         className="absolute inset-0 bg-[linear-gradient(180deg,rgba(21,24,18,.55)_0%,rgba(32,32,20,.14)_35%,rgba(24,26,18,.73)_100%)]"
       />
       <div className="relative flex h-full flex-col justify-center px-6 pb-28 pt-24 text-center sm:px-12 sm:pb-32 sm:pt-28 lg:pb-24">
-        <p
-          data-hero-reveal
-          className="mx-auto mb-5 rounded-full border border-white/35 bg-white/10 px-4 py-2 text-[11px] font-semibold uppercase tracking-[.22em] text-white/95 backdrop-blur-md sm:text-xs"
-        >
-          {hero.eticheta}
-        </p>
         <h1
           data-hero-reveal
           id="acasa-heading"
-          className="mx-auto max-w-[12ch] text-[clamp(3rem,8.4vw,8.8rem)] font-semibold leading-[.88] tracking-[-.085em] text-white"
+          className="mx-auto max-w-[min(100%,18ch)] text-[clamp(2.35rem,6.8vw,5.5rem)] font-semibold leading-[.92] tracking-[-.065em] text-white sm:max-w-[20ch] sm:text-[clamp(2.75rem,7.2vw,6.25rem)]"
         >
           {hero.titlu}
           {hero.titlu_linie2 ? (

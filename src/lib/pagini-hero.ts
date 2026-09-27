@@ -84,8 +84,8 @@ const DEFAULTS: Record<PaginaHeroSlug, PaginaHeroDefaults> = {
   acasa: {
     slug: "acasa",
     eticheta: "Club Speologic Cristal · Oradea",
-    titlu: "Dincolo de",
-    titlu_linie2: "suprafață.",
+    titlu: "Clubul de Speologie",
+    titlu_linie2: "Cristal Oradea",
     titlu_sufix: ".",
     descriere:
       "Explorăm peșteri, învățăm unii de la alții și descoperim ce se ascunde sub munte.",
