@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MapPinIcon } from "lucide-react";
 import { PublicListingHero } from "@/app/_components/PublicListingHero";
+import { PublicStorageImage } from "@/app/_components/PublicStorageImage";
 import { HomeFooter } from "@/app/_homeComponents/HomeFooter";
 import { HomeHeader } from "@/app/_homeComponents/HomeHeader";
 import { HomeMotion } from "@/app/_homeComponents/HomeMotion";
@@ -39,8 +40,18 @@ function CaveCard({ entry, index }: { entry: PesteraEntry; index: number }) {
       >
         <div className={`relative overflow-hidden bg-[#354030] ${featured ? "aspect-[16/10] lg:aspect-auto lg:min-h-[340px]" : "aspect-[16/10]"}`}>
           {cover ? (
-            // eslint-disable-next-line @next/next/no-img-element -- imagine din storage cu dimensiuni necunoscute
-            <img src={cover} alt="" loading={featured ? "eager" : "lazy"} className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.05] motion-reduce:transition-none" />
+            <PublicStorageImage
+              src={cover}
+              alt=""
+              priority={featured}
+              loading={featured ? "eager" : "lazy"}
+              sizes={
+                featured
+                  ? "(max-width: 1024px) 100vw, 66vw"
+                  : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              }
+              className="transition-transform duration-700 group-hover:scale-[1.05] motion-reduce:transition-none"
+            />
           ) : (
             <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,#758164,#354030_45%,#1e281e)]" />
           )}

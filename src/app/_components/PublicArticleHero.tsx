@@ -1,3 +1,4 @@
+import { PublicStorageImage } from "@/app/_components/PublicStorageImage";
 import { cn } from "@/lib/utils";
 
 type PublicArticleHeroProps = {
@@ -18,13 +19,15 @@ export function PublicArticleHero({ coverSrc, children, className }: PublicArtic
     >
       {coverSrc ? (
         <>
-          {/* eslint-disable-next-line @next/next/no-img-element -- copertă din storage */}
-          <img
-            src={coverSrc}
-            alt=""
-            fetchPriority="high"
-            className="absolute inset-0 size-full object-cover object-center"
-          />
+          <div className="absolute inset-0">
+            <PublicStorageImage
+              src={coverSrc}
+              alt=""
+              priority
+              sizes="100vw"
+              className="object-center"
+            />
+          </div>
           <div
             aria-hidden
             className="absolute inset-0 bg-[linear-gradient(180deg,rgba(23,30,22,.5)_0%,rgba(23,30,22,.82)_40%,rgba(41,51,40,.94)_100%)]"
