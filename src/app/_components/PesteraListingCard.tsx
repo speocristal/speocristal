@@ -2,37 +2,58 @@ import Link from "next/link";
 import { MapPinIcon } from "lucide-react";
 import { PublicStorageImage } from "@/app/_components/PublicStorageImage";
 import { pesteraCover, pesteraExcerpt, pesteraPublicPath, type PesteraEntry } from "@/lib/pesteri";
+import { cn } from "@/lib/utils";
 
 type PesteraListingCardProps = {
   entry: PesteraEntry;
   index: number;
   featured?: boolean;
+  headingLevel?: 2 | 3;
+  /** Card vertical dens (ex. peșteri menționate în noutăți). */
+  variant?: "default" | "compact";
 };
 
-export function PesteraListingCard({ entry, index, featured = false }: PesteraListingCardProps) {
+export function PesteraListingCard({
+  entry,
+  index,
+  featured = false,
+  headingLevel = 2,
+  variant = "default",
+}: PesteraListingCardProps) {
   const cover = pesteraCover(entry);
   const eagerImage = index < 3;
+  const compact = variant === "compact";
+  const Heading = headingLevel === 2 ? "h2" : "h3";
 
   return (
-    <li className={featured ? "sm:col-span-2 lg:col-span-2" : ""}>
+    <li className={cn("min-w-0 h-full", featured && !compact ? "sm:col-span-2 lg:col-span-2" : "")}>
       <Link
         href={pesteraPublicPath(entry)}
         aria-label={`Descoperă peștera: ${entry.titlu}`}
-        className={`group block h-full overflow-hidden rounded-[1.5rem] bg-white transition-shadow duration-500 hover:shadow-[0_20px_50px_-28px_rgba(27,36,25,.32)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#596348] ${featured ? "lg:grid lg:grid-cols-[1.25fr_.75fr]" : ""}`}
+        className={cn(
+          "group h-full overflow-hidden bg-white transition-shadow duration-500 hover:shadow-[0_20px_50px_-28px_rgba(27,36,25,.32)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#596348]",
+          compact ? "flex flex-col rounded-[1.25rem] sm:rounded-[1.5rem]" : "block rounded-[1.5rem]",
+          featured && !compact ? "lg:grid lg:grid-cols-[1.25fr_.75fr]" : "",
+        )}
       >
         <div
-          className={`relative overflow-hidden bg-[#354030] ${featured ? "aspect-[16/10] lg:aspect-auto lg:min-h-[340px]" : "aspect-[16/10]"}`}
+          className={cn(
+            "relative overflow-hidden bg-[#354030]",
+            compact ? "aspect-[4/3]" : featured ? "aspect-[16/10] lg:aspect-auto lg:min-h-[340px]" : "aspect-[16/10]",
+          )}
         >
           {cover ? (
             <PublicStorageImage
               src={cover}
               alt=""
-              priority={featured}
+              priority={featured && !compact}
               loading={eagerImage ? "eager" : "lazy"}
               sizes={
-                featured
-                  ? "(max-width: 1024px) 100vw, 66vw"
-                  : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                compact
+                  ? "(max-width: 640px) 45vw, (max-width: 1024px) 33vw, 25vw"
+                  : featured
+                    ? "(max-width: 1024px) 100vw, 66vw"
+                    : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               }
               className="transition-transform duration-700 group-hover:scale-[1.05] motion-reduce:transition-none"
             />
@@ -42,29 +63,60 @@ export function PesteraListingCard({ entry, index, featured = false }: PesteraLi
               className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,#758164,#354030_45%,#1e281e)]"
             />
           )}
-          <span className="absolute left-4 top-4 rounded-full border border-white/40 bg-[#263024]/65 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[.16em] text-white backdrop-blur-md">
-            Peșteră
-          </span>
+          {!compact ? (
+            <span className="absolute left-4 top-4 rounded-full border border-white/40 bg-[#263024]/65 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[.16em] text-white backdrop-blur-md">
+              Peșteră
+            </span>
+          ) : null}
         </div>
-        <article className={`flex h-full flex-col p-5 sm:p-6 ${featured ? "lg:justify-between lg:p-8" : ""}`}>
-          <div>
-            <h2
-              className={`font-semibold leading-[1.06] tracking-[-.045em] text-[#283025] ${featured ? "text-2xl sm:text-4xl" : "text-xl sm:text-2xl"}`}
+        <article
+          className={cn(
+            "flex flex-col",
+            compact ? "min-h-0 flex-1 p-3 sm:p-4" : "h-full p-5 sm:p-6",
+            featured && !compact ? "lg:justify-between lg:p-8" : "",
+          )}
+        >
+          <div className={cn(compact && "min-h-0 flex-1")}>
+            <Heading
+              className={cn(
+                "font-semibold leading-[1.08] tracking-[-.045em] text-[#283025]",
+                compact
+                  ? "text-[15px] sm:text-lg"
+                  : featured
+                    ? "text-2xl sm:text-4xl"
+                    : "text-xl sm:text-2xl",
+              )}
             >
               {entry.titlu}
-            </h2>
-            {entry.locatie ? (
-              <p className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-[#687362]">
-                <MapPinIcon className="size-3.5 shrink-0" aria-hidden />
-                {entry.locatie}
+            </Heading>
+            {entry.locatie?.trim() ? (
+              <p
+                className={cn(
+                  "inline-flex max-w-full items-start gap-1 text-[#687362]",
+                  compact
+                    ? "mt-1.5 text-[10px] leading-snug sm:mt-2 sm:gap-1.5 sm:text-xs"
+                    : "mt-3 gap-2 text-sm font-medium",
+                )}
+              >
+                <MapPinIcon className={cn("shrink-0", compact ? "mt-px size-2.5 sm:size-3" : "size-3.5")} aria-hidden />
+                <span className={cn(compact && "line-clamp-2 [overflow-wrap:anywhere]")}>{entry.locatie.trim()}</span>
               </p>
             ) : null}
-            <p className="mt-3 line-clamp-4 text-sm leading-6 text-[#657064]">
-              {pesteraExcerpt(entry, featured ? 200 : 130)}
-            </p>
+            {!compact ? (
+              <p className="mt-3 line-clamp-4 text-sm leading-6 text-[#657064]">
+                {pesteraExcerpt(entry, featured ? 200 : 130)}
+              </p>
+            ) : null}
           </div>
-          <span className="mt-6 inline-flex items-center gap-2 self-start border-b border-[#899574] pb-1.5 text-sm font-bold text-[#303e2b]">
-            Descoperă peștera{" "}
+          <span
+            className={cn(
+              "inline-flex items-center gap-1.5 self-start font-bold text-[#303e2b]",
+              compact
+                ? "mt-auto shrink-0 pt-3 text-[11px] sm:pt-4 sm:text-xs"
+                : "mt-6 gap-2 border-b border-[#899574] pb-1.5 text-sm",
+            )}
+          >
+            {compact ? "Vezi peștera" : "Descoperă peștera"}{" "}
             <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
               ↗
             </span>

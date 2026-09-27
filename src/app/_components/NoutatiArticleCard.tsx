@@ -8,38 +8,55 @@ import {
   noutatePublicPath,
   type NoutateEntry,
 } from "@/lib/noutati";
+import { cn } from "@/lib/utils";
 
 type NoutatiArticleCardProps = {
   entry: NoutateEntry;
   index: number;
   featured?: boolean;
+  variant?: "default" | "compact";
 };
 
-export function NoutatiArticleCard({ entry, index, featured = false }: NoutatiArticleCardProps) {
+export function NoutatiArticleCard({
+  entry,
+  index,
+  featured = false,
+  variant = "default",
+}: NoutatiArticleCardProps) {
   const date = noutateDataAfisata(entry);
   const cover = noutateCover(entry);
   const eagerImage = index < 3;
+  const compact = variant === "compact";
 
   return (
-    <li className={featured ? "sm:col-span-2 lg:col-span-2" : ""}>
+    <li className={cn("min-w-0 h-full", featured && !compact ? "sm:col-span-2 lg:col-span-2" : "")}>
       <Link
         href={noutatePublicPath(entry)}
         aria-label={`Citește articolul: ${entry.titlu}`}
-        className={`group block h-full overflow-hidden rounded-[1.5rem] bg-white transition-shadow duration-500 hover:shadow-[0_20px_50px_-28px_rgba(27,36,25,.32)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#596348] ${featured ? "lg:grid lg:grid-cols-2" : ""}`}
+        className={cn(
+          "group h-full overflow-hidden bg-white transition-shadow duration-500 hover:shadow-[0_20px_50px_-28px_rgba(27,36,25,.32)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#596348]",
+          compact ? "flex flex-col rounded-[1.25rem] sm:rounded-[1.5rem]" : "block rounded-[1.5rem]",
+          featured && !compact ? "lg:grid lg:grid-cols-2" : "",
+        )}
       >
         <div
-          className={`relative overflow-hidden bg-[#354030] ${featured ? "aspect-[16/10] lg:aspect-auto lg:min-h-[340px]" : "aspect-[16/10]"}`}
+          className={cn(
+            "relative overflow-hidden bg-[#354030]",
+            compact ? "aspect-[4/3]" : featured ? "aspect-[16/10] lg:aspect-auto lg:min-h-[340px]" : "aspect-[16/10]",
+          )}
         >
           {cover ? (
             <PublicStorageImage
               src={cover}
               alt=""
-              priority={featured}
+              priority={featured && !compact}
               loading={eagerImage ? "eager" : "lazy"}
               sizes={
-                featured
-                  ? "(max-width: 1024px) 100vw, 66vw"
-                  : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                compact
+                  ? "(max-width: 640px) 45vw, (max-width: 1024px) 33vw, 25vw"
+                  : featured
+                    ? "(max-width: 1024px) 100vw, 66vw"
+                    : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               }
               className="transition-transform duration-700 group-hover:scale-[1.05] motion-reduce:transition-none"
             />
@@ -51,30 +68,56 @@ export function NoutatiArticleCard({ entry, index, featured = false }: NoutatiAr
               CR.
             </div>
           )}
-          <span className="absolute left-4 top-4 rounded-full border border-white/40 bg-[#263024]/65 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[.16em] text-white backdrop-blur-md">
-            {entry.etichete[0] || "Jurnal"}
-          </span>
+          {!compact ? (
+            <span className="absolute left-4 top-4 rounded-full border border-white/40 bg-[#263024]/65 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[.16em] text-white backdrop-blur-md">
+              {entry.etichete[0] || "Jurnal"}
+            </span>
+          ) : null}
         </div>
-        <article className={`flex h-full flex-col p-5 sm:p-6 ${featured ? "lg:justify-between lg:p-8" : ""}`}>
-          <div>
-            <div className="flex items-center justify-between gap-4 text-[11px] font-semibold uppercase tracking-[.14em] text-[#81896d]">
-              <time dateTime={date.toISOString().slice(0, 10)}>{noutateDateFormatter.format(date)}</time>
-              <span aria-hidden>{String(index + 1).padStart(2, "0")}</span>
-            </div>
+        <article
+          className={cn(
+            "flex flex-col",
+            compact ? "min-h-0 flex-1 p-3 sm:p-4" : "h-full p-5 sm:p-6",
+            featured && !compact ? "lg:justify-between lg:p-8" : "",
+          )}
+        >
+          <div className={cn(compact && "min-h-0 flex-1")}>
+            <time
+              dateTime={date.toISOString().slice(0, 10)}
+              className={cn(
+                "font-semibold uppercase tracking-[.1em] text-[#81896d]",
+                compact ? "text-[10px] sm:text-xs" : "text-[11px] tracking-[.14em]",
+              )}
+            >
+              {noutateDateFormatter.format(date)}
+            </time>
             <h3
-              className={`mt-4 font-semibold leading-[1.06] tracking-[-.045em] text-[#283025] ${featured ? "text-2xl sm:text-4xl" : "text-xl sm:text-2xl"}`}
+              className={cn(
+                "font-semibold leading-[1.08] tracking-[-.045em] text-[#283025]",
+                compact ? "mt-1.5 text-[15px] sm:mt-2 sm:text-lg" : "mt-4",
+                !compact && (featured ? "text-2xl sm:text-4xl" : "text-xl sm:text-2xl"),
+              )}
             >
               {entry.titlu}
             </h3>
-            {entry.subtitlu ? (
+            {!compact && entry.subtitlu ? (
               <p className="mt-2 text-sm font-medium leading-6 text-[#55604b] sm:text-base">{entry.subtitlu}</p>
             ) : null}
-            <p className="mt-3 line-clamp-3 text-sm leading-6 text-[#657064]">
-              {noutateExcerpt(entry, featured ? 200 : 130)}
-            </p>
+            {!compact ? (
+              <p className="mt-3 line-clamp-3 text-sm leading-6 text-[#657064]">
+                {noutateExcerpt(entry, featured ? 200 : 130)}
+              </p>
+            ) : null}
           </div>
-          <span className="mt-6 inline-flex items-center gap-2 self-start border-b border-[#899574] pb-1.5 text-sm font-bold text-[#303e2b]">
-            Citește articolul{" "}
+          <span
+            className={cn(
+              "inline-flex items-center gap-1.5 self-start font-bold text-[#303e2b]",
+              compact
+                ? "mt-auto shrink-0 pt-3 text-[11px] sm:pt-4 sm:text-xs"
+                : "mt-6 gap-2 border-b border-[#899574] pb-1.5 text-sm",
+            )}
+          >
+            {compact ? "Citește" : "Citește articolul"}{" "}
             <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
               ↗
             </span>

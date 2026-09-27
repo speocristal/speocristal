@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { HomeFooter } from "@/app/_homeComponents/HomeFooter";
 import { HomeHeader } from "@/app/_homeComponents/HomeHeader";
 import { HomeMotion } from "@/app/_homeComponents/HomeMotion";
+import { AlteNoutatiSection } from "@/app/_components/AlteNoutatiSection";
 import { LinkedPesteriSection } from "@/app/_components/LinkedPesteriSection";
 import { CLUB_NAME } from "@/lib/club";
 import { PublicArticleHero } from "@/app/_components/PublicArticleHero";
@@ -102,31 +103,7 @@ export default async function NoutatePage({ params }: PageProps<"/noutati/[id]">
         <div className="mx-auto max-w-6xl px-5 pb-24 sm:px-8">
           <LinkedPesteriSection pesteri={pesteriLegate} className="border-t border-[#cbd2bd] pt-12" />
 
-          {altele.length > 0 ? (
-            <aside data-home-reveal className="mt-20 border-t border-[#cbd2bd] pt-12" aria-labelledby="altele-heading">
-              <p className="text-xs font-bold uppercase tracking-[.2em] text-[#778262]">Mai departe în jurnal</p>
-              <h2 id="altele-heading" className="mt-4 text-3xl font-semibold tracking-[-.06em] sm:text-5xl">Alte noutăți</h2>
-              <ul className="mt-10 grid gap-5 md:grid-cols-3">
-                {altele.map((item) => {
-                  const itemDate = noutateDataAfisata(item);
-                  const cover = noutateCover(item);
-                  return (
-                    <li key={item.id}>
-                      <Link href={noutatePublicPath(item)} className="group block h-full overflow-hidden rounded-[1.5rem] bg-white transition-shadow duration-300 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#596348]">
-                        {cover ? (
-                          <div className="aspect-[4/3] overflow-hidden bg-[#293328]">
-                            {/* eslint-disable-next-line @next/next/no-img-element -- imagine din storage cu dimensiuni necunoscute */}
-                            <img src={cover} alt="" loading="lazy" className="size-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                          </div>
-                        ) : null}
-                        <div className="p-6"><time dateTime={itemDate.toISOString().slice(0, 10)} className="text-xs font-semibold uppercase tracking-[.1em] text-[#81896d]">{noutateDateFormatter.format(itemDate)}</time><h3 className="mt-3 text-xl font-semibold leading-tight tracking-[-.04em]">{item.titlu}</h3><span className="mt-6 inline-block text-sm font-bold text-[#58644c]">Citește ↗</span></div>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </aside>
-          ) : null}
+          <AlteNoutatiSection noutati={altele} className="mt-20 border-t border-[#cbd2bd] pt-12" />
         </div>
       </main>
       <HomeFooter />
