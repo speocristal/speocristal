@@ -307,13 +307,13 @@ export function NoutateGalerie({
 
   return (
     <section
-      aria-label="Galerie foto"
-      aria-labelledby={showTitle ? "galerie" : undefined}
+      aria-labelledby={showTitle ? "galerie-foto" : undefined}
+      aria-label={showTitle ? undefined : "Galerie foto"}
       className={className || (showTitle ? "mt-14" : "mt-8")}
     >
       {showTitle ? (
         <h2
-          id="galerie"
+          id="galerie-foto"
           className="text-sm tracking-[0.18em] text-ink-500 uppercase"
         >
           Galerie foto
