@@ -8,9 +8,10 @@ import { CLUB_SOCIAL } from "./social-links";
 
 const mainLinks = [
   { href: "/", label: "Acasă" },
-  { href: "/pesteri", label: "Peșteri" },
   { href: "/istorie", label: "Istorie" },
+  { href: "/pesteri", label: "Peșteri" },
   { href: "/noutati", label: "Noutăți" },
+  { href: "/evenimente", label: "Evenimente" },
 ] as const;
 
 const menuLinks = [...mainLinks, { href: "/contact", label: "Contact" }] as const;

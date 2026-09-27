@@ -8,11 +8,13 @@ import { HomeMotion } from "@/app/_homeComponents/HomeMotion";
 import { NoutateGalerie } from "@/app/noutati/NoutateGalerie";
 import {
   PESTERI_PUBLIC_PATH,
+  pesteraCover,
   pesteraExcerpt,
   pesteraGalerieUrls,
   pesteraPublicPath,
 } from "@/lib/pesteri";
 import { LinkedNoutatiSection } from "@/app/_components/LinkedNoutatiSection";
+import { PublicArticleHero } from "@/app/_components/PublicArticleHero";
 import { getNoutatiForPestera } from "@/lib/noutati-pesteri-data";
 import { getPesteraByParam } from "@/lib/pesteri-data";
 
@@ -29,7 +31,7 @@ export async function generateMetadata({
   }
 
   const description = pesteraExcerpt(entry, 160);
-  const cover = entry.imagine_coperta || entry.galerie[0] || null;
+  const cover = pesteraCover(entry);
 
   return {
     title: entry.titlu,
@@ -55,6 +57,7 @@ export default async function PesteraPage({ params }: PageProps<"/pesteri/[id]">
     redirect(pesteraPublicPath(entry));
   }
 
+  const cover = pesteraCover(entry);
   const galerieUrls = pesteraGalerieUrls(entry);
   const noutatiLegate = await getNoutatiForPestera(entry.id);
 
@@ -64,15 +67,13 @@ export default async function PesteraPage({ params }: PageProps<"/pesteri/[id]">
       <HomeHeader />
       <main id="continut">
         <article>
-          <header className="w-full overflow-hidden bg-[#293328] px-6 pb-14 pt-36 text-white sm:px-10 sm:pb-20 sm:pt-44 lg:px-16">
-            <div className="mx-auto max-w-6xl">
-              <Link data-hero-reveal href={PESTERI_PUBLIC_PATH} className="inline-flex items-center gap-3 text-sm font-semibold text-[#e0e5ba] transition hover:gap-5">← Toate peșterile</Link>
-              <p data-hero-reveal className="mt-16 text-xs font-bold uppercase tracking-[.2em] text-[#dce1b7] sm:mt-24">Peșteri</p>
-              <h1 data-hero-reveal className="mt-6 max-w-5xl text-[clamp(3rem,7vw,7rem)] font-semibold leading-[.98] tracking-[-.075em]">{entry.titlu}</h1>
-              {entry.locatie ? <p data-hero-reveal className="mt-8 inline-flex items-center gap-2 text-base text-white/75 sm:text-lg"><MapPinIcon className="size-5 shrink-0" aria-hidden />{entry.locatie}</p> : null}
-              <div data-hero-reveal className="mt-14 flex items-center justify-between border-t border-white/25 pt-5 text-xs font-semibold uppercase tracking-[.17em] text-white/65"><span>Explorare și documentare</span><span aria-hidden>↓</span></div>
-            </div>
-          </header>
+          <PublicArticleHero coverSrc={cover}>
+            <Link data-hero-reveal href={PESTERI_PUBLIC_PATH} className="inline-flex items-center gap-3 text-sm font-semibold text-[#e0e5ba] transition hover:gap-5">← Toate peșterile</Link>
+            <p data-hero-reveal className="mt-16 text-xs font-bold uppercase tracking-[.2em] text-[#dce1b7] sm:mt-24">Peșteri</p>
+            <h1 data-hero-reveal className="mt-6 max-w-5xl text-[clamp(3rem,7vw,7rem)] font-semibold leading-[.98] tracking-[-.075em]">{entry.titlu}</h1>
+            {entry.locatie ? <p data-hero-reveal className="mt-8 inline-flex items-center gap-2 text-base text-white/75 sm:text-lg"><MapPinIcon className="size-5 shrink-0" aria-hidden />{entry.locatie}</p> : null}
+            <div data-hero-reveal className="mt-14 flex items-center justify-between border-t border-white/25 pt-5 text-xs font-semibold uppercase tracking-[.17em] text-white/65"><span>Explorare și documentare</span><span aria-hidden>↓</span></div>
+          </PublicArticleHero>
 
           <div className="mx-auto max-w-6xl px-5 pb-24 pt-16 sm:px-8 sm:pt-24">
             {/* HTML curățat la salvare, scris doar de admini. */}
