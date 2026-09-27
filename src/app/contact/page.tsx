@@ -1,12 +1,20 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { MailIcon, MapPinIcon } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { PublicListingHero } from "@/app/_components/PublicListingHero";
 import { HomeFooter } from "@/app/_homeComponents/HomeFooter";
 import { HomeHeader } from "@/app/_homeComponents/HomeHeader";
 import { HomeMotion } from "@/app/_homeComponents/HomeMotion";
 import { getPaginaHero } from "@/lib/pagini-hero-data";
 import { ContactForm } from "./ContactForm";
+
+const address = "Piața 1 Decembrie 4–6, 410068 Oradea";
+const mapQuery = encodeURIComponent("Piața 1 Decembrie 4-6, Oradea, România");
+const mapEmbedUrl = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
+const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`;
+const phoneContacts = [
+  { name: "Razvan Dumbravă", phone: "2764782153723" },
+  { name: "Gal Daniel", phone: "73256467532" },
+] as const;
 
 export async function generateMetadata(): Promise<Metadata> {
   const hero = await getPaginaHero("contact");
@@ -20,6 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ContactPage() {
   const hero = await getPaginaHero("contact");
+
   return (
     <div className="overflow-x-clip bg-[#f5f3ed] text-[#283025]">
       <HomeMotion />
@@ -27,38 +36,163 @@ export default async function ContactPage() {
       <main id="continut">
         <PublicListingHero slug="contact" hero={hero} headingId="contact-heading" />
 
-        <section className="px-5 py-24 sm:px-8 sm:py-32 lg:px-12" aria-labelledby="contact-details-heading">
+        <section
+          id="mesaj"
+          className="scroll-mt-24 px-5 py-24 sm:px-8 sm:py-32 lg:px-12"
+          aria-labelledby="contact-details-heading"
+        >
           <div className="mx-auto max-w-7xl">
-            <div data-home-reveal className="mb-12 border-b border-[#cdd2be] pb-8"><p className="text-xs font-bold uppercase tracking-[.2em] text-[#778262]">01 / Primul pas</p><h2 id="contact-details-heading" className="mt-4 text-4xl font-semibold leading-[1] tracking-[-.065em] sm:text-6xl">Ne găsești aici</h2></div>
-            <div className="grid gap-6 lg:grid-cols-[1.35fr_.65fr]">
+            <div className="mb-12 grid gap-7 border-b border-[#cdd2be] pb-10 lg:mb-14 lg:grid-cols-[1.25fr_.75fr] lg:items-end">
+              <div data-home-reveal>
+                <p className="text-xs font-bold uppercase tracking-[.2em] text-[#778262]">
+                  01 / Intrăm în legătură
+                </p>
+                <h2
+                  id="contact-details-heading"
+                  className="mt-5 max-w-[14ch] text-4xl font-semibold leading-[.98] tracking-[-.07em] sm:text-6xl lg:text-7xl"
+                >
+                  Orice explorare începe cu un salut.
+                </h2>
+              </div>
+              <p data-home-reveal className="max-w-md text-base leading-8 text-[#687362] lg:justify-self-end">
+                Fie că vrei să participi la o tură, să afli mai multe despre club sau să ne propui o colaborare, scrie-ne. Ne bucurăm să te cunoaștem.
+              </p>
+            </div>
+
+            <div className="grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(19rem,.7fr)] lg:gap-6">
               <div
                 data-home-reveal
-                className="rounded-[1.75rem] bg-white p-7 shadow-[0_18px_55px_-40px_rgba(27,36,25,.25)] sm:p-10 lg:p-12"
+                className="rounded-[2rem] border border-[#e1e4d8] bg-white p-6 shadow-[0_24px_65px_-52px_rgba(27,36,25,.4)] sm:p-10 lg:p-12"
               >
-                <MailIcon aria-hidden className="size-8 text-[#536546]" />
-                <p className="mt-8 text-xs font-bold uppercase tracking-[.2em] text-[#667755]">
-                  Formular
+                <span className="flex size-12 items-center justify-center rounded-full bg-[#e8edda] text-[#44583b]">
+                  <Mail aria-hidden className="size-5" />
+                </span>
+                <p className="mt-9 text-xs font-bold uppercase tracking-[.2em] text-[#778262]">
+                  Scrie-ne
                 </p>
-                <h3 className="mt-4 max-w-[18ch] text-3xl font-semibold leading-tight tracking-[-.06em] text-[#293328] sm:text-4xl">
-                  Trimite-ne un mesaj.
+                <h3 className="mt-3 max-w-[18ch] text-3xl font-semibold leading-[1.08] tracking-[-.06em] sm:text-4xl">
+                  Spune-ne ce ai vrea să descoperi.
                 </h3>
-                <p className="mt-4 max-w-md text-base leading-7 text-[#657064]">
-                  Răspundem de obicei în câteva zile. Poți scrie și direct la{" "}
-                  <a
-                    href="mailto:speocristal@gmail.com"
-                    className="font-semibold text-[#34452e] underline decoration-[#899574]/50 underline-offset-2 hover:text-[#667755]"
-                  >
-                    speocristal@gmail.com
-                  </a>
-                  .
+                <p className="mt-4 max-w-xl text-sm leading-7 text-[#687362] sm:text-base">
+                  Lasă-ne un mesaj aici și revenim către tine cât de curând putem.
                 </p>
-                <div className="mt-10">
+                <div className="mt-9 border-t border-[#e3e7dc] pt-8 sm:mt-10 sm:pt-10">
                   <ContactForm />
                 </div>
               </div>
-              <div data-home-reveal className="flex min-h-[360px] flex-col justify-between rounded-[1.75rem] bg-white p-7 sm:p-10 lg:p-12">
-                <div><MapPinIcon aria-hidden className="size-8 text-[#71815f]" /><p className="mt-8 text-xs font-bold uppercase tracking-[.2em] text-[#778262]">De unde pornim</p><h3 className="mt-4 text-4xl font-semibold leading-[1.02] tracking-[-.06em] sm:text-5xl">Oradea<span className="text-[#a8b58a]">.</span></h3><p className="mt-5 max-w-sm text-base leading-7 text-[#657064]">De aici pornim spre lumea subterană, cu oameni care împărtășesc aceeași curiozitate.</p></div>
-                <Link href="/istorie" className="mt-12 inline-flex w-fit items-center gap-3 border-b border-[#899574] pb-2 text-sm font-bold text-[#303e2b] transition hover:gap-5">Descoperă povestea clubului <span aria-hidden>↗</span></Link>
+
+              <aside
+                data-home-reveal
+                className="relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-[2rem] bg-[#2b392d] p-7 text-white sm:p-10 lg:p-11"
+                aria-label="Contact direct și locație"
+              >
+                <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 size-[26rem] rounded-full border border-white/10" />
+                <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 size-[18rem] rounded-full border border-white/10" />
+                <div className="relative">
+                  <p className="text-xs font-bold uppercase tracking-[.2em] text-[#dce4b7]">
+                    Sau direct pe email
+                  </p>
+                  <h3 className="mt-7 max-w-[12ch] text-4xl font-semibold leading-[1] tracking-[-.065em] sm:text-5xl">
+                    Păstrăm legătura<span className="text-[#dce4b7]">.</span>
+                  </h3>
+                  <a
+                    href="mailto:speocristal@gmail.com"
+                    className="mt-9 inline-flex max-w-full items-center gap-2 break-all border-b border-white/45 pb-2 text-lg font-medium text-white transition hover:border-[#dce4b7] hover:text-[#dce4b7] sm:text-xl"
+                  >
+                    speocristal@gmail.com
+                    <ArrowUpRight aria-hidden className="size-5 shrink-0" />
+                  </a>
+                </div>
+                <div className="relative mt-12 border-t border-white/25 pt-6">
+                  <p className="text-xs font-bold uppercase tracking-[.18em] text-[#dce4b7]">
+                    Sau sună-ne direct
+                  </p>
+                  <div className="mt-5 space-y-5">
+                    {phoneContacts.map((contact, index) => (
+                      <div key={contact.phone} className="flex items-center justify-between gap-4">
+                        <div className="min-w-0">
+                          <p className="text-sm font-semibold text-white">
+                            <span className="mr-2 text-xs text-[#dce4b7]/70">0{index + 1}</span>
+                            {contact.name}
+                          </p>
+                          <a
+                            href={`tel:${contact.phone}`}
+                            aria-label={`Sună ${contact.name} la ${contact.phone}`}
+                            className="mt-1 inline-block text-lg font-medium text-[#dce4b7] underline decoration-white/25 underline-offset-4 transition hover:text-white hover:decoration-white"
+                          >
+                            {contact.phone}
+                          </a>
+                        </div>
+                        <Phone aria-hidden className="size-4 shrink-0 text-[#dce4b7]" />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="relative mt-12 border-t border-white/25 pt-6">
+                  <p className="text-xs font-bold uppercase tracking-[.18em] text-[#dce4b7]">
+                    Din Oradea, împreună
+                  </p>
+                  <p className="mt-3 max-w-[24ch] text-sm leading-6 text-white/75">
+                    Ne găsești în orașul de unde pornesc multe dintre poveștile noastre.
+                  </p>
+                  <a href="#locatie" className="mt-6 inline-flex items-center gap-3 text-sm font-semibold text-white transition hover:gap-4 hover:text-[#dce4b7]">
+                    Vezi locația <ArrowDownRight aria-hidden className="size-4" />
+                  </a>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="locatie"
+          className="scroll-mt-20 bg-[#dfe4cb] px-5 py-20 sm:px-8 sm:py-28 lg:px-12"
+          aria-labelledby="contact-map-heading"
+        >
+          <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[minmax(17rem,.68fr)_minmax(0,1.32fr)] lg:items-center lg:gap-14">
+            <div data-home-reveal>
+              <p className="text-xs font-bold uppercase tracking-[.2em] text-[#667552]">
+                02 / Pe hartă
+              </p>
+              <h2
+                id="contact-map-heading"
+                className="mt-5 max-w-[11ch] text-4xl font-semibold leading-[.98] tracking-[-.07em] sm:text-6xl"
+              >
+                Punctul nostru din Oradea.
+              </h2>
+              <p className="mt-7 max-w-sm text-base leading-8 text-[#54614f]">
+                Dacă ajungi în oraș, găsești locația indicată mai jos. Deschide traseul în Google Maps pentru orientare.
+              </p>
+              <div className="mt-9 flex items-start gap-4 border-t border-[#aab596] pt-6">
+                <MapPin aria-hidden className="mt-1 size-5 shrink-0 text-[#485e3f]" />
+                <address className="not-italic text-lg font-semibold leading-7 tracking-[-.03em]">
+                  {address}
+                </address>
+              </div>
+              <a
+                href={directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-9 inline-flex min-h-12 items-center gap-5 rounded-full bg-[#293328] px-6 text-sm font-bold text-white transition hover:bg-[#4d6047] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#293328]"
+              >
+                Deschide traseul <ArrowUpRight aria-hidden className="size-4" />
+              </a>
+            </div>
+
+            <div data-home-reveal className="overflow-hidden rounded-[2rem] border border-white/70 bg-[#cdd6bb] shadow-[0_28px_75px_-55px_rgba(24,43,26,.5)]">
+              <iframe
+                title={`Hartă Google Maps — ${address}`}
+                src={mapEmbedUrl}
+                className="block h-[390px] w-full border-0 sm:h-[480px] lg:h-[560px]"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-white px-6 py-5 text-sm sm:px-8">
+                <span className="font-semibold text-[#33422f]">Oradea · Bihor · România</span>
+                <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold text-[#536847] transition hover:text-[#293328]">
+                  Vezi în Google Maps <ArrowUpRight aria-hidden className="size-4" />
+                </a>
               </div>
             </div>
           </div>

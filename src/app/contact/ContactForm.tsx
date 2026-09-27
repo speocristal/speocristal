@@ -1,10 +1,11 @@
 "use client";
 
 import { useActionState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { submitContactForm, type ContactFormState } from "./actions";
 
 const inputClass =
-  "mt-2 w-full rounded-xl border border-[#b7bfa8] bg-white px-4 py-3 text-base text-[#283025] outline-none transition placeholder:text-[#9aa58b] focus:border-[#687752] focus:ring-2 focus:ring-[#687752]/25";
+  "mt-2 w-full rounded-2xl border border-[#d7dece] bg-[#f8f9f4] px-4 py-3.5 text-base text-[#283025] outline-none transition placeholder:text-[#9aa58b] focus:border-[#687752] focus:bg-white focus:ring-2 focus:ring-[#687752]/20";
 
 function FieldError({ message }: { message?: string }) {
   if (!message) {
@@ -45,44 +46,46 @@ export function ContactForm() {
   const values = state?.values;
 
   return (
-    <form action={formAction} className="space-y-5" noValidate>
+    <form action={formAction} className="space-y-6" noValidate>
       <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden>
         <label htmlFor="contact-website">Website</label>
         <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div>
-        <label htmlFor="contact-nume" className="text-sm font-semibold text-[#3f4a3c]">
-          Nume
-        </label>
-        <input
-          id="contact-nume"
-          name="nume"
-          type="text"
-          required
-          autoComplete="name"
-          defaultValue={values?.nume ?? ""}
-          className={inputClass}
-          aria-invalid={Boolean(state?.fieldErrors?.nume) || undefined}
-        />
-        <FieldError message={state?.fieldErrors?.nume} />
-      </div>
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div>
+          <label htmlFor="contact-nume" className="text-sm font-semibold text-[#3f4a3c]">
+            Nume
+          </label>
+          <input
+            id="contact-nume"
+            name="nume"
+            type="text"
+            required
+            autoComplete="name"
+            defaultValue={values?.nume ?? ""}
+            className={inputClass}
+            aria-invalid={Boolean(state?.fieldErrors?.nume) || undefined}
+          />
+          <FieldError message={state?.fieldErrors?.nume} />
+        </div>
 
-      <div>
-        <label htmlFor="contact-email" className="text-sm font-semibold text-[#3f4a3c]">
-          Email
-        </label>
-        <input
-          id="contact-email"
-          name="email"
-          type="email"
-          required
-          autoComplete="email"
-          defaultValue={values?.email ?? ""}
-          className={inputClass}
-          aria-invalid={Boolean(state?.fieldErrors?.email) || undefined}
-        />
-        <FieldError message={state?.fieldErrors?.email} />
+        <div>
+          <label htmlFor="contact-email" className="text-sm font-semibold text-[#3f4a3c]">
+            Email
+          </label>
+          <input
+            id="contact-email"
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+            defaultValue={values?.email ?? ""}
+            className={inputClass}
+            aria-invalid={Boolean(state?.fieldErrors?.email) || undefined}
+          />
+          <FieldError message={state?.fieldErrors?.email} />
+        </div>
       </div>
 
       <div>
@@ -95,7 +98,7 @@ export function ContactForm() {
           required
           rows={6}
           defaultValue={values?.mesaj ?? ""}
-          className={`${inputClass} resize-y min-h-[9rem]`}
+          className={`${inputClass} min-h-[11rem] resize-y`}
           aria-invalid={Boolean(state?.fieldErrors?.mesaj) || undefined}
         />
         <FieldError message={state?.fieldErrors?.mesaj} />
@@ -110,9 +113,10 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#293328] px-8 text-sm font-bold text-white transition hover:bg-[#4d6047] disabled:opacity-60 sm:w-auto"
+        className="inline-flex min-h-13 w-full items-center justify-center gap-5 rounded-full bg-[#293328] px-8 text-sm font-bold text-white transition hover:bg-[#4d6047] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#293328] disabled:opacity-60 sm:w-auto"
       >
         {pending ? "Se trimite…" : "Trimite mesajul"}
+        {!pending && <ArrowUpRight aria-hidden className="size-4" />}
       </button>
     </form>
   );
