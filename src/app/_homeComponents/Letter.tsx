@@ -55,6 +55,7 @@ export function Faq() {
     >
       <Container className="max-w-3xl">
         <Reveal>
+          <div data-home-reveal>
           <p className="mb-4 text-center text-xs font-bold uppercase tracking-[.2em] text-[#78805b]">Înainte de prima ieșire</p>
           <h2
             id="intrebari-heading"
@@ -64,6 +65,7 @@ export function Faq() {
           </h2>
           <div className="mt-12">
             <Accordion items={FAQ_ITEMS} />
+          </div>
           </div>
         </Reveal>
       </Container>

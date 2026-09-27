@@ -109,6 +109,7 @@ export function Gallery() {
     >
       <Container>
         <Reveal>
+          <div data-home-reveal>
           <p className="mb-4 text-center text-xs font-bold uppercase tracking-[.2em] text-[#78805b]">03 / Momente din explorare</p>
           <h2
             id="galerie-heading"
@@ -119,12 +120,14 @@ export function Gallery() {
           <p className="mx-auto mt-4 max-w-xl text-center text-base leading-7 text-ink-600">
             O privire spre locurile și momentele care ne aduc împreună.
           </p>
+          </div>
         </Reveal>
 
         <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
           {GALLERY.map((image, index) => (
             <Reveal key={image.id} delayMs={index * 40}>
               <button
+                data-home-reveal="photo"
                 type="button"
                 onClick={() => setActiveId(image.id)}
                 className="group block w-full overflow-hidden rounded-[1.3rem] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#68734e] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f5f3ed] sm:rounded-[1.75rem]"

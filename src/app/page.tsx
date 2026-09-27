@@ -7,6 +7,8 @@ import {
   Manifesto,
 } from "./_homeComponents";
 import { HomeFooter } from "./_homeComponents/HomeFooter";
+import { HomeHeader } from "./_homeComponents/HomeHeader";
+import { HomeMotion } from "./_homeComponents/HomeMotion";
 
 export const metadata: Metadata = {
   title: {
@@ -19,6 +21,8 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <div className="overflow-x-clip bg-[#f5f3ed] text-[#282d23]">
+      <HomeMotion />
+      <HomeHeader />
       <main id="continut">
         <Hero />
         <Manifesto />
