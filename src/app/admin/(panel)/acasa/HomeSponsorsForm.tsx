@@ -70,6 +70,7 @@ export function HomeSponsorsForm({ sponsori }: { sponsori: HomeSponsorEntry[] })
   const [sponsorRows, setSponsorRows] = useState<SponsorRow[]>(() => sponsorRowsFromData(sponsori));
   const [formEpoch, setFormEpoch] = useState(0);
   const [deletePending, startDeleteTransition] = useTransition();
+  const [uploadError, setUploadError] = useState<string | null>(null);
 
   useEffect(() => {
     const nextKey = sponsorSnapshotKey(sponsori);
@@ -107,6 +108,12 @@ export function HomeSponsorsForm({ sponsori }: { sponsori: HomeSponsorEntry[] })
       });
     }
   }, [state?.fieldErrors?.sponsori, toast]);
+
+  useEffect(() => {
+    if (uploadError) {
+      toast({ title: "Problemă la încărcare", description: uploadError, variant: "error" });
+    }
+  }, [uploadError, toast]);
 
   const confirmDeleteRow = (index: number, nume: string) => {
     const form = formRef.current;
@@ -209,9 +216,10 @@ export function HomeSponsorsForm({ sponsori }: { sponsori: HomeSponsorEntry[] })
                   <div className="mt-4">
                     <FieldDescription className="mb-2">Logo (PNG/SVG/JPG, max. 10 MB)</FieldDescription>
                     <SponsorLogoUploader
-                      key={row.key}
+                      key={`${row.key}-${formEpoch}`}
                       name="sponsor_logo_url"
                       defaultUrl={row.logo_url}
+                      onError={setUploadError}
                     />
                   </div>
                 </li>

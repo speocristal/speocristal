@@ -21,7 +21,7 @@ export function Sponsors({ sponsors }: SponsorsProps) {
           </h2>
         </div>
         <p className="max-w-sm text-base leading-7 text-white/70 sm:text-lg">
-          Partenerii au locul lor în povestea explorărilor noastre. Mai jos este o propunere de prezentare a logo-urilor.
+          Partenerii au locul lor în povestea explorărilor noastre.
         </p>
       </div>
 
@@ -107,11 +107,6 @@ export function Sponsors({ sponsors }: SponsorsProps) {
           Hai să vorbim <ArrowUpRight aria-hidden className="size-4" />
         </a>
       </div>
-      {hasDemoLinks ? (
-        <p className="mx-auto max-w-7xl px-5 pb-8 text-xs text-white/45 sm:px-8 lg:px-10">
-          Unele linkuri sunt demonstrative — actualizează sponsorii din admin.
-        </p>
-      ) : null}
     </section>
   );
 }

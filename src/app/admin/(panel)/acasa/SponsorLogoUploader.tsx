@@ -1,24 +1,47 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { ImagePlusIcon, Loader2Icon } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ImagePlusIcon, Loader2Icon, Trash2Icon } from "lucide-react";
 import { Button } from "@/components/admin-ui/button";
-import { Input } from "@/components/admin-ui/input";
 import {
   ACCEPTED_IMAGE_TYPES,
   uploadPaginaHeroImage,
 } from "@/app/admin/_components/pagini-hero/upload";
+import { isPublicStorageImageUrl } from "@/lib/storage-images";
+import { PAGINI_HERO_BUCKET } from "@/lib/pagini-hero";
 
 type SponsorLogoUploaderProps = {
   name: string;
   defaultUrl?: string;
+  onError?: (message: string | null) => void;
 };
 
-export function SponsorLogoUploader({ name, defaultUrl = "" }: SponsorLogoUploaderProps) {
+function normalizeStoredLogoUrl(value: string) {
+  const trimmed = value.trim();
+  if (!trimmed) {
+    return "";
+  }
+  if (isPublicStorageImageUrl(trimmed, PAGINI_HERO_BUCKET)) {
+    return trimmed;
+  }
+  return "";
+}
+
+export function SponsorLogoUploader({ name, defaultUrl = "", onError }: SponsorLogoUploaderProps) {
   const inputRef = useRef<HTMLInputElement>(null);
-  const [url, setUrl] = useState(defaultUrl);
+  const [url, setUrl] = useState(() => normalizeStoredLogoUrl(defaultUrl));
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const hadInvalidDefault =
+    defaultUrl.trim().length > 0 && normalizeStoredLogoUrl(defaultUrl) === "";
+
+  useEffect(() => {
+    setUrl(normalizeStoredLogoUrl(defaultUrl));
+  }, [defaultUrl]);
+
+  useEffect(() => {
+    onError?.(error);
+  }, [error, onError]);
 
   const onPick = async (file: File | undefined) => {
     if (!file) {
@@ -35,6 +58,11 @@ export function SponsorLogoUploader({ name, defaultUrl = "" }: SponsorLogoUpload
     }
   };
 
+  const clearLogo = () => {
+    setUrl("");
+    setError(null);
+  };
+
   return (
     <div className="space-y-2">
       <input type="hidden" name={name} value={url} />
@@ -47,21 +75,40 @@ export function SponsorLogoUploader({ name, defaultUrl = "" }: SponsorLogoUpload
           onClick={() => inputRef.current?.click()}
         >
           {uploading ? <Loader2Icon className="animate-spin" /> : <ImagePlusIcon />}
-          Logo
+          {url ? "Schimbă logo" : "Încarcă logo"}
         </Button>
         {url ? (
-          // eslint-disable-next-line @next/next/no-img-element -- admin preview
-          <img src={url} alt="" className="size-12 rounded-md border border-border object-contain bg-muted/30" />
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element -- admin preview */}
+            <img
+              src={url}
+              alt=""
+              className="size-12 rounded-md border border-border object-contain bg-muted/30"
+            />
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              className="text-muted-foreground hover:text-destructive"
+              aria-label="Elimină logo"
+              onClick={clearLogo}
+            >
+              <Trash2Icon />
+            </Button>
+          </>
         ) : (
           <span className="text-xs text-muted-foreground">Fără logo — se afișează numele</span>
         )}
       </div>
-      <Input
-        value={url}
-        onChange={(event) => setUrl(event.target.value)}
-        placeholder="URL logo (opțional)"
-        className="text-xs"
-      />
+      {hadInvalidDefault && !url ? (
+        <p className="text-xs text-amber-800 dark:text-amber-200">
+          Logo-ul anterior nu era valid. Încarcă o imagine (PNG, JPG…) din calculator — nu un link
+          de site.
+        </p>
+      ) : null}
+      <p className="text-xs text-muted-foreground">
+        Doar fișiere încărcate aici sunt acceptate la salvare (max. 10 MB).
+      </p>
       <input
         ref={inputRef}
         type="file"
