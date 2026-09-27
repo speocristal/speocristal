@@ -35,16 +35,24 @@
 }
 
 .dark .admin-app {
-  --admin-glass: oklch(0.22 0.02 145 / 0.72);
-  --admin-glass-strong: oklch(0.2 0.02 145 / 0.82);
-  --admin-glass-border: oklch(1 0 0 / 0.12);
-  --admin-sidebar-glass: oklch(0.16 0.02 145 / 0.88);
-  --foreground: oklch(0.96 0.01 120);
-  --card-foreground: var(--foreground);
-  --muted-foreground: oklch(0.72 0.02 120);
-  --border: oklch(1 0 0 / 0.1);
-  --input: oklch(1 0 0 / 0.08);
-  --secondary: oklch(1 0 0 / 0.08);
+  --admin-glass: rgb(28 28 30 / 0.84);
+  --admin-glass-strong: rgb(22 22 24 / 0.88);
+  --admin-glass-border: rgb(255 255 255 / 0.14);
+  --admin-sidebar-glass: rgb(12 14 13 / 0.78);
+  --foreground: #f5f5f7;
+  --card: var(--admin-glass);
+  --card-foreground: #f5f5f7;
+  --popover: rgb(44 44 46 / 0.98);
+  --popover-foreground: #f5f5f7;
+  --primary: #f5f5f7;
+  --primary-foreground: #1d1d1f;
+  --muted-foreground: #98989d;
+  --secondary: rgb(255 255 255 / 0.1);
+  --secondary-foreground: #f5f5f7;
+  --muted: rgb(255 255 255 / 0.08);
+  --border: rgb(255 255 255 / 0.12);
+  --input: rgb(255 255 255 / 0.12);
+  --ring: #98989d;
 }
 
 .admin-app-backdrop {
@@ -81,6 +89,19 @@
     rgb(255 255 255 / 0.08) 0%,
     rgb(255 255 255 / 0.02) 40%,
     rgb(0 0 0 / 0.12) 100%
+  );
+}
+
+.dark .admin-app-backdrop::before {
+  filter: blur(56px) saturate(0.75) brightness(0.38);
+  opacity: 0.65;
+}
+
+.dark .admin-app-backdrop::after {
+  background: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 0.35) 0%,
+    rgb(0 0 0 / 0.55) 100%
   );
 }
 
@@ -157,7 +178,15 @@
 }
 
 .dark .admin-app .admin-topbar {
-  background: oklch(1 0 0 / 0.06);
+  background: rgb(28 28 30 / 0.75);
+  border-color: var(--admin-glass-border);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+.dark .admin-app .admin-main-panel {
+  box-shadow:
+    0 32px 80px -24px rgb(0 0 0 / 0.55),
+    inset 0 1px 0 rgb(255 255 255 / 0.08);
 }
 
 .admin-app .admin-bento-tile {
@@ -169,13 +198,16 @@
   box-shadow:
     0 8px 32px -12px rgb(0 0 0 / 0.12),
     inset 0 1px 0 rgb(255 255 255 / 0.85);
-  color: #1d1d1f;
+  color: var(--foreground);
 }
 
 .dark .admin-app .admin-bento-tile {
+  background: var(--admin-glass) !important;
+  border-color: var(--admin-glass-border) !important;
+  color: var(--foreground) !important;
   box-shadow:
-    0 12px 40px -18px oklch(0 0 0 / 0.45),
-    inset 0 1px 0 oklch(1 0 0 / 0.06);
+    0 12px 40px -18px rgb(0 0 0 / 0.45),
+    inset 0 1px 0 rgb(255 255 255 / 0.06);
 }
 
 .admin-app .admin-bento-table tbody tr {
@@ -184,6 +216,20 @@
 
 .admin-app .admin-bento-table thead tr {
   background: oklch(1 0 0 / 0.28);
+}
+
+.dark .admin-app .admin-bento-table thead tr {
+  background: rgb(255 255 255 / 0.06);
+  color: #98989d;
+}
+
+.dark .admin-app .admin-bento-table tbody tr {
+  border-color: rgb(255 255 255 / 0.1);
+}
+
+.dark .admin-app .admin-bento-tile .bg-secondary {
+  background: rgb(255 255 255 / 0.12) !important;
+  color: #f5f5f7 !important;
 }
 
 .admin-app .admin-stat-card {
@@ -205,6 +251,18 @@
   box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.25);
 }
 
+.dark .admin-app .admin-nav-pill {
+  background: rgb(255 255 255 / 0.08);
+  border-color: rgb(255 255 255 / 0.12);
+  color: #98989d;
+}
+
+.dark .admin-app .admin-nav-pill[data-active="true"] {
+  background: #f5f5f7;
+  color: #1d1d1f;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.35);
+}
+
 .admin-app .admin-section-tab {
   border-radius: 9999px;
 }
@@ -218,6 +276,16 @@
 
 .admin-app .admin-quick-link:hover {
   background: oklch(1 0 0 / 0.48);
+}
+
+.dark .admin-app .admin-quick-link {
+  background: rgb(255 255 255 / 0.06);
+  border-color: rgb(255 255 255 / 0.12);
+  color: #f5f5f7;
+}
+
+.dark .admin-app .admin-quick-link:hover {
+  background: rgb(255 255 255 / 0.1);
 }
 
 .admin-app .admin-sidebar-cta {
@@ -239,11 +307,13 @@
   -webkit-backdrop-filter: blur(20px) saturate(1.25);
   backdrop-filter: blur(20px) saturate(1.25);
   border-color: rgb(255 255 255 / 0.6) !important;
-  color: #1d1d1f;
+  color: var(--foreground);
 }
 
 .dark .admin-app .admin-page-intro {
-  background: oklch(0.24 0.015 145 / 0.9) !important;
+  background: var(--admin-glass) !important;
+  border-color: var(--admin-glass-border) !important;
+  color: var(--foreground) !important;
 }
 
 /* Formulare — suprafață aproape opacă + câmpuri cu contur clar */
@@ -255,15 +325,16 @@
   box-shadow:
     0 16px 48px -20px rgb(0 0 0 / 0.18),
     inset 0 1px 0 rgb(255 255 255 / 0.9);
-  color: #1d1d1f;
+  color: var(--foreground);
 }
 
 .dark .admin-app .admin-form-panel {
-  background: oklch(0.21 0.018 145 / 0.97) !important;
-  border-color: oklch(1 0 0 / 0.16) !important;
+  background: rgb(28 28 30 / 0.92) !important;
+  border-color: var(--admin-glass-border) !important;
+  color: var(--foreground) !important;
   box-shadow:
-    0 20px 50px -28px oklch(0 0 0 / 0.55),
-    inset 0 1px 0 oklch(1 0 0 / 0.06);
+    0 20px 50px -28px rgb(0 0 0 / 0.55),
+    inset 0 1px 0 rgb(255 255 255 / 0.06);
 }
 
 .admin-app .admin-form-panel [data-slot="field-label"] {
@@ -293,9 +364,15 @@
 .dark .admin-app .admin-form-panel [data-slot="input"],
 .dark .admin-app .admin-form-panel [data-slot="textarea"],
 .dark .admin-app .admin-form-panel [data-slot="rich-text-editor"] {
-  background: oklch(0.17 0.015 145 / 0.98) !important;
-  border-color: oklch(1 0 0 / 0.22) !important;
-  box-shadow: inset 0 1px 2px oklch(0 0 0 / 0.35);
+  background: rgb(44 44 46 / 0.98) !important;
+  color: #f5f5f7 !important;
+  border-color: rgb(255 255 255 / 0.2) !important;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.35);
+}
+
+.dark .admin-app .admin-form-panel [data-slot="input"]::placeholder,
+.dark .admin-app .admin-form-panel [data-slot="textarea"]::placeholder {
+  color: #636366;
 }
 
 .admin-app .admin-form-panel [data-slot="input"]:focus-visible,
@@ -312,7 +389,12 @@
 }
 
 .dark .admin-app .admin-form-panel [data-slot="rich-text-editor"] .ProseMirror {
-  background: oklch(0.17 0.015 145 / 0.98);
+  background: transparent !important;
+  color: #f5f5f7;
+}
+
+.dark .admin-app .admin-form-panel .articol-continut {
+  color: #f5f5f7;
 }
 
 .admin-app .admin-form-panel [data-slot="rich-text-editor"] .border-b.border-input {
@@ -321,7 +403,8 @@
 }
 
 .dark .admin-app .admin-form-panel [data-slot="rich-text-editor"] .border-b.border-input {
-  background: oklch(0.19 0.015 145);
+  background: rgb(44 44 46 / 0.6);
+  border-color: rgb(255 255 255 / 0.12) !important;
 }
 
 .admin-app .admin-form-panel [data-slot="rich-text-editor"] [data-slot="separator"] {
@@ -333,7 +416,7 @@
 }
 
 .dark .admin-app .admin-form-panel [data-slot="field-separator-content"] {
-  background: oklch(0.21 0.018 145);
+  background: rgb(28 28 30);
 }
 
 .admin-app .admin-form-panel .rounded-md.border.bg-muted,
@@ -342,9 +425,21 @@
   border-color: oklch(0.68 0.03 145 / 0.55) !important;
 }
 
+.dark .admin-app .admin-form-panel .rounded-md.border.bg-muted,
+.dark .admin-app .admin-form-panel .rounded-lg.border.bg-muted {
+  background: rgb(44 44 46 / 0.8) !important;
+  border-color: rgb(255 255 255 / 0.14) !important;
+}
+
 .admin-app .admin-form-panel [role="listbox"].border {
   background: oklch(1 0 0 / 0.98) !important;
   border-color: oklch(0.68 0.03 145 / 0.65) !important;
+}
+
+.dark .admin-app .admin-form-panel [role="listbox"].border {
+  background: rgb(44 44 46 / 0.98) !important;
+  border-color: rgb(255 255 255 / 0.14) !important;
+  color: #f5f5f7;
 }
 
 .admin-app .admin-form-panel [data-slot="toggle"],
