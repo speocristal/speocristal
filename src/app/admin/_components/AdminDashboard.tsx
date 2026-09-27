@@ -27,6 +27,7 @@ const dateFormatter = new Intl.DateTimeFormat("ro-RO", {
 type AdminDashboardProps = {
   istorie: IstorieEntry[];
   noutati: NoutateEntry[];
+  pesteri: { id: number }[];
 };
 
 function StatGauge({
@@ -84,7 +85,13 @@ const FLOW_STEPS = [
   { title: "Publică", href: "/noutati", desc: "Live pe site, fără redeploy" },
 ] as const;
 
-export function AdminDashboard({ istorie, noutati }: AdminDashboardProps) {
+const overviewDateFormatter = new Intl.DateTimeFormat("ro-RO", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+
+export function AdminDashboard({ istorie, noutati, pesteri }: AdminDashboardProps) {
   const first = istorie[0];
   const last = istorie[istorie.length - 1];
   const latestIstorie = [...istorie]
@@ -95,9 +102,64 @@ export function AdminDashboard({ istorie, noutati }: AdminDashboardProps) {
   const period =
     first && last ? `${first.an}–${last.an_sfarsit ?? last.an}` : "—";
 
+  const totalPublic = istorie.length + noutati.length + pesteri.length;
+
   return (
     <AdminShell>
+      <div className="flex flex-wrap items-end justify-between gap-4 pb-2">
+        <div>
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Panou</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {overviewDateFormatter.format(new Date())}
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            variant="outline"
+            className="rounded-full border-border/50 bg-background/40"
+            nativeButton={false}
+            render={<Link href="/admin/noutati" />}
+          >
+            Vezi noutăți
+          </Button>
+          <Button className="rounded-full" nativeButton={false} render={<Link href="/admin/noutati/nou" />}>
+            <PlusIcon />
+            Noutate nouă
+          </Button>
+        </div>
+      </div>
+
       <div className="admin-bento-grid">
+        <AdminBentoTile className="admin-stat-card col-span-12 gap-2 sm:col-span-4">
+          <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+            Conținut public
+          </p>
+          <p className="text-4xl font-semibold tabular-nums tracking-tight">{totalPublic}</p>
+          <p className="mt-auto text-xs leading-5 text-muted-foreground">
+            Noutăți, peșteri și intrări în cronologie
+          </p>
+        </AdminBentoTile>
+
+        <AdminBentoTile className="admin-stat-card col-span-12 gap-2 sm:col-span-4">
+          <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+            Noutăți
+          </p>
+          <p className="text-4xl font-semibold tabular-nums tracking-tight">{noutati.length}</p>
+          <p className="mt-auto text-xs leading-5 text-muted-foreground">
+            Articole în jurnalul clubului
+          </p>
+        </AdminBentoTile>
+
+        <AdminBentoTile className="admin-stat-card col-span-12 gap-2 sm:col-span-4">
+          <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+            Peșteri
+          </p>
+          <p className="text-4xl font-semibold tabular-nums tracking-tight">{pesteri.length}</p>
+          <p className="mt-auto text-xs leading-5 text-muted-foreground">
+            Fișe publicate pe /pesteri
+          </p>
+        </AdminBentoTile>
+
         <AdminBentoTile className="col-span-12 gap-4 lg:col-span-8 lg:min-h-[220px]">
           <div className="flex items-start gap-3">
             <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
@@ -129,22 +191,6 @@ export function AdminDashboard({ istorie, noutati }: AdminDashboardProps) {
           </div>
         </AdminBentoTile>
 
-        <AdminBentoTile className="col-span-6 gap-1 lg:col-span-2">
-          <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-            Istorie
-          </p>
-          <p className="text-4xl font-semibold tabular-nums tracking-tight">{istorie.length}</p>
-          <BookOpenIcon className="mt-auto size-5 text-muted-foreground" aria-hidden />
-        </AdminBentoTile>
-
-        <AdminBentoTile className="col-span-6 gap-1 lg:col-span-2">
-          <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-            Noutăți
-          </p>
-          <p className="text-4xl font-semibold tabular-nums tracking-tight">{noutati.length}</p>
-          <NewspaperIcon className="mt-auto size-5 text-muted-foreground" aria-hidden />
-        </AdminBentoTile>
-
         <AdminBentoTile className="col-span-12 gap-6 lg:col-span-8 lg:row-span-2">
           <div>
             <h2 className="text-lg font-semibold">Parcurs publicare</h2>
@@ -157,7 +203,7 @@ export function AdminDashboard({ istorie, noutati }: AdminDashboardProps) {
               <li key={step.title}>
                 <Link
                   href={step.href}
-                  className="group flex h-full flex-col rounded-2xl border border-border/50 bg-muted/30 p-4 transition-colors hover:border-primary/30 hover:bg-muted/50"
+                  className="group flex h-full flex-col rounded-2xl border border-border/40 bg-background/35 p-4 backdrop-blur-sm transition-colors hover:border-primary/30 hover:bg-background/50"
                 >
                   <span className="flex size-8 items-center justify-center rounded-full bg-background text-sm font-semibold shadow-sm">
                     {index + 1}
@@ -189,7 +235,7 @@ export function AdminDashboard({ istorie, noutati }: AdminDashboardProps) {
               <Button
                 key={item.href}
                 variant="outline"
-                className="h-auto justify-start rounded-2xl px-4 py-3 text-left"
+                className="admin-quick-link h-auto justify-start px-4 py-3 text-left shadow-none"
                 nativeButton={false}
                 render={
                   item.href.startsWith("/admin") ? (
@@ -223,7 +269,7 @@ export function AdminDashboard({ istorie, noutati }: AdminDashboardProps) {
           {latestNoutati.length === 0 ? (
             <p className="text-sm text-muted-foreground">Nu există încă noutăți.</p>
           ) : (
-            <div className="overflow-x-auto rounded-2xl border border-border/40">
+            <div className="overflow-x-auto rounded-2xl border border-border/35 bg-background/30 backdrop-blur-sm">
               <table className="w-full min-w-[320px] text-left text-sm">
                 <thead className="bg-muted/40 text-xs text-muted-foreground">
                   <tr>

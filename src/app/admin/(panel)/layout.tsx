@@ -11,10 +11,10 @@ import { getIstorieEntries } from "@/lib/istorie-data";
 import { getNoutatiEntries } from "@/lib/noutati-data";
 import { getPesteriEntries } from "@/lib/pesteri-data";
 import { AdminBreadcrumb } from "../_components/AdminBreadcrumb";
-import { AdminCountsProvider } from "../_components/AdminCountsContext";
 import { AdminSidebar } from "../_components/AdminSidebar";
 import { AdminThemeProvider } from "../_components/AdminThemeProvider";
 import { ThemeToggle } from "../_components/ThemeToggle";
+import "../admin-panel.css";
 
 export const metadata: Metadata = {
   title: { default: "Administrare", template: "%s · Administrare" },
@@ -41,28 +41,30 @@ export default async function AdminPanelLayout({
 
   return (
     <AdminThemeProvider>
-      <AdminCountsProvider counts={counts}>
-        <div className="bg-background font-sans text-foreground">
-          <SidebarProvider defaultOpen={sidebarOpen} className="h-svh min-h-0 overflow-hidden">
+        <div className="admin-app font-sans text-foreground">
+          <div className="admin-app-backdrop" aria-hidden />
+          <SidebarProvider
+            defaultOpen={sidebarOpen}
+            className="relative z-[1] h-svh min-h-0 overflow-hidden bg-transparent!"
+          >
             <AdminSidebar email={session.email} counts={counts} />
-            <SidebarInset className="min-h-0 flex-1 overflow-y-auto bg-muted/35">
-              <header className="sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 border-b border-border/60 bg-background/80 px-4 backdrop-blur-md supports-backdrop-filter:bg-background/70">
-                <SidebarTrigger className="-ml-1" />
-                <Separator orientation="vertical" className="mr-2 h-4!" />
-                <AdminBreadcrumb />
-                <div className="ml-auto flex items-center gap-1">
-                  <ThemeToggle />
-                </div>
-              </header>
-              <div className="flex flex-col p-4 sm:p-6 lg:p-8">
+            <SidebarInset className="admin-main-panel min-h-0 flex-1 overflow-y-auto shadow-none!">
+              <div className="flex flex-col p-4 pt-5 sm:p-6 sm:pt-6 lg:p-8">
                 <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
+                  <header className="admin-topbar sticky top-3 z-10 flex shrink-0 items-center gap-2">
+                    <SidebarTrigger className="-ml-0.5" />
+                    <Separator orientation="vertical" className="mr-1 h-4!" />
+                    <AdminBreadcrumb />
+                    <div className="ml-auto flex items-center gap-1">
+                      <ThemeToggle />
+                    </div>
+                  </header>
                   {children}
                 </div>
               </div>
             </SidebarInset>
           </SidebarProvider>
         </div>
-      </AdminCountsProvider>
     </AdminThemeProvider>
   );
 }

@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { ExternalLinkIcon } from "lucide-react";
 import { Button } from "@/components/admin-ui/button";
 import type { PaginaHeroSectionSlug } from "@/lib/pagini-hero";
-import { AdminNavPills } from "./AdminNavPills";
 import { AdminSectionTabs } from "./AdminSectionTabs";
 
 type AdminShellProps = {
@@ -15,22 +14,30 @@ type AdminShellProps = {
 export function AdminShell({ children, toolbar, section }: AdminShellProps) {
   return (
     <div className="admin-dashboard space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <AdminNavPills />
-        <div className="flex flex-wrap items-center gap-2">
-          {toolbar}
-          <Button
-            size="sm"
-            variant="outline"
-            nativeButton={false}
-            render={<a href="/" target="_blank" rel="noreferrer" />}
-          >
-            <ExternalLinkIcon />
-            Vezi site-ul
-          </Button>
+      {section || toolbar ? (
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pb-2">
+          {section ? (
+            <AdminSectionTabs section={section} className="min-w-0 shrink-0" />
+          ) : (
+            <span className="min-w-0 flex-1" aria-hidden />
+          )}
+          {toolbar ? (
+            <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
+              {toolbar}
+              <Button
+                size="sm"
+                variant="outline"
+                className="rounded-full border-border/50 bg-background/40 backdrop-blur-sm"
+                nativeButton={false}
+                render={<a href="/" target="_blank" rel="noreferrer" />}
+              >
+                <ExternalLinkIcon />
+                Vezi site-ul
+              </Button>
+            </div>
+          ) : null}
         </div>
-      </div>
-      {section ? <AdminSectionTabs section={section} /> : null}
+      ) : null}
       {children}
     </div>
   );

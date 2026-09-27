@@ -13,6 +13,7 @@ import {
   NewspaperIcon,
   PlusIcon,
 } from "lucide-react";
+import { Button } from "@/components/admin-ui/button";
 import { Logo } from "@/app/_homeComponents/Logo";
 import {
   DropdownMenu,
@@ -84,7 +85,7 @@ export function AdminSidebar({
   const initials = email.slice(0, 2).toUpperCase();
 
   return (
-    <Sidebar collapsible="icon">
+    <Sidebar collapsible="icon" variant="inset">
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
@@ -124,9 +125,19 @@ export function AdminSidebar({
                       <link.Icon />
                       <span className="flex flex-1 items-center justify-between gap-2">
                         <span>{link.label}</span>
-                        {"href" in link && link.href === "/admin/pesteri" ? (
-                          <span className="rounded-full bg-sidebar-accent px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-sidebar-accent-foreground">
+                        {link.href === "/admin/noutati" ? (
+                          <span className="rounded-full bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums">
+                            {counts.noutati}
+                          </span>
+                        ) : null}
+                        {link.href === "/admin/pesteri" ? (
+                          <span className="rounded-full bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums">
                             {counts.pesteri}
+                          </span>
+                        ) : null}
+                        {link.href === "/admin/istorie" ? (
+                          <span className="rounded-full bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums">
+                            {counts.istorie}
                           </span>
                         ) : null}
                       </span>
@@ -172,6 +183,16 @@ export function AdminSidebar({
 
       <SidebarFooter>
         <SidebarMenu>
+          <SidebarMenuItem className="px-1 pb-2">
+            <Button
+              className="admin-sidebar-cta h-10"
+              nativeButton={false}
+              render={<Link href="/admin/noutati/nou" onClick={closeMobile} />}
+            >
+              <PlusIcon />
+              Adaugă noutate
+            </Button>
+          </SidebarMenuItem>
           <SidebarMenuItem>
             <DropdownMenu>
               <DropdownMenuTrigger
