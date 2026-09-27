@@ -1,38 +1,32 @@
 import type { Metadata } from "next";
 import {
   Faq,
-  Footer,
   Gallery,
-  Header,
   Hero,
   HorizontalImage,
   Manifesto,
-  Testimonials,
-  WhyUs,
 } from "./_homeComponents";
+import { HomeFooter } from "./_homeComponents/HomeFooter";
 
 export const metadata: Metadata = {
   title: {
     absolute: "Club Speologic Cristal",
   },
   description:
-    "Cristal. Un club de speologie din Oradea, gândit pentru atenție, sănătate și teren.",
+    "Clubul Speologic Cristal din Oradea. Explorăm peșteri, învățăm împreună și descoperim lumea subterană.",
 };
 
 export default function Home() {
   return (
-    <div className="bg-paper-100 text-ink-900">
-      <Header />
+    <div className="overflow-x-clip bg-[#f5f3ed] text-[#282d23]">
       <main id="continut">
         <Hero />
         <Manifesto />
         <HorizontalImage />
-        <WhyUs />
         <Gallery />
-        <Testimonials />
         <Faq />
       </main>
-      <Footer />
+      <HomeFooter />
     </div>
   );
 }

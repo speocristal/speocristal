@@ -50,16 +50,17 @@ export function Faq() {
   return (
     <section
       id="intrebari"
-      className="scroll-mt-24 bg-paper-100 py-24 sm:py-36"
+      className="scroll-mt-10 bg-[#e8ead8] px-2 py-24 sm:py-32"
       aria-labelledby="intrebari-heading"
     >
       <Container className="max-w-3xl">
         <Reveal>
+          <p className="mb-4 text-center text-xs font-bold uppercase tracking-[.2em] text-[#78805b]">Înainte de prima ieșire</p>
           <h2
             id="intrebari-heading"
-            className="text-center font-display text-4xl text-ink-900 sm:text-5xl"
+            className="text-center text-4xl font-semibold tracking-[-.06em] text-[#282d23] sm:text-6xl"
           >
-            Întrebări de la gura peșterii
+            Întrebări frecvente
           </h2>
           <div className="mt-12">
             <Accordion items={FAQ_ITEMS} />

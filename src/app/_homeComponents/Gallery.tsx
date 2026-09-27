@@ -104,36 +104,37 @@ export function Gallery() {
   return (
     <section
       id="galerie"
-      className="scroll-mt-24 bg-paper-100 py-16 sm:py-20"
+      className="scroll-mt-10 bg-[#f5f3ed] px-1 py-24 sm:py-32"
       aria-labelledby="galerie-heading"
     >
       <Container>
         <Reveal>
+          <p className="mb-4 text-center text-xs font-bold uppercase tracking-[.2em] text-[#78805b]">03 / Momente din explorare</p>
           <h2
             id="galerie-heading"
-            className="text-center font-display text-4xl text-ink-900 sm:text-5xl"
+            className="text-center text-5xl font-semibold tracking-[-.065em] text-[#282d23] sm:text-7xl"
           >
             Galerie
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-center text-base leading-7 text-ink-600">
-            Din peșteri, ieșiri și din gura golului.
+            O privire spre locurile și momentele care ne aduc împreună.
           </p>
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
           {GALLERY.map((image, index) => (
             <Reveal key={image.id} delayMs={index * 40}>
               <button
                 type="button"
                 onClick={() => setActiveId(image.id)}
-                className="group block w-full overflow-hidden rounded-md text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-900 focus-visible:ring-offset-2 focus-visible:ring-offset-paper-100"
+                className="group block w-full overflow-hidden rounded-[1.3rem] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#68734e] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f5f3ed] sm:rounded-[1.75rem]"
               >
                 <PlaceholderImage
                   src={image.src}
                   tone={image.tone}
                   alt={image.alt}
                   label={image.label}
-                  className="aspect-[4/3] transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="aspect-[4/3] transition-transform duration-500 group-hover:scale-[1.04]"
                   sizes="(min-width: 1024px) 33vw, 50vw"
                 />
               </button>

@@ -1,0 +1,14 @@
+import Link from "next/link";
+
+export function HomeFooter() {
+  return <footer className="bg-[#293126] px-5 py-14 text-white sm:px-8 sm:py-20">
+    <div className="mx-auto max-w-7xl">
+      <div className="grid gap-12 border-b border-white/20 pb-14 lg:grid-cols-[1.2fr_.8fr] lg:items-end">
+        <div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#dce1b0]">Ne vedem la următoarea ieșire</p><h2 className="mt-5 max-w-[13ch] text-5xl font-semibold leading-[.98] tracking-[-.07em] sm:text-7xl">Hai să descoperim ce e dincolo.</h2></div>
+        <div className="lg:justify-self-end"><p className="max-w-sm text-base leading-7 text-white/70">Ai întrebări despre club sau despre cum poți participa? Scrie-ne și pornim conversația de aici.</p><Link href="/contact" className="mt-7 inline-flex min-h-12 items-center rounded-full bg-[#e0e5ba] px-6 text-sm font-bold text-[#273023] transition hover:bg-white">Contactează-ne <span aria-hidden className="ml-5">↗</span></Link></div>
+      </div>
+      <div className="flex flex-col justify-between gap-8 pt-8 sm:flex-row sm:items-end"><div><Link href="/" className="text-2xl font-extrabold tracking-[-.08em]">CR<span className="text-[#dce1b0]">.</span></Link><p className="mt-2 text-sm text-white/60">Club Speologic Cristal · Oradea</p></div><nav aria-label="Navigare subsol" className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/80"><Link href="/pesteri" className="hover:text-white">Peșteri</Link><Link href="/istorie" className="hover:text-white">Istorie</Link><Link href="/noutati" className="hover:text-white">Noutăți</Link><Link href="/contact" className="hover:text-white">Contact</Link></nav></div>
+      <p className="mt-12 text-xs text-white/45">© {new Date().getFullYear()} Club Speologic Cristal</p>
+    </div>
+  </footer>;
+}
