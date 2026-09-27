@@ -104,11 +104,27 @@ export async function submitContactForm(
     };
   }
 
-  const { error: fnError } = await supabase.functions.invoke("send-contact-email", {
-    body: { id: inserted.id },
-  });
+  const { data: fnData, error: fnError } = await supabase.functions.invoke(
+    "send-contact-email",
+    { body: { id: inserted.id } },
+  );
 
   if (fnError) {
+    if (process.env.NODE_ENV !== "production") {
+      console.error("[contact] send-contact-email:", fnError.message, fnData);
+    }
+    return {
+      error:
+        "Mesajul a fost înregistrat, dar notificarea prin email a eșuat. Te contactăm manual — mulțumim pentru răbdare.",
+      values: parsed.values,
+    };
+  }
+
+  const fnBody = fnData as { error?: string } | null;
+  if (fnBody && typeof fnBody === "object" && "error" in fnBody && fnBody.error) {
+    if (process.env.NODE_ENV !== "production") {
+      console.error("[contact] send-contact-email body:", fnBody);
+    }
     return {
       error:
         "Mesajul a fost înregistrat, dar notificarea prin email a eșuat. Te contactăm manual — mulțumim pentru răbdare.",
