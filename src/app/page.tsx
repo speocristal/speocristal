@@ -29,7 +29,7 @@ export default async function Home() {
 
   return (
     <div className="overflow-x-clip bg-[#f5f3ed] text-[#282d23]">
-      <HomeMotion />
+      <HomeMotion homePage />
       <HomeHeader />
       <main id="continut">
         <PublicHomeHero hero={hero} />

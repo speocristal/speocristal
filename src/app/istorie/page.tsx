@@ -42,10 +42,17 @@ export default async function IstoriePage() {
         <PublicListingHero slug="istorie" hero={hero} headingId="istorie-heading" />
 
         <section id="cronologie" className="scroll-mt-28 px-5 py-24 sm:px-8 sm:py-32 lg:px-12" aria-labelledby="cronologie-heading">
-          <div className="mx-auto max-w-7xl">
-            <div data-home-reveal className="mb-14 flex flex-col justify-between gap-5 border-b border-[#cdd2be] pb-8 sm:flex-row sm:items-end">
-              <div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#778262]">01 / Istorie vie</p><h2 id="cronologie-heading" className="mt-4 text-4xl font-semibold leading-[1] tracking-[-.065em] sm:text-6xl">Ani de explorare</h2></div>
-              {entries.length > 0 ? <p className="text-sm text-[#687362]">{entries.length} {entries.length === 1 ? "moment" : "momente"} în cronologie</p> : null}
+          <div className="mx-auto max-w-6xl">
+            <div data-home-reveal className="mb-12 flex flex-col justify-between gap-6 sm:mb-16 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[.2em] text-[#778262]">01 / Istorie vie</p>
+                <h2 id="cronologie-heading" className="mt-4 text-4xl font-semibold leading-[1] tracking-[-.065em] sm:text-6xl">Ani de explorare</h2>
+              </div>
+              {entries.length > 0 ? (
+                <p className="border-l-2 border-[#9cac7e] pl-4 text-sm text-[#687362]">
+                  {entries.length} {entries.length === 1 ? "moment" : "momente"} din povestea clubului
+                </p>
+              ) : null}
             </div>
 
             {loadError ? (
@@ -53,17 +60,33 @@ export default async function IstoriePage() {
             ) : entries.length === 0 ? (
               <p className="rounded-[1.75rem] border border-dashed border-[#b7bfa8] bg-white px-7 py-16 text-center text-[#5c6859]">Nu există încă intrări în cronologie.</p>
             ) : (
-              <ol className="relative space-y-12 before:absolute before:bottom-0 before:left-[4px] before:top-0 before:w-px before:bg-[#b8c2aa] lg:space-y-20 lg:before:left-[calc(25%+4px)]">
-                {entries.map((entry) => {
+              <ol className="border-b border-[#cdd2be]">
+                {entries.map((entry, index) => {
                   const periodLabel = formatAn(entry.an, entry.an_sfarsit);
+                  const html = istorieDescriereAsHtml(entry.descriere);
                   return (
-                    <li key={entry.id} data-home-reveal className="relative grid gap-5 pl-9 lg:grid-cols-[25%_1fr] lg:gap-12 lg:pl-0">
-                      <span aria-hidden className="absolute left-0 top-3 size-[9px] rounded-full bg-[#687752] ring-[6px] ring-[#f5f3ed] lg:left-[25%]" />
-                      <h3 className="text-3xl font-semibold leading-tight tracking-[-.06em] text-[#485b3e] sm:text-4xl lg:pt-0.5">{periodLabel}</h3>
-                      <article className="min-w-0 rounded-[1.75rem] bg-white p-5 shadow-[0_18px_55px_-40px_rgba(27,36,25,.3)] sm:p-8 lg:p-10">
-                        {entry.galerie.length > 0 ? <div className="overflow-hidden rounded-[1.25rem]"><NoutateGalerie urls={entry.galerie} titlu={periodLabel} showTitle={false} className="mt-0" /></div> : null}
+                    <li key={entry.id} data-home-reveal className="grid gap-7 border-t border-[#cdd2be] py-10 sm:py-14 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-14">
+                      <div>
+                        <p className="mb-3 text-[10px] font-bold uppercase tracking-[.2em] text-[#7a876d]">Momentul {String(index + 1).padStart(2, "0")}</p>
+                        <h3 className={`${entry.an_sfarsit ? "text-[clamp(2.25rem,3vw,2.75rem)]" : "text-[clamp(2.75rem,5vw,4.5rem)]"} font-semibold leading-none tracking-[-.07em] text-[#3e5338]`}>{periodLabel}</h3>
+                      </div>
+                      <article className="min-w-0">
                         {/* HTML curățat la salvare (sanitizeNoutateHtml), scris doar de admini. */}
-                        <div className={`articol-continut text-base leading-8 text-[#3f4a3c] sm:text-lg ${entry.galerie.length > 0 ? "mt-8" : ""}`} dangerouslySetInnerHTML={{ __html: istorieDescriereAsHtml(entry.descriere) }} />
+                        {html ? (
+                          <div
+                            className="articol-continut max-w-[72ch] text-[1.02rem] leading-[1.85] text-[#3f4a3c] sm:text-[1.08rem]"
+                            dangerouslySetInnerHTML={{ __html: html }}
+                          />
+                        ) : null}
+                        {entry.galerie.length > 0 ? (
+                          <NoutateGalerie
+                            urls={entry.galerie}
+                            titlu={periodLabel}
+                            showTitle={false}
+                            layout="timeline"
+                            className={html ? "mt-8 max-w-[52rem]" : "max-w-[52rem]"}
+                          />
+                        ) : null}
                       </article>
                     </li>
                   );

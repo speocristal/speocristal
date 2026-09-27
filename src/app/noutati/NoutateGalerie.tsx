@@ -6,9 +6,10 @@ import { Dialog } from "@/components/ui/dialog";
 type NoutateGalerieProps = {
   urls: string[];
   titlu: string;
-  /** false = mosaic hero (fără titlu), ex. sub titlul articolului */
+  /** Ascunde titlul vizibil al galeriei. */
   showTitle?: boolean;
   className?: string;
+  layout?: "mosaic" | "timeline";
 };
 
 function Lightbox({
@@ -77,12 +78,14 @@ function MosaicTile({
   url,
   alt,
   className,
+  containImage = false,
   overlayLabel,
   onClick,
 }: {
   url: string;
   alt: string;
   className?: string;
+  containImage?: boolean;
   overlayLabel?: string;
   onClick: () => void;
 }) {
@@ -97,7 +100,7 @@ function MosaicTile({
         src={url}
         alt={alt}
         loading="lazy"
-        className="size-full cursor-pointer object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        className={`size-full cursor-pointer transition-transform duration-500 group-hover:scale-[1.03] ${containImage ? "bg-[#e7e9df] object-contain" : "object-cover"}`}
       />
       {overlayLabel ? (
         <span
@@ -264,6 +267,7 @@ export function NoutateGalerie({
   titlu,
   showTitle = true,
   className = "",
+  layout = "mosaic",
 }: NoutateGalerieProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
@@ -319,9 +323,29 @@ export function NoutateGalerie({
           Galerie foto
         </h2>
       ) : null}
-      <div className={`overflow-hidden rounded-xl ${showTitle ? "mt-5" : ""}`.trim()}>
-        <GalleryMosaic urls={urls} titlu={titlu} onOpen={setActiveIndex} />
-      </div>
+      {layout === "timeline" ? (
+        <div className={showTitle ? "mt-5" : ""}>
+          <p className="mb-4 text-xs font-bold uppercase tracking-[.18em] text-[#778262]">
+            Galerie foto <span className="ml-2 text-[#9aa58b]">/ {urls.length} {urls.length === 1 ? "imagine" : "imagini"}</span>
+          </p>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
+            {urls.map((url, index) => (
+              <MosaicTile
+                key={`${url}-${index}`}
+                url={url}
+                alt={`${titlu} – imagine ${index + 1}`}
+                className="aspect-[4/3] w-full rounded-xl"
+                containImage
+                onClick={() => setActiveIndex(index)}
+              />
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div className={`overflow-hidden rounded-xl ${showTitle ? "mt-5" : ""}`.trim()}>
+          <GalleryMosaic urls={urls} titlu={titlu} onOpen={setActiveIndex} />
+        </div>
+      )}
 
       <Dialog.Root
         open={activeIndex !== null}

@@ -119,7 +119,7 @@ export function Gallery() {
       aria-labelledby="galerie-heading"
     >
       <Container className="max-w-7xl">
-        <div data-home-reveal className="mb-10 flex flex-col gap-5 border-b border-[#cbd2bd] pb-8 sm:mb-12 lg:flex-row lg:items-end lg:justify-between">
+        <div data-home-reveal data-home-motion="gallery-intro" className="mb-10 flex flex-col gap-5 border-b border-[#cbd2bd] pb-8 sm:mb-12 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-[.2em] text-[#78805b]">03 / Galerie</p>
             <h2 id="galerie-heading" className="mt-4 max-w-[13ch] text-4xl font-semibold leading-[1] tracking-[-.065em] text-[#282d23] sm:text-6xl lg:text-7xl">Fragmente din subteran<span className="text-[#8d9a70]">.</span></h2>
@@ -142,7 +142,7 @@ export function Gallery() {
             <span className="absolute bottom-6 left-5 right-5 max-w-[16ch] text-3xl font-semibold leading-[1.04] tracking-[-.055em] sm:bottom-9 sm:left-9 sm:text-5xl">{selectedImage.label}</span>
           </button>
 
-          <div data-home-reveal className="flex min-w-0 flex-col justify-between rounded-[1.75rem] bg-[#dce1c0] p-5 sm:p-8 lg:p-7">
+          <div data-home-reveal data-home-motion="gallery-panel" className="flex min-w-0 flex-col justify-between rounded-[1.75rem] bg-[#dce1c0] p-5 sm:p-8 lg:p-7">
             <div className="hidden lg:block"><p className="text-xs font-bold uppercase tracking-[.2em] text-[#667755]">Din interior</p><h3 className="mt-4 max-w-[12ch] text-3xl font-semibold leading-[1.02] tracking-[-.055em] text-[#293322] xl:text-4xl">Alege un cadru și privește mai aproape.</h3></div>
             <div className="flex gap-2 overflow-x-auto pb-2 lg:grid lg:grid-cols-3 lg:overflow-visible lg:pb-0" aria-label="Alege o fotografie">
               {GALLERY.map((image, index) => (
