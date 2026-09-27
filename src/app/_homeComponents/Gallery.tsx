@@ -144,14 +144,28 @@ export function Gallery() {
 
           <div data-home-reveal data-home-motion="gallery-panel" className="flex min-w-0 flex-col justify-between rounded-[1.75rem] bg-[#dce1c0] p-5 sm:p-8 lg:p-7">
             <div className="hidden lg:block"><p className="text-xs font-bold uppercase tracking-[.2em] text-[#667755]">Din interior</p><h3 className="mt-4 max-w-[12ch] text-3xl font-semibold leading-[1.02] tracking-[-.055em] text-[#293322] xl:text-4xl">Alege un cadru și privește mai aproape.</h3></div>
-            <div className="flex min-w-0 max-w-full gap-2 overflow-x-auto overscroll-x-contain pb-2 lg:grid lg:grid-cols-3 lg:overflow-visible lg:pb-0" aria-label="Alege o fotografie">
+            <div
+              className="flex min-w-0 max-w-full gap-2 overflow-x-auto overscroll-x-contain p-0.5 pb-2 [-webkit-overflow-scrolling:touch] lg:grid lg:grid-cols-3 lg:overflow-visible lg:p-0 lg:pb-0"
+              aria-label="Alege o fotografie"
+            >
               {GALLERY.map((image, index) => (
-                <button key={image.id} type="button" onClick={() => selectImage(index)} aria-label={`Afișează imaginea ${index + 1}: ${image.label}`} aria-pressed={selectedIndex === index} className={`relative size-20 shrink-0 overflow-hidden rounded-xl transition-opacity duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#293328] sm:size-24 lg:aspect-square lg:size-auto ${selectedIndex === index ? "ring-[3px] ring-[#293328] ring-offset-2 ring-offset-[#dce1c0]" : "opacity-70 hover:opacity-100"}`}>
+                <button
+                  key={image.id}
+                  type="button"
+                  onClick={() => selectImage(index)}
+                  aria-label={`Afișează imaginea ${index + 1}: ${image.label}`}
+                  aria-pressed={selectedIndex === index}
+                  className={`relative size-20 shrink-0 overflow-hidden rounded-xl border-2 transition-[opacity,border-color] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#293328] sm:size-24 lg:aspect-square lg:size-auto ${
+                    selectedIndex === index
+                      ? "border-[#293328] opacity-100"
+                      : "border-transparent opacity-70 hover:opacity-100"
+                  }`}
+                >
                   <PlaceholderImage src={image.src} tone={image.tone} alt="" className="absolute inset-0 size-full" sizes="(min-width: 1024px) 120px, 96px" />
                 </button>
               ))}
             </div>
-            <div className="mt-6 flex items-center justify-between border-t border-[#899874]/60 pt-5 lg:mt-8">
+            <div className="mt-6 hidden items-center justify-between border-t border-[#899874]/60 pt-5 lg:mt-8 lg:flex">
               <span className="text-xs font-bold uppercase tracking-[.15em] text-[#596c4c]">{String(selectedIndex + 1).padStart(2, "0")} <span className="text-[#8b9b78]">/</span> {String(GALLERY.length).padStart(2, "0")}</span>
               <div className="flex gap-2">
                 <button type="button" onClick={() => selectImage(selectedIndex - 1)} aria-label="Fotografia anterioară" className="flex size-11 items-center justify-center rounded-full border border-[#899874] text-[#293322] transition hover:bg-[#293322] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#293328]"><ArrowLeft className="size-4" /></button>

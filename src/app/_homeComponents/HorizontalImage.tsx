@@ -8,11 +8,12 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PlaceholderImage } from "@/components/ui/placeholder-image";
 import { PRACTICES } from "./data";
 import { photos } from "./photos";
+import { useDesktopImages } from "./useDesktopImages";
 
 if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
 
 function ImagePanel() {
-  return <article id="explorare" className="relative isolate min-h-[620px] w-full shrink-0 overflow-hidden bg-[#24291e] text-white lg:h-full lg:min-h-0 lg:w-[100cqw]">
+  return <article id="explorare" className="relative isolate min-h-[540px] w-full shrink-0 overflow-hidden bg-[#24291e] text-white sm:min-h-[620px] lg:h-full lg:min-h-0 lg:w-[100cqw]">
     <PlaceholderImage src={photos.hero} tone="forest" alt="Lumină naturală pătrunde într-o peșteră" className="absolute inset-0 size-full" sizes="100vw" />
     <div className="absolute inset-0 bg-gradient-to-r from-[#171b16]/85 via-[#171b16]/40 to-transparent" />
     <div className="relative flex h-full flex-col justify-between gap-10 px-6 py-12 sm:px-12 lg:px-20 lg:py-16">
@@ -23,10 +24,10 @@ function ImagePanel() {
   </article>;
 }
 
-function PracticesPanel() {
+function PracticesPanel({ showExtraImages }: { showExtraImages: boolean }) {
   return <article data-practices-panel className="flex w-full shrink-0 flex-col justify-center bg-[#f5f3ed] px-5 py-20 text-[#282d23] sm:px-8 lg:h-full lg:w-[105cqw] lg:px-14 lg:py-12">
     <div data-practices-heading className="mb-9 flex items-end justify-between gap-6"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#78805b]">Trei moduri de a fi împreună</p><h2 className="mt-4 max-w-[13ch] text-4xl font-semibold leading-[1] tracking-[-.06em] sm:text-6xl">De la primul pas, la următoarea descoperire.</h2></div><span className="hidden text-5xl text-[#a8af81] sm:block" aria-hidden>↗</span></div>
-    <div className="grid gap-4 sm:grid-cols-3 sm:gap-5">{PRACTICES.map((practice, index) => <div key={practice.title} data-practices-card className="min-w-0"><div className="relative aspect-[4/3] overflow-hidden rounded-[1.4rem]"><PlaceholderImage src={practice.imageSrc} tone="forest" alt={practice.alt} className="absolute inset-0 size-full" sizes="(min-width:640px) 33vw,100vw" /></div><div className="mt-4 flex items-baseline gap-3"><span className="text-xs font-bold text-[#8e9768]">0{index + 1}</span><h3 className="text-xl font-semibold tracking-[-.04em] sm:text-2xl">{practice.title}</h3></div><p className="mt-2 line-clamp-4 text-sm leading-6 text-[#5d655a]">{practice.paragraphs[0]}</p></div>)}</div>
+    <div className="grid gap-0 sm:gap-5 sm:grid-cols-3">{PRACTICES.map((practice, index) => <div key={practice.title} data-practices-card className="min-w-0 border-t border-[#cbd2bd] py-5 first:border-t-0 first:pt-0 sm:border-0 sm:py-0"><div className={`relative aspect-[16/10] overflow-hidden rounded-[1.4rem] sm:aspect-[4/3] ${index === 0 ? "" : "hidden sm:block"}`}>{index === 0 || showExtraImages ? <PlaceholderImage src={practice.imageSrc} tone="forest" alt={practice.alt} className="absolute inset-0 size-full" sizes="(min-width:640px) 33vw,100vw" /> : null}</div><div className={`${index === 0 ? "mt-4" : ""} flex items-baseline gap-3 sm:mt-4`}><span className="text-xs font-bold text-[#8e9768]">0{index + 1}</span><h3 className="text-xl font-semibold tracking-[-.04em] sm:text-2xl">{practice.title}</h3></div><p className="mt-2 line-clamp-3 text-sm leading-6 text-[#5d655a] sm:line-clamp-4">{practice.paragraphs[0]}</p></div>)}</div>
   </article>;
 }
 
@@ -39,7 +40,7 @@ function ValuesPanel() {
 }
 
 function EndPanel() {
-  return <article className="relative isolate min-h-[620px] w-full shrink-0 overflow-hidden bg-[#423625] text-white lg:h-full lg:min-h-0 lg:w-[100cqw]">
+  return <article className="relative isolate min-h-[520px] w-full shrink-0 overflow-hidden bg-[#423625] text-white sm:min-h-[620px] lg:h-full lg:min-h-0 lg:w-[100cqw]">
     <PlaceholderImage src={photos.heroCaveMouth} tone="forest" alt="Priveliște spre pădure din gura unei peșteri" className="absolute inset-0 size-full" sizes="100vw" />
     <div className="absolute inset-0 bg-gradient-to-r from-[#241d17]/85 via-[#241d17]/35 to-[#241d17]/15" />
     <div className="relative flex h-full flex-col justify-between px-6 py-12 sm:px-12 lg:px-20 lg:py-16"><p className="text-xs font-bold uppercase tracking-[.2em] text-[#ece4b5]">Mai departe, împreună</p><div><h2 className="max-w-[11ch] text-5xl font-semibold leading-[.94] tracking-[-.07em] sm:text-7xl lg:text-[7rem]">Următoarea aventură începe aici.</h2><Link href="/contact" className="mt-8 inline-flex min-h-12 items-center rounded-full bg-white px-6 text-sm font-bold text-[#292c23] transition hover:bg-[#e6e7d0]">Scrie-ne <span aria-hidden className="ml-5">↗</span></Link></div><p className="text-sm text-white/80">Club Speologic Cristal · Oradea</p></div>
@@ -49,6 +50,7 @@ function EndPanel() {
 export function HorizontalImage() {
   const wrapperRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const showExtraImages = useDesktopImages();
 
   useGSAP(() => {
     const wrapper = wrapperRef.current;
@@ -86,7 +88,7 @@ export function HorizontalImage() {
   return <section ref={wrapperRef} className="relative w-full overflow-x-clip bg-[#f5f3ed] motion-safe:lg:h-[460vh]" aria-label="Explorare, inițiere și viața clubului">
     <div className="@container top-0 w-full overflow-x-clip motion-safe:lg:sticky motion-safe:lg:h-svh">
       <div ref={trackRef} className="flex w-full flex-col motion-safe:lg:absolute motion-safe:lg:inset-0 motion-safe:lg:w-max motion-safe:lg:flex-row motion-safe:lg:items-stretch">
-        <ImagePanel /><PracticesPanel /><ValuesPanel /><EndPanel />
+        <ImagePanel /><PracticesPanel showExtraImages={showExtraImages} /><ValuesPanel /><EndPanel />
       </div>
     </div>
   </section>;
