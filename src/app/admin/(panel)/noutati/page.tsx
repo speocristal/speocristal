@@ -43,6 +43,7 @@ export default async function AdminNoutatiPage() {
 
   return (
     <AdminShell
+      section="noutati"
       toolbar={
         <Button nativeButton={false} render={<Link href="/admin/noutati/nou" />}>
           <PlusIcon />

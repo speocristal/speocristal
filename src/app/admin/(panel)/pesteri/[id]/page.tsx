@@ -53,7 +53,7 @@ export default async function EditPesteraPage({
   const action = updatePesteraEntry.bind(null, entry.id);
 
   return (
-    <AdminShell>
+    <AdminShell section="pesteri">
       <AdminPageIntro
         title={`Editează: ${entry.titlu}`}
         description={`Ultima modificare: ${dateFormatter.format(new Date(entry.updated_at))}`}

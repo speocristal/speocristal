@@ -15,7 +15,7 @@ export default async function NewNoutatePage() {
   const pesteraOptions = toPesteraOptions(await getPesteriEntries());
 
   return (
-    <AdminShell>
+    <AdminShell section="noutati">
       <AdminPageIntro
         title="Noutate nouă"
         description="Noutatea apare pe site imediat după salvare."

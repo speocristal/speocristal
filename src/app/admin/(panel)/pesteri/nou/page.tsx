@@ -12,7 +12,7 @@ export default async function NewPesteraPage() {
   await requireAdmin();
 
   return (
-    <AdminShell>
+    <AdminShell section="pesteri">
       <AdminPageIntro
         title="Peșteră nouă"
         description="Peștera apare pe site imediat după salvare."

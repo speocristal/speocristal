@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PlaceholderImage } from "@/components/ui/placeholder-image";
+import { PublicListingHero } from "@/app/_components/PublicListingHero";
 import { HomeFooter } from "@/app/_homeComponents/HomeFooter";
 import { HomeHeader } from "@/app/_homeComponents/HomeHeader";
 import { HomeMotion } from "@/app/_homeComponents/HomeMotion";
-import { photos } from "@/app/_homeComponents/photos";
+import { getPaginaHero } from "@/lib/pagini-hero-data";
 import {
   noutateCover,
   noutateDataAfisata,
@@ -15,10 +15,15 @@ import {
 } from "@/lib/noutati";
 import { getNoutatiEntries } from "@/lib/noutati-data";
 
-export const metadata: Metadata = {
-  title: "Noutăți",
-  description: "Noutăți, explorări și viața Clubului Speologic Cristal Oradea.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const hero = await getPaginaHero("noutati");
+  return {
+    title: hero.meta_title?.trim() || "Noutăți",
+    description:
+      hero.meta_description?.trim() ||
+      "Noutăți, explorări și viața Clubului Speologic Cristal Oradea.",
+  };
+}
 
 // Servită din cache; regenerată la salvare din admin (revalidatePath) sau o dată pe oră.
 export const revalidate = 3600;
@@ -68,6 +73,8 @@ export default async function NoutatiPage() {
   let noutati: NoutateEntry[] = [];
   let loadError: string | null = null;
 
+  const hero = await getPaginaHero("noutati");
+
   try {
     noutati = await getNoutatiEntries();
   } catch (error) {
@@ -79,21 +86,7 @@ export default async function NoutatiPage() {
       <HomeMotion />
       <HomeHeader />
       <main id="continut">
-        <section className="relative mx-3 min-h-[620px] overflow-hidden rounded-[1.75rem] bg-[#2b3428] text-white sm:mx-5 sm:min-h-[680px] sm:rounded-[2.25rem] lg:mx-7" aria-labelledby="noutati-heading">
-          <PlaceholderImage src={photos.heroCaveMouth} tone="forest" priority alt="Priveliște către pădure din gura unei peșteri" className="absolute inset-0 size-full" imageClassName="object-center" sizes="100vw" />
-          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(23,30,22,.82)_0%,rgba(23,30,22,.42)_65%,rgba(23,30,22,.2)_100%)]" />
-          <div className="relative mx-auto flex min-h-[620px] max-w-7xl flex-col justify-between px-6 pb-9 pt-32 sm:min-h-[680px] sm:px-10 sm:pb-12 sm:pt-40 lg:px-14">
-            <div>
-              <p data-hero-reveal className="text-xs font-bold uppercase tracking-[.22em] text-[#e2e3ba]">Jurnalul clubului · Oradea</p>
-              <h1 data-hero-reveal id="noutati-heading" className="mt-7 max-w-[10ch] text-[clamp(4rem,10vw,9rem)] font-semibold leading-[.9] tracking-[-.08em]">Noutăți<span className="text-[#dfe4b2]">.</span></h1>
-              <p data-hero-reveal className="mt-7 max-w-xl text-base leading-8 text-white/85 sm:text-xl">Ieșiri, descoperiri și oameni. Însemnări din viața Clubului Speologic Cristal.</p>
-              <a data-hero-reveal href="#articole" className="mt-9 inline-flex min-h-12 items-center rounded-full bg-white px-6 text-sm font-bold text-[#283025] transition hover:bg-[#e3e7c0]">Explorează articolele <span aria-hidden className="ml-5">↘</span></a>
-            </div>
-            <div data-hero-reveal className="flex items-center justify-between gap-4 border-t border-white/30 pt-5 text-xs font-semibold uppercase tracking-[.16em] text-white/80">
-              <span>Din teren, pentru cei curioși</span><span aria-hidden>↓</span>
-            </div>
-          </div>
-        </section>
+        <PublicListingHero slug="noutati" hero={hero} headingId="noutati-heading" />
 
         <section id="articole" className="scroll-mt-28 px-5 py-24 sm:px-8 sm:py-32 lg:px-12" aria-labelledby="articole-heading">
           <div className="mx-auto max-w-7xl">

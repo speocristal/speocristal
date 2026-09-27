@@ -8,6 +8,7 @@ import {
   ExternalLinkIcon,
   LayoutDashboardIcon,
   LogOutIcon,
+  MailIcon,
   MountainIcon,
   NewspaperIcon,
   PlusIcon,
@@ -60,6 +61,12 @@ const CONTENT_LINKS = [
     Icon: BookOpenIcon,
     exact: false,
     action: { href: "/admin/istorie/nou", label: "Adaugă an" },
+  },
+  {
+    href: "/admin/contact",
+    label: "Contact",
+    Icon: MailIcon,
+    exact: false,
   },
 ] as const;
 

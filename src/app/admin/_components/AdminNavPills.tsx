@@ -21,6 +21,11 @@ const LINKS = [
     label: "Istorie",
     match: (path: string) => path.startsWith("/admin/istorie"),
   },
+  {
+    href: "/admin/contact",
+    label: "Contact",
+    match: (path: string) => path.startsWith("/admin/contact"),
+  },
 ] as const;
 
 export function AdminNavPills() {

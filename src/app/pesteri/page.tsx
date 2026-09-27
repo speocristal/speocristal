@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MapPinIcon } from "lucide-react";
-import { PlaceholderImage } from "@/components/ui/placeholder-image";
+import { PublicListingHero } from "@/app/_components/PublicListingHero";
 import { HomeFooter } from "@/app/_homeComponents/HomeFooter";
 import { HomeHeader } from "@/app/_homeComponents/HomeHeader";
 import { HomeMotion } from "@/app/_homeComponents/HomeMotion";
-import { photos } from "@/app/_homeComponents/photos";
+import { getPaginaHero } from "@/lib/pagini-hero-data";
 import {
   pesteraCover,
   pesteraExcerpt,
@@ -14,10 +14,15 @@ import {
 } from "@/lib/pesteri";
 import { getPesteriEntries } from "@/lib/pesteri-data";
 
-export const metadata: Metadata = {
-  title: "Peșteri",
-  description: "Peșteri explorate și documentate de Clubul Speologic Cristal Oradea.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const hero = await getPaginaHero("pesteri");
+  return {
+    title: hero.meta_title?.trim() || "Peșteri",
+    description:
+      hero.meta_description?.trim() ||
+      "Peșteri explorate și documentate de Clubul Speologic Cristal Oradea.",
+  };
+}
 
 export const revalidate = 3600;
 
@@ -61,6 +66,8 @@ export default async function PesteriPage() {
   let pesteri: PesteraEntry[] = [];
   let loadError: string | null = null;
 
+  const hero = await getPaginaHero("pesteri");
+
   try {
     pesteri = await getPesteriEntries();
   } catch (error) {
@@ -72,19 +79,7 @@ export default async function PesteriPage() {
       <HomeMotion />
       <HomeHeader />
       <main id="continut">
-        <section className="relative mx-3 min-h-[620px] overflow-hidden rounded-[1.75rem] bg-[#252d25] text-white sm:mx-5 sm:min-h-[680px] sm:rounded-[2.25rem] lg:mx-7" aria-labelledby="pesteri-heading">
-          <PlaceholderImage src={photos.hero} tone="forest" priority alt="Lumină naturală în interiorul unei peșteri" className="absolute inset-0 size-full" sizes="100vw" />
-          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(18,25,21,.84)_0%,rgba(18,25,21,.42)_65%,rgba(18,25,21,.22)_100%)]" />
-          <div className="relative mx-auto flex min-h-[620px] max-w-7xl flex-col justify-between px-6 pb-9 pt-32 sm:min-h-[680px] sm:px-10 sm:pb-12 sm:pt-40 lg:px-14">
-            <div>
-              <p data-hero-reveal className="text-xs font-bold uppercase tracking-[.22em] text-[#e2e3ba]">Sub munte · din arhiva Cristal</p>
-              <h1 data-hero-reveal id="pesteri-heading" className="mt-7 max-w-[10ch] text-[clamp(4rem,10vw,9rem)] font-semibold leading-[.9] tracking-[-.08em]">Peșteri<span className="text-[#dfe4b2]">.</span></h1>
-              <p data-hero-reveal className="mt-7 max-w-xl text-base leading-8 text-white/85 sm:text-xl">Locuri pe care le-am explorat sau documentat, din Apuseni și nu numai.</p>
-              <a data-hero-reveal href="#catalog" className="mt-9 inline-flex min-h-12 items-center rounded-full bg-white px-6 text-sm font-bold text-[#283025] transition hover:bg-[#e3e7c0]">Descoperă peșterile <span aria-hidden className="ml-5">↘</span></a>
-            </div>
-            <div data-hero-reveal className="flex items-center justify-between gap-4 border-t border-white/30 pt-5 text-xs font-semibold uppercase tracking-[.16em] text-white/80"><span>Explorare și documentare</span><span aria-hidden>↓</span></div>
-          </div>
-        </section>
+        <PublicListingHero slug="pesteri" hero={hero} headingId="pesteri-heading" />
 
         <section id="catalog" className="scroll-mt-28 px-5 py-24 sm:px-8 sm:py-32 lg:px-12" aria-labelledby="catalog-heading">
           <div className="mx-auto max-w-7xl">

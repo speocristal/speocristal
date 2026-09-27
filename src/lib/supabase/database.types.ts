@@ -60,6 +60,69 @@ export type Database = {
         };
         Relationships: [];
       };
+      pagini_hero: {
+        Row: {
+          slug: string;
+          eticheta: string;
+          titlu: string;
+          titlu_linie2: string | null;
+          titlu_sufix: string;
+          descriere: string;
+          cta_text: string;
+          cta_href: string;
+          cta2_text: string | null;
+          cta2_href: string | null;
+          footer_stanga: string;
+          imagine_url: string | null;
+          imagine_alt: string;
+          card_eticheta: string | null;
+          card_text: string | null;
+          meta_title: string | null;
+          meta_description: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          slug: string;
+          eticheta: string;
+          titlu: string;
+          titlu_linie2?: string | null;
+          titlu_sufix?: string;
+          descriere?: string;
+          cta_text?: string;
+          cta_href?: string;
+          cta2_text?: string | null;
+          cta2_href?: string | null;
+          footer_stanga?: string;
+          imagine_url?: string | null;
+          imagine_alt?: string;
+          card_eticheta?: string | null;
+          card_text?: string | null;
+          meta_title?: string | null;
+          meta_description?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          slug?: string;
+          eticheta?: string;
+          titlu?: string;
+          titlu_linie2?: string | null;
+          titlu_sufix?: string;
+          descriere?: string;
+          cta_text?: string;
+          cta_href?: string;
+          cta2_text?: string | null;
+          cta2_href?: string | null;
+          footer_stanga?: string;
+          imagine_url?: string | null;
+          imagine_alt?: string;
+          card_eticheta?: string | null;
+          card_text?: string | null;
+          meta_title?: string | null;
+          meta_description?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       noutati_pesteri: {
         Row: {
           created_at: string;

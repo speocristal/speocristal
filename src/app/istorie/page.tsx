@@ -1,18 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PlaceholderImage } from "@/components/ui/placeholder-image";
+import { PublicListingHero } from "@/app/_components/PublicListingHero";
 import { HomeFooter } from "@/app/_homeComponents/HomeFooter";
 import { HomeHeader } from "@/app/_homeComponents/HomeHeader";
 import { HomeMotion } from "@/app/_homeComponents/HomeMotion";
-import { photos } from "@/app/_homeComponents/photos";
 import { NoutateGalerie } from "@/app/noutati/NoutateGalerie";
+import { getPaginaHero } from "@/lib/pagini-hero-data";
 import { formatAn, istorieDescriereAsHtml, type IstorieEntry } from "@/lib/istorie";
 import { getIstorieEntries } from "@/lib/istorie-data";
 
-export const metadata: Metadata = {
-  title: "Istorie",
-  description: "Cronologia Clubului Speologic Cristal Oradea.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const hero = await getPaginaHero("istorie");
+  return {
+    title: hero.meta_title?.trim() || "Istorie",
+    description:
+      hero.meta_description?.trim() ||
+      "Cronologia Clubului Speologic Cristal Oradea.",
+  };
+}
 
 // Pagina e servită din cache și regenerată la salvare din admin
 // (revalidatePath) sau cel târziu o dată pe oră.
@@ -21,6 +26,7 @@ export const revalidate = 3600;
 export default async function IstoriePage() {
   let entries: IstorieEntry[] = [];
   let loadError: string | null = null;
+  const hero = await getPaginaHero("istorie");
 
   try {
     entries = await getIstorieEntries();
@@ -33,19 +39,7 @@ export default async function IstoriePage() {
       <HomeMotion />
       <HomeHeader />
       <main id="continut">
-        <section className="relative mx-3 min-h-[620px] overflow-hidden rounded-[1.75rem] bg-[#253026] text-white sm:mx-5 sm:min-h-[680px] sm:rounded-[2.25rem] lg:mx-7" aria-labelledby="istorie-heading">
-          <PlaceholderImage src={photos.caverSilhouette} tone="forest" priority alt="Siluetă de explorator într-o peșteră" className="absolute inset-0 size-full" sizes="100vw" />
-          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(18,25,21,.85)_0%,rgba(18,25,21,.45)_70%,rgba(18,25,21,.25)_100%)]" />
-          <div className="relative mx-auto flex min-h-[620px] max-w-7xl flex-col justify-between px-6 pb-9 pt-32 sm:min-h-[680px] sm:px-10 sm:pb-12 sm:pt-40 lg:px-14">
-            <div>
-              <p data-hero-reveal className="text-xs font-bold uppercase tracking-[.22em] text-[#e2e3ba]">Club Speologic Cristal · Oradea</p>
-              <h1 data-hero-reveal id="istorie-heading" className="mt-7 max-w-[11ch] text-[clamp(3.8rem,9vw,8.5rem)] font-semibold leading-[.9] tracking-[-.08em]">Urmele noastre<span className="text-[#dfe4b2]">.</span></h1>
-              <p data-hero-reveal className="mt-7 max-w-xl text-base leading-8 text-white/85 sm:text-xl">O cronologie a oamenilor, întâlnirilor și descoperirilor care au construit clubul.</p>
-              <a data-hero-reveal href="#cronologie" className="mt-9 inline-flex min-h-12 items-center rounded-full bg-white px-6 text-sm font-bold text-[#283025] transition hover:bg-[#e3e7c0]">Parcurge cronologia <span aria-hidden className="ml-5">↘</span></a>
-            </div>
-            <div data-hero-reveal className="flex items-center justify-between gap-4 border-t border-white/30 pt-5 text-xs font-semibold uppercase tracking-[.16em] text-white/80"><span>Din arhiva clubului</span><span aria-hidden>↓</span></div>
-          </div>
-        </section>
+        <PublicListingHero slug="istorie" hero={hero} headingId="istorie-heading" />
 
         <section id="cronologie" className="scroll-mt-28 px-5 py-24 sm:px-8 sm:py-32 lg:px-12" aria-labelledby="cronologie-heading">
           <div className="mx-auto max-w-7xl">

@@ -33,6 +33,7 @@ export default async function AdminPesteriPage() {
 
   return (
     <AdminShell
+      section="pesteri"
       toolbar={
         <Button nativeButton={false} render={<Link href="/admin/pesteri/nou" />}>
           <PlusIcon />

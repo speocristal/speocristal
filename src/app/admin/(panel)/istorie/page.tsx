@@ -39,6 +39,7 @@ export default async function AdminIstoriePage() {
 
   return (
     <AdminShell
+      section="istorie"
       toolbar={
         <Button nativeButton={false} render={<Link href="/admin/istorie/nou" />}>
           <PlusIcon />

@@ -12,7 +12,7 @@ export default async function NewIstoriePage() {
   await requireAdmin();
 
   return (
-    <AdminShell>
+    <AdminShell section="istorie">
       <AdminPageIntro
         title="An nou în cronologie"
         description="Intrarea apare pe site imediat după salvare."

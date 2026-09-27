@@ -55,7 +55,7 @@ export default async function EditIstoriePage({
   const action = updateIstorieEntry.bind(null, entry.id);
 
   return (
-    <AdminShell>
+    <AdminShell section="istorie">
       <AdminPageIntro
         title={`Editează ${label}`}
         description={`Ultima modificare: ${dateFormatter.format(new Date(entry.updated_at))}`}

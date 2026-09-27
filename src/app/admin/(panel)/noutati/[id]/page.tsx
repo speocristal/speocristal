@@ -61,7 +61,7 @@ export default async function EditNoutatePage({
   const action = updateNoutateEntry.bind(null, entry.id);
 
   return (
-    <AdminShell>
+    <AdminShell section="noutati">
       <AdminPageIntro
         title={`Editează: ${entry.titlu}`}
         description={`Ultima modificare: ${dateFormatter.format(new Date(entry.updated_at))}`}

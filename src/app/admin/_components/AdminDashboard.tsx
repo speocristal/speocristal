@@ -3,6 +3,7 @@ import {
   ArrowRightIcon,
   BookOpenIcon,
   ExternalLinkIcon,
+  MailIcon,
   MountainIcon,
   NewspaperIcon,
   PlusIcon,
@@ -179,9 +180,11 @@ export function AdminDashboard({ istorie, noutati }: AdminDashboardProps) {
               { href: "/admin/noutati/nou", label: "Adaugă noutate", icon: NewspaperIcon },
               { href: "/admin/pesteri/nou", label: "Adaugă peșteră", icon: MountainIcon },
               { href: "/admin/istorie/nou", label: "Adaugă an", icon: BookOpenIcon },
+              { href: "/admin/contact/header", label: "Header contact", icon: MailIcon },
               { href: "/noutati", label: "Preview noutăți", icon: ExternalLinkIcon },
               { href: "/pesteri", label: "Preview peșteri", icon: ExternalLinkIcon },
               { href: "/istorie", label: "Preview istorie", icon: ExternalLinkIcon },
+              { href: "/contact", label: "Preview contact", icon: ExternalLinkIcon },
             ].map((item) => (
               <Button
                 key={item.href}

@@ -2,29 +2,36 @@ import type { Metadata } from "next";
 import {
   Faq,
   Gallery,
-  Hero,
   HorizontalImage,
   Manifesto,
 } from "./_homeComponents";
+import { PublicHomeHero } from "./_components/PublicHomeHero";
 import { HomeFooter } from "./_homeComponents/HomeFooter";
 import { HomeHeader } from "./_homeComponents/HomeHeader";
 import { HomeMotion } from "./_homeComponents/HomeMotion";
+import { getPaginaHero } from "@/lib/pagini-hero-data";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Club Speologic Cristal",
-  },
-  description:
-    "Clubul Speologic Cristal din Oradea. Explorăm peșteri, învățăm împreună și descoperim lumea subterană.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const hero = await getPaginaHero("acasa");
+  return {
+    title: {
+      absolute: hero.meta_title?.trim() || "Club Speologic Cristal",
+    },
+    description:
+      hero.meta_description?.trim() ||
+      "Clubul Speologic Cristal din Oradea. Explorăm peșteri, învățăm împreună și descoperim lumea subterană.",
+  };
+}
 
-export default function Home() {
+export default async function Home() {
+  const hero = await getPaginaHero("acasa");
+
   return (
     <div className="overflow-x-clip bg-[#f5f3ed] text-[#282d23]">
       <HomeMotion />
       <HomeHeader />
       <main id="continut">
-        <Hero />
+        <PublicHomeHero hero={hero} />
         <Manifesto />
         <HorizontalImage />
         <Gallery />
