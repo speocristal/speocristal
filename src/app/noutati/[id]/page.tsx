@@ -5,6 +5,7 @@ import { HomeFooter } from "@/app/_homeComponents/HomeFooter";
 import { HomeHeader } from "@/app/_homeComponents/HomeHeader";
 import { HomeMotion } from "@/app/_homeComponents/HomeMotion";
 import { LinkedPesteriSection } from "@/app/_components/LinkedPesteriSection";
+import { PublicArticleHero } from "@/app/_components/PublicArticleHero";
 import {
   NOUTATI_PUBLIC_PATH,
   noutateCover,
@@ -53,6 +54,7 @@ export default async function NoutatePage({ params }: PageProps<"/noutati/[id]">
   if (id !== entry.slug) redirect(noutatePublicPath(entry));
 
   const date = noutateDataAfisata(entry);
+  const cover = noutateCover(entry);
   const galerieUrls = noutateGalerieUrls(entry);
   const [pesteriLegate, altele] = await Promise.all([
     getPesteriForNoutate(entry.id),
@@ -65,18 +67,16 @@ export default async function NoutatePage({ params }: PageProps<"/noutati/[id]">
       <HomeHeader />
       <main id="continut">
         <article>
-          <header className="w-full overflow-hidden bg-[#293328] px-6 pb-14 pt-36 text-white sm:px-10 sm:pb-20 sm:pt-44 lg:px-16">
-            <div className="mx-auto max-w-6xl">
-              <Link data-hero-reveal href={NOUTATI_PUBLIC_PATH} className="inline-flex items-center gap-3 text-sm font-semibold text-[#e0e5ba] transition hover:gap-5">← Toate noutățile</Link>
-              <div data-hero-reveal className="mt-16 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[.17em] text-[#dce1b7] sm:mt-24">
-                <time dateTime={date.toISOString().slice(0, 10)}>{noutateDateFormatter.format(date)}</time>
-                {entry.etichete.map((label) => <span key={label} className="rounded-full border border-white/30 px-3 py-1.5 text-white/85">{label}</span>)}
-              </div>
-              <h1 data-hero-reveal className="mt-6 max-w-5xl text-[clamp(3rem,7vw,7rem)] font-semibold leading-[.98] tracking-[-.075em]">{entry.titlu}</h1>
-              {entry.subtitlu ? <p data-hero-reveal className="mt-8 max-w-2xl text-lg leading-8 text-white/75 sm:text-xl">{entry.subtitlu}</p> : null}
-              <div data-hero-reveal className="mt-14 flex items-center justify-between border-t border-white/25 pt-5 text-xs font-semibold uppercase tracking-[.17em] text-white/65"><span>Club Speologic Cristal · Oradea</span><span aria-hidden>↓</span></div>
+          <PublicArticleHero coverSrc={cover}>
+            <Link data-hero-reveal href={NOUTATI_PUBLIC_PATH} className="inline-flex items-center gap-3 text-sm font-semibold text-[#e0e5ba] transition hover:gap-5">← Toate noutățile</Link>
+            <div data-hero-reveal className="mt-16 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[.17em] text-[#dce1b7] sm:mt-24">
+              <time dateTime={date.toISOString().slice(0, 10)}>{noutateDateFormatter.format(date)}</time>
+              {entry.etichete.map((label) => <span key={label} className="rounded-full border border-white/30 px-3 py-1.5 text-white/85">{label}</span>)}
             </div>
-          </header>
+            <h1 data-hero-reveal className="mt-6 max-w-5xl text-[clamp(3rem,7vw,7rem)] font-semibold leading-[.98] tracking-[-.075em]">{entry.titlu}</h1>
+            {entry.subtitlu ? <p data-hero-reveal className="mt-8 max-w-2xl text-lg leading-8 text-white/75 sm:text-xl">{entry.subtitlu}</p> : null}
+            <div data-hero-reveal className="mt-14 flex items-center justify-between border-t border-white/25 pt-5 text-xs font-semibold uppercase tracking-[.17em] text-white/65"><span>Club Speologic Cristal · Oradea</span><span aria-hidden>↓</span></div>
+          </PublicArticleHero>
 
           <div className="mx-auto max-w-6xl px-5 pb-24 pt-16 sm:px-8 sm:pt-24">
             {galerieUrls.length > 0 ? (
