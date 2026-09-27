@@ -15,6 +15,36 @@ export type Database = {
   };
   public: {
     Tables: {
+      contact_messages: {
+        Row: {
+          id: number;
+          created_at: string;
+          nume: string;
+          email: string;
+          mesaj: string;
+          email_sent_at: string | null;
+          email_error: string | null;
+        };
+        Insert: {
+          id?: never;
+          created_at?: string;
+          nume: string;
+          email: string;
+          mesaj: string;
+          email_sent_at?: string | null;
+          email_error?: string | null;
+        };
+        Update: {
+          id?: never;
+          created_at?: string;
+          nume?: string;
+          email?: string;
+          mesaj?: string;
+          email_sent_at?: string | null;
+          email_error?: string | null;
+        };
+        Relationships: [];
+      };
       admins: {
         Row: {
           created_at: string;

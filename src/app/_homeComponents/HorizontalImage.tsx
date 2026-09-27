@@ -24,9 +24,9 @@ function ImagePanel() {
 }
 
 function PracticesPanel() {
-  return <article className="flex w-full shrink-0 flex-col justify-center bg-[#f5f3ed] px-5 py-20 text-[#282d23] sm:px-8 lg:h-full lg:w-[105cqw] lg:px-14 lg:py-12">
-    <div className="mb-9 flex items-end justify-between gap-6"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#78805b]">Trei moduri de a fi împreună</p><h2 className="mt-4 max-w-[13ch] text-4xl font-semibold leading-[1] tracking-[-.06em] sm:text-6xl">De la primul pas, la următoarea descoperire.</h2></div><span className="hidden text-5xl text-[#a8af81] sm:block" aria-hidden>↗</span></div>
-    <div className="grid gap-4 sm:grid-cols-3 sm:gap-5">{PRACTICES.map((practice, index) => <div key={practice.title} className="min-w-0"><div className="relative aspect-[4/3] overflow-hidden rounded-[1.4rem]"><PlaceholderImage src={practice.imageSrc} tone="forest" alt={practice.alt} className="absolute inset-0 size-full" sizes="(min-width:640px) 33vw,100vw" /></div><div className="mt-4 flex items-baseline gap-3"><span className="text-xs font-bold text-[#8e9768]">0{index + 1}</span><h3 className="text-xl font-semibold tracking-[-.04em] sm:text-2xl">{practice.title}</h3></div><p className="mt-2 line-clamp-4 text-sm leading-6 text-[#5d655a]">{practice.paragraphs[0]}</p></div>)}</div>
+  return <article data-practices-panel className="flex w-full shrink-0 flex-col justify-center bg-[#f5f3ed] px-5 py-20 text-[#282d23] sm:px-8 lg:h-full lg:w-[105cqw] lg:px-14 lg:py-12">
+    <div data-practices-heading className="mb-9 flex items-end justify-between gap-6"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#78805b]">Trei moduri de a fi împreună</p><h2 className="mt-4 max-w-[13ch] text-4xl font-semibold leading-[1] tracking-[-.06em] sm:text-6xl">De la primul pas, la următoarea descoperire.</h2></div><span className="hidden text-5xl text-[#a8af81] sm:block" aria-hidden>↗</span></div>
+    <div className="grid gap-4 sm:grid-cols-3 sm:gap-5">{PRACTICES.map((practice, index) => <div key={practice.title} data-practices-card className="min-w-0"><div className="relative aspect-[4/3] overflow-hidden rounded-[1.4rem]"><PlaceholderImage src={practice.imageSrc} tone="forest" alt={practice.alt} className="absolute inset-0 size-full" sizes="(min-width:640px) 33vw,100vw" /></div><div className="mt-4 flex items-baseline gap-3"><span className="text-xs font-bold text-[#8e9768]">0{index + 1}</span><h3 className="text-xl font-semibold tracking-[-.04em] sm:text-2xl">{practice.title}</h3></div><p className="mt-2 line-clamp-4 text-sm leading-6 text-[#5d655a]">{practice.paragraphs[0]}</p></div>)}</div>
   </article>;
 }
 
@@ -54,12 +54,32 @@ export function HorizontalImage() {
     const wrapper = wrapperRef.current;
     const track = trackRef.current;
     if (!wrapper || !track) return;
+    const practices = wrapper.querySelector<HTMLElement>("[data-practices-panel]");
+    const heading = wrapper.querySelector<HTMLElement>("[data-practices-heading]");
+    const cards = gsap.utils.toArray<HTMLElement>("[data-practices-card]", wrapper);
+    console.info("PRACTICES DEBUG", Boolean(practices), Boolean(heading), cards.length);
+    if (!practices || !heading || !cards.length) return;
     const media = gsap.matchMedia();
     media.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
       const distance = () => Math.max(0, track.scrollWidth - track.parentElement!.clientWidth);
       const tween = gsap.to(track, { x: () => -distance(), ease: "none", scrollTrigger: { trigger: wrapper, start: "top top", end: "bottom bottom", scrub: true, invalidateOnRefresh: true } });
+      gsap.timeline({ scrollTrigger: { trigger: practices, containerAnimation: tween, start: "left 82%", once: true } })
+        .from(heading, { opacity: 0, x: -36, duration: 0.8, ease: "power3.out", clearProps: "opacity,transform" })
+        .from(cards, { opacity: 0, y: 48, scale: 0.96, duration: 0.9, stagger: 0.14, ease: "power3.out", clearProps: "opacity,transform" }, "-=0.45");
       requestAnimationFrame(() => ScrollTrigger.refresh());
       return () => { tween.scrollTrigger?.kill(); tween.kill(); gsap.set(track, { clearProps: "transform,x" }); };
+    });
+    media.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
+      gsap.from(heading, {
+        opacity: 0, y: 28, duration: 0.8, ease: "power3.out", clearProps: "opacity,transform",
+        scrollTrigger: { trigger: heading, start: "top 86%", once: true },
+      });
+      cards.forEach((card) => {
+        gsap.from(card, {
+          opacity: 0, y: 38, scale: 0.97, duration: 0.85, ease: "power3.out", clearProps: "opacity,transform",
+          scrollTrigger: { trigger: card, start: "top 86%", once: true },
+        });
+      });
     });
     return () => media.revert();
   }, { scope: wrapperRef });
