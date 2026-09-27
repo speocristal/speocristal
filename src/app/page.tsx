@@ -10,6 +10,7 @@ import { PublicHomeHero } from "./_components/PublicHomeHero";
 import { HomeFooter } from "./_homeComponents/HomeFooter";
 import { HomeHeader } from "./_homeComponents/HomeHeader";
 import { HomeMotion } from "./_homeComponents/HomeMotion";
+import { getHomeFaqForPublic, getHomeSponsorsForPublic } from "@/lib/home-data";
 import { getPaginaHero } from "@/lib/pagini-hero-data";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -25,7 +26,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const hero = await getPaginaHero("acasa");
+  const [hero, faqItems, sponsors] = await Promise.all([
+    getPaginaHero("acasa"),
+    getHomeFaqForPublic(),
+    getHomeSponsorsForPublic(),
+  ]);
 
   return (
     <div className="overflow-x-clip bg-[#f5f3ed] text-[#282d23]">
@@ -36,8 +41,8 @@ export default async function Home() {
         <Manifesto />
         <HorizontalImage />
         <Gallery />
-        <Sponsors />
-        <Faq />
+        <Sponsors sponsors={sponsors} />
+        <Faq items={faqItems} />
       </main>
       <HomeFooter />
     </div>

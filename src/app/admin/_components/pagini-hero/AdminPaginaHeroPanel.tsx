@@ -51,8 +51,10 @@ export async function AdminPaginaHeroPanel({ slug }: { slug: PaginaHeroSectionSl
             </Link>
             .
             {slug === "contact"
-              ? " Cardurile de e-mail și locație rămân pe tab-ul Pagină (editabile ulterior)."
-              : " Articolele și intrările din listă rămân la tab-ul Conținut."}
+              ? " Cardurile de e-mail și locație rămân pe tab-ul Pagină."
+              : slug === "acasa"
+                ? " FAQ-ul și sponsorii sunt la tab-urile FAQ și Sponsori."
+                : " Articolele și intrările din listă rămân la tab-ul Conținut."}
           </>
         }
       />

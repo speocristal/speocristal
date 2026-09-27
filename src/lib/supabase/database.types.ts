@@ -71,6 +71,57 @@ export type Database = {
           },
         ];
       };
+      home_faq: {
+        Row: {
+          id: number;
+          intrebare: string;
+          raspuns: string;
+          ordine: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: never;
+          intrebare: string;
+          raspuns: string;
+          ordine?: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: never;
+          intrebare?: string;
+          raspuns?: string;
+          ordine?: number;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      home_sponsori: {
+        Row: {
+          id: number;
+          nume: string;
+          url: string | null;
+          logo_url: string | null;
+          ordine: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: never;
+          nume: string;
+          url?: string | null;
+          logo_url?: string | null;
+          ordine?: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: never;
+          nume?: string;
+          url?: string | null;
+          logo_url?: string | null;
+          ordine?: number;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
       contact_messages: {
         Row: {
           id: number;

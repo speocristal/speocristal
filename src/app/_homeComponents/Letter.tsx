@@ -8,7 +8,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Container } from "./Container";
-import { FAQ_ITEMS } from "./data";
+import type { HomeFaqItem } from "@/lib/home-data";
 import { Reveal } from "./Reveal";
 
 export function Letter() {
@@ -54,7 +54,7 @@ export function Letter() {
   );
 }
 
-export function Faq() {
+export function Faq({ items }: { items: HomeFaqItem[] }) {
   return (
     <section
       id="intrebari"
@@ -74,8 +74,8 @@ export function Faq() {
 
         <div data-home-reveal className="min-w-0 border-t border-[#cbd2bd]">
           <AccordionRoot className="gap-0">
-            {FAQ_ITEMS.map((item, index) => (
-              <AccordionItem key={item.title} value={`faq-${index}`} className="rounded-none border-0 border-b border-[#cbd2bd] bg-transparent shadow-none">
+            {items.map((item, index) => (
+              <AccordionItem key={`${item.title}-${index}`} value={`faq-${index}`} className="rounded-none border-0 border-b border-[#cbd2bd] bg-transparent shadow-none">
                 <AccordionHeader>
                   <AccordionTrigger className="gap-5 bg-transparent px-0 py-7 text-left text-xl font-semibold leading-snug tracking-[-.035em] text-[#283025] hover:bg-transparent focus-visible:ring-[#293328] sm:py-9 sm:text-2xl [&_svg]:size-5 [&_svg]:text-[#6a795b]">
                     <span className="flex items-start gap-4 sm:gap-6"><span className="pt-1 text-xs font-bold tracking-[.12em] text-[#84916d] sm:pt-1.5">{String(index + 1).padStart(2, "0")}</span><span>{item.title}</span></span>

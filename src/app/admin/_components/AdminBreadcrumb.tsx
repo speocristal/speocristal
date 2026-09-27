@@ -13,6 +13,9 @@ import {
 } from "@/components/admin-ui/breadcrumb";
 
 const LABELS: Record<string, string> = {
+  acasa: "Acasă",
+  faq: "FAQ",
+  sponsori: "Sponsori",
   istorie: "Istorie",
   noutati: "Noutăți",
   pesteri: "Peșteri",

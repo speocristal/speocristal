@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import {
+  ACASA_ADMIN_FAQ_PATH,
+  ACASA_ADMIN_SPONSORI_PATH,
   PAGINA_HERO_SECTION_HEADER_PATHS,
   PAGINA_HERO_SECTION_LIST_PATHS,
   type PaginaHeroSectionSlug,
@@ -39,14 +41,28 @@ export function AdminSectionTabs({ section, className }: AdminSectionTabsProps) 
           },
           { href: headerHref, label: "Header pagină", active: onHeader },
         ] as const)
-      : ([
-          {
-            href: listHref,
-            label: "Conținut",
-            active: !onHeader,
-          },
-          { href: headerHref, label: "Header pagină", active: onHeader },
-        ] as const);
+      : section === "acasa"
+        ? ([
+            {
+              href: ACASA_ADMIN_FAQ_PATH,
+              label: "FAQ",
+              active: pathname === ACASA_ADMIN_FAQ_PATH,
+            },
+            {
+              href: ACASA_ADMIN_SPONSORI_PATH,
+              label: "Sponsori",
+              active: pathname === ACASA_ADMIN_SPONSORI_PATH,
+            },
+            { href: headerHref, label: "Header pagină", active: onHeader },
+          ] as const)
+        : ([
+            {
+              href: listHref,
+              label: "Conținut",
+              active: !onHeader,
+            },
+            { href: headerHref, label: "Header pagină", active: onHeader },
+          ] as const);
 
   return (
     <nav

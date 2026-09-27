@@ -6,6 +6,7 @@ import {
   BookOpenIcon,
   ChevronsUpDownIcon,
   ExternalLinkIcon,
+  HomeIcon,
   LayoutDashboardIcon,
   LogOutIcon,
   MailIcon,
@@ -48,6 +49,12 @@ type AdminContentCounts = {
 
 const CONTENT_LINKS = [
   { href: "/admin", label: "Panou", Icon: LayoutDashboardIcon, exact: true },
+  {
+    href: "/admin/acasa/faq",
+    label: "Acasă",
+    Icon: HomeIcon,
+    exact: false,
+  },
   {
     href: "/admin/noutati",
     label: "Noutăți",

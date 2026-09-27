@@ -14,17 +14,22 @@ export const PAGINI_HERO_SLUGS: PaginaHeroSlug[] = [
   "contact",
 ];
 
-/** Pagini cu header editabil din tab-urile admin (fără Acasă — secțiune dedicată ulterior). */
-export type PaginaHeroSectionSlug = "noutati" | "pesteri" | "istorie" | "contact";
+/** Pagini cu header editabil din tab-urile admin. */
+export type PaginaHeroSectionSlug = "acasa" | "noutati" | "pesteri" | "istorie" | "contact";
 
 export const PAGINI_HERO_SECTION_SLUGS: PaginaHeroSectionSlug[] = [
+  "acasa",
   "noutati",
   "pesteri",
   "istorie",
   "contact",
 ];
 
+export const ACASA_ADMIN_FAQ_PATH = "/admin/acasa/faq";
+export const ACASA_ADMIN_SPONSORI_PATH = "/admin/acasa/sponsori";
+
 export const PAGINA_HERO_SECTION_LIST_PATHS: Record<PaginaHeroSectionSlug, string> = {
+  acasa: ACASA_ADMIN_FAQ_PATH,
   noutati: "/admin/noutati",
   pesteri: "/admin/pesteri",
   istorie: "/admin/istorie",
@@ -32,6 +37,7 @@ export const PAGINA_HERO_SECTION_LIST_PATHS: Record<PaginaHeroSectionSlug, strin
 };
 
 export const PAGINA_HERO_SECTION_HEADER_PATHS: Record<PaginaHeroSectionSlug, string> = {
+  acasa: "/admin/acasa/header",
   noutati: "/admin/noutati/header",
   pesteri: "/admin/pesteri/header",
   istorie: "/admin/istorie/header",
