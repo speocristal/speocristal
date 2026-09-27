@@ -186,6 +186,14 @@ export async function savePaginaHeroAction(
   const supabase = await createClient();
   const existing = await getPaginaHeroRow(slug);
 
+  if (existing) {
+    payload.titlu_linie2 = existing.titlu_linie2;
+    payload.cta2_text = existing.cta2_text;
+    payload.cta2_href = existing.cta2_href;
+    payload.card_eticheta = existing.card_eticheta;
+    payload.card_text = existing.card_text;
+  }
+
   const { error } = existing
     ? await supabase.from("pagini_hero").update(payload).eq("slug", slug)
     : await supabase.from("pagini_hero").insert(payload);

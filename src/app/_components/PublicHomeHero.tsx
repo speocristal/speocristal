@@ -7,6 +7,9 @@ type PublicHomeHeroProps = {
   hero: PaginaHeroContent;
 };
 
+const CTA_BASE =
+  "inline-flex min-h-12 w-full min-w-0 items-center justify-center gap-2 rounded-full px-6 text-sm font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:min-w-[11.5rem] sm:w-auto";
+
 function CtaLink({
   href,
   children,
@@ -16,21 +19,20 @@ function CtaLink({
   children: ReactNode;
   primary?: boolean;
 }) {
-  const primaryClass =
-    "inline-flex min-h-12 items-center rounded-full bg-white px-6 text-sm font-bold text-[#24271e] transition hover:bg-[#e6e7d0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
-  const secondaryClass =
-    "inline-flex min-h-12 items-center rounded-full border border-white/50 bg-white/10 px-6 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+  const className = primary
+    ? `${CTA_BASE} bg-white text-[#24271e] hover:bg-[#e6e7d0]`
+    : `${CTA_BASE} border border-white/55 bg-white/12 text-white backdrop-blur-md hover:bg-white/22`;
 
   if (href.startsWith("/")) {
     return (
-      <Link href={href} className={primary ? primaryClass : secondaryClass}>
+      <Link href={href} className={className}>
         {children}
       </Link>
     );
   }
 
   return (
-    <a href={href} className={primary ? primaryClass : secondaryClass}>
+    <a href={href} className={className}>
       {children}
     </a>
   );
@@ -60,7 +62,7 @@ export function PublicHomeHero({ hero }: PublicHomeHeroProps) {
         <h1
           data-hero-reveal
           id="acasa-heading"
-          className="mx-auto max-w-[min(100%,18ch)] text-[clamp(2.35rem,6.8vw,5.5rem)] font-semibold leading-[.92] tracking-[-.065em] text-white sm:max-w-[20ch] sm:text-[clamp(2.75rem,7.2vw,6.25rem)]"
+          className="mx-auto max-w-[min(100%,20ch)] text-[clamp(2.35rem,6.5vw,5rem)] font-semibold leading-[1.02] tracking-[-.045em] text-white sm:max-w-[22ch] sm:text-[clamp(2.85rem,7.2vw,5.75rem)]"
         >
           {hero.titlu}
           {hero.titlu_linie2 ? (
@@ -80,50 +82,25 @@ export function PublicHomeHero({ hero }: PublicHomeHeroProps) {
         </p>
         <div
           data-hero-reveal
-          className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-8"
+          className="mx-auto mt-6 flex w-full max-w-[min(100%,22rem)] flex-col gap-3 sm:mt-8 sm:max-w-none sm:w-auto sm:flex-row sm:justify-center"
         >
           {hero.cta_text ? (
             <CtaLink href={hero.cta_href} primary>
-              {hero.cta_text}{" "}
-              <span
-                aria-hidden
-                className="ml-4 flex size-7 items-center justify-center rounded-full bg-[#dfe3b4]"
-              >
+              {hero.cta_text}
+              <span aria-hidden className="text-base leading-none opacity-80">
                 ↗
               </span>
             </CtaLink>
           ) : null}
           {hero.cta2_text && hero.cta2_href ? (
-            <CtaLink href={hero.cta2_href}>{hero.cta2_text}</CtaLink>
+            <CtaLink href={hero.cta2_href}>
+              {hero.cta2_text}
+              <span aria-hidden className="text-base leading-none opacity-80">
+                ↗
+              </span>
+            </CtaLink>
           ) : null}
         </div>
-      </div>
-      <div
-        data-hero-reveal
-        className="absolute inset-x-6 bottom-6 flex items-end justify-between gap-3 sm:inset-x-9 sm:bottom-9"
-      >
-        {hero.card_eticheta || hero.card_text ? (
-          <div className="max-w-[215px] rounded-[1.3rem] border border-white/25 bg-white/10 p-4 text-left backdrop-blur-lg sm:max-w-[260px] sm:p-5">
-            {hero.card_eticheta ? (
-              <span className="text-[10px] font-semibold uppercase tracking-[.18em] text-[#e4e5bd]">
-                {hero.card_eticheta}
-              </span>
-            ) : null}
-            {hero.card_text ? (
-              <p className="mt-2 text-sm font-medium leading-5 text-white sm:text-base">
-                {hero.card_text}
-              </p>
-            ) : null}
-          </div>
-        ) : (
-          <div aria-hidden />
-        )}
-        <a
-          href="#despre"
-          className="inline-flex items-center gap-3 rounded-full border border-white/30 bg-white/10 px-4 py-3 text-xs font-semibold text-white backdrop-blur-md transition hover:bg-white/20"
-        >
-          Derulează <span aria-hidden>↓</span>
-        </a>
       </div>
     </section>
   );

@@ -209,10 +209,17 @@ export function mergePaginaHero(
     };
   }
 
+  const titlu = row.titlu?.trim() || defaults.titlu;
+  const titlu_linie2 = row.titlu_linie2?.trim()
+    ? row.titlu_linie2
+    : defaults.titlu_linie2;
+
   return {
     ...defaults,
     ...row,
     slug,
+    titlu,
+    titlu_linie2,
     imagineSrc: row.imagine_url?.trim() || defaults.imagineDefault,
   };
 }

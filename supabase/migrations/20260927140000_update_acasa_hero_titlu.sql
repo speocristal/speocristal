@@ -1,4 +1,4 @@
--- Titlu hero Acasă: Clubul de Speologie Cristal Oradea
+-- Titlu hero Acasă (2 rânduri)
 UPDATE pagini_hero
 SET
   titlu = 'Clubul de Speologie',
