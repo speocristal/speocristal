@@ -21,9 +21,9 @@
   --muted: rgb(255 255 255 / 0.38);
   --accent: oklch(1 0 0 / 0.42);
   --accent-foreground: var(--foreground);
-  --border: oklch(1 0 0 / 0.38);
-  --input: oklch(1 0 0 / 0.5);
-  --ring: oklch(0.55 0.04 145);
+  --border: rgb(0 0 0 / 0.1);
+  --input: rgb(0 0 0 / 0.12);
+  --ring: #86868b;
   --sidebar: var(--admin-sidebar-glass);
   --sidebar-foreground: oklch(0.97 0.01 120);
   --sidebar-primary: oklch(0.99 0 0);
@@ -344,7 +344,7 @@
 
 .admin-app .admin-form-panel [data-slot="field-description"],
 .admin-app .admin-form-panel [data-slot="field-error"] {
-  color: oklch(0.4 0.035 145);
+  color: #6e6e73;
 }
 
 .dark .admin-app .admin-form-panel [data-slot="field-description"] {
@@ -354,11 +354,9 @@
 .admin-app .admin-form-panel [data-slot="input"],
 .admin-app .admin-form-panel [data-slot="textarea"],
 .admin-app .admin-form-panel [data-slot="rich-text-editor"] {
-  background: oklch(1 0 0 / 0.99) !important;
-  border-color: oklch(0.68 0.03 145 / 0.72) !important;
-  box-shadow:
-    inset 0 1px 2px oklch(0.22 0.025 145 / 0.06),
-    0 1px 0 oklch(1 0 0 / 0.8);
+  background: #fafafa !important;
+  border-color: rgb(0 0 0 / 0.12) !important;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.04);
 }
 
 .dark .admin-app .admin-form-panel [data-slot="input"],
@@ -377,15 +375,17 @@
 
 .admin-app .admin-form-panel [data-slot="input"]:focus-visible,
 .admin-app .admin-form-panel [data-slot="textarea"]:focus-visible,
-.admin-app .admin-form-panel [data-slot="rich-text-editor"]:has(.ProseMirror:focus) {
-  border-color: oklch(0.45 0.05 145 / 0.85) !important;
+.admin-app .admin-form-panel [data-slot="rich-text-editor"]:has(.ProseMirror:focus),
+.admin-app .admin-form-panel [data-slot="rich-text-editor"]:focus-within {
+  border-color: rgb(0 0 0 / 0.28) !important;
   box-shadow:
-    0 0 0 3px oklch(0.55 0.06 145 / 0.22),
-    inset 0 1px 2px oklch(0.22 0.025 145 / 0.06);
+    0 0 0 3px rgb(0 0 0 / 0.08),
+    inset 0 1px 2px rgb(0 0 0 / 0.04) !important;
+  --tw-ring-color: rgb(0 0 0 / 0.08);
 }
 
 .admin-app .admin-form-panel [data-slot="rich-text-editor"] .ProseMirror {
-  background: oklch(1 0 0 / 0.99);
+  background: transparent;
 }
 
 .dark .admin-app .admin-form-panel [data-slot="rich-text-editor"] .ProseMirror {
@@ -398,8 +398,8 @@
 }
 
 .admin-app .admin-form-panel [data-slot="rich-text-editor"] .border-b.border-input {
-  border-color: oklch(0.68 0.03 145 / 0.55) !important;
-  background: oklch(0.975 0.008 120);
+  border-color: rgb(0 0 0 / 0.08) !important;
+  background: rgb(0 0 0 / 0.02);
 }
 
 .dark .admin-app .admin-form-panel [data-slot="rich-text-editor"] .border-b.border-input {
@@ -408,7 +408,7 @@
 }
 
 .admin-app .admin-form-panel [data-slot="rich-text-editor"] [data-slot="separator"] {
-  background: oklch(0.72 0.025 145 / 0.45);
+  background: rgb(0 0 0 / 0.12);
 }
 
 .admin-app .admin-form-panel [data-slot="field-separator-content"] {
@@ -421,8 +421,8 @@
 
 .admin-app .admin-form-panel .rounded-md.border.bg-muted,
 .admin-app .admin-form-panel .rounded-lg.border.bg-muted {
-  background: oklch(0.965 0.008 120) !important;
-  border-color: oklch(0.68 0.03 145 / 0.55) !important;
+  background: #f5f5f7 !important;
+  border-color: rgb(0 0 0 / 0.1) !important;
 }
 
 .dark .admin-app .admin-form-panel .rounded-md.border.bg-muted,
@@ -432,8 +432,8 @@
 }
 
 .admin-app .admin-form-panel [role="listbox"].border {
-  background: oklch(1 0 0 / 0.98) !important;
-  border-color: oklch(0.68 0.03 145 / 0.65) !important;
+  background: #ffffff !important;
+  border-color: rgb(0 0 0 / 0.12) !important;
 }
 
 .dark .admin-app .admin-form-panel [role="listbox"].border {
@@ -444,5 +444,15 @@
 
 .admin-app .admin-form-panel [data-slot="toggle"],
 .admin-app .admin-form-panel button[data-slot="button"].border {
-  border-color: oklch(0.68 0.03 145 / 0.55);
+  border-color: rgb(0 0 0 / 0.12);
+}
+
+.dark .admin-app .admin-form-panel [data-slot="input"]:focus-visible,
+.dark .admin-app .admin-form-panel [data-slot="textarea"]:focus-visible,
+.dark .admin-app .admin-form-panel [data-slot="rich-text-editor"]:has(.ProseMirror:focus),
+.dark .admin-app .admin-form-panel [data-slot="rich-text-editor"]:focus-within {
+  border-color: rgb(255 255 255 / 0.35) !important;
+  box-shadow:
+    0 0 0 3px rgb(255 255 255 / 0.1),
+    inset 0 1px 2px rgb(0 0 0 / 0.35) !important;
 }
