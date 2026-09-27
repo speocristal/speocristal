@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/admin/auth";
 import { createClient } from "@/lib/supabase/server";
-import { DEFAULT_WHATSAPP_MESAJ } from "@/lib/whatsapp";
+import { DEFAULT_WHATSAPP_MESAJ, normalizeWhatsAppMessage } from "@/lib/whatsapp";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_PERSOANE = 8;
@@ -43,8 +43,9 @@ export async function saveContactSettings(
   await requireAdmin();
 
   const email_public = String(formData.get("email_public") ?? "").trim().toLowerCase();
-  const whatsapp_mesaj =
-    String(formData.get("whatsapp_mesaj") ?? "").trim() || DEFAULT_WHATSAPP_MESAJ;
+  const whatsapp_mesaj = normalizeWhatsAppMessage(
+    String(formData.get("whatsapp_mesaj") ?? ""),
+  );
   const whatsappIndexRaw = String(formData.get("whatsapp_persoana_index") ?? "0");
   const whatsapp_persoana_index = Number(whatsappIndexRaw);
 

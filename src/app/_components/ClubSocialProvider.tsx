@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, type ReactNode } from "react";
+import { createContext, useContext, useMemo, type ReactNode } from "react";
 import { CLUB_SOCIAL } from "@/app/_homeComponents/social-links";
 import { buildWhatsAppHref, DEFAULT_WHATSAPP_MESAJ } from "@/lib/whatsapp";
 
@@ -10,27 +10,32 @@ type ClubSocialValue = {
   whatsappHref: string;
 };
 
-const fallbackWhatsApp = buildWhatsAppHref("", DEFAULT_WHATSAPP_MESAJ);
-
 const ClubSocialContext = createContext<ClubSocialValue>({
   facebookHref: CLUB_SOCIAL.facebook,
   instagramHref: CLUB_SOCIAL.instagram,
-  whatsappHref: fallbackWhatsApp,
+  whatsappHref: buildWhatsAppHref("", DEFAULT_WHATSAPP_MESAJ),
 });
 
 export function ClubSocialProvider({
-  whatsappHref,
+  whatsappTelefon,
+  whatsappMesaj,
   children,
 }: {
-  whatsappHref: string;
+  whatsappTelefon: string;
+  whatsappMesaj: string;
   children: ReactNode;
 }) {
+  const whatsappHref = useMemo(
+    () => buildWhatsAppHref(whatsappTelefon, whatsappMesaj),
+    [whatsappTelefon, whatsappMesaj],
+  );
+
   return (
     <ClubSocialContext.Provider
       value={{
         facebookHref: CLUB_SOCIAL.facebook,
         instagramHref: CLUB_SOCIAL.instagram,
-        whatsappHref: whatsappHref || fallbackWhatsApp,
+        whatsappHref,
       }}
     >
       {children}

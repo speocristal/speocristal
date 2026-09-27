@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import { ClubSocialProvider } from "@/app/_components/ClubSocialProvider";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { getContactPublicInfo } from "@/lib/contact-data";
-import { buildWhatsAppHref, DEFAULT_WHATSAPP_MESAJ } from "@/lib/whatsapp";
+import { contactWhatsAppForProvider, getContactPublicInfo } from "@/lib/contact-data";
+import { DEFAULT_WHATSAPP_MESAJ } from "@/lib/whatsapp";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -38,10 +38,11 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  let whatsappHref = buildWhatsAppHref("", DEFAULT_WHATSAPP_MESAJ);
+  let whatsappTelefon = "";
+  let whatsappMesaj = DEFAULT_WHATSAPP_MESAJ;
   try {
     const contact = await getContactPublicInfo();
-    whatsappHref = contact.whatsappHref;
+    ({ whatsappTelefon, whatsappMesaj } = contactWhatsAppForProvider(contact));
   } catch {
     // Supabase neconfigurat — fallback static
   }
@@ -54,7 +55,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${fraunces.variable} ${manrope.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
-        <ClubSocialProvider whatsappHref={whatsappHref}>
+        <ClubSocialProvider whatsappTelefon={whatsappTelefon} whatsappMesaj={whatsappMesaj}>
           <SmoothScroll>{children}</SmoothScroll>
         </ClubSocialProvider>
       </body>

@@ -1,6 +1,10 @@
 import "server-only";
 
-import { buildWhatsAppHref, DEFAULT_WHATSAPP_MESAJ } from "@/lib/whatsapp";
+import {
+  buildWhatsAppHref,
+  DEFAULT_WHATSAPP_MESAJ,
+  normalizeWhatsAppMessage,
+} from "@/lib/whatsapp";
 import { createClient } from "@/lib/supabase/server";
 import type { Tables } from "@/lib/supabase/database.types";
 
@@ -11,6 +15,7 @@ export type ContactPublicInfo = {
   persoane: Pick<ContactPersoana, "id" | "nume" | "telefon" | "ordine">[];
   whatsapp_persoana_id: number | null;
   whatsapp_mesaj: string;
+  whatsapp_telefon: string;
   whatsappHref: string;
 };
 
@@ -50,16 +55,30 @@ export async function getContactPublicInfo(): Promise<ContactPublicInfo> {
   }
 
   const list = persoane ?? [];
-  const whatsapp_mesaj =
-    setari?.whatsapp_mesaj?.trim() || DEFAULT_WHATSAPP_MESAJ;
+  const whatsapp_mesaj = normalizeWhatsAppMessage(
+    setari?.whatsapp_mesaj ?? DEFAULT_WHATSAPP_MESAJ,
+  );
   const whatsapp_persoana_id = setari?.whatsapp_persoana_id ?? null;
+  const persoana =
+    (whatsapp_persoana_id
+      ? list.find((p) => p.id === whatsapp_persoana_id)
+      : undefined) ?? list[0];
+  const whatsapp_telefon = persoana?.telefon ?? "";
 
   return {
     email: setari?.email_public?.trim() || DEFAULT_EMAIL,
     persoane: list,
     whatsapp_persoana_id,
     whatsapp_mesaj,
+    whatsapp_telefon,
     whatsappHref: resolveWhatsAppHref(list, whatsapp_persoana_id, whatsapp_mesaj),
+  };
+}
+
+export function contactWhatsAppForProvider(info: ContactPublicInfo) {
+  return {
+    whatsappTelefon: info.whatsapp_telefon,
+    whatsappMesaj: info.whatsapp_mesaj,
   };
 }
 
