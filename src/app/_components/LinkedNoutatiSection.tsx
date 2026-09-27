@@ -19,9 +19,10 @@ export function LinkedNoutatiSection({ noutati, className }: LinkedNoutatiSectio
   }
 
   return (
-    <aside className={className}>
-      <h2 className="text-sm tracking-[0.18em] text-ink-500 uppercase">Noutăți despre această peșteră</h2>
-      <ul className="mt-6 grid gap-4">
+    <aside data-home-reveal className={className}>
+      <p className="text-xs font-bold uppercase tracking-[.2em] text-[#778262]">Mai departe în jurnal</p>
+      <h2 className="mt-4 text-3xl font-semibold tracking-[-.06em] sm:text-5xl">Noutăți despre această peșteră</h2>
+      <ul className="mt-10 grid gap-5 md:grid-cols-2">
         {noutati.map((noutate) => {
           const data = noutateDataAfisata(noutate);
           const cover = noutateCover(noutate);
@@ -30,27 +31,27 @@ export function LinkedNoutatiSection({ noutati, className }: LinkedNoutatiSectio
             <li key={noutate.id}>
               <Link
                 href={noutatePublicPath(noutate)}
-                className="group flex overflow-hidden rounded-2xl bg-paper-50 shadow-card transition-shadow hover:shadow-float focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink-900"
+                className="group flex h-full overflow-hidden rounded-[1.5rem] bg-white transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#596348]"
               >
                 {cover ? (
-                  <div className="aspect-[4/3] w-32 shrink-0 overflow-hidden bg-ink-900/5 sm:w-40">
+                  <div className="w-28 shrink-0 overflow-hidden bg-[#293328] sm:w-40">
                     {/* eslint-disable-next-line @next/next/no-img-element -- storage */}
                     <img
                       src={cover}
                       alt=""
                       loading="lazy"
-                      className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
                 ) : null}
                 <div className="flex min-w-0 flex-1 flex-col justify-center p-5">
-                  <time dateTime={data.toISOString().slice(0, 10)} className="text-xs text-ink-500">
+                  <time dateTime={data.toISOString().slice(0, 10)} className="text-xs font-semibold uppercase tracking-[.1em] text-[#81896d]">
                     {noutateDateFormatter.format(data)}
                   </time>
-                  <span className="mt-1 font-display text-xl leading-snug text-ink-900 group-hover:text-ink-700">
+                  <span className="mt-2 text-xl font-semibold leading-tight tracking-[-.04em] text-[#283025]">
                     {noutate.titlu}
                   </span>
-                  <span className="mt-1 line-clamp-2 text-sm leading-6 text-ink-600">
+                  <span className="mt-2 line-clamp-2 text-sm leading-6 text-[#657064]">
                     {noutateExcerpt(noutate, 120)}
                   </span>
                 </div>

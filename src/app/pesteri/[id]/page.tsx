@@ -77,7 +77,7 @@ export default async function PesteraPage({ params }: PageProps<"/pesteri/[id]">
           <div className="mx-auto max-w-6xl px-5 pb-24 pt-16 sm:px-8 sm:pt-24">
             {galerieUrls.length > 0 ? <div data-home-reveal="photo" className="overflow-hidden rounded-[1.75rem]"><NoutateGalerie urls={galerieUrls} titlu={entry.titlu} showTitle={false} className="mt-0" /></div> : null}
             {/* HTML curățat la salvare, scris doar de admini. */}
-            <div data-home-reveal className={`articol-continut mx-auto max-w-3xl text-base leading-8 text-[#3f4a3c] sm:text-lg ${galerieUrls.length > 0 ? "mt-16" : ""}`} dangerouslySetInnerHTML={{ __html: entry.descriere }} />
+            <div data-home-reveal className={`articol-continut mx-auto max-w-6xl text-base leading-8 text-[#3f4a3c] sm:text-lg ${galerieUrls.length > 0 ? "mt-16" : ""}`} dangerouslySetInnerHTML={{ __html: entry.descriere }} />
           </div>
         </article>
         <div className="mx-auto max-w-6xl px-5 pb-24 sm:px-8">

@@ -86,7 +86,7 @@ export default async function NoutatePage({ params }: PageProps<"/noutati/[id]">
             ) : null}
 
             {/* HTML curățat la salvare (sanitizeNoutateHtml), scris doar de admini. */}
-            <div data-home-reveal className={`articol-continut mx-auto max-w-3xl text-base leading-8 text-[#3f4a3c] sm:text-lg ${galerieUrls.length > 0 ? "mt-16" : ""}`} dangerouslySetInnerHTML={{ __html: entry.continut }} />
+            <div data-home-reveal className={`articol-continut mx-auto max-w-6xl text-base leading-8 text-[#3f4a3c] sm:text-lg ${galerieUrls.length > 0 ? "mt-16" : ""}`} dangerouslySetInnerHTML={{ __html: entry.continut }} />
 
             {entry.videouri_youtube.length > 0 ? (
               <div data-home-reveal className="mt-16"><NoutateVideoGalerie videoIds={entry.videouri_youtube} titlu={entry.titlu} /></div>

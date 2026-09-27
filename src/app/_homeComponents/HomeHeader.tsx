@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Logo } from "./Logo";
 
 const links = [
@@ -12,6 +13,9 @@ const links = [
 ];
 
 export function HomeHeader() {
+  const pathname = usePathname();
+  const isCurrent = (href: string) => href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+
   return (
     <header className="sticky top-0 z-50 h-0 px-4 sm:px-8">
       <a href="#continut" className="sr-only focus:not-sr-only focus:absolute focus:left-6 focus:top-4 focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-[#22251c]">Sari la conținut</a>
@@ -22,12 +26,12 @@ export function HomeHeader() {
           </Link>
           <span aria-hidden className="hidden h-5 w-px bg-white/25 sm:block" />
           <div className="hidden items-center md:flex">
-            {links.map((link) => <Link key={link.href} href={link.href} aria-current={link.href === "/" ? "page" : undefined} className="rounded-full px-3 py-2 text-xs font-medium text-white/90 transition hover:bg-white/15 hover:text-white focus-visible:outline-2 focus-visible:outline-white lg:text-sm">{link.label}</Link>)}
+            {links.map((link) => <Link key={link.href} href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined} className="rounded-full px-3 py-2 text-xs font-medium text-white/90 transition hover:bg-white/15 hover:text-white focus-visible:outline-2 focus-visible:outline-white lg:text-sm">{link.label}</Link>)}
           </div>
           <details className="group relative md:hidden">
             <summary className="flex h-10 cursor-pointer list-none items-center rounded-full px-3 text-xs font-semibold marker:hidden">Meniu <span aria-hidden className="ml-2 transition group-open:rotate-180">⌄</span></summary>
             <div className="absolute left-[-3.25rem] top-12 grid min-w-44 gap-1 rounded-2xl border border-white/20 bg-[#252b22]/95 p-2 shadow-xl backdrop-blur-xl">
-              {links.map((link) => <Link key={link.href} href={link.href} onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")} className="rounded-xl px-3 py-2 text-sm text-white hover:bg-white/15">{link.label}</Link>)}
+              {links.map((link) => <Link key={link.href} href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined} onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")} className="rounded-xl px-3 py-2 text-sm text-white hover:bg-white/15">{link.label}</Link>)}
             </div>
           </details>
         </nav>
