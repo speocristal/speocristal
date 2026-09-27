@@ -1,32 +1,21 @@
 import Link from "next/link";
-import { Footer, Header } from "@/app/_homeComponents";
+import { HomeFooter } from "@/app/_homeComponents/HomeFooter";
+import { HomeHeader } from "@/app/_homeComponents/HomeHeader";
 import { NOUTATI_PUBLIC_PATH } from "@/lib/noutati";
 
 export default function NoutateNotFound() {
   return (
-    <div className="min-h-full bg-paper-100 text-ink-900">
-      <Header />
-      <main
-        id="continut"
-        className="content-main"
-      >
-        <p className="text-sm tracking-[0.18em] text-ink-500 uppercase">404</p>
-        <h1 className="mt-4 font-display text-4xl leading-tight text-ink-900 sm:text-5xl">
-          Noutatea nu există
-        </h1>
-        <p className="mt-5 max-w-xl text-base leading-8 text-ink-600">
-          Poate a fost ștearsă sau linkul e greșit.
-        </p>
-        <p className="mt-10">
-          <Link
-            href={NOUTATI_PUBLIC_PATH}
-            className="text-sm text-ink-600 underline decoration-ink-900/20 underline-offset-4 hover:text-ink-900 hover:decoration-ink-900"
-          >
-            ← Toate noutățile
-          </Link>
-        </p>
+    <div className="flex min-h-svh flex-col overflow-x-clip bg-[#f5f3ed] text-[#283025]">
+      <HomeHeader />
+      <main id="continut" className="flex flex-1 flex-col justify-center px-5 py-36 sm:px-8">
+        <div className="mx-auto w-full max-w-4xl">
+          <p className="text-xs font-bold uppercase tracking-[.2em] text-[#778262]">404 / Noutăți</p>
+          <h1 className="mt-6 text-5xl font-semibold leading-[.98] tracking-[-.07em] sm:text-7xl">Articolul nu a fost găsit.</h1>
+          <p className="mt-6 max-w-xl text-lg leading-8 text-[#667160]">Poate a fost șters sau adresa nu este corectă.</p>
+          <Link href={NOUTATI_PUBLIC_PATH} className="mt-10 inline-flex min-h-12 items-center rounded-full bg-[#293328] px-6 text-sm font-bold text-white transition hover:bg-[#4d6047]">← Toate noutățile</Link>
+        </div>
       </main>
-      <Footer />
+      <HomeFooter />
     </div>
   );
 }

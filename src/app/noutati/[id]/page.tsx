@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { Footer, Header } from "@/app/_homeComponents";
+import { HomeFooter } from "@/app/_homeComponents/HomeFooter";
+import { HomeHeader } from "@/app/_homeComponents/HomeHeader";
+import { HomeMotion } from "@/app/_homeComponents/HomeMotion";
+import { LinkedPesteriSection } from "@/app/_components/LinkedPesteriSection";
 import {
   NOUTATI_PUBLIC_PATH,
   noutateCover,
@@ -11,7 +14,6 @@ import {
   noutateExcerpt,
   noutatePublicPath,
 } from "@/lib/noutati";
-import { LinkedPesteriSection } from "@/app/_components/LinkedPesteriSection";
 import { getPesteriForNoutate } from "@/lib/noutati-pesteri-data";
 import { getNoutateByParam, getNoutatiEntries } from "@/lib/noutati-data";
 import { NoutateGalerie } from "../NoutateGalerie";
@@ -25,9 +27,7 @@ export async function generateMetadata({
   const { id } = await params;
   const entry = await getNoutateByParam(id);
 
-  if (!entry) {
-    return { title: "Noutate negăsită" };
-  }
+  if (!entry) return { title: "Noutate negăsită" };
 
   const description = noutateExcerpt(entry, 160);
   const cover = noutateCover(entry);
@@ -49,15 +49,10 @@ export async function generateMetadata({
 export default async function NoutatePage({ params }: PageProps<"/noutati/[id]">) {
   const { id } = await params;
   const entry = await getNoutateByParam(id);
-  if (!entry) {
-    notFound();
-  }
+  if (!entry) notFound();
+  if (id !== entry.slug) redirect(noutatePublicPath(entry));
 
-  if (id !== entry.slug) {
-    redirect(noutatePublicPath(entry));
-  }
-
-  const data = noutateDataAfisata(entry);
+  const date = noutateDataAfisata(entry);
   const galerieUrls = noutateGalerieUrls(entry);
   const [pesteriLegate, altele] = await Promise.all([
     getPesteriForNoutate(entry.id),
@@ -65,80 +60,71 @@ export default async function NoutatePage({ params }: PageProps<"/noutati/[id]">
   ]);
 
   return (
-    <div className="min-h-full bg-paper-100 text-ink-900">
-      <Header />
-      <main
-        id="continut"
-        className="content-main"
-      >
-        <p className="text-sm">
-          <Link
-            href={NOUTATI_PUBLIC_PATH}
-            className="text-ink-600 underline decoration-ink-900/20 underline-offset-4 hover:text-ink-900 hover:decoration-ink-900"
-          >
-            ← Toate noutățile
-          </Link>
-        </p>
-
-        <article className="mt-8">
-          <header>
-            <time
-              dateTime={data.toISOString().slice(0, 10)}
-              className="text-sm tracking-[0.18em] text-ink-500 uppercase"
-            >
-              {noutateDateFormatter.format(data)}
-            </time>
-            <h1 className="mt-4 font-display text-4xl leading-tight text-ink-900 sm:text-5xl">
-              {entry.titlu}
-            </h1>
+    <div className="overflow-x-clip bg-[#f5f3ed] text-[#283025]">
+      <HomeMotion />
+      <HomeHeader />
+      <main id="continut">
+        <article>
+          <header className="mx-3 overflow-hidden rounded-[1.75rem] bg-[#293328] px-6 pb-14 pt-36 text-white sm:mx-5 sm:rounded-[2.25rem] sm:px-10 sm:pb-20 sm:pt-44 lg:mx-7 lg:px-16">
+            <div className="mx-auto max-w-6xl">
+              <Link data-hero-reveal href={NOUTATI_PUBLIC_PATH} className="inline-flex items-center gap-3 text-sm font-semibold text-[#e0e5ba] transition hover:gap-5">← Toate noutățile</Link>
+              <div data-hero-reveal className="mt-16 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[.17em] text-[#dce1b7] sm:mt-24">
+                <time dateTime={date.toISOString().slice(0, 10)}>{noutateDateFormatter.format(date)}</time>
+                {entry.etichete.map((label) => <span key={label} className="rounded-full border border-white/30 px-3 py-1.5 text-white/85">{label}</span>)}
+              </div>
+              <h1 data-hero-reveal className="mt-6 max-w-5xl text-[clamp(3rem,7vw,7rem)] font-semibold leading-[.98] tracking-[-.075em]">{entry.titlu}</h1>
+              {entry.subtitlu ? <p data-hero-reveal className="mt-8 max-w-2xl text-lg leading-8 text-white/75 sm:text-xl">{entry.subtitlu}</p> : null}
+              <div data-hero-reveal className="mt-14 flex items-center justify-between border-t border-white/25 pt-5 text-xs font-semibold uppercase tracking-[.17em] text-white/65"><span>Club Speologic Cristal · Oradea</span><span aria-hidden>↓</span></div>
+            </div>
           </header>
 
-          {galerieUrls.length > 0 ? (
-            <NoutateGalerie urls={galerieUrls} titlu={entry.titlu} showTitle={false} />
-          ) : null}
+          <div className="mx-auto max-w-6xl px-5 pb-24 pt-16 sm:px-8 sm:pt-24">
+            {galerieUrls.length > 0 ? (
+              <div data-home-reveal="photo" className="overflow-hidden rounded-[1.75rem]">
+                <NoutateGalerie urls={galerieUrls} titlu={entry.titlu} showTitle={false} className="mt-0" />
+              </div>
+            ) : null}
 
-          {/* HTML curățat la salvare (sanitizeNoutateHtml), scris doar de admini. */}
-          <div
-            className="articol-continut mt-8 text-base leading-8 text-ink-700 sm:text-lg"
-            dangerouslySetInnerHTML={{ __html: entry.continut }}
-          />
+            {/* HTML curățat la salvare (sanitizeNoutateHtml), scris doar de admini. */}
+            <div data-home-reveal className={`articol-continut mx-auto max-w-3xl text-base leading-8 text-[#3f4a3c] sm:text-lg ${galerieUrls.length > 0 ? "mt-16" : ""}`} dangerouslySetInnerHTML={{ __html: entry.continut }} />
 
-          {entry.videouri_youtube.length > 0 ? (
-            <NoutateVideoGalerie videoIds={entry.videouri_youtube} titlu={entry.titlu} />
-          ) : null}
+            {entry.videouri_youtube.length > 0 ? (
+              <div data-home-reveal className="mt-16"><NoutateVideoGalerie videoIds={entry.videouri_youtube} titlu={entry.titlu} /></div>
+            ) : null}
+          </div>
         </article>
 
-        <LinkedPesteriSection pesteri={pesteriLegate} className="mt-20 border-t border-ink-900/10 pt-10" />
+        <div className="mx-auto max-w-6xl px-5 pb-24 sm:px-8">
+          <LinkedPesteriSection pesteri={pesteriLegate} className="border-t border-[#cbd2bd] pt-12" />
 
-        {altele.length > 0 ? (
-          <aside className="mt-20 border-t border-ink-900/10 pt-10">
-            <h2 className="text-sm tracking-[0.18em] text-ink-500 uppercase">
-              Alte noutăți
-            </h2>
-            <ul className="mt-6 grid gap-4">
-              {altele.map((n) => {
-                const d = noutateDataAfisata(n);
-                return (
-                  <li key={n.id}>
-                    <Link
-                      href={noutatePublicPath(n)}
-                      className="group flex flex-col gap-1 rounded-2xl bg-paper-50 p-5 shadow-card transition-shadow hover:shadow-float"
-                    >
-                      <time dateTime={d.toISOString().slice(0, 10)} className="text-xs text-ink-500">
-                        {noutateDateFormatter.format(d)}
-                      </time>
-                      <span className="font-display text-xl leading-snug text-ink-900 group-hover:text-ink-600">
-                        {n.titlu}
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </aside>
-        ) : null}
+          {altele.length > 0 ? (
+            <aside data-home-reveal className="mt-20 border-t border-[#cbd2bd] pt-12" aria-labelledby="altele-heading">
+              <p className="text-xs font-bold uppercase tracking-[.2em] text-[#778262]">Mai departe în jurnal</p>
+              <h2 id="altele-heading" className="mt-4 text-3xl font-semibold tracking-[-.06em] sm:text-5xl">Alte noutăți</h2>
+              <ul className="mt-10 grid gap-5 md:grid-cols-3">
+                {altele.map((item) => {
+                  const itemDate = noutateDataAfisata(item);
+                  const cover = noutateCover(item);
+                  return (
+                    <li key={item.id}>
+                      <Link href={noutatePublicPath(item)} className="group block h-full overflow-hidden rounded-[1.5rem] bg-white transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#596348]">
+                        {cover ? (
+                          <div className="aspect-[4/3] overflow-hidden bg-[#293328]">
+                            {/* eslint-disable-next-line @next/next/no-img-element -- imagine din storage cu dimensiuni necunoscute */}
+                            <img src={cover} alt="" loading="lazy" className="size-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                          </div>
+                        ) : null}
+                        <div className="p-6"><time dateTime={itemDate.toISOString().slice(0, 10)} className="text-xs font-semibold uppercase tracking-[.1em] text-[#81896d]">{noutateDateFormatter.format(itemDate)}</time><h3 className="mt-3 text-xl font-semibold leading-tight tracking-[-.04em]">{item.titlu}</h3><span className="mt-6 inline-block text-sm font-bold text-[#58644c]">Citește ↗</span></div>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </aside>
+          ) : null}
+        </div>
       </main>
-      <Footer />
+      <HomeFooter />
     </div>
   );
 }
