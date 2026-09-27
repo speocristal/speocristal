@@ -115,7 +115,7 @@ export function Gallery() {
   return (
     <section
       id="galerie"
-      className="scroll-mt-10 bg-[#f5f3ed] py-24 sm:py-32"
+      className="scroll-mt-10 overflow-x-clip bg-[#f5f3ed] py-24 sm:py-32"
       aria-labelledby="galerie-heading"
     >
       <Container className="max-w-7xl">
@@ -127,7 +127,7 @@ export function Gallery() {
           <p className="max-w-sm text-base leading-7 text-[#667160]">Lumina, roca și oamenii care ne inspiră să mergem mai departe.</p>
         </div>
 
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(310px,.7fr)] lg:gap-5">
+        <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(310px,.7fr)] lg:gap-5">
           <button
             data-home-reveal="photo"
             type="button"
@@ -144,7 +144,7 @@ export function Gallery() {
 
           <div data-home-reveal data-home-motion="gallery-panel" className="flex min-w-0 flex-col justify-between rounded-[1.75rem] bg-[#dce1c0] p-5 sm:p-8 lg:p-7">
             <div className="hidden lg:block"><p className="text-xs font-bold uppercase tracking-[.2em] text-[#667755]">Din interior</p><h3 className="mt-4 max-w-[12ch] text-3xl font-semibold leading-[1.02] tracking-[-.055em] text-[#293322] xl:text-4xl">Alege un cadru și privește mai aproape.</h3></div>
-            <div className="flex gap-2 overflow-x-auto pb-2 lg:grid lg:grid-cols-3 lg:overflow-visible lg:pb-0" aria-label="Alege o fotografie">
+            <div className="flex min-w-0 max-w-full gap-2 overflow-x-auto overscroll-x-contain pb-2 lg:grid lg:grid-cols-3 lg:overflow-visible lg:pb-0" aria-label="Alege o fotografie">
               {GALLERY.map((image, index) => (
                 <button key={image.id} type="button" onClick={() => selectImage(index)} aria-label={`Afișează imaginea ${index + 1}: ${image.label}`} aria-pressed={selectedIndex === index} className={`relative size-20 shrink-0 overflow-hidden rounded-xl transition-opacity duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#293328] sm:size-24 lg:aspect-square lg:size-auto ${selectedIndex === index ? "ring-[3px] ring-[#293328] ring-offset-2 ring-offset-[#dce1c0]" : "opacity-70 hover:opacity-100"}`}>
                   <PlaceholderImage src={image.src} tone={image.tone} alt="" className="absolute inset-0 size-full" sizes="(min-width: 1024px) 120px, 96px" />

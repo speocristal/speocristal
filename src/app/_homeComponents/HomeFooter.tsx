@@ -14,7 +14,7 @@ export function HomeFooter() {
   ] as const;
 
   return (
-    <footer className="bg-[#293126] px-5 py-14 text-white sm:px-8 sm:py-20">
+    <footer className="w-full overflow-x-clip bg-[#293126] px-5 py-14 text-white sm:px-8 sm:py-20">
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-12 border-b border-white/20 pb-14 lg:grid-cols-[1.2fr_.8fr] lg:items-end">
           <div data-home-reveal>
@@ -69,7 +69,7 @@ export function HomeFooter() {
               Peșteri
             </Link>
             <Link href="/istorie" className="hover:text-white">
-              Istorie
+              Despre noi
             </Link>
             <Link href="/noutati" className="hover:text-white">
               Noutăți

@@ -52,7 +52,7 @@ export const PAGINA_HERO_LABELS: Record<PaginaHeroSlug, string> = {
   acasa: "Acasă",
   noutati: "Noutăți",
   pesteri: "Peșteri",
-  istorie: "Istorie",
+  istorie: "Despre noi",
   contact: "Contact",
 };
 
@@ -159,15 +159,16 @@ const DEFAULTS: Record<PaginaHeroSlug, PaginaHeroDefaults> = {
     descriere:
       "O cronologie a oamenilor, întâlnirilor și descoperirilor care au construit clubul.",
     cta_text: "Parcurge cronologia",
-    cta_href: "#cronologie",
+    cta_href: "#despre",
     cta2_text: null,
     cta2_href: null,
     footer_stanga: "Din arhiva clubului",
     imagine_alt: "Siluetă de explorator într-o peșteră",
     card_eticheta: null,
     card_text: null,
-    meta_title: "Istorie",
-    meta_description: "Cronologia Clubului Speologic Cristal Oradea.",
+    meta_title: "Despre noi",
+    meta_description:
+      "Povestea Clubului Speologic Cristal Oradea — context, oameni și cronologie.",
     imagineDefault: photos.caverSilhouette,
   },
   contact: {

@@ -41,8 +41,8 @@ const FLASH_TOASTS: Record<string, ToastInput & { variant?: "success" }> = {
     variant: "success",
   },
   "istorie-saved": {
-    title: "Istorie salvată",
-    description: "Modificările sunt vizibile pe site.",
+    title: "Cronologie salvată",
+    description: "Modificările sunt vizibile pe pagina Despre noi.",
     variant: "success",
   },
   "istorie-deleted": {

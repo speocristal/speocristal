@@ -14,7 +14,7 @@ import { photos } from "./photos";
 export const NAV_LINKS: NavLink[] = [
   { href: "/", label: "Acasă" },
   { href: "/pesteri", label: "Peșteri" },
-  { href: "/istorie", label: "Istorie" },
+  { href: "/istorie", label: "Despre noi" },
   { href: "/noutati", label: "Noutăți" },
   { href: "/contact", label: "Contact" },
 ];

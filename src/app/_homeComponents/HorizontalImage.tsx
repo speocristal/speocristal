@@ -83,8 +83,8 @@ export function HorizontalImage() {
     return () => media.revert();
   }, { scope: wrapperRef });
 
-  return <section ref={wrapperRef} className="relative w-full bg-[#f5f3ed] motion-safe:lg:h-[460vh]" aria-label="Explorare, inițiere și viața clubului">
-    <div className="@container top-0 w-full overflow-hidden motion-safe:lg:sticky motion-safe:lg:h-svh">
+  return <section ref={wrapperRef} className="relative w-full overflow-x-clip bg-[#f5f3ed] motion-safe:lg:h-[460vh]" aria-label="Explorare, inițiere și viața clubului">
+    <div className="@container top-0 w-full overflow-x-clip motion-safe:lg:sticky motion-safe:lg:h-svh">
       <div ref={trackRef} className="flex w-full flex-col motion-safe:lg:absolute motion-safe:lg:inset-0 motion-safe:lg:w-max motion-safe:lg:flex-row motion-safe:lg:items-stretch">
         <ImagePanel /><PracticesPanel /><ValuesPanel /><EndPanel />
       </div>

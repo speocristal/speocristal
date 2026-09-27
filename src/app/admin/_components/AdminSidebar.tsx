@@ -71,7 +71,7 @@ const CONTENT_LINKS = [
   },
   {
     href: "/admin/istorie",
-    label: "Istorie",
+    label: "Despre noi",
     Icon: BookOpenIcon,
     exact: false,
     action: { href: "/admin/istorie/nou", label: "Adaugă an" },

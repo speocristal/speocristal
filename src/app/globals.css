@@ -97,6 +97,14 @@
 
 html {
   color-scheme: light;
+  overflow-x: clip;
+  width: 100%;
+}
+
+body {
+  overflow-x: clip;
+  width: 100%;
+  min-width: 0;
 }
 
 html.lenis,
@@ -408,5 +416,38 @@ body {
 
   .site-header-glass-cta:hover {
     background: rgb(255 255 255 / 0.88);
+  }
+}
+
+@keyframes sponsors-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sponsors-marquee-track {
+    animation: sponsors-marquee var(--sponsors-marquee-duration, 35s) linear infinite;
+  }
+
+  .sponsors-marquee-track:hover {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-sponsors-carousel] {
+    height: auto;
+    min-height: 11rem;
+  }
+
+  .sponsors-marquee-track {
+    animation: none !important;
+    flex-wrap: wrap;
+    width: 100% !important;
+    transform: none !important;
   }
 }

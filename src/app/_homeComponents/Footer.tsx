@@ -101,7 +101,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/istorie" className="text-ink-700 hover:text-ink-900">
-                  Istoria clubului
+                  Despre noi
                 </Link>
               </li>
               <li>

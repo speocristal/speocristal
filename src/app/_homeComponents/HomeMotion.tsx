@@ -12,6 +12,9 @@ type HomeMotionProps = {
 
 const CLEAR_PROPS = "opacity,transform";
 
+/** Evită aplicarea valorilor „from” (ex. translateX) înainte de ScrollTrigger — cauză clasică de scroll orizontal. */
+const SCROLL_FROM = { immediateRender: false, clearProps: CLEAR_PROPS } as const;
+
 export function HomeMotion({ homePage = false }: HomeMotionProps) {
   useGSAP(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -30,7 +33,7 @@ export function HomeMotion({ homePage = false }: HomeMotionProps) {
           opacity: 0,
           duration: 0.9,
           ease: "power3.out",
-          clearProps: CLEAR_PROPS,
+          ...SCROLL_FROM,
           scrollTrigger: { trigger: element, start: "top 90%", once: true },
         });
       });
@@ -66,7 +69,7 @@ export function HomeMotion({ homePage = false }: HomeMotionProps) {
         x: index === 0 || index === 2 || index === 4 ? -32 : 32,
         duration: index > 1 ? 1.05 : 0.85,
         ease: "power3.out",
-        clearProps: CLEAR_PROPS,
+        ...SCROLL_FROM,
         scrollTrigger: { trigger: element, start: "top 88%", once: true },
       });
     });
@@ -77,7 +80,7 @@ export function HomeMotion({ homePage = false }: HomeMotionProps) {
       duration: 0.95,
       stagger: 0.16,
       ease: "power3.out",
-      clearProps: CLEAR_PROPS,
+      ...SCROLL_FROM,
       scrollTrigger: { trigger: "#explorare", start: "top 70%", once: true },
     });
 
@@ -86,14 +89,14 @@ export function HomeMotion({ homePage = false }: HomeMotionProps) {
       x: -42,
       duration: 0.9,
       ease: "power3.out",
-      clearProps: CLEAR_PROPS,
+      ...SCROLL_FROM,
       scrollTrigger: { trigger: "#galerie", start: "top 78%", once: true },
     });
     gsap.from("#galerie [data-home-reveal='photo']", {
       opacity: 0,
       duration: 1.15,
       ease: "power3.out",
-      clearProps: CLEAR_PROPS,
+      ...SCROLL_FROM,
       scrollTrigger: { trigger: "#galerie [data-home-reveal='photo']", start: "top 84%", once: true },
     });
     gsap.from("#galerie [data-home-motion='gallery-panel']", {
@@ -101,7 +104,7 @@ export function HomeMotion({ homePage = false }: HomeMotionProps) {
       x: 38,
       duration: 0.95,
       ease: "power3.out",
-      clearProps: CLEAR_PROPS,
+      ...SCROLL_FROM,
       scrollTrigger: { trigger: "#galerie [data-home-motion='gallery-panel']", start: "top 84%", once: true },
     });
 
@@ -109,16 +112,16 @@ export function HomeMotion({ homePage = false }: HomeMotionProps) {
       opacity: 0,
       duration: 0.85,
       ease: "power3.out",
-      clearProps: CLEAR_PROPS,
+      ...SCROLL_FROM,
       scrollTrigger: { trigger: "#sponsori", start: "top 76%", once: true },
     });
-    gsap.from("#sponsori li[data-home-reveal]", {
+    gsap.from("#sponsori [data-sponsors-carousel]", {
       opacity: 0,
-      duration: 0.75,
-      stagger: 0.09,
+      y: 28,
+      duration: 0.85,
       ease: "power3.out",
-      clearProps: CLEAR_PROPS,
-      scrollTrigger: { trigger: "#sponsori ul", start: "top 84%", once: true },
+      ...SCROLL_FROM,
+      scrollTrigger: { trigger: "#sponsori [data-sponsors-carousel]", start: "top 88%", once: true },
     });
 
     gsap.utils.toArray<HTMLElement>("#intrebari [data-home-reveal]").forEach((element, index) => {
@@ -127,7 +130,7 @@ export function HomeMotion({ homePage = false }: HomeMotionProps) {
         x: index === 0 ? -36 : 36,
         duration: 0.85,
         ease: "power3.out",
-        clearProps: CLEAR_PROPS,
+        ...SCROLL_FROM,
         scrollTrigger: { trigger: element, start: "top 85%", once: true },
       });
     });
@@ -137,7 +140,7 @@ export function HomeMotion({ homePage = false }: HomeMotionProps) {
         opacity: 0,
         duration: 0.8,
         ease: "power3.out",
-        clearProps: CLEAR_PROPS,
+        ...SCROLL_FROM,
         scrollTrigger: { trigger: element, start: "top 90%", once: true },
       });
     });

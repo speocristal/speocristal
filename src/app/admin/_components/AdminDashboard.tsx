@@ -230,7 +230,7 @@ export function AdminDashboard({ istorie, noutati, pesteri }: AdminDashboardProp
               { href: "/admin/contact/header", label: "Header contact", icon: MailIcon },
               { href: "/noutati", label: "Preview noutăți", icon: ExternalLinkIcon },
               { href: "/pesteri", label: "Preview peșteri", icon: ExternalLinkIcon },
-              { href: "/istorie", label: "Preview istorie", icon: ExternalLinkIcon },
+              { href: "/istorie", label: "Preview Despre noi", icon: ExternalLinkIcon },
               { href: "/contact", label: "Preview contact", icon: ExternalLinkIcon },
             ].map((item) => (
               <Button
@@ -310,7 +310,7 @@ export function AdminDashboard({ istorie, noutati, pesteri }: AdminDashboardProp
           <h2 className="text-lg font-semibold">Conținut pe site</h2>
           <div className="flex flex-wrap items-center justify-around gap-6 py-2">
             <StatGauge
-              label="Intrări istorie"
+              label="Ani (Despre noi)"
               value={istorie.length}
               max={Math.max(istorie.length, noutati.length, 1)}
               tone="primary"

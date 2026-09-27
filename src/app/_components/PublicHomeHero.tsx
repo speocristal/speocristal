@@ -110,19 +110,9 @@ export function PublicHomeHero({ hero }: PublicHomeHeroProps) {
 
       <div
         data-hero-reveal
-        className="absolute inset-x-6 bottom-0 mx-auto flex max-w-[1312px] items-center justify-between border-t border-white/25 py-5 text-[10px] font-semibold uppercase tracking-[.2em] text-white/70 sm:inset-x-10 sm:py-6 sm:text-xs lg:inset-x-16"
+        className="absolute inset-x-6 bottom-0 mx-auto max-w-[1312px] border-t border-white/25 py-5 text-[10px] font-semibold uppercase tracking-[.2em] text-white/70 sm:inset-x-10 sm:py-6 sm:text-xs lg:inset-x-16"
       >
         <span className="max-w-[70%] truncate">00 <span className="mx-2 text-white/35">/</span> {hero.footer_stanga || "Cristal · Oradea"}</span>
-        <a
-          href="#despre"
-          aria-label="Explorează mai jos, spre secțiunea despre club"
-          className="group inline-flex items-center gap-3 rounded-sm transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-        >
-          <span className="hidden sm:inline">Explorează mai jos</span>
-          <span aria-hidden className="inline-flex size-8 items-center justify-center rounded-full border border-white/35 text-base leading-none transition group-hover:border-white sm:size-10">
-            ↓
-          </span>
-        </a>
       </div>
     </section>
   );

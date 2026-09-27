@@ -33,10 +33,10 @@ export default async function Home() {
   ]);
 
   return (
-    <div className="overflow-x-clip bg-[#f5f3ed] text-[#282d23]">
+    <div className="w-full overflow-x-clip bg-[#f5f3ed] text-[#282d23]">
       <HomeMotion homePage />
       <HomeHeader />
-      <main id="continut">
+      <main id="continut" className="w-full min-w-0 overflow-x-clip">
         <PublicHomeHero hero={hero} />
         <Manifesto />
         <HorizontalImage />

@@ -20,10 +20,13 @@ import type { TablesInsert } from "@/lib/supabase/database.types";
 type FieldName =
   | "eticheta"
   | "titlu"
+  | "titluLinie2"
   | "titluSufix"
   | "descriere"
   | "ctaText"
   | "ctaHref"
+  | "cta2Text"
+  | "cta2Href"
   | "footerStanga"
   | "imagineUrl"
   | "imagineAlt"
@@ -33,10 +36,13 @@ type FieldName =
 export type PaginaHeroFormValues = {
   eticheta: string;
   titlu: string;
+  titluLinie2: string;
   titluSufix: string;
   descriere: string;
   ctaText: string;
   ctaHref: string;
+  cta2Text: string;
+  cta2Href: string;
   footerStanga: string;
   imagineUrl: string;
   imagineAlt: string;
@@ -65,10 +71,13 @@ function parseForm(formData: FormData): PaginaHeroFormValues {
   return {
     eticheta: trimOrEmpty(formData.get("eticheta")),
     titlu: trimOrEmpty(formData.get("titlu")),
+    titluLinie2: trimOrEmpty(formData.get("titluLinie2")),
     titluSufix: trimOrEmpty(formData.get("titluSufix")) || ".",
     descriere: trimOrEmpty(formData.get("descriere")),
     ctaText: trimOrEmpty(formData.get("ctaText")),
     ctaHref: trimOrEmpty(formData.get("ctaHref")),
+    cta2Text: trimOrEmpty(formData.get("cta2Text")),
+    cta2Href: trimOrEmpty(formData.get("cta2Href")),
     footerStanga: trimOrEmpty(formData.get("footerStanga")),
     imagineUrl: trimOrEmpty(formData.get("imagineUrl")),
     imagineAlt: trimOrEmpty(formData.get("imagineAlt")),
@@ -93,6 +102,10 @@ function validate(slug: PaginaHeroSectionSlug, values: PaginaHeroFormValues) {
     fieldErrors.titlu = `Maximum ${L.titlu} caractere.`;
   }
 
+  if (values.titluLinie2.length > L.titluLinie2) {
+    fieldErrors.titluLinie2 = `Maximum ${L.titluLinie2} caractere.`;
+  }
+
   if (values.titluSufix.length > L.titluSufix) {
     fieldErrors.titluSufix = `Maximum ${L.titluSufix} caractere.`;
   }
@@ -109,6 +122,20 @@ function validate(slug: PaginaHeroSectionSlug, values: PaginaHeroFormValues) {
     fieldErrors.ctaHref = "Link invalid (folosește #, /, mailto: sau https://).";
   } else if (values.ctaHref.length > L.ctaHref) {
     fieldErrors.ctaHref = `Maximum ${L.ctaHref} caractere.`;
+  }
+
+  if (values.cta2Text.length > L.ctaText) {
+    fieldErrors.cta2Text = `Maximum ${L.ctaText} caractere.`;
+  }
+
+  if (values.cta2Href && !isValidPaginaHeroCtaHref(values.cta2Href)) {
+    fieldErrors.cta2Href = "Link invalid (folosește #, /, mailto: sau https://).";
+  } else if (values.cta2Href.length > L.ctaHref) {
+    fieldErrors.cta2Href = `Maximum ${L.ctaHref} caractere.`;
+  }
+
+  if (values.cta2Text && !values.cta2Href) {
+    fieldErrors.cta2Href = "Adaugă un link pentru al doilea buton.";
   }
 
   if (values.footerStanga.length > L.footerStanga) {
@@ -140,6 +167,7 @@ function validate(slug: PaginaHeroSectionSlug, values: PaginaHeroFormValues) {
 }
 
 function revalidateAfterSave(slug: PaginaHeroSectionSlug) {
+  revalidatePath(PAGINA_HERO_PUBLIC_PATHS[slug]);
   revalidatePath(PAGINA_HERO_PUBLIC_PATHS[slug], "layout");
   revalidatePath(PAGINA_HERO_SECTION_LIST_PATHS[slug], "layout");
   revalidatePath(PAGINA_HERO_SECTION_HEADER_PATHS[slug]);
@@ -163,36 +191,37 @@ export async function savePaginaHeroAction(
     return { fieldErrors, values };
   }
 
+  const supabase = await createClient();
+  const existing = await getPaginaHeroRow(slug);
+
   const payload: TablesInsert<"pagini_hero"> = {
     slug,
     eticheta: values.eticheta,
     titlu: values.titlu,
-    titlu_linie2: null,
+    titlu_linie2:
+      slug === "acasa"
+        ? optionalText(values.titluLinie2)
+        : (existing?.titlu_linie2 ?? null),
     titlu_sufix: values.titluSufix || ".",
     descriere: values.descriere,
     cta_text: values.ctaText,
     cta_href: values.ctaHref || "#",
-    cta2_text: null,
-    cta2_href: null,
+    cta2_text:
+      slug === "acasa" ? optionalText(values.cta2Text) : (existing?.cta2_text ?? null),
+    cta2_href:
+      slug === "acasa"
+        ? values.cta2Text
+          ? values.cta2Href || "#"
+          : null
+        : (existing?.cta2_href ?? null),
     footer_stanga: values.footerStanga,
     imagine_url: optionalText(values.imagineUrl),
     imagine_alt: values.imagineAlt,
-    card_eticheta: null,
-    card_text: null,
+    card_eticheta: existing?.card_eticheta ?? null,
+    card_text: existing?.card_text ?? null,
     meta_title: optionalText(values.metaTitle),
     meta_description: optionalText(values.metaDescription),
   };
-
-  const supabase = await createClient();
-  const existing = await getPaginaHeroRow(slug);
-
-  if (existing) {
-    payload.titlu_linie2 = existing.titlu_linie2;
-    payload.cta2_text = existing.cta2_text;
-    payload.cta2_href = existing.cta2_href;
-    payload.card_eticheta = existing.card_eticheta;
-    payload.card_text = existing.card_text;
-  }
 
   const { error } = existing
     ? await supabase.from("pagini_hero").update(payload).eq("slug", slug)

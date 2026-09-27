@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 
 const mainLinks = [
   { href: "/", label: "Acasă" },
-  { href: "/istorie", label: "Istorie" },
+  { href: "/istorie", label: "Despre noi" },
   { href: "/pesteri", label: "Peșteri" },
   { href: "/noutati", label: "Noutăți" },
   { href: "/evenimente", label: "Evenimente" },

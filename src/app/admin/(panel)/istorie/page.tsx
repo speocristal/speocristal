@@ -15,12 +15,12 @@ import {
   TableRow,
 } from "@/components/admin-ui/table";
 import { requireAdmin } from "@/lib/admin/auth";
-import { formatAn } from "@/lib/istorie";
+import { formatAn, ISTORIE_PAGE_TITLE } from "@/lib/istorie";
 import { stripHtml } from "@/lib/noutati";
 import { getIstorieEntries } from "@/lib/istorie-data";
 import { DeleteIstorieButton } from "./DeleteIstorieButton";
 
-export const metadata: Metadata = { title: "Istorie" };
+export const metadata: Metadata = { title: ISTORIE_PAGE_TITLE };
 
 const dateFormatter = new Intl.DateTimeFormat("ro-RO", {
   day: "numeric",
@@ -48,7 +48,7 @@ export default async function AdminIstoriePage() {
       }
     >
       <AdminPageIntro
-        title="Istorie"
+        title={ISTORIE_PAGE_TITLE}
         description={
           <>
             {entries.length} {entries.length === 1 ? "intrare" : "intrări"} · afișate public pe{" "}

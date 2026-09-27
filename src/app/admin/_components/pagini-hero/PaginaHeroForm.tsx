@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { useAdminToast } from "@/app/admin/_components/AdminToast";
 import Link from "next/link";
 import { AlertCircleIcon } from "lucide-react";
@@ -35,11 +36,14 @@ function rowToValues(slug: PaginaHeroSectionSlug, row: PaginaHeroRow | null) {
   return {
     eticheta: merged.eticheta,
     titlu: merged.titlu,
+    titluLinie2: merged.titlu_linie2 ?? "",
     titluSufix: merged.titlu_sufix,
     descriere: merged.descriere,
-    ctaText: merged.cta_text,
-    ctaHref: merged.cta_href,
-    footerStanga: merged.footer_stanga,
+    ctaText: merged.cta_text ?? "",
+    ctaHref: merged.cta_href ?? "",
+    cta2Text: merged.cta2_text ?? "",
+    cta2Href: merged.cta2_href ?? "",
+    footerStanga: merged.footer_stanga ?? "",
     imagineUrl: merged.imagine_url ?? "",
     imagineAlt: merged.imagine_alt,
     metaTitle: merged.meta_title ?? "",
@@ -48,19 +52,22 @@ function rowToValues(slug: PaginaHeroSectionSlug, row: PaginaHeroRow | null) {
 }
 
 export function PaginaHeroForm({ slug, row }: PaginaHeroFormProps) {
+  const router = useRouter();
   const { toast } = useAdminToast();
+  const isAcasaHero = slug === "acasa";
   const [state, formAction, pending] = useActionState(savePaginaHeroAction, undefined);
   const [uploadError, setUploadError] = useState<string | null>(null);
 
   useEffect(() => {
     if (state?.success) {
+      router.refresh();
       toast({
-        title: "Header salvat",
+        title: isAcasaHero ? "Hero salvat" : "Header salvat",
         description: "Modificările apar pe site.",
         variant: "success",
       });
     }
-  }, [state?.success, toast]);
+  }, [state?.success, router, toast, isAcasaHero]);
 
   useEffect(() => {
     if (state?.error) {
@@ -145,19 +152,39 @@ export function PaginaHeroForm({ slug, row }: PaginaHeroFormProps) {
               />
               {errors?.titlu ? <FieldError>{errors.titlu}</FieldError> : null}
             </Field>
-            <Field data-invalid={Boolean(errors?.titluSufix) || undefined}>
-              <FieldLabel htmlFor="titluSufix">Sufix titlu (ex. punct colorat)</FieldLabel>
-              <Input
-                id="titluSufix"
-                name="titluSufix"
-                defaultValue={values.titluSufix}
-                aria-invalid={Boolean(errors?.titluSufix)}
-              />
-              {errors?.titluSufix ? (
-                <FieldError>{errors.titluSufix}</FieldError>
-              ) : null}
-            </Field>
+            {isAcasaHero ? (
+              <Field data-invalid={Boolean(errors?.titluLinie2) || undefined}>
+                <FieldLabel htmlFor="titluLinie2">Titlu linia a doua (italic)</FieldLabel>
+                <Input
+                  id="titluLinie2"
+                  name="titluLinie2"
+                  defaultValue={values.titluLinie2}
+                  placeholder="ex. Cristal Oradea"
+                  aria-invalid={Boolean(errors?.titluLinie2)}
+                />
+                <FieldDescription>Apare sub titlul principal, cu font cursiv.</FieldDescription>
+                {errors?.titluLinie2 ? (
+                  <FieldError>{errors.titluLinie2}</FieldError>
+                ) : null}
+              </Field>
+            ) : (
+              <Field data-invalid={Boolean(errors?.titluSufix) || undefined}>
+                <FieldLabel htmlFor="titluSufix">Sufix titlu (ex. punct colorat)</FieldLabel>
+                <Input
+                  id="titluSufix"
+                  name="titluSufix"
+                  defaultValue={values.titluSufix}
+                  aria-invalid={Boolean(errors?.titluSufix)}
+                />
+                {errors?.titluSufix ? (
+                  <FieldError>{errors.titluSufix}</FieldError>
+                ) : null}
+              </Field>
+            )}
           </div>
+          {isAcasaHero ? (
+            <input type="hidden" name="titluSufix" value={values.titluSufix || "."} />
+          ) : null}
 
           <Field data-invalid={Boolean(errors?.descriere) || undefined}>
             <FieldLabel htmlFor="descriere">Descriere</FieldLabel>
@@ -195,6 +222,33 @@ export function PaginaHeroForm({ slug, row }: PaginaHeroFormProps) {
               {errors?.ctaHref ? <FieldError>{errors.ctaHref}</FieldError> : null}
             </Field>
           </div>
+
+          {isAcasaHero ? (
+            <div className="grid gap-6 sm:grid-cols-2">
+              <Field data-invalid={Boolean(errors?.cta2Text) || undefined}>
+                <FieldLabel htmlFor="cta2Text">Text buton secundar</FieldLabel>
+                <Input
+                  id="cta2Text"
+                  name="cta2Text"
+                  defaultValue={values.cta2Text}
+                  placeholder="ex. Vino cu noi"
+                  aria-invalid={Boolean(errors?.cta2Text)}
+                />
+                {errors?.cta2Text ? <FieldError>{errors.cta2Text}</FieldError> : null}
+              </Field>
+              <Field data-invalid={Boolean(errors?.cta2Href) || undefined}>
+                <FieldLabel htmlFor="cta2Href">Link buton secundar</FieldLabel>
+                <Input
+                  id="cta2Href"
+                  name="cta2Href"
+                  defaultValue={values.cta2Href}
+                  placeholder="/contact"
+                  aria-invalid={Boolean(errors?.cta2Href)}
+                />
+                {errors?.cta2Href ? <FieldError>{errors.cta2Href}</FieldError> : null}
+              </Field>
+            </div>
+          ) : null}
 
           <Field data-invalid={Boolean(errors?.footerStanga) || undefined}>
             <FieldLabel htmlFor="footerStanga">Text subsol hero (stânga)</FieldLabel>
@@ -261,7 +315,7 @@ export function PaginaHeroForm({ slug, row }: PaginaHeroFormProps) {
 
         <div className="flex flex-wrap items-center gap-3">
           <Button type="submit" disabled={pending}>
-            {pending ? "Se salvează…" : "Salvează header-ul"}
+            {pending ? "Se salvează…" : isAcasaHero ? "Salvează hero-ul" : "Salvează header-ul"}
           </Button>
           <Button type="button" variant="outline" nativeButton={false} render={<Link href={listHref} />}>
             Înapoi la conținut

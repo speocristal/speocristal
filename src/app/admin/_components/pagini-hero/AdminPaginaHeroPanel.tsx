@@ -14,7 +14,8 @@ import { getPaginaHeroRow } from "@/lib/pagini-hero-data";
 import { PaginaHeroForm } from "./PaginaHeroForm";
 
 export function paginaHeroSectionMetadata(slug: PaginaHeroSectionSlug): Metadata {
-  return { title: `Header · ${PAGINA_HERO_LABELS[slug]}` };
+  const kind = slug === "acasa" ? "Hero" : "Header";
+  return { title: `${kind} · ${PAGINA_HERO_LABELS[slug]}` };
 }
 
 export async function AdminPaginaHeroPanel({ slug }: { slug: PaginaHeroSectionSlug }) {
@@ -38,7 +39,7 @@ export async function AdminPaginaHeroPanel({ slug }: { slug: PaginaHeroSectionSl
       }
     >
       <AdminPageIntro
-        title="Header pagină"
+        title={slug === "acasa" ? "Hero pagină principală" : "Header pagină"}
         description={
           <>
             Hero-ul public de pe{" "}

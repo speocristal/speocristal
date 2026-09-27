@@ -10,6 +10,7 @@ import {
   PAGINA_HERO_SECTION_LIST_PATHS,
   type PaginaHeroSectionSlug,
 } from "@/lib/pagini-hero";
+import { ISTORIE_ADMIN_DESCRIERE_PATH } from "@/lib/istorie";
 
 type AdminSectionTabsProps = {
   section: PaginaHeroSectionSlug;
@@ -25,24 +26,35 @@ export function AdminSectionTabs({ section, className }: AdminSectionTabsProps) 
   const onHeader = pathname === headerHref;
   const onContactMessages =
     section === "contact" && pathname === CONTACT_MESSAGES_HREF;
+  const onContactPage = section === "contact" && pathname === listHref;
+  const onIstorieDescriere =
+    section === "istorie" && pathname === ISTORIE_ADMIN_DESCRIERE_PATH;
+  const onIstorieCronologie =
+    section === "istorie" &&
+    !onHeader &&
+    !onIstorieDescriere &&
+    pathname.startsWith("/admin/istorie");
+  const onListContent =
+    section !== "contact" &&
+    section !== "acasa" &&
+    section !== "istorie" &&
+    !onHeader &&
+    pathname.startsWith(listHref);
 
   const tabs =
     section === "contact"
       ? ([
-          {
-            href: listHref,
-            label: "Pagină",
-            active: pathname === listHref,
-          },
+          { href: headerHref, label: "Header pagină", active: onHeader },
+          { href: listHref, label: "Pagină", active: onContactPage },
           {
             href: CONTACT_MESSAGES_HREF,
             label: "Mesaje",
             active: onContactMessages,
           },
-          { href: headerHref, label: "Header pagină", active: onHeader },
         ] as const)
       : section === "acasa"
         ? ([
+            { href: headerHref, label: "Hero", active: onHeader },
             {
               href: ACASA_ADMIN_FAQ_PATH,
               label: "FAQ",
@@ -53,16 +65,29 @@ export function AdminSectionTabs({ section, className }: AdminSectionTabsProps) 
               label: "Sponsori",
               active: pathname === ACASA_ADMIN_SPONSORI_PATH,
             },
-            { href: headerHref, label: "Header pagină", active: onHeader },
           ] as const)
-        : ([
-            {
-              href: listHref,
-              label: "Conținut",
-              active: !onHeader,
-            },
-            { href: headerHref, label: "Header pagină", active: onHeader },
-          ] as const);
+        : section === "istorie"
+          ? ([
+              { href: headerHref, label: "Header pagină", active: onHeader },
+              {
+                href: ISTORIE_ADMIN_DESCRIERE_PATH,
+                label: "Descriere",
+                active: onIstorieDescriere,
+              },
+              {
+                href: listHref,
+                label: "Cronologie",
+                active: onIstorieCronologie,
+              },
+            ] as const)
+          : ([
+              { href: headerHref, label: "Header pagină", active: onHeader },
+              {
+                href: listHref,
+                label: "Conținut",
+                active: onListContent,
+              },
+            ] as const);
 
   return (
     <nav

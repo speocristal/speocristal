@@ -58,7 +58,7 @@ export function Faq({ items }: { items: HomeFaqItem[] }) {
   return (
     <section
       id="intrebari"
-      className="scroll-mt-24 bg-[#f5f3ed] px-5 py-24 text-[#283025] sm:px-8 sm:py-32 lg:px-10"
+      className="scroll-mt-24 overflow-x-clip bg-[#f5f3ed] px-5 py-24 text-[#283025] sm:px-8 sm:py-32 lg:px-10"
       aria-labelledby="intrebari-heading"
     >
       <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
@@ -78,7 +78,7 @@ export function Faq({ items }: { items: HomeFaqItem[] }) {
               <AccordionItem key={`${item.title}-${index}`} value={`faq-${index}`} className="rounded-none border-0 border-b border-[#cbd2bd] bg-transparent shadow-none">
                 <AccordionHeader>
                   <AccordionTrigger className="gap-5 bg-transparent px-0 py-7 text-left text-xl font-semibold leading-snug tracking-[-.035em] text-[#283025] hover:bg-transparent focus-visible:ring-[#293328] sm:py-9 sm:text-2xl [&_svg]:size-5 [&_svg]:text-[#6a795b]">
-                    <span className="flex items-start gap-4 sm:gap-6"><span className="pt-1 text-xs font-bold tracking-[.12em] text-[#84916d] sm:pt-1.5">{String(index + 1).padStart(2, "0")}</span><span>{item.title}</span></span>
+                    <span className="flex min-w-0 items-start gap-4 sm:gap-6"><span className="shrink-0 pt-1 text-xs font-bold tracking-[.12em] text-[#84916d] sm:pt-1.5">{String(index + 1).padStart(2, "0")}</span><span className="min-w-0 break-words">{item.title}</span></span>
                   </AccordionTrigger>
                 </AccordionHeader>
                 <AccordionPanel className="[&>div]:px-0 [&>div]:pb-8">

@@ -167,6 +167,30 @@ export type Database = {
         };
         Relationships: [];
       };
+      istorie_sectiune_intro: {
+        Row: {
+          id: number;
+          eticheta: string;
+          titlu: string;
+          continut: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: number;
+          eticheta?: string;
+          titlu?: string;
+          continut?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: number;
+          eticheta?: string;
+          titlu?: string;
+          continut?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       istorie_club: {
         Row: {
           an: number;
