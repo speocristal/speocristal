@@ -111,7 +111,7 @@ export default async function NoutatePage({ params }: PageProps<"/noutati/[id]">
                   const cover = noutateCover(item);
                   return (
                     <li key={item.id}>
-                      <Link href={noutatePublicPath(item)} className="group block h-full overflow-hidden rounded-[1.5rem] bg-white transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#596348]">
+                      <Link href={noutatePublicPath(item)} className="group block h-full overflow-hidden rounded-[1.5rem] bg-white transition-shadow duration-300 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#596348]">
                         {cover ? (
                           <div className="aspect-[4/3] overflow-hidden bg-[#293328]">
                             {/* eslint-disable-next-line @next/next/no-img-element -- imagine din storage cu dimensiuni necunoscute */}

@@ -23,7 +23,7 @@ export function LinkedPesteriSection({ pesteri, className }: LinkedPesteriSectio
             <li key={pestera.id} className="min-h-0">
               <Link
                 href={pesteraPublicPath(pestera)}
-                className="group flex h-32 overflow-hidden rounded-[1.5rem] bg-white transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#596348] sm:h-36"
+                className="group flex h-32 overflow-hidden rounded-[1.5rem] bg-white transition-shadow duration-300 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#596348] sm:h-36"
               >
                 {cover ? (
                   <div className="h-full w-28 shrink-0 overflow-hidden bg-[#293328] sm:w-32">

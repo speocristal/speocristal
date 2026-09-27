@@ -35,7 +35,7 @@ export function Sponsors() {
             <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${name} — deschide linkul demonstrativ într-o filă nouă`} className="group relative flex min-h-44 flex-col items-center justify-center gap-4 px-4 py-8 text-center transition-colors duration-300 hover:bg-[#dce1b0] hover:text-[#293328] focus-visible:bg-[#dce1b0] focus-visible:text-[#293328] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white sm:min-h-52">
               <Icon aria-hidden className="size-10 text-[#dce1b0] transition-colors duration-300 group-hover:text-[#293328] group-focus-visible:text-[#293328]" strokeWidth={1.4} />
               <span className="text-xl font-extrabold tracking-[-.075em] sm:text-2xl">{name}</span>
-              <ArrowUpRight aria-hidden className="absolute right-4 top-4 size-4 opacity-50 transition-[opacity,transform] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
+              <ArrowUpRight aria-hidden className="absolute right-4 top-4 size-4 opacity-50 transition-[opacity,transform] duration-300 group-hover:translate-x-0.5 group-hover:opacity-100" />
             </a>
           </li>
         ))}

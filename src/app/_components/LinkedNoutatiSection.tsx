@@ -31,7 +31,7 @@ export function LinkedNoutatiSection({ noutati, className }: LinkedNoutatiSectio
             <li key={noutate.id}>
               <Link
                 href={noutatePublicPath(noutate)}
-                className="group flex h-full overflow-hidden rounded-[1.5rem] bg-white transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#596348]"
+                className="group flex h-full overflow-hidden rounded-[1.5rem] bg-white transition-shadow duration-300 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#596348]"
               >
                 {cover ? (
                   <div className="w-28 shrink-0 overflow-hidden bg-[#293328] sm:w-40">

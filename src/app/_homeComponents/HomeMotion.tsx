@@ -19,7 +19,6 @@ export function HomeMotion({ homePage = false }: HomeMotionProps) {
     if (!homePage) {
       gsap.from("[data-hero-reveal]", {
         opacity: 0,
-        y: 28,
         duration: 0.85,
         stagger: 0.1,
         ease: "power3.out",
@@ -29,8 +28,6 @@ export function HomeMotion({ homePage = false }: HomeMotionProps) {
       gsap.utils.toArray<HTMLElement>("[data-home-reveal]").forEach((element) => {
         gsap.from(element, {
           opacity: 0,
-          y: element.dataset.homeReveal === "photo" ? 32 : 42,
-          scale: element.dataset.homeReveal === "photo" ? 0.96 : 1,
           duration: 0.9,
           ease: "power3.out",
           clearProps: CLEAR_PROPS,
@@ -42,7 +39,6 @@ export function HomeMotion({ homePage = false }: HomeMotionProps) {
 
     gsap.from("header [data-hero-reveal]", {
       opacity: 0,
-      y: -20,
       duration: 0.75,
       ease: "power3.out",
       clearProps: CLEAR_PROPS,
@@ -56,7 +52,6 @@ export function HomeMotion({ homePage = false }: HomeMotionProps) {
     });
     gsap.from("#acasa [data-hero-reveal]", {
       opacity: 0,
-      y: 34,
       duration: 0.95,
       stagger: 0.14,
       delay: 0.12,
@@ -69,8 +64,6 @@ export function HomeMotion({ homePage = false }: HomeMotionProps) {
       gsap.from(element, {
         opacity: 0,
         x: index === 0 || index === 2 || index === 4 ? -32 : 32,
-        y: index > 1 ? 22 : 0,
-        scale: element.dataset.homeReveal === "photo" ? 0.97 : 1,
         duration: index > 1 ? 1.05 : 0.85,
         ease: "power3.out",
         clearProps: CLEAR_PROPS,
@@ -98,8 +91,6 @@ export function HomeMotion({ homePage = false }: HomeMotionProps) {
     });
     gsap.from("#galerie [data-home-reveal='photo']", {
       opacity: 0,
-      scale: 0.94,
-      y: 36,
       duration: 1.15,
       ease: "power3.out",
       clearProps: CLEAR_PROPS,
@@ -116,7 +107,6 @@ export function HomeMotion({ homePage = false }: HomeMotionProps) {
 
     gsap.from("#sponsori > [data-home-reveal]", {
       opacity: 0,
-      y: 32,
       duration: 0.85,
       ease: "power3.out",
       clearProps: CLEAR_PROPS,
@@ -124,11 +114,9 @@ export function HomeMotion({ homePage = false }: HomeMotionProps) {
     });
     gsap.from("#sponsori li[data-home-reveal]", {
       opacity: 0,
-      y: 24,
-      scale: 0.93,
       duration: 0.75,
       stagger: 0.09,
-      ease: "back.out(1.15)",
+      ease: "power3.out",
       clearProps: CLEAR_PROPS,
       scrollTrigger: { trigger: "#sponsori ul", start: "top 84%", once: true },
     });
@@ -147,7 +135,6 @@ export function HomeMotion({ homePage = false }: HomeMotionProps) {
     gsap.utils.toArray<HTMLElement>("footer [data-home-reveal]").forEach((element) => {
       gsap.from(element, {
         opacity: 0,
-        y: 30,
         duration: 0.8,
         ease: "power3.out",
         clearProps: CLEAR_PROPS,

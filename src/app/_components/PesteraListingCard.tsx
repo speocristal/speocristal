@@ -18,7 +18,7 @@ export function PesteraListingCard({ entry, index, featured = false }: PesteraLi
       <Link
         href={pesteraPublicPath(entry)}
         aria-label={`Descoperă peștera: ${entry.titlu}`}
-        className={`group block h-full overflow-hidden rounded-[1.5rem] bg-white transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_-28px_rgba(27,36,25,.32)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#596348] ${featured ? "lg:grid lg:grid-cols-[1.25fr_.75fr]" : ""}`}
+        className={`group block h-full overflow-hidden rounded-[1.5rem] bg-white transition-shadow duration-500 hover:shadow-[0_20px_50px_-28px_rgba(27,36,25,.32)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#596348] ${featured ? "lg:grid lg:grid-cols-[1.25fr_.75fr]" : ""}`}
       >
         <div
           className={`relative overflow-hidden bg-[#354030] ${featured ? "aspect-[16/10] lg:aspect-auto lg:min-h-[340px]" : "aspect-[16/10]"}`}

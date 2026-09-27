@@ -119,7 +119,7 @@ export function PublicHomeHero({ hero }: PublicHomeHeroProps) {
           className="group inline-flex items-center gap-3 rounded-sm transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
         >
           <span className="hidden sm:inline">Explorează mai jos</span>
-          <span aria-hidden className="inline-flex size-8 items-center justify-center rounded-full border border-white/35 text-base leading-none transition group-hover:translate-y-1 group-hover:border-white sm:size-10">
+          <span aria-hidden className="inline-flex size-8 items-center justify-center rounded-full border border-white/35 text-base leading-none transition group-hover:border-white sm:size-10">
             ↓
           </span>
         </a>
