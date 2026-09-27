@@ -48,18 +48,20 @@ export default async function AdminPanelLayout({
             className="relative z-[1] h-svh min-h-0 overflow-hidden bg-transparent!"
           >
             <AdminSidebar email={session.email} counts={counts} />
-            <SidebarInset className="admin-main-panel min-h-0 flex-1 overflow-y-auto shadow-none!">
-              <div className="flex flex-col p-4 pt-5 sm:p-6 sm:pt-6 lg:p-8">
-                <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
-                  <header className="admin-topbar sticky top-3 z-10 flex shrink-0 items-center gap-2">
-                    <SidebarTrigger className="-ml-0.5" />
-                    <Separator orientation="vertical" className="mr-1 h-4!" />
-                    <AdminBreadcrumb />
-                    <div className="ml-auto flex items-center gap-1">
-                      <ThemeToggle />
-                    </div>
-                  </header>
-                  {children}
+            <SidebarInset className="admin-main-panel flex min-h-0 flex-1 flex-col overflow-hidden shadow-none! md:rounded-[1.75rem]! md:shadow-none!">
+              <div className="admin-main-panel-scroll flex min-h-0 flex-1 flex-col overflow-y-auto">
+                <div className="flex flex-col p-4 pt-5 sm:p-6 sm:pt-6 lg:p-8">
+                  <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
+                    <header className="admin-topbar sticky top-3 z-10 flex shrink-0 items-center gap-2">
+                      <SidebarTrigger className="-ml-0.5" />
+                      <Separator orientation="vertical" className="mr-1 h-4!" />
+                      <AdminBreadcrumb />
+                      <div className="ml-auto flex items-center gap-1">
+                        <ThemeToggle />
+                      </div>
+                    </header>
+                    {children}
+                  </div>
                 </div>
               </div>
             </SidebarInset>

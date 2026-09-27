@@ -3,9 +3,12 @@
 .admin-app {
   position: relative;
   isolation: isolate;
-  --admin-glass: rgb(255 255 255 / 0.62);
-  --admin-glass-strong: rgb(255 255 255 / 0.52);
-  --admin-glass-border: rgb(255 255 255 / 0.55);
+  --admin-glass: rgb(255 255 255 / 0.48);
+  --admin-glass-strong: rgb(255 255 255 / 0.38);
+  --admin-glass-border: rgb(255 255 255 / 0.62);
+  --admin-glass-blur: blur(52px) saturate(1.65) brightness(1.06);
+  --admin-glass-blur-card: blur(36px) saturate(1.5) brightness(1.04);
+  --admin-glass-noise: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --admin-sidebar-glass: rgb(22 28 26 / 0.52);
   --background: transparent;
   --foreground: #1d1d1f;
@@ -62,10 +65,9 @@
   pointer-events: none;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 85% 65% at 12% 18%, rgb(88 176 160 / 0.55), transparent 58%),
-    radial-gradient(ellipse 75% 55% at 88% 78%, rgb(224 142 98 / 0.48), transparent 55%),
-    radial-gradient(ellipse 100% 80% at 50% 105%, rgb(36 72 64 / 0.65), transparent 52%),
-    linear-gradient(145deg, #3a5c56 0%, #243832 42%, #3a2f2a 100%);
+    radial-gradient(ellipse 90% 70% at 12% 18%, rgb(100 150 138 / 0.38), transparent 58%),
+    radial-gradient(ellipse 78% 58% at 88% 78%, rgb(200 150 120 / 0.32), transparent 56%),
+    linear-gradient(160deg, #4a5c56 0%, #3a4540 45%, #4a4038 100%);
 }
 
 .admin-app-backdrop::before {
@@ -75,9 +77,9 @@
   background-image: url("https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80");
   background-size: cover;
   background-position: center;
-  filter: blur(56px) saturate(1.35) brightness(0.92);
+  filter: blur(60px) saturate(1.12) brightness(0.88);
   transform: scale(1.08);
-  opacity: 0.72;
+  opacity: 0.55;
 }
 
 .admin-app-backdrop::after {
@@ -86,23 +88,92 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgb(255 255 255 / 0.08) 0%,
-    rgb(255 255 255 / 0.02) 40%,
-    rgb(0 0 0 / 0.12) 100%
+    rgb(255 255 255 / 0.22) 0%,
+    rgb(255 255 255 / 0.12) 45%,
+    rgb(255 255 255 / 0.06) 100%
   );
 }
 
 .dark .admin-app-backdrop::before {
-  filter: blur(56px) saturate(0.75) brightness(0.38);
-  opacity: 0.65;
+  filter: blur(60px) saturate(0.95) brightness(0.42);
+  opacity: 0.5;
 }
 
 .dark .admin-app-backdrop::after {
   background: linear-gradient(
     180deg,
-    rgb(0 0 0 / 0.35) 0%,
-    rgb(0 0 0 / 0.55) 100%
+    rgb(0 0 0 / 0.3) 0%,
+    rgb(0 0 0 / 0.5) 100%
   );
+}
+
+/* Textură grain + highlight pe suprafețe glass */
+.admin-app .admin-main-panel,
+.admin-app .admin-bento-tile,
+.admin-app .admin-page-intro,
+.admin-app .admin-form-panel,
+.admin-app .admin-topbar,
+.admin-app [data-sidebar="sidebar"] {
+  position: relative;
+  isolation: isolate;
+}
+
+.admin-app .admin-main-panel::before,
+.admin-app .admin-bento-tile::before,
+.admin-app .admin-page-intro::before,
+.admin-app .admin-form-panel::before,
+.admin-app .admin-topbar::before,
+.admin-app [data-sidebar="sidebar"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+  background-image: var(--admin-glass-noise);
+  background-size: 180px 180px;
+}
+
+.admin-app .admin-bento-tile::after,
+.admin-app .admin-page-intro::after,
+.admin-app .admin-form-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.65),
+    inset 0 -1px 0 rgb(255 255 255 / 0.08);
+}
+
+.dark .admin-app .admin-main-panel::before,
+.dark .admin-app .admin-bento-tile::before,
+.dark .admin-app .admin-page-intro::before,
+.dark .admin-app .admin-form-panel::before,
+.dark .admin-app .admin-topbar::before,
+.dark .admin-app [data-sidebar="sidebar"]::before {
+  opacity: 0.07;
+  mix-blend-mode: soft-light;
+}
+
+.dark .admin-app .admin-bento-tile::after,
+.dark .admin-app .admin-page-intro::after,
+.dark .admin-app .admin-form-panel::after {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    inset 0 -1px 0 rgb(0 0 0 / 0.2);
+}
+
+.admin-app .admin-main-panel > *,
+.admin-app .admin-bento-tile > *,
+.admin-app .admin-page-intro > *,
+.admin-app .admin-form-panel > * {
+  position: relative;
+  z-index: 1;
 }
 
 .admin-app > .group\/sidebar-wrapper {
@@ -112,12 +183,53 @@
 
 .admin-app .admin-main-panel {
   background: var(--admin-glass-strong) !important;
-  -webkit-backdrop-filter: blur(40px) saturate(1.45);
-  backdrop-filter: blur(40px) saturate(1.45);
+  background-clip: padding-box;
+  -webkit-backdrop-filter: var(--admin-glass-blur);
+  backdrop-filter: var(--admin-glass-blur);
   border: 1px solid var(--admin-glass-border);
   box-shadow:
-    0 32px 80px -24px rgb(0 0 0 / 0.35),
+    0 32px 80px -24px rgb(0 0 0 / 0.28),
     inset 0 1px 0 rgb(255 255 255 / 0.45);
+}
+
+.admin-app .admin-main-panel-scroll {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(0 0 0 / 0.22) transparent;
+}
+
+.admin-app .admin-main-panel-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+.admin-app .admin-main-panel-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.admin-app .admin-main-panel-scroll::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  background: rgb(0 0 0 / 0.18);
+  background-clip: padding-box;
+}
+
+.admin-app .admin-main-panel-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgb(0 0 0 / 0.28);
+  background-clip: padding-box;
+}
+
+.dark .admin-app .admin-main-panel-scroll {
+  scrollbar-color: rgb(255 255 255 / 0.22) transparent;
+}
+
+.dark .admin-app .admin-main-panel-scroll::-webkit-scrollbar-thumb {
+  background: rgb(255 255 255 / 0.2);
+  background-clip: padding-box;
+}
+
+.dark .admin-app .admin-main-panel-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgb(255 255 255 / 0.32);
+  background-clip: padding-box;
 }
 
 @media (min-width: 768px) {
@@ -131,11 +243,13 @@
 
 .admin-app [data-sidebar="sidebar"] {
   background: var(--admin-sidebar-glass) !important;
-  -webkit-backdrop-filter: blur(32px) saturate(1.25);
-  backdrop-filter: blur(32px) saturate(1.25);
-  border: 1px solid rgb(255 255 255 / 0.14) !important;
+  -webkit-backdrop-filter: blur(44px) saturate(1.4) brightness(0.95);
+  backdrop-filter: blur(44px) saturate(1.4) brightness(0.95);
+  border: 1px solid rgb(255 255 255 / 0.18) !important;
   border-radius: 1.75rem !important;
-  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.45);
+  box-shadow:
+    0 24px 60px -20px rgb(0 0 0 / 0.4),
+    inset 0 1px 0 rgb(255 255 255 / 0.15);
 }
 
 .admin-app [data-sidebar="group-label"] {
@@ -171,10 +285,10 @@
   padding: 0.35rem 0.75rem 0.35rem 0.5rem;
   border-radius: 9999px;
   border: 1px solid var(--admin-glass-border);
-  background: oklch(1 0 0 / 0.42);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.35);
+  background: rgb(255 255 255 / 0.35);
+  -webkit-backdrop-filter: blur(28px) saturate(1.5);
+  backdrop-filter: blur(28px) saturate(1.5);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55);
 }
 
 .dark .admin-app .admin-topbar {
@@ -186,23 +300,25 @@
 .dark .admin-app .admin-main-panel {
   box-shadow:
     0 32px 80px -24px rgb(0 0 0 / 0.55),
-    inset 0 1px 0 rgb(255 255 255 / 0.08);
+    inset 0 1px 0 rgb(255 255 255 / 0.1);
 }
 
 .admin-app .admin-bento-tile {
-  background: rgb(255 255 255 / 0.72);
-  -webkit-backdrop-filter: blur(24px) saturate(1.3);
-  backdrop-filter: blur(24px) saturate(1.3);
-  border: 1px solid rgb(255 255 255 / 0.65);
+  background: var(--admin-glass);
+  -webkit-backdrop-filter: var(--admin-glass-blur-card);
+  backdrop-filter: var(--admin-glass-blur-card);
+  border: 1px solid rgb(255 255 255 / 0.72);
   border-radius: 1.25rem;
   box-shadow:
-    0 8px 32px -12px rgb(0 0 0 / 0.12),
-    inset 0 1px 0 rgb(255 255 255 / 0.85);
+    0 10px 36px -14px rgb(0 0 0 / 0.14),
+    inset 0 1px 0 rgb(255 255 255 / 0.75);
   color: var(--foreground);
 }
 
 .dark .admin-app .admin-bento-tile {
   background: var(--admin-glass) !important;
+  -webkit-backdrop-filter: var(--admin-glass-blur-card);
+  backdrop-filter: var(--admin-glass-blur-card);
   border-color: var(--admin-glass-border) !important;
   color: var(--foreground) !important;
   box-shadow:
@@ -303,10 +419,10 @@
 
 /* Intro pagină — puțin mai solid decât cardurile dashboard */
 .admin-app .admin-page-intro {
-  background: rgb(255 255 255 / 0.78) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(1.25);
-  backdrop-filter: blur(20px) saturate(1.25);
-  border-color: rgb(255 255 255 / 0.6) !important;
+  background: rgb(255 255 255 / 0.55) !important;
+  -webkit-backdrop-filter: var(--admin-glass-blur-card);
+  backdrop-filter: var(--admin-glass-blur-card);
+  border-color: rgb(255 255 255 / 0.68) !important;
   color: var(--foreground);
 }
 
@@ -318,18 +434,18 @@
 
 /* Formulare — suprafață aproape opacă + câmpuri cu contur clar */
 .admin-app .admin-form-panel {
-  background: rgb(255 255 255 / 0.86) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(1.2);
-  backdrop-filter: blur(28px) saturate(1.2);
-  border-color: rgb(255 255 255 / 0.7) !important;
-  box-shadow:
-    0 16px 48px -20px rgb(0 0 0 / 0.18),
-    inset 0 1px 0 rgb(255 255 255 / 0.9);
+  background: rgb(255 255 255 / 0.62) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(1.55) brightness(1.05);
+  backdrop-filter: blur(40px) saturate(1.55) brightness(1.05);
+  border-color: rgb(255 255 255 / 0.72) !important;
+  box-shadow: 0 16px 48px -20px rgb(0 0 0 / 0.16);
   color: var(--foreground);
 }
 
 .dark .admin-app .admin-form-panel {
-  background: rgb(28 28 30 / 0.92) !important;
+  background: rgb(28 28 30 / 0.78) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(1.35);
+  backdrop-filter: blur(40px) saturate(1.35);
   border-color: var(--admin-glass-border) !important;
   color: var(--foreground) !important;
   box-shadow:
