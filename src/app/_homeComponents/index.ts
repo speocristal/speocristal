@@ -6,5 +6,6 @@ export { Hero } from "./Hero";
 export { HorizontalImage } from "./HorizontalImage";
 export { Faq } from "./Letter";
 export { Manifesto } from "./Manifesto";
+export { Sponsors } from "./Sponsors";
 export { Testimonials } from "./Testimonials";
 export { WhyUs } from "./WhyUs";

@@ -4,6 +4,7 @@ import {
   Gallery,
   HorizontalImage,
   Manifesto,
+  Sponsors,
 } from "./_homeComponents";
 import { PublicHomeHero } from "./_components/PublicHomeHero";
 import { HomeFooter } from "./_homeComponents/HomeFooter";
@@ -35,6 +36,7 @@ export default async function Home() {
         <Manifesto />
         <HorizontalImage />
         <Gallery />
+        <Sponsors />
         <Faq />
       </main>
       <HomeFooter />
