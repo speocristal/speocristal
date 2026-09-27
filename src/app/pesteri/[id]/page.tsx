@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MapPinIcon } from "lucide-react";
 import { notFound, redirect } from "next/navigation";
-import { Footer, Header } from "@/app/_homeComponents";
+import { HomeFooter } from "@/app/_homeComponents/HomeFooter";
+import { HomeHeader } from "@/app/_homeComponents/HomeHeader";
+import { HomeMotion } from "@/app/_homeComponents/HomeMotion";
 import { NoutateGalerie } from "@/app/noutati/NoutateGalerie";
 import {
   PESTERI_PUBLIC_PATH,
@@ -57,49 +59,33 @@ export default async function PesteraPage({ params }: PageProps<"/pesteri/[id]">
   const noutatiLegate = await getNoutatiForPestera(entry.id);
 
   return (
-    <div className="min-h-full bg-paper-100 text-ink-900">
-      <Header />
-      <main id="continut" className="content-main">
-        <p className="text-sm">
-          <Link
-            href={PESTERI_PUBLIC_PATH}
-            className="text-ink-600 underline decoration-ink-900/20 underline-offset-4 hover:text-ink-900 hover:decoration-ink-900"
-          >
-            ← Toate peșterile
-          </Link>
-        </p>
-
-        <article className="mt-8">
-          {entry.locatie ? (
-            <p className="inline-flex items-center gap-1.5 text-sm text-ink-500">
-              <MapPinIcon className="size-3.5 shrink-0" aria-hidden />
-              {entry.locatie}
-            </p>
-          ) : null}
-          <h1
-            className={`font-display text-4xl leading-tight text-ink-900 sm:text-5xl ${entry.locatie ? "mt-3" : ""}`}
-          >
-            {entry.titlu}
-          </h1>
-
-          {galerieUrls.length > 0 ? (
-            <div className="mt-8">
-              <NoutateGalerie urls={galerieUrls} titlu={entry.titlu} />
+    <div className="overflow-x-clip bg-[#f5f3ed] text-[#283025]">
+      <HomeMotion />
+      <HomeHeader />
+      <main id="continut">
+        <article>
+          <header className="mx-3 overflow-hidden rounded-[1.75rem] bg-[#293328] px-6 pb-14 pt-36 text-white sm:mx-5 sm:rounded-[2.25rem] sm:px-10 sm:pb-20 sm:pt-44 lg:mx-7 lg:px-16">
+            <div className="mx-auto max-w-6xl">
+              <Link data-hero-reveal href={PESTERI_PUBLIC_PATH} className="inline-flex items-center gap-3 text-sm font-semibold text-[#e0e5ba] transition hover:gap-5">← Toate peșterile</Link>
+              <p data-hero-reveal className="mt-16 text-xs font-bold uppercase tracking-[.2em] text-[#dce1b7] sm:mt-24">Din arhiva clubului / Peșteri</p>
+              <h1 data-hero-reveal className="mt-6 max-w-5xl text-[clamp(3rem,7vw,7rem)] font-semibold leading-[.98] tracking-[-.075em]">{entry.titlu}</h1>
+              {entry.locatie ? <p data-hero-reveal className="mt-8 inline-flex items-center gap-2 text-base text-white/75 sm:text-lg"><MapPinIcon className="size-5 shrink-0" aria-hidden />{entry.locatie}</p> : null}
+              <div data-hero-reveal className="mt-14 flex items-center justify-between border-t border-white/25 pt-5 text-xs font-semibold uppercase tracking-[.17em] text-white/65"><span>Explorare și documentare</span><span aria-hidden>↓</span></div>
             </div>
-          ) : null}
+          </header>
 
-          <div
-            className="articol-continut mt-10 text-base leading-8 text-ink-700 sm:text-lg"
-            dangerouslySetInnerHTML={{ __html: entry.descriere }}
-          />
+          <div className="mx-auto max-w-6xl px-5 pb-24 pt-16 sm:px-8 sm:pt-24">
+            {galerieUrls.length > 0 ? <div data-home-reveal="photo" className="overflow-hidden rounded-[1.75rem]"><NoutateGalerie urls={galerieUrls} titlu={entry.titlu} showTitle={false} className="mt-0" /></div> : null}
+            {/* HTML curățat la salvare, scris doar de admini. */}
+            <div data-home-reveal className={`articol-continut mx-auto max-w-3xl text-base leading-8 text-[#3f4a3c] sm:text-lg ${galerieUrls.length > 0 ? "mt-16" : ""}`} dangerouslySetInnerHTML={{ __html: entry.descriere }} />
+          </div>
         </article>
-
-        <LinkedNoutatiSection
-          noutati={noutatiLegate}
-          className="mt-20 border-t border-ink-900/10 pt-10"
-        />
+        <div className="mx-auto max-w-6xl px-5 pb-24 sm:px-8">
+          <LinkedNoutatiSection noutati={noutatiLegate} className="border-t border-[#cbd2bd] pt-12" />
+          <Link href={PESTERI_PUBLIC_PATH} className="mt-16 inline-flex items-center gap-3 border-b border-[#899574] pb-2 text-sm font-bold text-[#303e2b] transition hover:gap-5">← Înapoi la peșteri</Link>
+        </div>
       </main>
-      <Footer />
+      <HomeFooter />
     </div>
   );
 }

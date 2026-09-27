@@ -1,24 +1,21 @@
 import Link from "next/link";
-import { Footer, Header } from "../_homeComponents";
+import { HomeFooter } from "@/app/_homeComponents/HomeFooter";
+import { HomeHeader } from "@/app/_homeComponents/HomeHeader";
 import { PESTERI_PUBLIC_PATH } from "@/lib/pesteri";
 
 export default function PesteraNotFound() {
   return (
-    <div className="min-h-full bg-paper-100 text-ink-900">
-      <Header />
-      <main id="continut" className="content-main">
-        <h1 className="font-display text-4xl text-ink-900">Peșteră negăsită</h1>
-        <p className="mt-4 text-ink-600">Link-ul nu corespunde unei peșteri publicate.</p>
-        <p className="mt-8">
-          <Link
-            href={PESTERI_PUBLIC_PATH}
-            className="text-sm text-ink-600 underline decoration-ink-900/20 underline-offset-4 hover:text-ink-900"
-          >
-            ← Toate peșterile
-          </Link>
-        </p>
+    <div className="flex min-h-svh flex-col overflow-x-clip bg-[#f5f3ed] text-[#283025]">
+      <HomeHeader />
+      <main id="continut" className="flex flex-1 flex-col justify-center px-5 py-36 sm:px-8">
+        <div className="mx-auto w-full max-w-4xl">
+          <p className="text-xs font-bold uppercase tracking-[.2em] text-[#778262]">404 / Peșteri</p>
+          <h1 className="mt-6 text-5xl font-semibold leading-[.98] tracking-[-.07em] sm:text-7xl">Peștera nu a fost găsită.</h1>
+          <p className="mt-6 max-w-xl text-lg leading-8 text-[#667160]">Adresa nu corespunde unei peșteri publicate.</p>
+          <Link href={PESTERI_PUBLIC_PATH} className="mt-10 inline-flex min-h-12 items-center rounded-full bg-[#293328] px-6 text-sm font-bold text-white transition hover:bg-[#4d6047]">← Toate peșterile</Link>
+        </div>
       </main>
-      <Footer />
+      <HomeFooter />
     </div>
   );
 }
