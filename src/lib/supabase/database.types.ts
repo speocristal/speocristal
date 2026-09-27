@@ -15,6 +15,62 @@ export type Database = {
   };
   public: {
     Tables: {
+      contact_persoane: {
+        Row: {
+          id: number;
+          nume: string;
+          telefon: string;
+          ordine: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: never;
+          nume: string;
+          telefon: string;
+          ordine?: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: never;
+          nume?: string;
+          telefon?: string;
+          ordine?: number;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      contact_setari: {
+        Row: {
+          id: number;
+          email_public: string;
+          updated_at: string;
+          whatsapp_persoana_id: number | null;
+          whatsapp_mesaj: string;
+        };
+        Insert: {
+          id?: number;
+          email_public?: string;
+          updated_at?: string;
+          whatsapp_persoana_id?: number | null;
+          whatsapp_mesaj?: string;
+        };
+        Update: {
+          id?: number;
+          email_public?: string;
+          updated_at?: string;
+          whatsapp_persoana_id?: number | null;
+          whatsapp_mesaj?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "contact_setari_whatsapp_persoana_id_fkey";
+            columns: ["whatsapp_persoana_id"];
+            isOneToOne: false;
+            referencedRelation: "contact_persoane";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       contact_messages: {
         Row: {
           id: number;

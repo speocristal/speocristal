@@ -1,0 +1,217 @@
+"use client";
+
+import { useActionState, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { PlusIcon, Trash2Icon } from "lucide-react";
+import { Button } from "@/components/admin-ui/button";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/admin-ui/field";
+import { Input } from "@/components/admin-ui/input";
+import { Textarea } from "@/components/admin-ui/textarea";
+import type { ContactPublicInfo } from "@/lib/contact-data";
+import { saveContactSettings, type ContactSettingsFormState } from "./actions";
+
+function whatsappPersoanaIndex(settings: ContactPublicInfo): number {
+  if (!settings.persoane.length) {
+    return 0;
+  }
+  if (settings.whatsapp_persoana_id == null) {
+    return 0;
+  }
+  const index = settings.persoane.findIndex((p) => p.id === settings.whatsapp_persoana_id);
+  return index >= 0 ? index : 0;
+}
+
+type Row = { key: string; nume: string; telefon: string };
+
+function initialRows(persoane: ContactPublicInfo["persoane"]): Row[] {
+  if (persoane.length === 0) {
+    return [{ key: "0", nume: "", telefon: "" }];
+  }
+  return persoane.map((p) => ({
+    key: String(p.id),
+    nume: p.nume,
+    telefon: p.telefon,
+  }));
+}
+
+export function ContactSettingsForm({ settings }: { settings: ContactPublicInfo }) {
+  const router = useRouter();
+  const [state, formAction, pending] = useActionState<
+    ContactSettingsFormState,
+    FormData
+  >(saveContactSettings, undefined);
+
+  const [rows, setRows] = useState<Row[]>(() => initialRows(settings.persoane));
+  const [whatsappIndex, setWhatsappIndex] = useState(() => whatsappPersoanaIndex(settings));
+
+  useEffect(() => {
+    if (state?.success) {
+      router.refresh();
+    }
+  }, [state?.success, router]);
+
+  const addRow = () => {
+    setRows((current) => [
+      ...current,
+      { key: `new-${Date.now()}`, nume: "", telefon: "" },
+    ]);
+  };
+
+  const removeRow = (key: string) => {
+    setRows((current) =>
+      current.length <= 1 ? current : current.filter((row) => row.key !== key),
+    );
+  };
+
+  return (
+    <form action={formAction}>
+      <FieldGroup className="gap-8">
+        <Field data-invalid={Boolean(state?.fieldErrors?.email_public) || undefined}>
+          <FieldLabel htmlFor="email_public">Email afișat pe site</FieldLabel>
+          <FieldDescription>
+            Link mailto și textul din coloana verde de pe pagina Contact.
+          </FieldDescription>
+          <Input
+            id="email_public"
+            name="email_public"
+            type="email"
+            required
+            defaultValue={settings.email}
+            key={settings.email}
+          />
+          {state?.fieldErrors?.email_public ? (
+            <FieldError>{state.fieldErrors.email_public}</FieldError>
+          ) : null}
+        </Field>
+
+        <div>
+          <FieldLabel>Persoane de contact (telefon)</FieldLabel>
+          <FieldDescription className="mb-4">
+            Numele și numerele din secțiunea „Sau sună-ne direct”.
+          </FieldDescription>
+
+          <ul className="space-y-4">
+            {rows.map((row, index) => (
+              <li
+                key={row.key}
+                className="grid gap-3 rounded-xl border border-border/60 bg-muted/20 p-4 sm:grid-cols-[1fr_1fr_auto]"
+              >
+                <Field>
+                  <FieldLabel htmlFor={`persoana-nume-${row.key}`} className="text-xs">
+                    Nume {index + 1}
+                  </FieldLabel>
+                  <Input
+                    id={`persoana-nume-${row.key}`}
+                    name="persoana_nume"
+                    defaultValue={row.nume}
+                    placeholder="Ex. Maria Popescu"
+                    required={rows.length === 1}
+                  />
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor={`persoana-tel-${row.key}`} className="text-xs">
+                    Telefon
+                  </FieldLabel>
+                  <Input
+                    id={`persoana-tel-${row.key}`}
+                    name="persoana_telefon"
+                    type="tel"
+                    defaultValue={row.telefon}
+                    placeholder="07xx xxx xxx"
+                    autoComplete="tel"
+                    required={rows.length === 1}
+                  />
+                </Field>
+                <div className="flex items-end pb-0.5">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon-sm"
+                    disabled={rows.length <= 1}
+                    aria-label="Șterge persoana"
+                    onClick={() => removeRow(row.key)}
+                  >
+                    <Trash2Icon className="size-4" />
+                  </Button>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <Button type="button" variant="outline" size="sm" className="mt-4" onClick={addRow}>
+            <PlusIcon className="size-4" />
+            Adaugă persoană
+          </Button>
+
+          {state?.fieldErrors?.persoane ? (
+            <FieldError className="mt-3">{state.fieldErrors.persoane}</FieldError>
+          ) : null}
+        </div>
+
+        <div className="rounded-xl border border-border/60 bg-muted/15 p-5">
+          <FieldLabel htmlFor="whatsapp_persoana_index">WhatsApp (header și footer)</FieldLabel>
+          <FieldDescription className="mb-4">
+            Iconița WhatsApp deschide chat cu numărul ales și mesajul precompletat.
+          </FieldDescription>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field data-invalid={Boolean(state?.fieldErrors?.whatsapp) || undefined}>
+              <FieldLabel htmlFor="whatsapp_persoana_index" className="text-xs">
+                Număr de contact
+              </FieldLabel>
+              <select
+                id="whatsapp_persoana_index"
+                name="whatsapp_persoana_index"
+                value={String(Math.min(whatsappIndex, Math.max(0, rows.length - 1)))}
+                onChange={(event) => setWhatsappIndex(Number(event.target.value))}
+                className="flex h-10 w-full rounded-lg border border-input bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+              >
+                {rows.map((row, index) => (
+                  <option key={row.key} value={index}>
+                    {row.nume || `Persoana ${index + 1}`} — {row.telefon || "…"}
+                  </option>
+                ))}
+              </select>
+              {state?.fieldErrors?.whatsapp ? (
+                <FieldError>{state.fieldErrors.whatsapp}</FieldError>
+              ) : null}
+            </Field>
+
+            <Field data-invalid={Boolean(state?.fieldErrors?.whatsapp_mesaj) || undefined}>
+              <FieldLabel htmlFor="whatsapp_mesaj" className="text-xs">
+                Mesaj standard
+              </FieldLabel>
+              <Textarea
+                id="whatsapp_mesaj"
+                name="whatsapp_mesaj"
+                rows={4}
+                defaultValue={settings.whatsapp_mesaj}
+                placeholder="Bună! Aș vrea să aflu mai multe despre club…"
+              />
+              {state?.fieldErrors?.whatsapp_mesaj ? (
+                <FieldError>{state.fieldErrors.whatsapp_mesaj}</FieldError>
+              ) : null}
+            </Field>
+          </div>
+        </div>
+
+        {state?.error ? <FieldError>{state.error}</FieldError> : null}
+        {state?.success ? (
+          <p className="text-sm font-medium text-emerald-700 dark:text-emerald-400" role="status">
+            Setările au fost salvate.
+          </p>
+        ) : null}
+
+        <Button type="submit" disabled={pending}>
+          {pending ? "Se salvează…" : "Salvează contact"}
+        </Button>
+      </FieldGroup>
+    </form>
+  );
+}

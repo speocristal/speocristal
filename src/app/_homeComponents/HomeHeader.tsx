@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "./icons";
 import { Logo } from "./Logo";
-import { CLUB_SOCIAL } from "./social-links";
+import { useClubSocial } from "@/app/_components/ClubSocialProvider";
 
 const mainLinks = [
   { href: "/", label: "Acasă" },
@@ -16,13 +16,14 @@ const mainLinks = [
 
 const menuLinks = [...mainLinks, { href: "/contact", label: "Contact" }] as const;
 
-const SOCIAL_ACTIONS = [
-  { href: CLUB_SOCIAL.facebook, label: "Facebook", Icon: FacebookIcon },
-  { href: CLUB_SOCIAL.instagram, label: "Instagram", Icon: InstagramIcon },
-  { href: CLUB_SOCIAL.whatsapp, label: "WhatsApp", Icon: WhatsAppIcon },
-] as const;
-
 export function HomeHeader() {
+  const { facebookHref, instagramHref, whatsappHref } = useClubSocial();
+  const socialActions = [
+    { href: facebookHref, label: "Facebook", Icon: FacebookIcon },
+    { href: instagramHref, label: "Instagram", Icon: InstagramIcon },
+    { href: whatsappHref, label: "WhatsApp", Icon: WhatsAppIcon },
+  ] as const;
+
   const pathname = usePathname();
   const isCurrent = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -93,7 +94,7 @@ export function HomeHeader() {
           </Link>
           <span aria-hidden className="hidden h-5 w-px bg-white/25 md:block" />
           <div className="flex items-center gap-0.5" aria-label="Rețele sociale">
-          {SOCIAL_ACTIONS.map(({ href, label, Icon }) => (
+          {socialActions.map(({ href, label, Icon }) => (
             <a
               key={label}
               href={href}

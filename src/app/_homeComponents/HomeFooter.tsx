@@ -1,15 +1,18 @@
+"use client";
+
 import Link from "next/link";
+import { useClubSocial } from "@/app/_components/ClubSocialProvider";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "./icons";
 import { Logo } from "./Logo";
-import { CLUB_SOCIAL } from "./social-links";
-
-const SOCIAL_ACTIONS = [
-  { href: CLUB_SOCIAL.facebook, label: "Facebook", Icon: FacebookIcon },
-  { href: CLUB_SOCIAL.instagram, label: "Instagram", Icon: InstagramIcon },
-  { href: CLUB_SOCIAL.whatsapp, label: "WhatsApp", Icon: WhatsAppIcon },
-] as const;
 
 export function HomeFooter() {
+  const { facebookHref, instagramHref, whatsappHref } = useClubSocial();
+  const socialActions = [
+    { href: facebookHref, label: "Facebook", Icon: FacebookIcon },
+    { href: instagramHref, label: "Instagram", Icon: InstagramIcon },
+    { href: whatsappHref, label: "WhatsApp", Icon: WhatsAppIcon },
+  ] as const;
+
   return (
     <footer className="bg-[#293126] px-5 py-14 text-white sm:px-8 sm:py-20">
       <div className="mx-auto max-w-7xl">
@@ -44,7 +47,7 @@ export function HomeFooter() {
             </Link>
             <p className="text-sm text-white/60">Club Speologic Cristal · Oradea</p>
             <div className="flex flex-wrap items-center gap-2" aria-label="Rețele sociale">
-              {SOCIAL_ACTIONS.map(({ href, label, Icon }) => (
+              {socialActions.map(({ href, label, Icon }) => (
                 <a
                   key={label}
                   href={href}

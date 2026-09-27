@@ -4,6 +4,7 @@ import { PublicListingHero } from "@/app/_components/PublicListingHero";
 import { HomeFooter } from "@/app/_homeComponents/HomeFooter";
 import { HomeHeader } from "@/app/_homeComponents/HomeHeader";
 import { HomeMotion } from "@/app/_homeComponents/HomeMotion";
+import { getContactPublicInfo } from "@/lib/contact-data";
 import { getPaginaHero } from "@/lib/pagini-hero-data";
 import { ContactForm } from "./ContactForm";
 
@@ -11,10 +12,20 @@ const address = "Piața 1 Decembrie 4–6, 410068 Oradea";
 const mapQuery = encodeURIComponent("Piața 1 Decembrie 4-6, Oradea, România");
 const mapEmbedUrl = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
 const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`;
-const phoneContacts = [
-  { name: "Razvan Dumbravă", phone: "2764782153723" },
-  { name: "Gal Daniel", phone: "73256467532" },
-] as const;
+
+function telHref(telefon: string) {
+  const digits = telefon.replace(/\D/g, "");
+  if (!digits) {
+    return "#";
+  }
+  if (digits.startsWith("40")) {
+    return `tel:+${digits}`;
+  }
+  if (digits.startsWith("0")) {
+    return `tel:+4${digits}`;
+  }
+  return `tel:+${digits}`;
+}
 
 export async function generateMetadata(): Promise<Metadata> {
   const hero = await getPaginaHero("contact");
@@ -27,7 +38,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ContactPage() {
-  const hero = await getPaginaHero("contact");
+  const [hero, contactInfo] = await Promise.all([
+    getPaginaHero("contact"),
+    getContactPublicInfo(),
+  ]);
 
   return (
     <div className="overflow-x-clip bg-[#f5f3ed] text-[#283025]">
@@ -96,10 +110,10 @@ export default async function ContactPage() {
                     Păstrăm legătura<span className="text-[#dce4b7]">.</span>
                   </h3>
                   <a
-                    href="mailto:speocristal@gmail.com"
+                    href={`mailto:${contactInfo.email}`}
                     className="mt-9 inline-flex max-w-full items-center gap-2 break-all border-b border-white/45 pb-2 text-lg font-medium text-white transition hover:border-[#dce4b7] hover:text-[#dce4b7] sm:text-xl"
                   >
-                    speocristal@gmail.com
+                    {contactInfo.email}
                     <ArrowUpRight aria-hidden className="size-5 shrink-0" />
                   </a>
                 </div>
@@ -108,19 +122,21 @@ export default async function ContactPage() {
                     Sau sună-ne direct
                   </p>
                   <div className="mt-5 space-y-5">
-                    {phoneContacts.map((contact, index) => (
-                      <div key={contact.phone} className="flex items-center justify-between gap-4">
+                    {contactInfo.persoane.map((contact, index) => (
+                      <div key={contact.id} className="flex items-center justify-between gap-4">
                         <div className="min-w-0">
                           <p className="text-sm font-semibold text-white">
-                            <span className="mr-2 text-xs text-[#dce4b7]/70">0{index + 1}</span>
-                            {contact.name}
+                            <span className="mr-2 text-xs text-[#dce4b7]/70">
+                              {String(index + 1).padStart(2, "0")}
+                            </span>
+                            {contact.nume}
                           </p>
                           <a
-                            href={`tel:${contact.phone}`}
-                            aria-label={`Sună ${contact.name} la ${contact.phone}`}
+                            href={telHref(contact.telefon)}
+                            aria-label={`Sună ${contact.nume} la ${contact.telefon}`}
                             className="mt-1 inline-block text-lg font-medium text-[#dce4b7] underline decoration-white/25 underline-offset-4 transition hover:text-white hover:decoration-white"
                           >
-                            {contact.phone}
+                            {contact.telefon}
                           </a>
                         </div>
                         <Phone aria-hidden className="size-4 shrink-0 text-[#dce4b7]" />

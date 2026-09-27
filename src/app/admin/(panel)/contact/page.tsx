@@ -6,14 +6,19 @@ import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { Button } from "@/components/admin-ui/button";
 import { requireAdmin } from "@/lib/admin/auth";
+import { getContactAdminSettings } from "@/lib/contact-data";
 import { mergePaginaHero } from "@/lib/pagini-hero";
 import { getPaginaHeroRow } from "@/lib/pagini-hero-data";
+import { ContactSettingsForm } from "./ContactSettingsForm";
 
 export const metadata: Metadata = { title: "Contact" };
 
 export default async function AdminContactPage() {
   await requireAdmin();
-  const row = await getPaginaHeroRow("contact");
+  const [row, contactSettings] = await Promise.all([
+    getPaginaHeroRow("contact"),
+    getContactAdminSettings(),
+  ]);
   const preview = mergePaginaHero("contact", row);
 
   return (
@@ -31,28 +36,30 @@ export default async function AdminContactPage() {
               /contact
               <ExternalLinkIcon className="size-3" />
             </Link>
-            . Mesajele din formular sunt în tab-ul Mesaje; hero-ul — Header pagină.
+            . Email și telefoanele se editează mai jos; mesajele formularului — tab Mesaje.
           </>
         }
       />
 
-      <AdminBentoTile className="gap-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+      <AdminBentoTile className="gap-8">
+        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border/50 pb-6">
           <div>
             <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
               Header actual
             </p>
-            <p className="mt-2 text-2xl font-semibold tracking-tight">{preview.titlu}{preview.titlu_sufix}</p>
+            <p className="mt-2 text-2xl font-semibold tracking-tight">
+              {preview.titlu}
+              {preview.titlu_sufix}
+            </p>
             <p className="mt-2 max-w-xl text-sm text-muted-foreground">{preview.descriere}</p>
           </div>
-          <Button
-            nativeButton={false}
-            render={<Link href="/admin/contact/header" />}
-          >
+          <Button nativeButton={false} render={<Link href="/admin/contact/header" />}>
             <LayoutTemplateIcon />
             Editează header-ul
           </Button>
         </div>
+
+        <ContactSettingsForm settings={contactSettings} />
       </AdminBentoTile>
     </AdminShell>
   );
