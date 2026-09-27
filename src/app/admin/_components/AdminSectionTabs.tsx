@@ -14,20 +14,39 @@ type AdminSectionTabsProps = {
   className?: string;
 };
 
+const CONTACT_MESSAGES_HREF = "/admin/contact/mesaje";
+
 export function AdminSectionTabs({ section, className }: AdminSectionTabsProps) {
   const pathname = usePathname();
   const listHref = PAGINA_HERO_SECTION_LIST_PATHS[section];
   const headerHref = PAGINA_HERO_SECTION_HEADER_PATHS[section];
   const onHeader = pathname === headerHref;
+  const onContactMessages =
+    section === "contact" && pathname === CONTACT_MESSAGES_HREF;
 
-  const tabs = [
-    {
-      href: listHref,
-      label: section === "contact" ? "Pagină" : "Conținut",
-      active: !onHeader,
-    },
-    { href: headerHref, label: "Header pagină", active: onHeader },
-  ] as const;
+  const tabs =
+    section === "contact"
+      ? ([
+          {
+            href: listHref,
+            label: "Pagină",
+            active: pathname === listHref,
+          },
+          {
+            href: CONTACT_MESSAGES_HREF,
+            label: "Mesaje",
+            active: onContactMessages,
+          },
+          { href: headerHref, label: "Header pagină", active: onHeader },
+        ] as const)
+      : ([
+          {
+            href: listHref,
+            label: "Conținut",
+            active: !onHeader,
+          },
+          { href: headerHref, label: "Header pagină", active: onHeader },
+        ] as const);
 
   return (
     <nav

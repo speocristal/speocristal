@@ -31,7 +31,7 @@ export default async function AdminContactPage() {
               /contact
               <ExternalLinkIcon className="size-3" />
             </Link>
-            . Hero-ul se editează din tab-ul Header pagină; cardurile de e-mail și locație sunt încă fixe în cod.
+            . Mesajele din formular sunt în tab-ul Mesaje; hero-ul — Header pagină.
           </>
         }
       />

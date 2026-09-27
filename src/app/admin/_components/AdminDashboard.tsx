@@ -226,6 +226,7 @@ export function AdminDashboard({ istorie, noutati, pesteri }: AdminDashboardProp
               { href: "/admin/noutati/nou", label: "Adaugă noutate", icon: NewspaperIcon },
               { href: "/admin/pesteri/nou", label: "Adaugă peșteră", icon: MountainIcon },
               { href: "/admin/istorie/nou", label: "Adaugă an", icon: BookOpenIcon },
+              { href: "/admin/contact/mesaje", label: "Mesaje contact", icon: MailIcon },
               { href: "/admin/contact/header", label: "Header contact", icon: MailIcon },
               { href: "/noutati", label: "Preview noutăți", icon: ExternalLinkIcon },
               { href: "/pesteri", label: "Preview peșteri", icon: ExternalLinkIcon },

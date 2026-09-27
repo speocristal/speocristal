@@ -57,7 +57,6 @@ export function HorizontalImage() {
     const practices = wrapper.querySelector<HTMLElement>("[data-practices-panel]");
     const heading = wrapper.querySelector<HTMLElement>("[data-practices-heading]");
     const cards = gsap.utils.toArray<HTMLElement>("[data-practices-card]", wrapper);
-    console.info("PRACTICES DEBUG", Boolean(practices), Boolean(heading), cards.length);
     if (!practices || !heading || !cards.length) return;
     const media = gsap.matchMedia();
     media.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {

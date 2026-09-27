@@ -1,7 +1,8 @@
 "use server";
 
+import { createClient } from "@/lib/supabase/server";
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const RATE_LIMIT_MINUTES = 5;
 
 export type ContactFormState =
   | {
@@ -66,27 +67,20 @@ export async function submitContactForm(
     return { fieldErrors: parsed.fieldErrors, values: parsed.values };
   }
 
-  let createServiceClient: typeof import("@/lib/supabase/service").createServiceClient;
-  try {
-    ({ createServiceClient } = await import("@/lib/supabase/service"));
-  } catch {
+  const supabase = await createClient();
+
+  const { data: rateOk, error: rateError } = await supabase.rpc("contact_rate_ok", {
+    p_email: parsed.values.email,
+  });
+
+  if (rateError) {
     return {
-      error:
-        "Formularul nu este configurat pe server. Scrie-ne la speocristal@gmail.com.",
+      error: "Nu am putut verifica formularul. Încearcă din nou.",
       values: parsed.values,
     };
   }
 
-  const supabase = createServiceClient();
-
-  const since = new Date(Date.now() - RATE_LIMIT_MINUTES * 60 * 1000).toISOString();
-  const { count } = await supabase
-    .from("contact_messages")
-    .select("id", { count: "exact", head: true })
-    .eq("email", parsed.values.email)
-    .gte("created_at", since);
-
-  if (count && count > 0) {
+  if (rateOk === false) {
     return {
       error: `Ai trimis deja un mesaj recent. Încearcă din nou peste câteva minute sau scrie la speocristal@gmail.com.`,
       values: parsed.values,

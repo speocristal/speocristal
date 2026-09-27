@@ -263,6 +263,7 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      contact_rate_ok: { Args: { p_email: string }; Returns: boolean };
       is_admin: { Args: never; Returns: boolean };
       slugify_titlu: { Args: { input: string }; Returns: string };
     };
