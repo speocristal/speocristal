@@ -127,7 +127,14 @@ export function HomeHeader() {
               <div aria-hidden className="pointer-events-none absolute -right-20 -top-8 size-72 rounded-full border border-[#a6b199]/35" />
               <div className="relative flex min-h-full flex-col px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))] sm:px-10">
                 <div className="flex items-center justify-between gap-4">
-                  <Logo className="size-14" />
+                  <div className="flex min-w-0 items-center gap-3">
+                    <Logo className="size-14 shrink-0" />
+                    <p className="text-[10px] font-bold uppercase leading-4 tracking-[.18em] text-[#596a52]">
+                      Clubul de Speologie
+                      <br />
+                      Cristal Oradea
+                    </p>
+                  </div>
                   <Dialog.Close
                     aria-label="Închide meniul"
                     className="size-12 border-[#adb8a4] bg-transparent text-[#283025] hover:bg-[#dfe6d6] focus-visible:ring-[#283025]"
@@ -176,10 +183,10 @@ export function HomeHeader() {
                     Hai să vorbim <span aria-hidden className="text-xl font-normal">↗</span>
                   </Link>
                   <div className="mt-7 flex items-center justify-between gap-4 border-t border-[#cbd4c1] pt-5">
-                    <p className="min-w-0 text-[10px] font-bold uppercase leading-4 tracking-[.18em] text-[#596a52]">
-                      Clubul de Speologie
+                    <p className="text-[10px] font-bold uppercase leading-5 tracking-[.16em] text-[#71816b]">
+                      Sub munte,
                       <br />
-                      Cristal Oradea
+                      împreună.
                     </p>
                     <div className="flex items-center gap-2" aria-label="Rețele sociale">
                       {socialActions.map(({ href, label, Icon }) => (
