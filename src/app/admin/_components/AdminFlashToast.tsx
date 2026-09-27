@@ -1,0 +1,95 @@
+"use client";
+
+import { Suspense, useEffect, useRef } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useAdminToast, type ToastInput } from "./AdminToast";
+
+const FLASH_TOASTS: Record<string, ToastInput & { variant?: "success" }> = {
+  "noutati-created": {
+    title: "Noutate publicată",
+    description: "Articolul apare în lista de noutăți.",
+    variant: "success",
+  },
+  "noutati-saved": {
+    title: "Noutate salvată",
+    description: "Modificările sunt vizibile pe site.",
+    variant: "success",
+  },
+  "noutati-deleted": {
+    title: "Noutate ștearsă",
+    description: "Articolul a fost eliminat de pe site.",
+    variant: "success",
+  },
+  "pestera-created": {
+    title: "Peșteră adăugată",
+    description: "Intrarea apare în catalog.",
+    variant: "success",
+  },
+  "pestera-saved": {
+    title: "Peșteră salvată",
+    description: "Modificările sunt vizibile pe site.",
+    variant: "success",
+  },
+  "pestera-deleted": {
+    title: "Peșteră ștearsă",
+    description: "Intrarea a fost eliminată de pe site.",
+    variant: "success",
+  },
+  "istorie-created": {
+    title: "Perioadă adăugată",
+    description: "Intrarea apare pe cronologia publică.",
+    variant: "success",
+  },
+  "istorie-saved": {
+    title: "Istorie salvată",
+    description: "Modificările sunt vizibile pe site.",
+    variant: "success",
+  },
+  "istorie-deleted": {
+    title: "Intrare ștearsă",
+    description: "Perioada a fost eliminată de pe site.",
+    variant: "success",
+  },
+};
+
+function AdminFlashToastInner() {
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const router = useRouter();
+  const { toast } = useAdminToast();
+  const lastShown = useRef<string | null>(null);
+
+  useEffect(() => {
+    const key = searchParams.get("adminToast");
+    if (!key) {
+      return;
+    }
+    const message = FLASH_TOASTS[key];
+    if (!message) {
+      return;
+    }
+
+    const signature = `${pathname}?${key}`;
+    if (lastShown.current === signature) {
+      return;
+    }
+    lastShown.current = signature;
+
+    toast(message);
+
+    const next = new URLSearchParams(searchParams.toString());
+    next.delete("adminToast");
+    const query = next.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+  }, [pathname, router, searchParams, toast]);
+
+  return null;
+}
+
+export function AdminFlashToast() {
+  return (
+    <Suspense fallback={null}>
+      <AdminFlashToastInner />
+    </Suspense>
+  );
+}

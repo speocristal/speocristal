@@ -29,31 +29,44 @@ export type HomeSponsorsFormState =
     }
   | undefined;
 
-function parseFaq(formData: FormData) {
+function parseFaq(formData: FormData, skipIndex?: number) {
   const intrebari = formData.getAll("faq_intrebare").map((v) => String(v).trim());
   const raspunsuri = formData.getAll("faq_raspuns").map((v) => String(v).trim());
   const count = Math.max(intrebari.length, raspunsuri.length);
   const rows: { intrebare: string; raspuns: string; ordine: number }[] = [];
 
   for (let i = 0; i < count; i++) {
+    if (skipIndex !== undefined && i === skipIndex) {
+      continue;
+    }
     const intrebare = intrebari[i] ?? "";
     const raspuns = raspunsuri[i] ?? "";
     if (!intrebare && !raspuns) {
       continue;
     }
-    rows.push({ intrebare, raspuns, ordine: i + 1 });
+    rows.push({ intrebare, raspuns, ordine: rows.length + 1 });
   }
   return rows;
 }
 
-function parseSponsori(formData: FormData) {
+type SponsorRowInput = {
+  nume: string;
+  url: string | null;
+  logo_url: string | null;
+  ordine: number;
+};
+
+function parseSponsori(formData: FormData, skipIndex?: number) {
   const numeList = formData.getAll("sponsor_nume").map((v) => String(v).trim());
   const urlList = formData.getAll("sponsor_url").map((v) => String(v).trim());
   const logoList = formData.getAll("sponsor_logo_url").map((v) => String(v).trim());
   const count = Math.max(numeList.length, urlList.length, logoList.length);
-  const rows: { nume: string; url: string | null; logo_url: string | null; ordine: number }[] = [];
+  const rows: SponsorRowInput[] = [];
 
   for (let i = 0; i < count; i++) {
+    if (skipIndex !== undefined && i === skipIndex) {
+      continue;
+    }
     const nume = numeList[i] ?? "";
     const url = urlList[i] ?? "";
     const logo_url = logoList[i] ?? "";
@@ -64,10 +77,57 @@ function parseSponsori(formData: FormData) {
       nume,
       url: url || null,
       logo_url: logo_url || null,
-      ordine: i + 1,
+      ordine: rows.length + 1,
     });
   }
   return rows;
+}
+
+function validateSponsorRows(sponsori: SponsorRowInput[]) {
+  const fieldErrors: NonNullable<HomeSponsorsFormState>["fieldErrors"] = {};
+
+  if (sponsori.length > MAX_SPONSORI) {
+    fieldErrors.sponsori = `Maximum ${MAX_SPONSORI} sponsori.`;
+  }
+
+  for (const row of sponsori) {
+    if (row.nume.length < 2) {
+      fieldErrors.sponsori = "Fiecare sponsor trebuie să aibă un nume (min. 2 caractere).";
+      break;
+    }
+    if (row.nume.length > MAX_NUME) {
+      fieldErrors.sponsori = `Numele sponsorilor pot avea cel mult ${MAX_NUME} caractere.`;
+      break;
+    }
+    if (row.url && (!isValidHttpUrl(row.url) || row.url.length > MAX_URL)) {
+      fieldErrors.sponsori = "Linkurile sponsorilor trebuie să fie URL-uri https:// valide.";
+      break;
+    }
+    if (row.logo_url && !isPublicStorageImageUrl(row.logo_url, PAGINI_HERO_BUCKET)) {
+      fieldErrors.sponsori = "Logo-urile trebuie încărcate din admin (Storage).";
+      break;
+    }
+  }
+
+  return fieldErrors;
+}
+
+async function persistSponsorRows(sponsori: SponsorRowInput[]): Promise<HomeSponsorsFormState> {
+  const supabase = await createClient();
+  const { error: deleteSponsoriError } = await supabase.from("home_sponsori").delete().neq("id", 0);
+  if (deleteSponsoriError) {
+    return { error: "Nu s-a putut actualiza lista de sponsori." };
+  }
+
+  if (sponsori.length > 0) {
+    const { error: insertSponsoriError } = await supabase.from("home_sponsori").insert(sponsori);
+    if (insertSponsoriError) {
+      return { error: "Nu s-a putut salva lista de sponsori." };
+    }
+  }
+
+  revalidateHomeAdmin();
+  return { success: true };
 }
 
 function isValidHttpUrl(value: string) {
@@ -89,13 +149,9 @@ function revalidateHomeAdmin() {
   revalidatePath("/admin/acasa/sponsori");
 }
 
-export async function saveHomeFaqAction(
-  _prev: HomeFaqFormState,
-  formData: FormData,
-): Promise<HomeFaqFormState> {
-  await requireAdmin();
+type FaqRowInput = { intrebare: string; raspuns: string };
 
-  const faq = parseFaq(formData);
+function validateFaqRows(faq: FaqRowInput[]) {
   const fieldErrors: NonNullable<HomeFaqFormState>["fieldErrors"] = {};
 
   if (faq.length === 0) {
@@ -123,23 +179,68 @@ export async function saveHomeFaqAction(
     }
   }
 
-  if (Object.keys(fieldErrors).length > 0) {
-    return { fieldErrors };
-  }
+  return fieldErrors;
+}
 
+async function persistFaqRows(faq: FaqRowInput[]): Promise<HomeFaqFormState> {
   const supabase = await createClient();
   const { error: deleteFaqError } = await supabase.from("home_faq").delete().neq("id", 0);
   if (deleteFaqError) {
     return { error: "Nu s-a putut actualiza FAQ-ul." };
   }
 
-  const { error: insertFaqError } = await supabase.from("home_faq").insert(faq);
+  const payload = faq.map((row, index) => ({
+    intrebare: row.intrebare,
+    raspuns: row.raspuns,
+    ordine: index + 1,
+  }));
+
+  const { error: insertFaqError } = await supabase.from("home_faq").insert(payload);
   if (insertFaqError) {
     return { error: "Nu s-a putut salva FAQ-ul." };
   }
 
   revalidateHomeAdmin();
   return { success: true };
+}
+
+export async function saveHomeFaqAction(
+  _prev: HomeFaqFormState,
+  formData: FormData,
+): Promise<HomeFaqFormState> {
+  await requireAdmin();
+
+  const faq = parseFaq(formData);
+  const fieldErrors = validateFaqRows(faq);
+
+  if (Object.keys(fieldErrors).length > 0) {
+    return { fieldErrors };
+  }
+
+  return persistFaqRows(faq);
+}
+
+/** Șterge o întrebare și salvează imediat restul (valorile curente din formular). */
+export async function deleteHomeFaqRowAction(formData: FormData): Promise<HomeFaqFormState> {
+  await requireAdmin();
+
+  const removeIndex = Number(formData.get("remove_index"));
+  const intrebariCount = formData.getAll("faq_intrebare").length;
+  const raspunsuriCount = formData.getAll("faq_raspuns").length;
+  const rowCount = Math.max(intrebariCount, raspunsuriCount);
+
+  if (!Number.isInteger(removeIndex) || removeIndex < 0 || removeIndex >= rowCount) {
+    return { error: "Nu s-a putut identifica întrebarea de șters." };
+  }
+
+  const remaining = parseFaq(formData, removeIndex);
+  const fieldErrors = validateFaqRows(remaining);
+
+  if (Object.keys(fieldErrors).length > 0) {
+    return { fieldErrors };
+  }
+
+  return persistFaqRows(remaining);
 }
 
 export async function saveHomeSponsorsAction(
@@ -149,48 +250,36 @@ export async function saveHomeSponsorsAction(
   await requireAdmin();
 
   const sponsori = parseSponsori(formData);
-  const fieldErrors: NonNullable<HomeSponsorsFormState>["fieldErrors"] = {};
-
-  if (sponsori.length > MAX_SPONSORI) {
-    fieldErrors.sponsori = `Maximum ${MAX_SPONSORI} sponsori.`;
-  }
-
-  for (const row of sponsori) {
-    if (row.nume.length < 2) {
-      fieldErrors.sponsori = "Fiecare sponsor trebuie să aibă un nume (min. 2 caractere).";
-      break;
-    }
-    if (row.nume.length > MAX_NUME) {
-      fieldErrors.sponsori = `Numele sponsorilor pot avea cel mult ${MAX_NUME} caractere.`;
-      break;
-    }
-    if (row.url && (!isValidHttpUrl(row.url) || row.url.length > MAX_URL)) {
-      fieldErrors.sponsori = "Linkurile sponsorilor trebuie să fie URL-uri https:// valide.";
-      break;
-    }
-    if (row.logo_url && !isPublicStorageImageUrl(row.logo_url, PAGINI_HERO_BUCKET)) {
-      fieldErrors.sponsori = "Logo-urile trebuie încărcate din admin (Storage).";
-      break;
-    }
-  }
+  const fieldErrors = validateSponsorRows(sponsori);
 
   if (Object.keys(fieldErrors).length > 0) {
     return { fieldErrors };
   }
 
-  const supabase = await createClient();
-  const { error: deleteSponsoriError } = await supabase.from("home_sponsori").delete().neq("id", 0);
-  if (deleteSponsoriError) {
-    return { error: "Nu s-a putut actualiza lista de sponsori." };
+  return persistSponsorRows(sponsori);
+}
+
+/** Șterge un sponsor și salvează imediat restul (valorile curente din formular). */
+export async function deleteHomeSponsorRowAction(formData: FormData): Promise<HomeSponsorsFormState> {
+  await requireAdmin();
+
+  const removeIndex = Number(formData.get("remove_index"));
+  const rowCount = Math.max(
+    formData.getAll("sponsor_nume").length,
+    formData.getAll("sponsor_url").length,
+    formData.getAll("sponsor_logo_url").length,
+  );
+
+  if (!Number.isInteger(removeIndex) || removeIndex < 0 || removeIndex >= rowCount) {
+    return { error: "Nu s-a putut identifica sponsorul de șters." };
   }
 
-  if (sponsori.length > 0) {
-    const { error: insertSponsoriError } = await supabase.from("home_sponsori").insert(sponsori);
-    if (insertSponsoriError) {
-      return { error: "Nu s-a putut salva lista de sponsori." };
-    }
+  const remaining = parseSponsori(formData, removeIndex);
+  const fieldErrors = validateSponsorRows(remaining);
+
+  if (Object.keys(fieldErrors).length > 0) {
+    return { fieldErrors };
   }
 
-  revalidateHomeAdmin();
-  return { success: true };
+  return persistSponsorRows(remaining);
 }

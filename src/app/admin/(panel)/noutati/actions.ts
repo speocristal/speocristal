@@ -236,7 +236,7 @@ export async function createNoutateEntry(
   }
 
   revalidateNoutati();
-  redirect(NOUTATI_ADMIN_PATH);
+  redirect(`${NOUTATI_ADMIN_PATH}?adminToast=noutati-created`);
 }
 
 export async function updateNoutateEntry(
@@ -293,7 +293,7 @@ export async function updateNoutateEntry(
   }
 
   revalidateNoutati();
-  redirect(NOUTATI_ADMIN_PATH);
+  redirect(`${NOUTATI_ADMIN_PATH}?adminToast=noutati-saved`);
 }
 
 export async function deleteNoutateEntry(formData: FormData) {
@@ -312,5 +312,5 @@ export async function deleteNoutateEntry(formData: FormData) {
   }
 
   revalidateNoutati();
-  redirect(NOUTATI_ADMIN_PATH);
+  redirect(`${NOUTATI_ADMIN_PATH}?adminToast=noutati-deleted`);
 }

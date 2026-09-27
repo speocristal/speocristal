@@ -107,7 +107,7 @@ export async function createIstorieEntry(
   }
 
   revalidateIstorie();
-  redirect(ISTORIE_ADMIN_PATH);
+  redirect(`${ISTORIE_ADMIN_PATH}?adminToast=istorie-created`);
 }
 
 export async function updateIstorieEntry(
@@ -146,7 +146,7 @@ export async function updateIstorieEntry(
   }
 
   revalidateIstorie();
-  redirect(ISTORIE_ADMIN_PATH);
+  redirect(`${ISTORIE_ADMIN_PATH}?adminToast=istorie-saved`);
 }
 
 export async function deleteIstorieEntry(formData: FormData) {
@@ -165,5 +165,5 @@ export async function deleteIstorieEntry(formData: FormData) {
   }
 
   revalidateIstorie();
-  redirect(ISTORIE_ADMIN_PATH);
+  redirect(`${ISTORIE_ADMIN_PATH}?adminToast=istorie-deleted`);
 }

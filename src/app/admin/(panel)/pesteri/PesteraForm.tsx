@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
+import { useAdminToast } from "@/app/admin/_components/AdminToast";
 import Link from "next/link";
 import { AlertCircleIcon } from "lucide-react";
 import { Button } from "@/components/admin-ui/button";
@@ -33,6 +34,7 @@ type PesteraFormProps = {
 };
 
 export function PesteraForm({ action, entry, submitLabel }: PesteraFormProps) {
+  const { toast } = useAdminToast();
   const [state, formAction, pending] = useActionState(action, undefined);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [slugTouched, setSlugTouched] = useState(Boolean(entry?.slug));
@@ -49,6 +51,28 @@ export function PesteraForm({ action, entry, submitLabel }: PesteraFormProps) {
     galerie: entry?.galerie ?? [],
   };
   const fieldsKey = state?.values ? JSON.stringify(state.values) : "initial";
+
+  useEffect(() => {
+    if (state?.error) {
+      toast({ title: "Nu s-a putut salva", description: state.error, variant: "error" });
+    }
+  }, [state?.error, toast]);
+
+  useEffect(() => {
+    if (!errors) {
+      return;
+    }
+    const message = Object.values(errors).find((value) => typeof value === "string" && value);
+    if (message) {
+      toast({ title: "Verifică formularul", description: message, variant: "error" });
+    }
+  }, [errors, toast]);
+
+  useEffect(() => {
+    if (uploadError) {
+      toast({ title: "Problemă la încărcare", description: uploadError, variant: "error" });
+    }
+  }, [uploadError, toast]);
 
   return (
     <form action={formAction}>

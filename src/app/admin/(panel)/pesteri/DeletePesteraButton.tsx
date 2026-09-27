@@ -13,6 +13,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/admin-ui/alert-dialog";
+import { useAdminToast } from "@/app/admin/_components/AdminToast";
 import { Button } from "@/components/admin-ui/button";
 import { deletePesteraEntry } from "./actions";
 
@@ -27,12 +28,19 @@ export function DeletePesteraButton({
   label,
   appearance = "icon",
 }: DeletePesteraButtonProps) {
+  const { toast } = useAdminToast();
   const [pending, startTransition] = useTransition();
 
   const handleDelete = () => {
     const formData = new FormData();
     formData.set("id", String(id));
-    startTransition(() => deletePesteraEntry(formData));
+    startTransition(() => {
+      void deletePesteraEntry(formData).catch((error: unknown) => {
+        const description =
+          error instanceof Error ? error.message : "Nu s-a putut șterge peștera.";
+        toast({ title: "Nu s-a putut șterge", description, variant: "error" });
+      });
+    });
   };
 
   return (
@@ -41,6 +49,7 @@ export function DeletePesteraButton({
         render={
           appearance === "icon" ? (
             <Button
+              type="button"
               variant="ghost"
               size="icon-sm"
               className="text-muted-foreground hover:text-destructive"
@@ -48,7 +57,7 @@ export function DeletePesteraButton({
               disabled={pending}
             />
           ) : (
-            <Button variant="outline" disabled={pending} />
+            <Button type="button" variant="outline" disabled={pending} />
           )
         }
       >
@@ -64,7 +73,7 @@ export function DeletePesteraButton({
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Renunță</AlertDialogCancel>
-          <AlertDialogAction variant="destructive" onClick={handleDelete}>
+          <AlertDialogAction type="button" variant="destructive" onClick={handleDelete}>
             Șterge
           </AlertDialogAction>
         </AlertDialogFooter>

@@ -154,7 +154,7 @@ export async function createPesteraEntry(
   }
 
   revalidatePesteri();
-  redirect(PESTERI_ADMIN_PATH);
+  redirect(`${PESTERI_ADMIN_PATH}?adminToast=pestera-created`);
 }
 
 export async function updatePesteraEntry(
@@ -191,7 +191,7 @@ export async function updatePesteraEntry(
   }
 
   revalidatePesteri();
-  redirect(PESTERI_ADMIN_PATH);
+  redirect(`${PESTERI_ADMIN_PATH}?adminToast=pestera-saved`);
 }
 
 export async function deletePesteraEntry(formData: FormData) {
@@ -210,5 +210,5 @@ export async function deletePesteraEntry(formData: FormData) {
   }
 
   revalidatePesteri();
-  redirect(PESTERI_ADMIN_PATH);
+  redirect(`${PESTERI_ADMIN_PATH}?adminToast=pestera-deleted`);
 }

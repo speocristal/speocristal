@@ -3,6 +3,8 @@
 import { useEffect } from "react";
 import { ThemeProvider } from "next-themes";
 import { TooltipProvider } from "@/components/admin-ui/tooltip";
+import { AdminFlashToast } from "./AdminFlashToast";
+import { AdminToastProvider } from "./AdminToast";
 
 /**
  * Tema (light/dark/system) doar pentru zona de administrare.
@@ -26,7 +28,10 @@ export function AdminThemeProvider({ children }: { children: React.ReactNode }) 
       disableTransitionOnChange
       storageKey="admin-theme"
     >
-      <TooltipProvider>{children}</TooltipProvider>
+      <AdminToastProvider>
+        <AdminFlashToast />
+        <TooltipProvider>{children}</TooltipProvider>
+      </AdminToastProvider>
     </ThemeProvider>
   );
 }

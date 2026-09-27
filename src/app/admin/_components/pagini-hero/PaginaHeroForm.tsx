@@ -1,8 +1,9 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
+import { useAdminToast } from "@/app/admin/_components/AdminToast";
 import Link from "next/link";
-import { AlertCircleIcon, CheckCircle2Icon } from "lucide-react";
+import { AlertCircleIcon } from "lucide-react";
 import { AdminFormPanel } from "@/app/admin/_components/AdminFormPanel";
 import { Button } from "@/components/admin-ui/button";
 import {
@@ -47,9 +48,43 @@ function rowToValues(slug: PaginaHeroSectionSlug, row: PaginaHeroRow | null) {
 }
 
 export function PaginaHeroForm({ slug, row }: PaginaHeroFormProps) {
+  const { toast } = useAdminToast();
   const [state, formAction, pending] = useActionState(savePaginaHeroAction, undefined);
   const [uploadError, setUploadError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (state?.success) {
+      toast({
+        title: "Header salvat",
+        description: "Modificările apar pe site.",
+        variant: "success",
+      });
+    }
+  }, [state?.success, toast]);
+
+  useEffect(() => {
+    if (state?.error) {
+      toast({ title: "Nu s-a putut salva header-ul", description: state.error, variant: "error" });
+    }
+  }, [state?.error, toast]);
+
+  useEffect(() => {
+    if (uploadError) {
+      toast({ title: "Problemă la încărcare", description: uploadError, variant: "error" });
+    }
+  }, [uploadError, toast]);
+
   const errors = state?.fieldErrors;
+
+  useEffect(() => {
+    if (!errors) {
+      return;
+    }
+    const message = Object.values(errors).find((value) => typeof value === "string" && value);
+    if (message) {
+      toast({ title: "Verifică formularul", description: message, variant: "error" });
+    }
+  }, [errors, toast]);
   const values = state?.values ?? rowToValues(slug, row);
   const fieldsKey = state?.values ? JSON.stringify(state.values) : "initial";
   const listHref = PAGINA_HERO_SECTION_LIST_PATHS[slug];
@@ -58,12 +93,6 @@ export function PaginaHeroForm({ slug, row }: PaginaHeroFormProps) {
     <form action={formAction}>
       <input type="hidden" name="slug" value={slug} />
       <FieldGroup key={fieldsKey} className="gap-6">
-        {state?.success ? (
-          <p className="flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/5 px-3 py-2 text-sm text-emerald-900 dark:text-emerald-100">
-            <CheckCircle2Icon className="size-4 shrink-0" />
-            Header salvat. Modificările apar pe site.
-          </p>
-        ) : null}
         {uploadError ? (
           <FieldError className="flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2">
             <AlertCircleIcon className="size-4 shrink-0" />

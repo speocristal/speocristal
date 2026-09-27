@@ -1,8 +1,19 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { PlusIcon, Trash2Icon } from "lucide-react";
+import { Loader2Icon, PlusIcon, Trash2Icon } from "lucide-react";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/admin-ui/alert-dialog";
 import { Button } from "@/components/admin-ui/button";
 import {
   Field,
@@ -13,8 +24,13 @@ import {
 } from "@/components/admin-ui/field";
 import { Input } from "@/components/admin-ui/input";
 import { Textarea } from "@/components/admin-ui/textarea";
+import { useAdminToast } from "@/app/admin/_components/AdminToast";
 import type { ContactPublicInfo } from "@/lib/contact-data";
-import { saveContactSettings, type ContactSettingsFormState } from "./actions";
+import {
+  deleteContactPersonAction,
+  saveContactSettings,
+  type ContactSettingsFormState,
+} from "./actions";
 
 function whatsappPersoanaIndex(settings: ContactPublicInfo): number {
   if (!settings.persoane.length) {
@@ -40,37 +56,117 @@ function initialRows(persoane: ContactPublicInfo["persoane"]): Row[] {
   }));
 }
 
+function persoaneSnapshotKey(settings: ContactPublicInfo) {
+  return settings.persoane.map((p) => `${p.id}:${p.nume}:${p.telefon}`).join("|");
+}
+
+function persoanaPreviewLabel(nume: string) {
+  const trimmed = nume.trim();
+  return trimmed || "Persoană fără nume";
+}
+
 export function ContactSettingsForm({ settings }: { settings: ContactPublicInfo }) {
   const router = useRouter();
+  const { toast } = useAdminToast();
+  const formRef = useRef<HTMLFormElement>(null);
+  const serverKeyRef = useRef(persoaneSnapshotKey(settings));
   const [state, formAction, pending] = useActionState<
     ContactSettingsFormState,
     FormData
   >(saveContactSettings, undefined);
 
   const [rows, setRows] = useState<Row[]>(() => initialRows(settings.persoane));
+  const [formEpoch, setFormEpoch] = useState(0);
   const [whatsappIndex, setWhatsappIndex] = useState(() => whatsappPersoanaIndex(settings));
+  const [deletePending, startDeleteTransition] = useTransition();
+
+  useEffect(() => {
+    const nextKey = persoaneSnapshotKey(settings);
+    if (nextKey === serverKeyRef.current) {
+      return;
+    }
+    serverKeyRef.current = nextKey;
+    setRows(initialRows(settings.persoane));
+    setWhatsappIndex(whatsappPersoanaIndex(settings));
+    setFormEpoch((epoch) => epoch + 1);
+  }, [settings]);
 
   useEffect(() => {
     if (state?.success) {
       router.refresh();
+      toast({
+        title: "Contact salvat",
+        description: "Setările sunt vizibile pe site.",
+        variant: "success",
+      });
     }
-  }, [state?.success, router]);
+  }, [state?.success, router, toast]);
+
+  useEffect(() => {
+    if (state?.error) {
+      toast({ title: "Nu s-a putut salva", description: state.error, variant: "error" });
+    }
+  }, [state?.error, toast]);
+
+  useEffect(() => {
+    const fieldErrors = state?.fieldErrors;
+    if (!fieldErrors) {
+      return;
+    }
+    const message =
+      fieldErrors.persoane ??
+      fieldErrors.email_public ??
+      fieldErrors.whatsapp ??
+      fieldErrors.whatsapp_mesaj;
+    if (message) {
+      toast({ title: "Verifică formularul", description: message, variant: "error" });
+    }
+  }, [state?.fieldErrors, toast]);
 
   const addRow = () => {
-    setRows((current) => [
-      ...current,
-      { key: `new-${Date.now()}`, nume: "", telefon: "" },
-    ]);
+    setRows((current) => [...current, { key: `new-${Date.now()}`, nume: "", telefon: "" }]);
   };
 
-  const removeRow = (key: string) => {
-    setRows((current) =>
-      current.length <= 1 ? current : current.filter((row) => row.key !== key),
-    );
+  const confirmDeleteRow = (index: number, nume: string) => {
+    const form = formRef.current;
+    if (!form || rows.length <= 1) {
+      return;
+    }
+
+    const formData = new FormData(form);
+    formData.set("remove_index", String(index));
+
+    startDeleteTransition(() => {
+      void deleteContactPersonAction(formData).then((result) => {
+        if (result?.success) {
+          router.refresh();
+          toast({
+            title: "Persoană ștearsă",
+            description: `„${persoanaPreviewLabel(nume)}” a fost eliminată de pe site.`,
+            variant: "success",
+          });
+          return;
+        }
+        if (result?.fieldErrors) {
+          const message =
+            result.fieldErrors.persoane ??
+            result.fieldErrors.email_public ??
+            result.fieldErrors.whatsapp ??
+            result.fieldErrors.whatsapp_mesaj;
+          if (message) {
+            toast({ title: "Nu s-a putut șterge", description: message, variant: "error" });
+          }
+          return;
+        }
+        if (result?.error) {
+          toast({ title: "Nu s-a putut șterge", description: result.error, variant: "error" });
+        }
+      });
+    });
   };
 
   return (
-    <form action={formAction}>
+    <form ref={formRef} action={formAction}>
       <FieldGroup className="gap-8">
         <Field data-invalid={Boolean(state?.fieldErrors?.email_public) || undefined}>
           <FieldLabel htmlFor="email_public">Email afișat pe site</FieldLabel>
@@ -83,7 +179,7 @@ export function ContactSettingsForm({ settings }: { settings: ContactPublicInfo 
             type="email"
             required
             defaultValue={settings.email}
-            key={settings.email}
+            key={`email-${formEpoch}`}
           />
           {state?.fieldErrors?.email_public ? (
             <FieldError>{state.fieldErrors.email_public}</FieldError>
@@ -99,7 +195,7 @@ export function ContactSettingsForm({ settings }: { settings: ContactPublicInfo 
           <ul className="space-y-4">
             {rows.map((row, index) => (
               <li
-                key={row.key}
+                key={`${row.key}-${formEpoch}`}
                 className="grid gap-3 rounded-xl border border-border/60 bg-muted/20 p-4 sm:grid-cols-[1fr_1fr_auto]"
               >
                 <Field>
@@ -129,16 +225,43 @@ export function ContactSettingsForm({ settings }: { settings: ContactPublicInfo 
                   />
                 </Field>
                 <div className="flex items-end pb-0.5">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="icon-sm"
-                    disabled={rows.length <= 1}
-                    aria-label="Șterge persoana"
-                    onClick={() => removeRow(row.key)}
-                  >
-                    <Trash2Icon className="size-4" />
-                  </Button>
+                  <AlertDialog>
+                    <AlertDialogTrigger
+                      render={
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="icon-sm"
+                          disabled={rows.length <= 1 || deletePending}
+                          aria-label={`Șterge persoana: ${persoanaPreviewLabel(row.nume)}`}
+                        />
+                      }
+                    >
+                      {deletePending ? (
+                        <Loader2Icon className="size-4 animate-spin" aria-hidden />
+                      ) : (
+                        <Trash2Icon className="size-4" />
+                      )}
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                      <AlertDialogHeader>
+                        <AlertDialogTitle>Ștergi această persoană?</AlertDialogTitle>
+                        <AlertDialogDescription>
+                          „{persoanaPreviewLabel(row.nume)}” va fi eliminată definitiv de pe site.
+                        </AlertDialogDescription>
+                      </AlertDialogHeader>
+                      <AlertDialogFooter>
+                        <AlertDialogCancel>Renunță</AlertDialogCancel>
+                        <AlertDialogAction
+                          type="button"
+                          variant="destructive"
+                          onClick={() => confirmDeleteRow(index, row.nume)}
+                        >
+                          Șterge
+                        </AlertDialogAction>
+                      </AlertDialogFooter>
+                    </AlertDialogContent>
+                  </AlertDialog>
                 </div>
               </li>
             ))}
@@ -192,6 +315,7 @@ export function ContactSettingsForm({ settings }: { settings: ContactPublicInfo 
                 name="whatsapp_mesaj"
                 rows={4}
                 defaultValue={settings.whatsapp_mesaj}
+                key={`wa-msg-${formEpoch}`}
                 placeholder="Bună! Aș vrea să aflu mai multe despre club…"
               />
               {state?.fieldErrors?.whatsapp_mesaj ? (
@@ -201,14 +325,7 @@ export function ContactSettingsForm({ settings }: { settings: ContactPublicInfo 
           </div>
         </div>
 
-        {state?.error ? <FieldError>{state.error}</FieldError> : null}
-        {state?.success ? (
-          <p className="text-sm font-medium text-emerald-700 dark:text-emerald-400" role="status">
-            Setările au fost salvate.
-          </p>
-        ) : null}
-
-        <Button type="submit" disabled={pending}>
+        <Button type="submit" disabled={pending || deletePending}>
           {pending ? "Se salvează…" : "Salvează contact"}
         </Button>
       </FieldGroup>

@@ -13,6 +13,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/admin-ui/alert-dialog";
+import { useAdminToast } from "@/app/admin/_components/AdminToast";
 import { Button } from "@/components/admin-ui/button";
 import { deleteIstorieEntry } from "./actions";
 
@@ -28,12 +29,19 @@ export function DeleteIstorieButton({
   label,
   appearance = "icon",
 }: DeleteIstorieButtonProps) {
+  const { toast } = useAdminToast();
   const [pending, startTransition] = useTransition();
 
   const handleDelete = () => {
     const formData = new FormData();
     formData.set("id", String(id));
-    startTransition(() => deleteIstorieEntry(formData));
+    startTransition(() => {
+      void deleteIstorieEntry(formData).catch((error: unknown) => {
+        const description =
+          error instanceof Error ? error.message : "Nu s-a putut șterge intrarea.";
+        toast({ title: "Nu s-a putut șterge", description, variant: "error" });
+      });
+    });
   };
 
   return (
@@ -42,6 +50,7 @@ export function DeleteIstorieButton({
         render={
           appearance === "icon" ? (
             <Button
+              type="button"
               variant="ghost"
               size="icon-sm"
               className="text-muted-foreground hover:text-destructive"
@@ -49,7 +58,7 @@ export function DeleteIstorieButton({
               disabled={pending}
             />
           ) : (
-            <Button variant="outline" disabled={pending} />
+            <Button type="button" variant="outline" disabled={pending} />
           )
         }
       >
@@ -65,7 +74,7 @@ export function DeleteIstorieButton({
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Renunță</AlertDialogCancel>
-          <AlertDialogAction variant="destructive" onClick={handleDelete}>
+          <AlertDialogAction type="button" variant="destructive" onClick={handleDelete}>
             Șterge
           </AlertDialogAction>
         </AlertDialogFooter>
