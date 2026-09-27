@@ -4,6 +4,32 @@ import { createClient } from "@/lib/supabase/server";
 import { noutateDataAfisata, type NoutateEntry } from "@/lib/noutati";
 import type { PesteraEntry } from "@/lib/pesteri";
 
+/** Număr de peșteri legate per noutate (pentru listă admin). */
+export async function getPesteraCountsForNoutati(
+  noutateIds: number[],
+): Promise<Map<number, number>> {
+  const counts = new Map<number, number>();
+  if (noutateIds.length === 0) {
+    return counts;
+  }
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("noutati_pesteri")
+    .select("noutate_id")
+    .in("noutate_id", noutateIds);
+
+  if (error) {
+    throw new Error(`Nu s-au putut încărca legăturile cu peșteri: ${error.message}`);
+  }
+
+  for (const row of data) {
+    counts.set(row.noutate_id, (counts.get(row.noutate_id) ?? 0) + 1);
+  }
+
+  return counts;
+}
+
 export async function getPesteraIdsForNoutate(noutateId: number): Promise<number[]> {
   const supabase = await createClient();
   const { data, error } = await supabase

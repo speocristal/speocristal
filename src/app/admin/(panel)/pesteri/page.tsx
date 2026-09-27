@@ -4,6 +4,7 @@ import {
   ExternalLinkIcon,
   ImagesIcon,
   MapPinIcon,
+  MountainIcon,
   PencilIcon,
   PlusIcon,
 } from "lucide-react";
@@ -43,6 +44,7 @@ export default async function AdminPesteriPage() {
     >
       <AdminPageIntro
         title="Peșteri"
+        icon={<MountainIcon className="size-5" aria-hidden />}
         description={
           <>
             {entries.length} {entries.length === 1 ? "peșteră" : "peșteri"} · afișate public pe{" "}

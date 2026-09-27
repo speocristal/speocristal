@@ -37,6 +37,7 @@ import {
   SidebarRail,
   useSidebar,
 } from "@/components/admin-ui/sidebar";
+import type { AdminContentCounts } from "./AdminCountsContext";
 import { logout } from "../actions";
 
 const CONTENT_LINKS = [
@@ -70,7 +71,13 @@ const CONTENT_LINKS = [
   },
 ] as const;
 
-export function AdminSidebar({ email }: { email: string }) {
+export function AdminSidebar({
+  email,
+  counts,
+}: {
+  email: string;
+  counts: AdminContentCounts;
+}) {
   const pathname = usePathname();
   const { isMobile, setOpenMobile } = useSidebar();
   const closeMobile = () => setOpenMobile(false);
@@ -115,7 +122,14 @@ export function AdminSidebar({ email }: { email: string }) {
                       render={<Link href={link.href} onClick={closeMobile} />}
                     >
                       <link.Icon />
-                      <span>{link.label}</span>
+                      <span className="flex flex-1 items-center justify-between gap-2">
+                        <span>{link.label}</span>
+                        {"href" in link && link.href === "/admin/pesteri" ? (
+                          <span className="rounded-full bg-sidebar-accent px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-sidebar-accent-foreground">
+                            {counts.pesteri}
+                          </span>
+                        ) : null}
+                      </span>
                     </SidebarMenuButton>
                     {"action" in link ? (
                       <SidebarMenuAction

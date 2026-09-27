@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { ReactLenis } from "lenis/react";
 import type { LenisRef } from "lenis/react";
@@ -17,9 +18,14 @@ type SmoothScrollProps = {
 };
 
 export function SmoothScroll({ children }: SmoothScrollProps) {
+  const pathname = usePathname();
+  const isAdmin = pathname.startsWith("/admin");
   const lenisRef = useRef<LenisRef>(null);
 
   useEffect(() => {
+    if (isAdmin) {
+      return;
+    }
     let cancelled = false;
     let ticker: ((time: number) => void) | undefined;
     let onScroll: (() => void) | undefined;
@@ -68,7 +74,11 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
         gsap.ticker.remove(ticker);
       }
     };
-  }, []);
+  }, [isAdmin]);
+
+  if (isAdmin) {
+    return children;
+  }
 
   return (
     <ReactLenis

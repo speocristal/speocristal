@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { MapPinIcon } from "lucide-react";
-import { pesteraCover, pesteraExcerpt, pesteraPublicPath, type PesteraEntry } from "@/lib/pesteri";
+import { pesteraCover, pesteraPublicPath, type PesteraEntry } from "@/lib/pesteri";
 
 type LinkedPesteriSectionProps = {
   pesteri: PesteraEntry[];
@@ -21,13 +21,13 @@ export function LinkedPesteriSection({ pesteri, className }: LinkedPesteriSectio
           const cover = pesteraCover(pestera);
 
           return (
-            <li key={pestera.id}>
+            <li key={pestera.id} className="min-h-0">
               <Link
                 href={pesteraPublicPath(pestera)}
-                className="group flex h-full overflow-hidden rounded-[1.5rem] bg-white transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#596348]"
+                className="group flex h-32 overflow-hidden rounded-[1.5rem] bg-white transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#596348] sm:h-36"
               >
                 {cover ? (
-                  <div className="w-28 shrink-0 overflow-hidden bg-[#293328] sm:w-32">
+                  <div className="h-full w-28 shrink-0 overflow-hidden bg-[#293328] sm:w-32">
                     {/* eslint-disable-next-line @next/next/no-img-element -- storage */}
                     <img
                       src={cover}
@@ -44,11 +44,8 @@ export function LinkedPesteriSection({ pesteri, className }: LinkedPesteriSectio
                       <span className="truncate">{pestera.locatie}</span>
                     </p>
                   ) : null}
-                  <span className="mt-1 text-xl font-semibold leading-tight tracking-[-.04em] text-[#283025]">
+                  <span className="mt-1 line-clamp-2 text-xl font-semibold leading-tight tracking-[-.04em] text-[#283025]">
                     {pestera.titlu}
-                  </span>
-                  <span className="mt-2 line-clamp-2 text-sm leading-6 text-[#657064]">
-                    {pesteraExcerpt(pestera, 100)}
                   </span>
                 </div>
               </Link>

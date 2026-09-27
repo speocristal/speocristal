@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   ExternalLinkIcon,
   ImagesIcon,
+  MountainIcon,
   PencilIcon,
   PlusIcon,
   VideoIcon,
@@ -26,6 +27,7 @@ import {
   noutateExcerpt,
   noutatePublicPath,
 } from "@/lib/noutati";
+import { getPesteraCountsForNoutati } from "@/lib/noutati-pesteri-data";
 import { getNoutatiEntries } from "@/lib/noutati-data";
 import { DeleteNoutateButton } from "./DeleteNoutateButton";
 
@@ -40,6 +42,7 @@ const dateFormatter = new Intl.DateTimeFormat("ro-RO", {
 export default async function AdminNoutatiPage() {
   await requireAdmin();
   const entries = await getNoutatiEntries();
+  const pesteraCounts = await getPesteraCountsForNoutati(entries.map((e) => e.id));
 
   return (
     <AdminShell
@@ -81,7 +84,7 @@ export default async function AdminNoutatiPage() {
                 <TableHead className="px-5">Titlu</TableHead>
                 <TableHead className="hidden px-5 lg:table-cell">Slug</TableHead>
                 <TableHead className="hidden px-5 text-right md:table-cell">
-                  <span className="sr-only">Imagini și video</span>
+                  <span className="sr-only">Imagini, video și peșteri</span>
                 </TableHead>
                 <TableHead className="w-28 px-5 text-right">
                   <span className="sr-only">Acțiuni</span>
@@ -128,6 +131,15 @@ export default async function AdminNoutatiPage() {
                         >
                           <VideoIcon className="size-3.5" aria-hidden />
                           {entry.videouri_youtube.length}
+                        </span>
+                      ) : null}
+                      {(pesteraCounts.get(entry.id) ?? 0) > 0 ? (
+                        <span
+                          className="inline-flex items-center gap-1 tabular-nums"
+                          title="Peșteri menționate"
+                        >
+                          <MountainIcon className="size-3.5" aria-hidden />
+                          {pesteraCounts.get(entry.id)}
                         </span>
                       ) : null}
                     </div>
