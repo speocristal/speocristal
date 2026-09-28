@@ -45,14 +45,14 @@ export function HomeHeader() {
       </a>
       <div
         data-hero-reveal
-        className="mx-auto flex max-w-7xl items-start justify-between gap-3 pt-4 sm:pt-6 md:grid md:grid-cols-[1fr_auto_1fr] md:items-start md:gap-3"
+        className="mx-auto flex max-w-7xl items-start justify-between gap-3 pt-[var(--site-header-top)] md:grid md:grid-cols-[1fr_auto_1fr] md:items-start md:gap-3"
       >
         <Link
           href="/"
           aria-label={`${CLUB_NAME} — acasă`}
-          className="z-10 flex size-14 shrink-0 items-center justify-center rounded-full transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:hidden"
+          className="z-10 flex size-[var(--site-header-logo-size)] shrink-0 items-center justify-center rounded-full transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:hidden"
         >
-          <Logo className="size-14" priority />
+          <Logo className="size-[var(--site-header-logo-size)]" priority />
         </Link>
 
         <nav
@@ -74,9 +74,9 @@ export function HomeHeader() {
         <Link
           href="/"
           aria-label={`${CLUB_NAME} — acasă`}
-          className="z-10 hidden size-20 shrink-0 items-center justify-center rounded-full transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:flex"
+          className="z-10 hidden size-[var(--site-header-logo-size)] shrink-0 items-center justify-center rounded-full transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:flex"
         >
-          <Logo className="size-20" priority />
+          <Logo className="size-[var(--site-header-logo-size)]" priority />
         </Link>
 
         <div className="site-header-glass hidden min-h-14 w-fit items-center justify-self-end gap-0.5 rounded-full px-1.5 text-white sm:gap-1 sm:px-2 md:flex">
@@ -128,7 +128,7 @@ export function HomeHeader() {
               <div className="relative flex min-h-full flex-col px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))] sm:px-10">
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex min-w-0 items-center gap-3">
-                    <Logo className="size-14 shrink-0" />
+                    <Logo className="size-[var(--site-header-logo-size)] shrink-0" />
                     <p className="text-[10px] font-bold uppercase leading-4 tracking-[.18em] text-[#596a52]">
                       Clubul de Speologie
                       <br />

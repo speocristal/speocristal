@@ -107,13 +107,6 @@ export function PublicHomeHero({ hero }: PublicHomeHeroProps) {
           )}
         </div>
       </div>
-
-      <div
-        data-hero-reveal
-        className="absolute inset-x-6 bottom-0 mx-auto max-w-[1312px] border-t border-white/25 py-5 text-[10px] font-semibold uppercase tracking-[.2em] text-white/70 sm:inset-x-10 sm:py-6 sm:text-xs lg:inset-x-16"
-      >
-        <span className="max-w-[70%] truncate">00 <span className="mx-2 text-white/35">/</span> {hero.footer_stanga || "Cristal · Oradea"}</span>
-      </div>
     </section>
   );
 }

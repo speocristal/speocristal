@@ -4,6 +4,20 @@
 
 @custom-variant dark (&:is(.dark *));
 
+:root {
+  --site-header-top: 1rem;
+  --site-header-logo-size: 3.5rem;
+  --site-header-height: calc(var(--site-header-top) + var(--site-header-logo-size));
+}
+
+@media (min-width: 640px) {
+  :root { --site-header-top: 1.5rem; }
+}
+
+@media (min-width: 768px) {
+  :root { --site-header-logo-size: 5rem; }
+}
+
 @theme {
   --color-navy-700: #3a3b32;
   --color-navy-800: #262626;
@@ -483,6 +497,74 @@ body {
       stroke-dashoffset: 0;
       transition: none;
     }
+  }
+}
+
+/* The pinned carousel shares the header dimensions and gives images the remaining height. */
+@media (min-width: 1024px) and (min-height: 480px) and (prefers-reduced-motion: no-preference) {
+  .home-exploration { height: 460svh; }
+  .home-exploration-viewport { position: sticky; height: 100svh; }
+  .home-exploration-track {
+    position: absolute;
+    inset: 0;
+    width: max-content;
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .home-exploration [data-exploration-panel] {
+    width: 100cqw;
+    height: 100%;
+    min-height: 0;
+  }
+  .home-exploration [data-panel-content] {
+    min-height: 0;
+    padding-top: calc(var(--site-header-height) + clamp(1rem, 2svh, 2rem));
+    padding-bottom: clamp(1.25rem, 3svh, 3rem);
+    gap: clamp(1rem, 2.5svh, 2.5rem);
+  }
+  .home-exploration h2 {
+    font-size: clamp(2.75rem, min(7vw, 10svh), 7rem);
+  }
+  .home-exploration h2 + p { margin-top: clamp(1rem, 2.5svh, 1.75rem); }
+  .home-exploration [data-exploration-panel="practices"] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .home-exploration [data-practices-heading] { margin-bottom: 0; }
+  .home-exploration [data-practices-heading] h2 {
+    max-width: 20ch;
+    margin-top: clamp(.5rem, 1.5svh, 1rem);
+    font-size: clamp(2rem, 6svh, 3.75rem);
+  }
+  .home-exploration [data-practices-grid] {
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    row-gap: clamp(.5rem, 1.5svh, 1rem);
+  }
+  .home-exploration [data-practices-card] {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    min-height: 0;
+    padding: 0;
+  }
+  .home-exploration [data-practice-image] {
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+  .home-exploration [data-practice-title],
+  .home-exploration [data-practice-copy] { margin-top: 0; }
+  .home-exploration [data-exploration-panel="values"] { width: 70cqw; }
+  .home-exploration [data-exploration-panel="values"] h2 {
+    margin-block: 0;
+    font-size: clamp(2.75rem, min(7vw, 10svh), 6rem);
+  }
+  .home-exploration [data-exploration-panel="values"] > div {
+    padding-top: clamp(.75rem, 2svh, 1.5rem);
+  }
+  .home-exploration [data-exploration-panel="end"] a {
+    margin-top: clamp(1rem, 3svh, 2rem);
   }
 }
 
