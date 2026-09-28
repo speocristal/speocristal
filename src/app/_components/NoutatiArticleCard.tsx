@@ -10,6 +10,7 @@ import {
 } from "@/lib/noutati";
 import { COMPACT_CAROUSEL_IMAGE_CLASS } from "@/app/_components/noutati-compact-carousel";
 import { cn } from "@/lib/utils";
+import { CaveBackdrop } from "@/components/ui/cave-backdrop";
 
 type NoutatiArticleCardProps = {
   entry: NoutateEntry;
@@ -82,12 +83,9 @@ export function NoutatiArticleCard({
           ) : (
             <div
               aria-hidden
-              className={cn(
-                "absolute inset-0 flex items-end bg-[radial-gradient(circle_at_75%_25%,#76805d,#354030_45%,#222b21)] text-white/15",
-                fixedCarousel ? "p-3 text-3xl font-semibold tracking-[-.08em]" : "p-6 text-6xl font-semibold tracking-[-.1em]",
-              )}
+              className="absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,#596747,#354030_45%,#222b21)]"
             >
-              CR.
+              <CaveBackdrop bats className="inset-0 size-full text-[#dce1b7] opacity-40" />
             </div>
           )}
           {!compact ? (
@@ -113,7 +111,7 @@ export function NoutatiArticleCard({
               className={cn(
                 "font-semibold uppercase tracking-[.1em] text-[#81896d]",
                 fixedCarousel
-                  ? "text-[11px] tracking-[.08em] sm:text-xs sm:tracking-[.1em]"
+                  ? "text-[13px] tracking-[.08em] sm:text-xs sm:tracking-[.1em]"
                   : compact
                     ? "text-[10px] sm:text-xs"
                     : "text-[11px] tracking-[.14em]",
@@ -125,7 +123,7 @@ export function NoutatiArticleCard({
               className={cn(
                 "font-semibold leading-[1.08] tracking-[-.045em] text-[#283025]",
                 fixedCarousel
-                  ? "mt-0.5 line-clamp-2 text-[14px] leading-snug sm:mt-2 sm:line-clamp-none sm:text-lg"
+                  ? "mt-0.5 line-clamp-2 text-[16px] leading-snug sm:mt-2 sm:line-clamp-none sm:text-lg"
                   : compact
                     ? "mt-1.5 text-[15px] sm:mt-2 sm:text-lg"
                     : "mt-4",
@@ -148,7 +146,7 @@ export function NoutatiArticleCard({
               "inline-flex items-center gap-1.5 self-start font-bold text-[#303e2b]",
               compact
                 ? fixedCarousel
-                  ? "shrink-0 text-[12px] sm:pt-4 sm:text-xs"
+                  ? "shrink-0 text-[14px] sm:pt-4 sm:text-xs"
                   : "mt-auto shrink-0 pt-3 text-[11px] sm:pt-4 sm:text-xs"
                 : "mt-6 gap-2 border-b border-[#899574] pb-1.5 text-sm",
             )}

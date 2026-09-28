@@ -10,6 +10,7 @@ import { useClubSocial } from "@/app/_components/ClubSocialProvider";
 import { Dialog } from "@/components/ui/dialog";
 import { CLUB_NAME } from "@/lib/club";
 import { cn } from "@/lib/utils";
+import { CaveBackdrop } from "@/components/ui/cave-backdrop";
 
 const mainLinks = [
   { href: "/", label: "Acasă" },
@@ -123,8 +124,8 @@ export function HomeHeader() {
             >
               <Dialog.Title className="sr-only">Meniu principal</Dialog.Title>
               <Dialog.Description className="sr-only">Navighează între paginile {CLUB_NAME}.</Dialog.Description>
-              <div aria-hidden className="pointer-events-none absolute -right-40 -top-28 size-[26rem] rounded-full border border-[#a6b199]/35" />
-              <div aria-hidden className="pointer-events-none absolute -right-20 -top-8 size-72 rounded-full border border-[#a6b199]/35" />
+              <CaveBackdrop variant="ceiling" bats className="-right-24 -top-5 h-72 w-96 text-[#617452] opacity-30" />
+              <CaveBackdrop variant="floor" className="-left-14 bottom-28 h-52 w-80 text-[#617452] opacity-20" />
               <div className="relative flex min-h-full flex-col px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))] sm:px-10">
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex min-w-0 items-center gap-3">

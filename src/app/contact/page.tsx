@@ -7,6 +7,7 @@ import { HomeMotion } from "@/app/_homeComponents/HomeMotion";
 import { getContactPublicInfo } from "@/lib/contact-data";
 import { getPaginaHero } from "@/lib/pagini-hero-data";
 import { ContactForm } from "./ContactForm";
+import { CaveBackdrop } from "@/components/ui/cave-backdrop";
 
 const address = "Piața 1 Decembrie 4–6, 410068 Oradea";
 const mapQuery = encodeURIComponent("Piața 1 Decembrie 4-6, Oradea, România");
@@ -100,8 +101,7 @@ export default async function ContactPage() {
                 className="relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-[2rem] bg-[#2b392d] p-7 text-white sm:p-10 lg:p-11"
                 aria-label="Contact direct și locație"
               >
-                <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 size-[26rem] rounded-full border border-white/10" />
-                <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 size-[18rem] rounded-full border border-white/10" />
+                <CaveBackdrop variant="ceiling" bats className="-right-20 -top-7 h-80 w-[27rem] text-[#dce4b7] opacity-20" />
                 <div className="relative">
                   <p className="text-xs font-bold uppercase tracking-[.2em] text-[#dce4b7]">
                     Sau direct pe email

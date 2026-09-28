@@ -15,6 +15,7 @@ import {
 } from "@/lib/istorie";
 import { getIstorieEntries, getIstorieIntroSection } from "@/lib/istorie-data";
 import { isEmptyNoutateHtml } from "@/lib/noutati-html";
+import { CaveBackdrop } from "@/components/ui/cave-backdrop";
 
 export async function generateMetadata(): Promise<Metadata> {
   const hero = await getPaginaHero("istorie");
@@ -69,8 +70,7 @@ export default async function IstoriePage() {
             <div className="mx-auto max-w-6xl">
               {hasIntroHeading ? (
                 <div data-home-reveal className="relative overflow-hidden rounded-[1.75rem] bg-[#29372c] px-7 py-9 text-white sm:px-10 sm:py-12 lg:px-14 lg:py-14">
-                  <div aria-hidden className="pointer-events-none absolute -right-36 -top-36 size-[30rem] rounded-full border border-white/10" />
-                  <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 size-[22rem] rounded-full border border-white/10" />
+                  <CaveBackdrop variant="ceiling" className="-right-12 -top-12 h-80 w-[30rem] text-[#c5d4af] opacity-20 sm:h-96 sm:w-[36rem]" />
                   <div className="relative flex flex-col gap-9 lg:flex-row lg:items-end lg:justify-between lg:gap-14">
                     <div className="min-w-0">
                       {intro.eticheta.trim() ? (
