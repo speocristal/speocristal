@@ -10,11 +10,12 @@ import {
 } from "@/lib/noutati";
 import { COMPACT_CAROUSEL_IMAGE_CLASS } from "@/app/_components/noutati-compact-carousel";
 import { cn } from "@/lib/utils";
-import { CaveBackdrop } from "@/components/ui/cave-backdrop";
+import { CardPlaceholder } from "@/components/ui/card-placeholder";
 
 type NoutatiArticleCardProps = {
   entry: NoutateEntry;
   index: number;
+  placeholderIndex?: number;
   featured?: boolean;
   variant?: "default" | "compact";
   /** Dimensiune fixă în carusel (doar mobil). */
@@ -25,6 +26,7 @@ type NoutatiArticleCardProps = {
 export function NoutatiArticleCard({
   entry,
   index,
+  placeholderIndex = index,
   featured = false,
   variant = "default",
   carouselFixedSize = false,
@@ -81,12 +83,7 @@ export function NoutatiArticleCard({
               className="transition-transform duration-700 group-hover:scale-[1.05] motion-reduce:transition-none"
             />
           ) : (
-            <div
-              aria-hidden
-              className="absolute inset-0 bg-[radial-gradient(circle_at_75%_25%,#596747,#354030_45%,#222b21)]"
-            >
-              <CaveBackdrop bats className="inset-0 size-full text-[#dce1b7] opacity-40" />
-            </div>
+            <CardPlaceholder index={placeholderIndex} />
           )}
           {!compact ? (
             <span className="absolute left-4 top-4 rounded-full border border-white/40 bg-[#263024]/65 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[.16em] text-white backdrop-blur-md">

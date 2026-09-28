@@ -12,7 +12,7 @@ export function CaveBackdrop({ variant = "cavern", bats = false, className }: Ca
     <svg
       aria-hidden="true"
       focusable="false"
-      viewBox="0 0 480 360"
+      viewBox={variant === "floor" ? "0 200 480 160" : "0 0 480 360"}
       fill="none"
       stroke="currentColor"
       strokeWidth="1.35"

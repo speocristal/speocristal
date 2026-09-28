@@ -2,7 +2,8 @@
 
 import { NoutatiArticleCard } from "@/app/_components/NoutatiArticleCard";
 import { usePublicInfiniteList } from "@/app/_components/usePublicInfiniteList";
-import type { NoutateEntry } from "@/lib/noutati";
+import { noutateCover, type NoutateEntry } from "@/lib/noutati";
+import { getPlaceholderIndices } from "@/components/ui/card-placeholder";
 
 type NoutatiInfiniteListingProps = {
   initialEntries: NoutateEntry[];
@@ -15,12 +16,13 @@ export function NoutatiInfiniteListing({ initialEntries, total }: NoutatiInfinit
     total,
     "/api/public/noutati",
   );
+  const placeholderIndices = getPlaceholderIndices(entries, noutateCover);
 
   return (
     <>
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         {entries.map((entry, index) => (
-          <NoutatiArticleCard key={entry.id} entry={entry} index={index} featured={index === 0} />
+          <NoutatiArticleCard key={entry.id} entry={entry} index={index} placeholderIndex={placeholderIndices[index]} featured={index === 0} />
         ))}
       </ul>
 

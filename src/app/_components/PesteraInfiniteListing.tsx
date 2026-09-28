@@ -2,7 +2,8 @@
 
 import { PesteraListingCard } from "@/app/_components/PesteraListingCard";
 import { usePublicInfiniteList } from "@/app/_components/usePublicInfiniteList";
-import type { PesteraEntry } from "@/lib/pesteri";
+import { pesteraCover, type PesteraEntry } from "@/lib/pesteri";
+import { getPlaceholderIndices } from "@/components/ui/card-placeholder";
 
 type PesteraInfiniteListingProps = {
   initialEntries: PesteraEntry[];
@@ -15,12 +16,13 @@ export function PesteraInfiniteListing({ initialEntries, total }: PesteraInfinit
     total,
     "/api/public/pesteri",
   );
+  const placeholderIndices = getPlaceholderIndices(entries, pesteraCover);
 
   return (
     <>
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         {entries.map((entry, index) => (
-          <PesteraListingCard key={entry.id} entry={entry} index={index} featured={index === 0} />
+          <PesteraListingCard key={entry.id} entry={entry} index={index} placeholderIndex={placeholderIndices[index]} featured={index === 0} />
         ))}
       </ul>
 

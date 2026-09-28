@@ -125,7 +125,6 @@ export function HomeHeader() {
               <Dialog.Title className="sr-only">Meniu principal</Dialog.Title>
               <Dialog.Description className="sr-only">Navighează între paginile {CLUB_NAME}.</Dialog.Description>
               <CaveBackdrop variant="ceiling" bats className="-right-24 -top-5 h-72 w-96 text-[#617452] opacity-30" />
-              <CaveBackdrop variant="floor" className="-left-14 bottom-28 h-52 w-80 text-[#617452] opacity-20" />
               <div className="relative flex min-h-full flex-col px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))] sm:px-10">
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex min-w-0 items-center gap-3">
@@ -144,7 +143,7 @@ export function HomeHeader() {
                   </Dialog.Close>
                 </div>
 
-                <nav aria-label="Navigare mobilă" className="mt-10 sm:mt-12">
+                <nav data-menu-nav aria-label="Navigare mobilă" className="mt-10 sm:mt-12">
                   <p className="text-xs font-bold uppercase tracking-[.22em] text-[#78896b]">Explorează</p>
                   <ol className="mt-4 border-t border-[#cbd4c1]">
                     {mainLinks.map((link, index) => (
@@ -174,7 +173,10 @@ export function HomeHeader() {
                   </ol>
                 </nav>
 
-                <div data-menu-item style={{ transitionDelay: "420ms" }} className="mt-auto pt-9">
+                <div data-menu-item data-menu-footer style={{ transitionDelay: "420ms" }} className="relative mt-auto pt-24">
+                  <div data-menu-drawing aria-hidden className="pointer-events-none absolute -left-6 -right-6 top-0 h-24">
+                    <CaveBackdrop variant="floor" className="inset-0 size-full text-[#617452] opacity-40" />
+                  </div>
                   <Link
                     href="/contact"
                     aria-current={isCurrent("/contact") ? "page" : undefined}

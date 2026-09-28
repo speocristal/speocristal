@@ -4,11 +4,12 @@ import { PublicStorageImage } from "@/app/_components/PublicStorageImage";
 import { pesteraCover, pesteraExcerpt, pesteraPublicPath, type PesteraEntry } from "@/lib/pesteri";
 import { COMPACT_CAROUSEL_IMAGE_CLASS } from "@/app/_components/noutati-compact-carousel";
 import { cn } from "@/lib/utils";
-import { CaveBackdrop } from "@/components/ui/cave-backdrop";
+import { CardPlaceholder } from "@/components/ui/card-placeholder";
 
 type PesteraListingCardProps = {
   entry: PesteraEntry;
   index: number;
+  placeholderIndex?: number;
   featured?: boolean;
   headingLevel?: 2 | 3;
   /** Card vertical dens (ex. peșteri menționate în noutăți). */
@@ -21,6 +22,7 @@ type PesteraListingCardProps = {
 export function PesteraListingCard({
   entry,
   index,
+  placeholderIndex = index,
   featured = false,
   headingLevel = 2,
   variant = "default",
@@ -78,12 +80,7 @@ export function PesteraListingCard({
               className="transition-transform duration-700 group-hover:scale-[1.05] motion-reduce:transition-none"
             />
           ) : (
-            <div
-              aria-hidden
-              className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,#758164,#354030_45%,#1e281e)]"
-            >
-              <CaveBackdrop className="inset-0 size-full text-[#dce1b7] opacity-40" />
-            </div>
+            <CardPlaceholder index={placeholderIndex} />
           )}
           {!compact ? (
             <span className="absolute left-4 top-4 rounded-full border border-white/40 bg-[#263024]/65 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[.16em] text-white backdrop-blur-md">

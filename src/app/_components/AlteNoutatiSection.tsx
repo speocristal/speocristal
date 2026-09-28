@@ -5,7 +5,8 @@ import {
   compactNoutatiCarouselListClassName,
   DescoperaToateNoutatileCard,
 } from "@/app/_components/noutati-compact-carousel";
-import type { NoutateEntry } from "@/lib/noutati";
+import { noutateCover, type NoutateEntry } from "@/lib/noutati";
+import { getPlaceholderIndices } from "@/components/ui/card-placeholder";
 
 type AlteNoutatiSectionProps = {
   noutati: NoutateEntry[];
@@ -13,6 +14,7 @@ type AlteNoutatiSectionProps = {
 };
 
 export function AlteNoutatiSection({ noutati, className }: AlteNoutatiSectionProps) {
+  const placeholderIndices = getPlaceholderIndices(noutati, noutateCover);
   if (noutati.length === 0) {
     return null;
   }
@@ -29,6 +31,7 @@ export function AlteNoutatiSection({ noutati, className }: AlteNoutatiSectionPro
             key={item.id}
             entry={item}
             index={index}
+            placeholderIndex={placeholderIndices[index]}
             variant="compact"
             carouselFixedSize
             className={COMPACT_NOUTATI_CAROUSEL_ITEM_CLASS}

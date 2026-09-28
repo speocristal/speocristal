@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { PesteraListingCard } from "@/app/_components/PesteraListingCard";
-import { PESTERI_PUBLIC_PATH, type PesteraEntry } from "@/lib/pesteri";
+import { PESTERI_PUBLIC_PATH, pesteraCover, type PesteraEntry } from "@/lib/pesteri";
 import {
   COMPACT_CAROUSEL_DISCOVER_ITEM_CLASS,
   COMPACT_CAROUSEL_ITEM_CLASS,
 } from "@/app/_components/noutati-compact-carousel";
 import { cn } from "@/lib/utils";
 import { CaveBackdrop } from "@/components/ui/cave-backdrop";
+import { getPlaceholderIndices } from "@/components/ui/card-placeholder";
 
 type LinkedPesteriSectionProps = {
   pesteri: PesteraEntry[];
@@ -40,6 +41,7 @@ function DescoperaToatePesterileCard() {
 }
 
 export function LinkedPesteriSection({ pesteri, className }: LinkedPesteriSectionProps) {
+  const placeholderIndices = getPlaceholderIndices(pesteri, pesteraCover);
   if (pesteri.length === 0) {
     return null;
   }
@@ -61,6 +63,7 @@ export function LinkedPesteriSection({ pesteri, className }: LinkedPesteriSectio
             key={pestera.id}
             entry={pestera}
             index={index}
+            placeholderIndex={placeholderIndices[index]}
             headingLevel={3}
             variant="compact"
             carouselFixedSize

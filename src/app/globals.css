@@ -451,6 +451,16 @@ body {
     transition-delay: 0ms !important;
   }
 
+  .site-mobile-menu-panel [data-menu-drawing] path {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1400ms cubic-bezier(0.22, 1, 0.36, 1) 500ms;
+  }
+
+  .site-mobile-menu-panel[data-starting-style] [data-menu-drawing] path {
+    stroke-dashoffset: 1000;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .site-mobile-menu-panel,
     .site-mobile-menu-panel[data-starting-style],
@@ -467,6 +477,30 @@ body {
       transform: none;
       transition: none;
     }
+
+    .site-mobile-menu-panel [data-menu-drawing] path,
+    .site-mobile-menu-panel[data-starting-style] [data-menu-drawing] path {
+      stroke-dashoffset: 0;
+      transition: none;
+    }
+  }
+}
+
+@media (max-height: 740px) {
+  .site-mobile-menu-panel [data-menu-nav] {
+    margin-top: 2rem;
+  }
+
+  .site-mobile-menu-panel [data-menu-nav] a {
+    min-height: 3.5rem;
+  }
+
+  .site-mobile-menu-panel [data-menu-footer] {
+    padding-top: 4.5rem;
+  }
+
+  .site-mobile-menu-panel [data-menu-drawing] {
+    height: 4.5rem;
   }
 }
 
