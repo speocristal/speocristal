@@ -2,6 +2,7 @@ import Link from "next/link";
 import { MapPinIcon } from "lucide-react";
 import { PublicStorageImage } from "@/app/_components/PublicStorageImage";
 import { pesteraCover, pesteraExcerpt, pesteraPublicPath, type PesteraEntry } from "@/lib/pesteri";
+import { COMPACT_CAROUSEL_IMAGE_CLASS } from "@/app/_components/noutati-compact-carousel";
 import { cn } from "@/lib/utils";
 
 type PesteraListingCardProps = {
@@ -52,7 +53,7 @@ export function PesteraListingCard({
           className={cn(
             "relative shrink-0 overflow-hidden bg-[#354030]",
             fixedCarousel
-              ? "h-[8.75rem] sm:aspect-[4/3] sm:h-auto"
+              ? COMPACT_CAROUSEL_IMAGE_CLASS
               : compact
                 ? "aspect-[4/3]"
                 : featured
@@ -103,7 +104,7 @@ export function PesteraListingCard({
               className={cn(
                 "font-semibold leading-[1.08] tracking-[-.045em] text-[#283025]",
                 fixedCarousel
-                  ? "line-clamp-2 text-[12px] leading-snug sm:text-lg"
+                  ? "line-clamp-2 text-[14px] leading-snug sm:text-lg"
                   : compact
                     ? "text-[15px] sm:text-lg"
                     : featured
@@ -118,7 +119,7 @@ export function PesteraListingCard({
                 className={cn(
                   "inline-flex max-w-full items-start gap-1 text-[#687362]",
                   fixedCarousel
-                    ? "mt-0.5 text-[9px] leading-snug sm:mt-2 sm:gap-1.5 sm:text-xs"
+                    ? "mt-0.5 text-[11px] leading-snug sm:mt-2 sm:gap-1.5 sm:text-xs"
                     : compact
                       ? "mt-1.5 text-[10px] leading-snug sm:mt-2 sm:gap-1.5 sm:text-xs"
                       : "mt-3 gap-2 text-sm font-medium",
@@ -147,7 +148,7 @@ export function PesteraListingCard({
               "inline-flex items-center gap-1.5 self-start font-bold text-[#303e2b]",
               compact
                 ? fixedCarousel
-                  ? "shrink-0 text-[10px] sm:pt-4 sm:text-xs"
+                  ? "shrink-0 text-[12px] sm:pt-4 sm:text-xs"
                   : "mt-auto shrink-0 pt-3 text-[11px] sm:pt-4 sm:text-xs"
                 : "mt-6 gap-2 border-b border-[#899574] pb-1.5 text-sm",
             )}

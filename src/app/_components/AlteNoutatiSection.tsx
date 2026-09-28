@@ -1,5 +1,6 @@
 import { NoutatiArticleCard } from "@/app/_components/NoutatiArticleCard";
 import {
+  COMPACT_CAROUSEL_DISCOVER_ITEM_CLASS,
   COMPACT_NOUTATI_CAROUSEL_ITEM_CLASS,
   compactNoutatiCarouselListClassName,
   DescoperaToateNoutatileCard,
@@ -33,7 +34,7 @@ export function AlteNoutatiSection({ noutati, className }: AlteNoutatiSectionPro
             className={COMPACT_NOUTATI_CAROUSEL_ITEM_CLASS}
           />
         ))}
-        <li className={COMPACT_NOUTATI_CAROUSEL_ITEM_CLASS}>
+        <li className={COMPACT_CAROUSEL_DISCOVER_ITEM_CLASS}>
           <DescoperaToateNoutatileCard />
         </li>
       </ul>

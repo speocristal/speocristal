@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { PesteraListingCard } from "@/app/_components/PesteraListingCard";
 import { PESTERI_PUBLIC_PATH, type PesteraEntry } from "@/lib/pesteri";
+import {
+  COMPACT_CAROUSEL_DISCOVER_ITEM_CLASS,
+  COMPACT_CAROUSEL_ITEM_CLASS,
+} from "@/app/_components/noutati-compact-carousel";
 import { cn } from "@/lib/utils";
 
 type LinkedPesteriSectionProps = {
@@ -24,14 +28,14 @@ function DescoperaToatePesterileCard() {
           aria-hidden
           className="pointer-events-none absolute -right-16 top-8 size-52 rounded-full border border-white/10"
         />
-        <p className="relative text-[10px] font-bold uppercase tracking-[.18em] text-[#dce1b7] sm:text-xs">
+        <p className="relative text-[12px] font-bold uppercase tracking-[.18em] text-[#dce1b7] sm:text-xs">
           Sub munte
         </p>
-        <h3 className="relative mt-1 max-w-[14ch] text-[13px] font-semibold leading-snug tracking-[-.04em] sm:mt-2 sm:text-lg">
+        <h3 className="relative mt-1 max-w-[14ch] text-[15px] font-semibold leading-snug tracking-[-.04em] sm:mt-2 sm:text-lg">
           Descoperă toate peșterile
         </h3>
       </div>
-      <span className="mt-auto shrink-0 px-2.5 pb-2.5 pt-1 text-[10px] font-bold text-[#e0e5ba] sm:px-5 sm:pb-5 sm:pt-2 sm:text-xs">
+      <span className="mt-auto shrink-0 px-2.5 pb-2.5 pt-1 text-[12px] font-bold text-[#e0e5ba] sm:px-5 sm:pb-5 sm:pt-2 sm:text-xs">
         Vezi catalogul{" "}
         <span aria-hidden className="inline-block transition-transform duration-300 group-hover:translate-x-0.5">
           ↗
@@ -40,9 +44,6 @@ function DescoperaToatePesterileCard() {
     </Link>
   );
 }
-
-const carouselItemClass =
-  "h-[14.75rem] w-[10.25rem] shrink-0 snap-start snap-always sm:h-auto sm:w-auto sm:max-w-none";
 
 export function LinkedPesteriSection({ pesteri, className }: LinkedPesteriSectionProps) {
   if (pesteri.length === 0) {
@@ -69,10 +70,10 @@ export function LinkedPesteriSection({ pesteri, className }: LinkedPesteriSectio
             headingLevel={3}
             variant="compact"
             carouselFixedSize
-            className={carouselItemClass}
+            className={COMPACT_CAROUSEL_ITEM_CLASS}
           />
         ))}
-        <li className={carouselItemClass}>
+        <li className={COMPACT_CAROUSEL_DISCOVER_ITEM_CLASS}>
           <DescoperaToatePesterileCard />
         </li>
       </ul>

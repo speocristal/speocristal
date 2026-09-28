@@ -8,6 +8,7 @@ import {
   noutatePublicPath,
   type NoutateEntry,
 } from "@/lib/noutati";
+import { COMPACT_CAROUSEL_IMAGE_CLASS } from "@/app/_components/noutati-compact-carousel";
 import { cn } from "@/lib/utils";
 
 type NoutatiArticleCardProps = {
@@ -55,7 +56,7 @@ export function NoutatiArticleCard({
           className={cn(
             "relative shrink-0 overflow-hidden bg-[#354030]",
             fixedCarousel
-              ? "h-[8.75rem] sm:aspect-[4/3] sm:h-auto"
+              ? COMPACT_CAROUSEL_IMAGE_CLASS
               : compact
                 ? "aspect-[4/3]"
                 : featured
@@ -112,7 +113,7 @@ export function NoutatiArticleCard({
               className={cn(
                 "font-semibold uppercase tracking-[.1em] text-[#81896d]",
                 fixedCarousel
-                  ? "text-[9px] tracking-[.08em] sm:text-xs sm:tracking-[.1em]"
+                  ? "text-[11px] tracking-[.08em] sm:text-xs sm:tracking-[.1em]"
                   : compact
                     ? "text-[10px] sm:text-xs"
                     : "text-[11px] tracking-[.14em]",
@@ -124,7 +125,7 @@ export function NoutatiArticleCard({
               className={cn(
                 "font-semibold leading-[1.08] tracking-[-.045em] text-[#283025]",
                 fixedCarousel
-                  ? "mt-0.5 line-clamp-2 text-[12px] leading-snug sm:mt-2 sm:line-clamp-none sm:text-lg"
+                  ? "mt-0.5 line-clamp-2 text-[14px] leading-snug sm:mt-2 sm:line-clamp-none sm:text-lg"
                   : compact
                     ? "mt-1.5 text-[15px] sm:mt-2 sm:text-lg"
                     : "mt-4",
@@ -147,7 +148,7 @@ export function NoutatiArticleCard({
               "inline-flex items-center gap-1.5 self-start font-bold text-[#303e2b]",
               compact
                 ? fixedCarousel
-                  ? "shrink-0 text-[10px] sm:pt-4 sm:text-xs"
+                  ? "shrink-0 text-[12px] sm:pt-4 sm:text-xs"
                   : "mt-auto shrink-0 pt-3 text-[11px] sm:pt-4 sm:text-xs"
                 : "mt-6 gap-2 border-b border-[#899574] pb-1.5 text-sm",
             )}
