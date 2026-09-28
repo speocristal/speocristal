@@ -15,6 +15,9 @@ type NoutatiArticleCardProps = {
   index: number;
   featured?: boolean;
   variant?: "default" | "compact";
+  /** Dimensiune fixă în carusel (doar mobil). */
+  carouselFixedSize?: boolean;
+  className?: string;
 };
 
 export function NoutatiArticleCard({
@@ -22,14 +25,23 @@ export function NoutatiArticleCard({
   index,
   featured = false,
   variant = "default",
+  carouselFixedSize = false,
+  className,
 }: NoutatiArticleCardProps) {
   const date = noutateDataAfisata(entry);
   const cover = noutateCover(entry);
   const eagerImage = index < 3;
   const compact = variant === "compact";
+  const fixedCarousel = compact && carouselFixedSize;
 
   return (
-    <li className={cn("min-w-0 h-full", featured && !compact ? "sm:col-span-2 lg:col-span-2" : "")}>
+    <li
+      className={cn(
+        "min-w-0 h-full",
+        featured && !compact ? "sm:col-span-2 lg:col-span-2" : "",
+        className,
+      )}
+    >
       <Link
         href={noutatePublicPath(entry)}
         aria-label={`Citește articolul: ${entry.titlu}`}
@@ -41,8 +53,14 @@ export function NoutatiArticleCard({
       >
         <div
           className={cn(
-            "relative overflow-hidden bg-[#354030]",
-            compact ? "aspect-[4/3]" : featured ? "aspect-[16/10] lg:aspect-auto lg:min-h-[340px]" : "aspect-[16/10]",
+            "relative shrink-0 overflow-hidden bg-[#354030]",
+            fixedCarousel
+              ? "h-[8.75rem] sm:aspect-[4/3] sm:h-auto"
+              : compact
+                ? "aspect-[4/3]"
+                : featured
+                  ? "aspect-[16/10] lg:aspect-auto lg:min-h-[340px]"
+                  : "aspect-[16/10]",
           )}
         >
           {cover ? (
@@ -63,7 +81,10 @@ export function NoutatiArticleCard({
           ) : (
             <div
               aria-hidden
-              className="absolute inset-0 flex items-end bg-[radial-gradient(circle_at_75%_25%,#76805d,#354030_45%,#222b21)] p-6 text-6xl font-semibold tracking-[-.1em] text-white/15"
+              className={cn(
+                "absolute inset-0 flex items-end bg-[radial-gradient(circle_at_75%_25%,#76805d,#354030_45%,#222b21)] text-white/15",
+                fixedCarousel ? "p-3 text-3xl font-semibold tracking-[-.08em]" : "p-6 text-6xl font-semibold tracking-[-.1em]",
+              )}
             >
               CR.
             </div>
@@ -77,16 +98,24 @@ export function NoutatiArticleCard({
         <article
           className={cn(
             "flex flex-col",
-            compact ? "min-h-0 flex-1 p-3 sm:p-4" : "h-full p-5 sm:p-6",
+            fixedCarousel
+              ? "min-h-0 flex-1 justify-between p-2 sm:p-4"
+              : compact
+                ? "min-h-0 flex-1 p-3 sm:p-4"
+                : "h-full p-5 sm:p-6",
             featured && !compact ? "lg:justify-between lg:p-8" : "",
           )}
         >
-          <div className={cn(compact && "min-h-0 flex-1")}>
+          <div className={cn(compact && !fixedCarousel && "min-h-0 flex-1", fixedCarousel && "shrink-0")}>
             <time
               dateTime={date.toISOString().slice(0, 10)}
               className={cn(
                 "font-semibold uppercase tracking-[.1em] text-[#81896d]",
-                compact ? "text-[10px] sm:text-xs" : "text-[11px] tracking-[.14em]",
+                fixedCarousel
+                  ? "text-[9px] tracking-[.08em] sm:text-xs sm:tracking-[.1em]"
+                  : compact
+                    ? "text-[10px] sm:text-xs"
+                    : "text-[11px] tracking-[.14em]",
               )}
             >
               {noutateDateFormatter.format(date)}
@@ -94,7 +123,11 @@ export function NoutatiArticleCard({
             <h3
               className={cn(
                 "font-semibold leading-[1.08] tracking-[-.045em] text-[#283025]",
-                compact ? "mt-1.5 text-[15px] sm:mt-2 sm:text-lg" : "mt-4",
+                fixedCarousel
+                  ? "mt-0.5 line-clamp-2 text-[12px] leading-snug sm:mt-2 sm:line-clamp-none sm:text-lg"
+                  : compact
+                    ? "mt-1.5 text-[15px] sm:mt-2 sm:text-lg"
+                    : "mt-4",
                 !compact && (featured ? "text-2xl sm:text-4xl" : "text-xl sm:text-2xl"),
               )}
             >
@@ -113,7 +146,9 @@ export function NoutatiArticleCard({
             className={cn(
               "inline-flex items-center gap-1.5 self-start font-bold text-[#303e2b]",
               compact
-                ? "mt-auto shrink-0 pt-3 text-[11px] sm:pt-4 sm:text-xs"
+                ? fixedCarousel
+                  ? "shrink-0 text-[10px] sm:pt-4 sm:text-xs"
+                  : "mt-auto shrink-0 pt-3 text-[11px] sm:pt-4 sm:text-xs"
                 : "mt-6 gap-2 border-b border-[#899574] pb-1.5 text-sm",
             )}
           >

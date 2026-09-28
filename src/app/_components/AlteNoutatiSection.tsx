@@ -1,4 +1,9 @@
 import { NoutatiArticleCard } from "@/app/_components/NoutatiArticleCard";
+import {
+  COMPACT_NOUTATI_CAROUSEL_ITEM_CLASS,
+  compactNoutatiCarouselListClassName,
+  DescoperaToateNoutatileCard,
+} from "@/app/_components/noutati-compact-carousel";
 import type { NoutateEntry } from "@/lib/noutati";
 
 type AlteNoutatiSectionProps = {
@@ -17,10 +22,20 @@ export function AlteNoutatiSection({ noutati, className }: AlteNoutatiSectionPro
       <h2 id="altele-heading" className="mt-4 text-3xl font-semibold tracking-[-.06em] sm:text-5xl">
         Alte noutăți
       </h2>
-      <ul className="mt-8 grid grid-cols-2 gap-2.5 sm:mt-10 sm:gap-4 lg:grid-cols-3">
+      <ul className={compactNoutatiCarouselListClassName()}>
         {noutati.map((item, index) => (
-          <NoutatiArticleCard key={item.id} entry={item} index={index} variant="compact" />
+          <NoutatiArticleCard
+            key={item.id}
+            entry={item}
+            index={index}
+            variant="compact"
+            carouselFixedSize
+            className={COMPACT_NOUTATI_CAROUSEL_ITEM_CLASS}
+          />
         ))}
+        <li className={COMPACT_NOUTATI_CAROUSEL_ITEM_CLASS}>
+          <DescoperaToateNoutatileCard />
+        </li>
       </ul>
     </aside>
   );

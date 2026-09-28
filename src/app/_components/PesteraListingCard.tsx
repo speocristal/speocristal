@@ -11,6 +11,9 @@ type PesteraListingCardProps = {
   headingLevel?: 2 | 3;
   /** Card vertical dens (ex. peșteri menționate în noutăți). */
   variant?: "default" | "compact";
+  /** Dimensiune fixă în carusel (doar mobil). */
+  carouselFixedSize?: boolean;
+  className?: string;
 };
 
 export function PesteraListingCard({
@@ -19,14 +22,23 @@ export function PesteraListingCard({
   featured = false,
   headingLevel = 2,
   variant = "default",
+  carouselFixedSize = false,
+  className,
 }: PesteraListingCardProps) {
   const cover = pesteraCover(entry);
   const eagerImage = index < 3;
   const compact = variant === "compact";
+  const fixedCarousel = compact && carouselFixedSize;
   const Heading = headingLevel === 2 ? "h2" : "h3";
 
   return (
-    <li className={cn("min-w-0 h-full", featured && !compact ? "sm:col-span-2 lg:col-span-2" : "")}>
+    <li
+      className={cn(
+        "min-w-0 h-full",
+        featured && !compact ? "sm:col-span-2 lg:col-span-2" : "",
+        className,
+      )}
+    >
       <Link
         href={pesteraPublicPath(entry)}
         aria-label={`Descoperă peștera: ${entry.titlu}`}
@@ -38,8 +50,14 @@ export function PesteraListingCard({
       >
         <div
           className={cn(
-            "relative overflow-hidden bg-[#354030]",
-            compact ? "aspect-[4/3]" : featured ? "aspect-[16/10] lg:aspect-auto lg:min-h-[340px]" : "aspect-[16/10]",
+            "relative shrink-0 overflow-hidden bg-[#354030]",
+            fixedCarousel
+              ? "h-[8.75rem] sm:aspect-[4/3] sm:h-auto"
+              : compact
+                ? "aspect-[4/3]"
+                : featured
+                  ? "aspect-[16/10] lg:aspect-auto lg:min-h-[340px]"
+                  : "aspect-[16/10]",
           )}
         >
           {cover ? (
@@ -72,19 +90,25 @@ export function PesteraListingCard({
         <article
           className={cn(
             "flex flex-col",
-            compact ? "min-h-0 flex-1 p-3 sm:p-4" : "h-full p-5 sm:p-6",
+            fixedCarousel
+              ? "min-h-0 flex-1 justify-between p-2 sm:p-4"
+              : compact
+                ? "min-h-0 flex-1 p-3 sm:p-4"
+                : "h-full p-5 sm:p-6",
             featured && !compact ? "lg:justify-between lg:p-8" : "",
           )}
         >
-          <div className={cn(compact && "min-h-0 flex-1")}>
+          <div className={cn(compact && !fixedCarousel && "min-h-0 flex-1", fixedCarousel && "shrink-0")}>
             <Heading
               className={cn(
                 "font-semibold leading-[1.08] tracking-[-.045em] text-[#283025]",
-                compact
-                  ? "text-[15px] sm:text-lg"
-                  : featured
-                    ? "text-2xl sm:text-4xl"
-                    : "text-xl sm:text-2xl",
+                fixedCarousel
+                  ? "line-clamp-2 text-[12px] leading-snug sm:text-lg"
+                  : compact
+                    ? "text-[15px] sm:text-lg"
+                    : featured
+                      ? "text-2xl sm:text-4xl"
+                      : "text-xl sm:text-2xl",
               )}
             >
               {entry.titlu}
@@ -93,13 +117,23 @@ export function PesteraListingCard({
               <p
                 className={cn(
                   "inline-flex max-w-full items-start gap-1 text-[#687362]",
-                  compact
-                    ? "mt-1.5 text-[10px] leading-snug sm:mt-2 sm:gap-1.5 sm:text-xs"
-                    : "mt-3 gap-2 text-sm font-medium",
+                  fixedCarousel
+                    ? "mt-0.5 text-[9px] leading-snug sm:mt-2 sm:gap-1.5 sm:text-xs"
+                    : compact
+                      ? "mt-1.5 text-[10px] leading-snug sm:mt-2 sm:gap-1.5 sm:text-xs"
+                      : "mt-3 gap-2 text-sm font-medium",
                 )}
               >
-                <MapPinIcon className={cn("shrink-0", compact ? "mt-px size-2.5 sm:size-3" : "size-3.5")} aria-hidden />
-                <span className={cn(compact && "line-clamp-2 [overflow-wrap:anywhere]")}>{entry.locatie.trim()}</span>
+                <MapPinIcon
+                  className={cn(
+                    "shrink-0",
+                    fixedCarousel ? "mt-px size-2 sm:size-3" : compact ? "mt-px size-2.5 sm:size-3" : "size-3.5",
+                  )}
+                  aria-hidden
+                />
+                <span className={cn((compact || fixedCarousel) && "line-clamp-2 [overflow-wrap:anywhere]")}>
+                  {entry.locatie.trim()}
+                </span>
               </p>
             ) : null}
             {!compact ? (
@@ -112,7 +146,9 @@ export function PesteraListingCard({
             className={cn(
               "inline-flex items-center gap-1.5 self-start font-bold text-[#303e2b]",
               compact
-                ? "mt-auto shrink-0 pt-3 text-[11px] sm:pt-4 sm:text-xs"
+                ? fixedCarousel
+                  ? "shrink-0 text-[10px] sm:pt-4 sm:text-xs"
+                  : "mt-auto shrink-0 pt-3 text-[11px] sm:pt-4 sm:text-xs"
                 : "mt-6 gap-2 border-b border-[#899574] pb-1.5 text-sm",
             )}
           >
