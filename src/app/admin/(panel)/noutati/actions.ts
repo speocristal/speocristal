@@ -11,7 +11,7 @@ import {
   NOUTATE_SLUG_RE,
   slugifyTitlu,
 } from "@/lib/noutati";
-import { isPublicStorageImageUrl } from "@/lib/storage-images";
+import { isAllowedPublicImageUrl } from "@/lib/storage-images";
 import { isEmptyNoutateHtml, sanitizeNoutateHtml } from "@/lib/noutati-html";
 import { isYoutubeVideoId } from "@/lib/youtube";
 import { setNoutatePesteri } from "@/lib/noutati-pesteri-data";
@@ -53,7 +53,7 @@ export type NoutateFormState =
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 function isImageUrl(value: string) {
-  return isPublicStorageImageUrl(value, NOUTATI_BUCKET);
+  return isAllowedPublicImageUrl(value, NOUTATI_BUCKET);
 }
 
 function parseNoutateForm(formData: FormData) {

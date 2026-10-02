@@ -12,3 +12,17 @@ export function isPublicStorageImageUrl(value: string, bucket: string) {
     return false;
   }
 }
+
+/** Storage propriu sau HTTPS extern (ex. Wikimedia din seed-uri vechi). */
+export function isAllowedPublicImageUrl(value: string, bucket: string) {
+  return isPublicStorageImageUrl(value, bucket) || isHttpsImageUrl(value);
+}
+
+function isHttpsImageUrl(value: string) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:";
+  } catch {
+    return false;
+  }
+}

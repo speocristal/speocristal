@@ -170,7 +170,12 @@ export function PesteraForm({ action, entry, submitLabel }: PesteraFormProps) {
           />
           {errors?.imagineCoperta ? (
             <FieldError>{errors.imagineCoperta}</FieldError>
-          ) : null}
+          ) : (
+            <FieldDescription>
+              Opțional. Apasă X pentru a o scoate, apoi Salvează. Poți folosi galeria de mai jos
+              dacă nu vrei copertă separată.
+            </FieldDescription>
+          )}
         </Field>
 
         <Field data-invalid={Boolean(errors?.descriere) || undefined}>

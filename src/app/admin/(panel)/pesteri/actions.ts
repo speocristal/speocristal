@@ -12,7 +12,7 @@ import {
   slugifyTitlu,
 } from "@/lib/pesteri";
 import { isEmptyNoutateHtml, sanitizeNoutateHtml } from "@/lib/noutati-html";
-import { isPublicStorageImageUrl } from "@/lib/storage-images";
+import { isAllowedPublicImageUrl } from "@/lib/storage-images";
 import { createClient } from "@/lib/supabase/server";
 import type { TablesInsert } from "@/lib/supabase/database.types";
 
@@ -44,7 +44,7 @@ export type PesteraFormState =
   | undefined;
 
 function isImageUrl(value: string) {
-  return isPublicStorageImageUrl(value, PESTERI_BUCKET);
+  return isAllowedPublicImageUrl(value, PESTERI_BUCKET);
 }
 
 function parsePesteraForm(formData: FormData) {
@@ -91,7 +91,8 @@ function parsePesteraForm(formData: FormData) {
   }
 
   if (values.imagineCoperta && !isImageUrl(values.imagineCoperta)) {
-    fieldErrors.imagineCoperta = "Imaginea de copertă nu este o adresă permisă.";
+    fieldErrors.imagineCoperta =
+      "Imaginea de copertă trebuie să fie HTTPS (încarcă din admin sau folosește un link valid).";
   }
 
   const galerie = [...new Set(values.galerie)];

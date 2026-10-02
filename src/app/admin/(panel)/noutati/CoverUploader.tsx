@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ImagePlusIcon, Loader2Icon, XIcon } from "lucide-react";
 import { Button } from "@/components/admin-ui/button";
 import { ACCEPTED_IMAGE_TYPES, uploadNoutateImage } from "./upload";
@@ -20,6 +20,10 @@ export function CoverUploader({
   const [url, setUrl] = useState(defaultValue ?? "");
   const [pending, setPending] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    setUrl(defaultValue ?? "");
+  }, [defaultValue]);
 
   const addFile = async (files: FileList | null) => {
     const file = files?.[0];
@@ -41,7 +45,7 @@ export function CoverUploader({
 
   return (
     <div className="grid gap-3">
-      {url ? <input type="hidden" name={name} value={url} /> : null}
+      <input type="hidden" name={name} value={url} />
       <input
         ref={inputRef}
         type="file"
