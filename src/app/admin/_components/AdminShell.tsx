@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
-import { ExternalLinkIcon } from "lucide-react";
+import { ExternalLinkIcon, LogOutIcon } from "lucide-react";
 import { Button } from "@/components/admin-ui/button";
 import type { PaginaHeroSectionSlug } from "@/lib/pagini-hero";
+import { logout } from "../actions";
 import { AdminSectionTabs } from "./AdminSectionTabs";
 
 type AdminShellProps = {
@@ -34,6 +35,17 @@ export function AdminShell({ children, toolbar, section }: AdminShellProps) {
                 <ExternalLinkIcon />
                 Vezi site-ul
               </Button>
+              <form action={logout}>
+                <Button
+                  type="submit"
+                  size="sm"
+                  variant="outline"
+                  className="rounded-full border-border/50 bg-background/40 backdrop-blur-sm"
+                >
+                  <LogOutIcon />
+                  Deconectare
+                </Button>
+              </form>
             </div>
           ) : null}
         </div>

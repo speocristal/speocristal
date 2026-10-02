@@ -51,7 +51,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="ro"
-      // next-themes (doar în /admin) setează clasa temei pe <html> înainte de hidratare.
+      // Tema admin setează clasa pe <html> înainte de hidratare (script în /admin/layout).
       suppressHydrationWarning
       className={`${fraunces.variable} ${manrope.variable} h-full antialiased`}
     >

@@ -188,6 +188,14 @@ export function AdminSidebar({
                   <span>Vezi site-ul</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
+              <SidebarMenuItem>
+                <form action={logout} className="w-full">
+                  <SidebarMenuButton type="submit" tooltip="Deconectare">
+                    <LogOutIcon />
+                    <span>Deconectare</span>
+                  </SidebarMenuButton>
+                </form>
+              </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useTheme } from "next-themes";
+import { useAdminTheme, type AdminThemeChoice } from "@/lib/admin/theme";
 import { MonitorIcon, MoonIcon, SunIcon } from "lucide-react";
 import { Button } from "@/components/admin-ui/button";
 import {
@@ -18,7 +18,7 @@ const OPTIONS = [
 ] as const;
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { theme, setTheme, mounted } = useAdminTheme();
 
   return (
     <DropdownMenu>
@@ -27,13 +27,13 @@ export function ThemeToggle() {
           <Button variant="ghost" size="icon" aria-label="Schimbă tema" />
         }
       >
-        <SunIcon className="dark:hidden" />
-        <MoonIcon className="hidden dark:block" />
+        <SunIcon className={mounted ? "dark:hidden" : undefined} />
+        <MoonIcon className={mounted ? "hidden dark:block" : "hidden"} />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-40">
         <DropdownMenuRadioGroup
-          value={theme ?? "system"}
-          onValueChange={(value) => setTheme(String(value))}
+          value={theme}
+          onValueChange={(value) => setTheme(value as AdminThemeChoice)}
         >
           {OPTIONS.map(({ value, label, Icon }) => (
             <DropdownMenuRadioItem key={value} value={value}>
