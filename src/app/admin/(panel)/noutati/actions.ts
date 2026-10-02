@@ -4,8 +4,10 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/admin/auth";
 import {
+  isNoutateCategorie,
   NOUTATI_ADMIN_PATH,
   NOUTATI_BUCKET,
+  NOUTATI_CATEGORIE_DEFAULT,
   NOUTATI_LIMITS,
   NOUTATI_PUBLIC_PATH,
   NOUTATE_SLUG_RE,
@@ -26,6 +28,7 @@ type FieldName =
   | "rezumat"
   | "continut"
   | "imagineCoperta"
+  | "categorie"
   | "galerie"
   | "videouriYoutube"
   | "pesteraIds";
@@ -37,6 +40,7 @@ export type NoutateFormValues = {
   rezumat: string;
   continut: string;
   imagineCoperta: string;
+  categorie: string;
   galerie: string[];
   videouriYoutube: string[];
   pesteraIds: number[];
@@ -64,6 +68,7 @@ function parseNoutateForm(formData: FormData) {
     rezumat: String(formData.get("rezumat") ?? "").replace(/\r\n/g, "\n").trim(),
     continut: sanitizeNoutateHtml(String(formData.get("continut") ?? "")),
     imagineCoperta: String(formData.get("imagineCoperta") ?? "").trim(),
+    categorie: String(formData.get("categorie") ?? "").trim(),
     galerie: formData.getAll("galerie").map(String).filter(Boolean),
     videouriYoutube: formData.getAll("videouriYoutube").map(String).filter(Boolean),
     pesteraIds: [
@@ -117,6 +122,13 @@ function parseNoutateForm(formData: FormData) {
     fieldErrors.imagineCoperta = "Imaginea de copertă nu este o adresă permisă.";
   }
 
+  if (!values.categorie) {
+    values.categorie = NOUTATI_CATEGORIE_DEFAULT;
+  }
+  if (!isNoutateCategorie(values.categorie)) {
+    fieldErrors.categorie = "Alege o categorie din listă.";
+  }
+
   const galerie = [...new Set(values.galerie)];
   if (galerie.length > NOUTATI_LIMITS.galerie) {
     fieldErrors.galerie = `Galeria poate avea cel mult ${NOUTATI_LIMITS.galerie} imagini.`;
@@ -142,6 +154,7 @@ function parseNoutateForm(formData: FormData) {
     rezumat: values.rezumat || null,
     continut: values.continut,
     imagine_coperta: values.imagineCoperta || null,
+    etichete: [values.categorie],
     galerie,
     videouri_youtube: videouriYoutube,
   };

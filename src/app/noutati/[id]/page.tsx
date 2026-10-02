@@ -10,6 +10,7 @@ import { CLUB_NAME } from "@/lib/club";
 import { PublicArticleHero } from "@/app/_components/PublicArticleHero";
 import {
   NOUTATI_PUBLIC_PATH,
+  noutateCategorieLabel,
   noutateCover,
   noutateGalerieUrls,
   noutateDataAfisata,
@@ -73,7 +74,9 @@ export default async function NoutatePage({ params }: PageProps<"/noutati/[id]">
             <Link data-hero-reveal href={NOUTATI_PUBLIC_PATH} className="inline-flex items-center gap-3 text-sm font-semibold text-[#e0e5ba] transition hover:gap-5">← Toate noutățile</Link>
             <div data-hero-reveal className="mt-16 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[.17em] text-[#dce1b7] sm:mt-24">
               <time dateTime={date.toISOString().slice(0, 10)}>{noutateDateFormatter.format(date)}</time>
-              {entry.etichete.map((label) => <span key={label} className="rounded-full border border-white/30 px-3 py-1.5 text-white/85">{label}</span>)}
+              <span className="rounded-full border border-white/30 px-3 py-1.5 text-white/85">
+                {noutateCategorieLabel(entry)}
+              </span>
             </div>
             <h1 data-hero-reveal className="mt-6 max-w-5xl text-[clamp(3rem,7vw,7rem)] font-semibold leading-[.98] tracking-[-.075em]">{entry.titlu}</h1>
             {entry.subtitlu ? <p data-hero-reveal className="mt-8 max-w-2xl text-lg leading-8 text-white/75 sm:text-xl">{entry.subtitlu}</p> : null}

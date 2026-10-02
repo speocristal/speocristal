@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PublicStorageImage } from "@/app/_components/PublicStorageImage";
 import {
+  noutateCategorieLabel,
   noutateCover,
   noutateDataAfisata,
   noutateDateFormatter,
@@ -87,7 +88,7 @@ export function NoutatiArticleCard({
           )}
           {!compact ? (
             <span className="absolute left-4 top-4 rounded-full border border-white/40 bg-[#263024]/65 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[.16em] text-white backdrop-blur-md">
-              {entry.etichete[0] || "Jurnal"}
+              {noutateCategorieLabel(entry)}
             </span>
           ) : null}
         </div>

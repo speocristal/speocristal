@@ -8,16 +8,61 @@ export const NOUTATI_ADMIN_PATH = "/admin/noutati";
 /** Bucket-ul Supabase Storage pentru imaginile din noutăți (conținut + galerie). */
 export const NOUTATI_BUCKET = "noutati";
 
-/** Etichetele disponibile. Ordinea de aici e și ordinea de afișare. */
-export const NOUTATI_ETICHETE = [
-  "Local",
-  "Internațional",
-  "Explorare",
-  "Salvaspeo",
-  "Științe",
+/** Categorii predefinite pentru carduri și hero articol (valoare salvată în `etichete[0]`). */
+export const NOUTATI_CATEGORII = [
+  { value: "explorare", label: "Explorare" },
+  { value: "documentare", label: "Documentare" },
+  { value: "cartografiere", label: "Cartografiere" },
+  { value: "tură exterior", label: "Tură exterior" },
+  { value: "vizită", label: "Vizită" },
 ] as const;
 
-export type NoutateEticheta = (typeof NOUTATI_ETICHETE)[number];
+export type NoutateCategorie = (typeof NOUTATI_CATEGORII)[number]["value"];
+
+export const NOUTATI_CATEGORIE_DEFAULT: NoutateCategorie = "explorare";
+
+const NOUTATI_CATEGORII_BY_VALUE = new Map(
+  NOUTATI_CATEGORII.map((item) => [item.value, item.label] as const),
+);
+
+/** Valori vechi fără diacritice (migrare DB). */
+const NOUTATI_CATEGORII_LEGACY: Record<string, NoutateCategorie> = {
+  "tura exterior": "tură exterior",
+  vizita: "vizită",
+};
+
+function normalizeNoutateCategorieValue(raw: string): string {
+  return NOUTATI_CATEGORII_LEGACY[raw] ?? raw;
+}
+
+export function isNoutateCategorie(value: string): value is NoutateCategorie {
+  const normalized = normalizeNoutateCategorieValue(value);
+  return NOUTATI_CATEGORII_BY_VALUE.has(normalized as NoutateCategorie);
+}
+
+/** Categoria afișată pe card (fallback pentru articole vechi fără categorie). */
+export function noutateCategorieLabel(
+  entry: Pick<NoutateEntry, "etichete">,
+): string {
+  const raw = entry.etichete[0]?.trim();
+  if (!raw) {
+    return NOUTATI_CATEGORII_BY_VALUE.get(NOUTATI_CATEGORIE_DEFAULT)!;
+  }
+  const value = normalizeNoutateCategorieValue(raw);
+  if (isNoutateCategorie(value)) {
+    return NOUTATI_CATEGORII_BY_VALUE.get(value)!;
+  }
+  return raw;
+}
+
+export function noutateCategorieValue(entry: Pick<NoutateEntry, "etichete">): NoutateCategorie {
+  const raw = entry.etichete[0]?.trim();
+  if (!raw) {
+    return NOUTATI_CATEGORIE_DEFAULT;
+  }
+  const value = normalizeNoutateCategorieValue(raw);
+  return isNoutateCategorie(value) ? value : NOUTATI_CATEGORIE_DEFAULT;
+}
 
 export const NOUTATI_LIMITS = {
   titlu: 200,

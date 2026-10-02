@@ -14,7 +14,14 @@ import {
 } from "@/components/admin-ui/field";
 import { Input } from "@/components/admin-ui/input";
 import { Textarea } from "@/components/admin-ui/textarea";
-import { NOUTATI_LIMITS, slugifyTitlu, type NoutateEntry } from "@/lib/noutati";
+import {
+  NOUTATI_CATEGORII,
+  NOUTATI_CATEGORIE_DEFAULT,
+  NOUTATI_LIMITS,
+  noutateCategorieValue,
+  slugifyTitlu,
+  type NoutateEntry,
+} from "@/lib/noutati";
 import { CoverUploader } from "./CoverUploader";
 import { GalerieUploader } from "./GalerieUploader";
 import { YoutubeVideosEditor } from "./YoutubeVideosEditor";
@@ -52,6 +59,7 @@ export function NoutateForm({
     slug: entry?.slug ?? "",
     rezumat: entry?.rezumat ?? "",
     dataAfisata: entry?.data_afisata ?? "",
+    categorie: entry ? noutateCategorieValue(entry) : NOUTATI_CATEGORIE_DEFAULT,
     imagineCoperta: entry?.imagine_coperta ?? "",
     continut: entry?.continut ?? "",
     galerie: entry?.galerie ?? [],
@@ -146,6 +154,27 @@ export function NoutateForm({
               Apare pe card. Dacă lipsește, se folosește începutul conținutului.
             </FieldDescription>
           )}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.categorie) || undefined}>
+          <FieldLabel htmlFor="categorie">Categorie</FieldLabel>
+          <FieldDescription>
+            Apare pe cardul din listă (în loc de „Jurnal”).
+          </FieldDescription>
+          <select
+            id="categorie"
+            name="categorie"
+            defaultValue={values.categorie}
+            aria-invalid={Boolean(errors?.categorie)}
+            className="flex h-10 w-full max-w-md rounded-lg border border-input bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive"
+          >
+            {NOUTATI_CATEGORII.map(({ value, label }) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+          {errors?.categorie ? <FieldError>{errors.categorie}</FieldError> : null}
         </Field>
 
         <Field data-invalid={Boolean(errors?.dataAfisata) || undefined}>
