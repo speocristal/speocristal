@@ -63,11 +63,18 @@ export function HomeMotion({ homePage = false }: HomeMotionProps) {
       clearProps: CLEAR_PROPS,
     });
 
-    gsap.from("#acasa [data-hero-media]", {
-      scale: 1.07,
-      duration: 1.8,
-      ease: "power2.out",
-      clearProps: "transform",
+    const heroMedia = gsap.matchMedia();
+    heroMedia.add("(prefers-reduced-motion: no-preference)", () => {
+      const canScaleHeroMedia = !(
+        window.matchMedia("(hover: none) and (pointer: coarse)").matches
+      );
+      if (!canScaleHeroMedia) return;
+      gsap.from("#acasa [data-hero-media]", {
+        scale: 1.07,
+        duration: 1.8,
+        ease: "power2.out",
+        clearProps: "transform",
+      });
     });
     gsap.from("#acasa [data-hero-reveal]", {
       opacity: 0,
@@ -118,6 +125,10 @@ export function HomeMotion({ homePage = false }: HomeMotionProps) {
     });
 
     requestAnimationFrame(() => ScrollTrigger.refresh());
+
+    return () => {
+      heroMedia.revert();
+    };
   }, { dependencies: [homePage] });
 
   return null;

@@ -1,7 +1,7 @@
 "use client";
 
 /** Fundal hero: Mixkit #45321 „Exploring a deep dark cave” (Mixkit License, gratuit). */
-import { useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
 
 const HOME_HERO_VIDEO_SRC = "/media/home-hero.mp4";
@@ -21,7 +21,20 @@ function getReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+function tryPlay(video: HTMLVideoElement) {
+  video.muted = true;
+  video.defaultMuted = true;
+  const playPromise = video.play();
+  if (playPromise !== undefined) {
+    playPromise.catch(() => {
+      /* iOS uneori refuză până la interacțiune — posterul rămâne vizibil */
+    });
+  }
+}
+
 export function HomeHeroBackground({ posterAlt }: HomeHeroBackgroundProps) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
   /** false pe server + primul paint client — evită flash cu imagine înainte de video. */
   const reduceMotion = useSyncExternalStore(
     subscribeReducedMotion,
@@ -29,35 +42,53 @@ export function HomeHeroBackground({ posterAlt }: HomeHeroBackgroundProps) {
     () => false,
   );
 
+  useEffect(() => {
+    if (reduceMotion) return;
+    const video = videoRef.current;
+    if (!video) return;
+
+    tryPlay(video);
+
+    const onCanPlay = () => tryPlay(video);
+    video.addEventListener("canplay", onCanPlay);
+    return () => video.removeEventListener("canplay", onCanPlay);
+  }, [reduceMotion]);
+
   const mediaClass =
-    "absolute inset-0 size-full object-cover object-[54%_center] lg:object-center";
+    "size-full object-cover object-[54%_center] lg:object-center";
 
   if (reduceMotion) {
     return (
-      <Image
-        data-hero-media
-        src={HOME_HERO_POSTER_SRC}
-        alt={posterAlt}
-        fill
-        priority
-        sizes="100vw"
-        className={mediaClass}
-      />
+      <div data-hero-media className="absolute inset-0 size-full">
+        <Image
+          src={HOME_HERO_POSTER_SRC}
+          alt={posterAlt}
+          fill
+          priority
+          sizes="100vw"
+          className={mediaClass}
+        />
+      </div>
     );
   }
 
   return (
-    <video
+    <div
       data-hero-media
-      className={mediaClass}
-      autoPlay
-      muted
-      loop
-      playsInline
-      preload="auto"
-      aria-hidden
+      className="absolute inset-0 size-full overflow-hidden [transform:translateZ(0)]"
     >
-      <source src={HOME_HERO_VIDEO_SRC} type="video/mp4" />
-    </video>
+      <video
+        ref={videoRef}
+        className={`absolute inset-0 ${mediaClass}`}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        poster={HOME_HERO_POSTER_SRC}
+        aria-hidden
+        src={HOME_HERO_VIDEO_SRC}
+      />
+    </div>
   );
 }

@@ -45,15 +45,15 @@ export function PublicHomeHero({ hero }: PublicHomeHeroProps) {
       className="relative isolate flex min-h-svh w-full flex-col overflow-hidden bg-[#172019] text-white"
       aria-labelledby="acasa-heading"
     >
-      <div className="absolute inset-0 -z-20 size-full">
+      <div className="absolute inset-0 z-0 size-full overflow-hidden">
         <HomeHeroBackground posterAlt={hero.imagine_alt} />
       </div>
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(16,24,19,.96)_0%,rgba(19,26,20,.72)_52%,rgba(17,22,17,.24)_100%),linear-gradient(0deg,rgba(13,19,15,.86)_0%,transparent_35%)] lg:bg-[linear-gradient(90deg,rgba(16,24,19,.96)_0%,rgba(19,26,20,.84)_35%,rgba(17,22,17,.13)_85%),linear-gradient(0deg,rgba(13,19,15,.78)_0%,transparent_28%)]"
+        className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(90deg,rgba(16,24,19,.96)_0%,rgba(19,26,20,.72)_52%,rgba(17,22,17,.24)_100%),linear-gradient(0deg,rgba(13,19,15,.86)_0%,transparent_35%)] lg:bg-[linear-gradient(90deg,rgba(16,24,19,.96)_0%,rgba(19,26,20,.84)_35%,rgba(17,22,17,.13)_85%),linear-gradient(0deg,rgba(13,19,15,.78)_0%,transparent_28%)]"
       />
 
-      <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-6 pb-28 pt-36 sm:px-10 sm:pb-32 sm:pt-40 lg:px-16 lg:pb-28 lg:pt-36">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-6 pb-28 pt-36 sm:px-10 sm:pb-32 sm:pt-40 lg:px-16 lg:pb-28 lg:pt-36">
         <div className="max-w-[900px]">
           <p
             data-hero-reveal
