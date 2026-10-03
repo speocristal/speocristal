@@ -23,6 +23,7 @@ import {
 } from "@/components/admin-ui/table";
 import { requireAdmin } from "@/lib/admin/auth";
 import {
+  noutateCategorieLabel,
   noutateDataAfisata,
   noutateExcerpt,
   noutatePublicPath,
@@ -82,6 +83,7 @@ export default async function AdminNoutatiPage() {
               <TableRow className="hover:bg-transparent">
                 <TableHead className="h-11 px-5">Data</TableHead>
                 <TableHead className="px-5">Titlu</TableHead>
+                <TableHead className="hidden px-5 md:table-cell">Categorie</TableHead>
                 <TableHead className="hidden px-5 lg:table-cell">Slug</TableHead>
                 <TableHead className="hidden px-5 text-right md:table-cell">
                   <span className="sr-only">Imagini, video și peșteri</span>
@@ -107,6 +109,11 @@ export default async function AdminNoutatiPage() {
                     <p className="mt-0.5 line-clamp-1 text-muted-foreground">
                       {noutateExcerpt(entry, 100)}
                     </p>
+                  </TableCell>
+                  <TableCell className="hidden px-5 md:table-cell">
+                    <Badge variant="outline" className="rounded-full font-normal">
+                      {noutateCategorieLabel(entry)}
+                    </Badge>
                   </TableCell>
                   <TableCell className="hidden px-5 lg:table-cell">
                     <Badge variant="secondary" className="rounded-full font-mono font-normal">

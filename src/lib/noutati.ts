@@ -15,6 +15,8 @@ export const NOUTATI_CATEGORII = [
   { value: "cartografiere", label: "Cartografiere" },
   { value: "tură exterior", label: "Tură exterior" },
   { value: "vizită", label: "Vizită" },
+  { value: "inițiere", label: "Inițiere" },
+  { value: "tabere", label: "Tabere" },
 ] as const;
 
 export type NoutateCategorie = (typeof NOUTATI_CATEGORII)[number]["value"];
@@ -29,6 +31,7 @@ const NOUTATI_CATEGORII_BY_VALUE = new Map(
 const NOUTATI_CATEGORII_LEGACY: Record<string, NoutateCategorie> = {
   "tura exterior": "tură exterior",
   vizita: "vizită",
+  initiere: "inițiere",
 };
 
 function normalizeNoutateCategorieValue(raw: string): string {
