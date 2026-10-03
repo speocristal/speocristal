@@ -20,6 +20,11 @@ const mainLinks = [
   { href: "/evenimente", label: "Evenimente" },
 ] as const;
 
+const mobileNavLinks = [...mainLinks, { href: "/contact", label: "Contact" }] as const;
+
+const mobileHeaderTopClass =
+  "top-[calc(var(--site-header-top)+env(safe-area-inset-top,0px))]";
+
 export function HomeHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { facebookHref, instagramHref, whatsappHref } = useClubSocial();
@@ -50,7 +55,10 @@ export function HomeHeader() {
         <Link
           href="/"
           aria-label={`${CLUB_NAME} — acasă`}
-          className="z-10 flex size-[var(--site-header-logo-size)] shrink-0 items-center justify-center rounded-full transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:hidden"
+          className={cn(
+            "z-10 flex size-[var(--site-header-logo-size)] shrink-0 items-center justify-center rounded-full transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:hidden",
+            menuOpen && "pointer-events-none invisible",
+          )}
         >
           <Logo className="size-[var(--site-header-logo-size)]" priority />
         </Link>
@@ -107,12 +115,41 @@ export function HomeHeader() {
         <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
           <Dialog.Trigger
             aria-label="Deschide meniul"
-            className="site-header-glass flex size-11 shrink-0 items-center justify-center rounded-full text-white md:hidden"
+            className={cn(
+              "site-header-glass flex size-11 shrink-0 items-center justify-center rounded-full text-white md:hidden",
+              menuOpen && "pointer-events-none invisible",
+            )}
           >
             <Menu className="size-5" aria-hidden strokeWidth={1.75} />
           </Dialog.Trigger>
           <Dialog.Portal>
             <Dialog.Backdrop className="bg-[#1b271d]/60 backdrop-blur-md motion-reduce:transition-none" />
+            <Link
+              href="/"
+              aria-label={`${CLUB_NAME} — acasă`}
+              onClick={closeMenu}
+              className={cn(
+                "fixed z-[calc(var(--z-index-modal)+1)] flex size-[var(--site-header-logo-size)] shrink-0 items-center justify-center rounded-full transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#283025] md:hidden",
+                "left-4 sm:left-8",
+                mobileHeaderTopClass,
+                !menuOpen && "pointer-events-none opacity-0",
+              )}
+            >
+              <Logo className="size-[var(--site-header-logo-size)]" />
+            </Link>
+            <Dialog.Close
+              aria-label="Închide meniul"
+              className={cn(
+                "fixed z-[calc(var(--z-index-modal)+1)] !size-11 shrink-0 md:hidden",
+                "border-[#adb8a4] !bg-[rgb(241_240_232/0.96)] !text-[#283025] shadow-sm backdrop-blur-sm",
+                "hover:!bg-[#dfe6d6] focus-visible:!ring-[#283025]",
+                "right-4 sm:right-8",
+                mobileHeaderTopClass,
+                !menuOpen && "pointer-events-none opacity-0",
+              )}
+            >
+              <X className="size-5" aria-hidden strokeWidth={1.75} />
+            </Dialog.Close>
             <Dialog.Popup
               className={cn(
                 "site-mobile-menu-panel fixed inset-0 z-modal h-dvh w-auto max-w-none translate-x-0 translate-y-0 overflow-x-hidden overflow-y-auto",
@@ -125,28 +162,34 @@ export function HomeHeader() {
               <Dialog.Title className="sr-only">Meniu principal</Dialog.Title>
               <Dialog.Description className="sr-only">Navighează între paginile {CLUB_NAME}.</Dialog.Description>
               <CaveBackdrop variant="ceiling" bats className="-right-24 -top-5 h-72 w-96 text-[#617452] opacity-30" />
-              <div className="relative flex min-h-full flex-col px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))] sm:px-10">
-                <div className="flex items-center justify-between gap-4">
-                  <div className="flex min-w-0 items-center gap-3">
-                    <Logo className="size-[var(--site-header-logo-size)] shrink-0" />
-                    <p className="text-[10px] font-bold uppercase leading-4 tracking-[.18em] text-[#596a52]">
-                      Clubul de Speologie
-                      <br />
-                      Cristal Oradea
-                    </p>
-                  </div>
-                  <Dialog.Close
-                    aria-label="Închide meniul"
-                    className="size-12 border-[#adb8a4] bg-transparent text-[#283025] hover:bg-[#dfe6d6] focus-visible:ring-[#283025]"
-                  >
-                    <X className="size-5" aria-hidden strokeWidth={1.75} />
-                  </Dialog.Close>
+              <div className="relative flex min-h-full flex-col pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+                <div
+                  className={cn(
+                    "flex items-center gap-3 px-4 sm:px-8",
+                    "pt-[calc(var(--site-header-top)+env(safe-area-inset-top,0px))]",
+                    "min-h-[calc(var(--site-header-top)+env(safe-area-inset-top,0px)+var(--site-header-logo-size))]",
+                  )}
+                >
+                  <span
+                    aria-hidden
+                    className="size-[var(--site-header-logo-size)] shrink-0"
+                  />
+                  <p className="min-w-0 flex-1 text-[10px] font-bold uppercase leading-4 tracking-[.18em] text-[#596a52]">
+                    Clubul de Speologie
+                    <br />
+                    Cristal Oradea
+                  </p>
+                  <span aria-hidden className="size-11 shrink-0" />
                 </div>
 
-                <nav data-menu-nav aria-label="Navigare mobilă" className="mt-10 sm:mt-12">
+                <nav
+                  data-menu-nav
+                  aria-label="Navigare mobilă"
+                  className="mt-6 px-6 sm:mt-8 sm:px-10"
+                >
                   <p className="text-xs font-bold uppercase tracking-[.22em] text-[#78896b]">Explorează</p>
                   <ol className="mt-4 border-t border-[#cbd4c1]">
-                    {mainLinks.map((link, index) => (
+                    {mobileNavLinks.map((link, index) => (
                       <li
                         key={link.href}
                         data-menu-item
@@ -173,19 +216,11 @@ export function HomeHeader() {
                   </ol>
                 </nav>
 
-                <div data-menu-item data-menu-footer style={{ transitionDelay: "420ms" }} className="relative mt-auto pt-24">
-                  <div data-menu-drawing aria-hidden className="pointer-events-none absolute -left-6 -right-6 top-0 h-24">
+                <div data-menu-item data-menu-footer style={{ transitionDelay: `${120 + mobileNavLinks.length * 55}ms` }} className="relative z-10 mt-auto px-6 pt-20 sm:px-10 sm:pt-24">
+                  <div data-menu-drawing aria-hidden className="pointer-events-none absolute -left-6 -right-6 -top-14 h-24 sm:-top-16">
                     <CaveBackdrop variant="floor" className="inset-0 size-full text-[#617452] opacity-40" />
                   </div>
-                  <Link
-                    href="/contact"
-                    aria-current={isCurrent("/contact") ? "page" : undefined}
-                    onClick={closeMenu}
-                    className="flex min-h-14 items-center justify-between gap-4 rounded-full bg-[#29372c] px-6 text-sm font-bold text-white transition hover:bg-[#4c6248] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#29372c]"
-                  >
-                    Hai să vorbim <span aria-hidden className="text-xl font-normal">↗</span>
-                  </Link>
-                  <div className="mt-7 flex items-center justify-between gap-4 border-t border-[#cbd4c1] pt-5">
+                  <div className="relative z-10 flex items-center justify-between gap-4 border-t border-[#cbd4c1] pt-5">
                     <p className="text-[10px] font-bold uppercase leading-5 tracking-[.16em] text-[#71816b]">
                       Sub munte,
                       <br />

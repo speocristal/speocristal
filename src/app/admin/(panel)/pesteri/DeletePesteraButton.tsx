@@ -15,6 +15,7 @@ import {
 } from "@/components/admin-ui/alert-dialog";
 import { useAdminToast } from "@/app/admin/_components/AdminToast";
 import { Button } from "@/components/admin-ui/button";
+import { rethrowNavigationErrors } from "@/app/admin/_lib/rethrow-navigation-errors";
 import { deletePesteraEntry } from "./actions";
 
 type DeletePesteraButtonProps = {
@@ -36,6 +37,7 @@ export function DeletePesteraButton({
     formData.set("id", String(id));
     startTransition(() => {
       void deletePesteraEntry(formData).catch((error: unknown) => {
+        rethrowNavigationErrors(error);
         const description =
           error instanceof Error ? error.message : "Nu s-a putut șterge peștera.";
         toast({ title: "Nu s-a putut șterge", description, variant: "error" });

@@ -15,6 +15,7 @@ import {
 } from "@/components/admin-ui/alert-dialog";
 import { useAdminToast } from "@/app/admin/_components/AdminToast";
 import { Button } from "@/components/admin-ui/button";
+import { rethrowNavigationErrors } from "@/app/admin/_lib/rethrow-navigation-errors";
 import { deleteIstorieEntry } from "./actions";
 
 type DeleteIstorieButtonProps = {
@@ -37,6 +38,7 @@ export function DeleteIstorieButton({
     formData.set("id", String(id));
     startTransition(() => {
       void deleteIstorieEntry(formData).catch((error: unknown) => {
+        rethrowNavigationErrors(error);
         const description =
           error instanceof Error ? error.message : "Nu s-a putut șterge intrarea.";
         toast({ title: "Nu s-a putut șterge", description, variant: "error" });

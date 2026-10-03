@@ -594,10 +594,11 @@ body {
   }
 
   .site-mobile-menu-panel [data-menu-footer] {
-    padding-top: 4.5rem;
+    padding-top: 5.5rem;
   }
 
   .site-mobile-menu-panel [data-menu-drawing] {
+    top: -3.25rem;
     height: 4.5rem;
   }
 }
