@@ -17,9 +17,9 @@ function ImagePanel() {
     <PlaceholderImage src={photos.hero} tone="forest" alt="Lumină naturală pătrunde într-o peșteră" className="absolute inset-0 size-full" sizes="100vw" />
     <div className="absolute inset-0 bg-gradient-to-r from-[#171b16]/85 via-[#171b16]/40 to-transparent" />
     <div data-panel-content className="relative flex h-full flex-col justify-between gap-10 px-6 py-12 sm:px-12 lg:px-20">
-      <div className="flex items-center gap-4 text-xs font-semibold uppercase tracking-[.2em] text-[#e0dfa9]"><span>02 / Explorare</span><span className="h-px w-16 bg-current" /></div>
-      <div className="max-w-3xl"><h2 className="text-5xl font-semibold leading-[.95] tracking-[-.07em] sm:text-7xl">Intrăm mai adânc.<br /><span className="font-display font-normal italic text-[#e0dfa9]">Vedem mai departe.</span></h2><p className="mt-7 max-w-lg text-base leading-8 text-white/85">Peșterile sunt locuri de descoperire și de învățare. Fiecare tură ne cere pregătire, atenție și respect pentru mediul subteran.</p></div>
-      <p className="text-xs font-semibold uppercase tracking-[.18em] text-white/70">Derulează pentru a explora <span aria-hidden className="ml-3">→</span></p>
+      <div className="flex items-center gap-4 text-xs font-semibold uppercase tracking-[.2em] text-[#e0dfa9]"><span>02 / Locul tău în povestea noastră</span><span className="h-px w-16 shrink-0 bg-current" /></div>
+      <div className="max-w-3xl"><h2 className="text-5xl font-semibold leading-[.95] tracking-[-.07em] sm:text-7xl">Povestea continuă.<br /><span className="font-display font-normal italic text-[#e0dfa9]">Poate și cu tine.</span></h2><p className="mt-7 max-w-lg text-base leading-8 text-white/85">Ne adună curiozitatea pentru lumea subterană și bucuria de a merge împreună pe teren. Dacă te regăsești în pasiunea noastră, ne poți cunoaște și te poți alătura clubului în orice perioadă a anului.</p></div>
+      <span aria-hidden className="block min-h-[1.25rem] text-xs font-semibold uppercase tracking-[.18em] sm:min-h-[1.5rem]" />
     </div>
   </article>;
 }
