@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { PlaceholderImage } from "@/components/ui/placeholder-image";
+import { HomeHeroBackground } from "@/app/_components/HomeHeroBackground";
 import type { PaginaHeroContent } from "@/lib/pagini-hero";
 
 type PublicHomeHeroProps = {
@@ -45,15 +45,9 @@ export function PublicHomeHero({ hero }: PublicHomeHeroProps) {
       className="relative isolate flex min-h-svh w-full flex-col overflow-hidden bg-[#172019] text-white"
       aria-labelledby="acasa-heading"
     >
-      <PlaceholderImage
-        src={hero.imagineSrc}
-        tone="forest"
-        priority
-        alt={hero.imagine_alt}
-        className="absolute inset-0 -z-20 size-full"
-        imageClassName="object-[54%_center] lg:object-center"
-        sizes="100vw"
-      />
+      <div className="absolute inset-0 -z-20 size-full">
+        <HomeHeroBackground posterAlt={hero.imagine_alt} />
+      </div>
       <div
         aria-hidden
         className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(16,24,19,.96)_0%,rgba(19,26,20,.72)_52%,rgba(17,22,17,.24)_100%),linear-gradient(0deg,rgba(13,19,15,.86)_0%,transparent_35%)] lg:bg-[linear-gradient(90deg,rgba(16,24,19,.96)_0%,rgba(19,26,20,.84)_35%,rgba(17,22,17,.13)_85%),linear-gradient(0deg,rgba(13,19,15,.78)_0%,transparent_28%)]"

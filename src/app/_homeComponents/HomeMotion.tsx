@@ -63,7 +63,7 @@ export function HomeMotion({ homePage = false }: HomeMotionProps) {
       clearProps: CLEAR_PROPS,
     });
 
-    gsap.from("#acasa img", {
+    gsap.from("#acasa [data-hero-media]", {
       scale: 1.07,
       duration: 1.8,
       ease: "power2.out",
