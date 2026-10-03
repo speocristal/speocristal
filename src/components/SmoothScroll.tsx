@@ -48,6 +48,26 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
         return;
       }
 
+      const scroller = document.documentElement;
+
+      ScrollTrigger.scrollerProxy(scroller, {
+        scrollTop(value) {
+          if (arguments.length && lenis && typeof value === "number") {
+            lenis.scrollTo(value, { immediate: true });
+          }
+          return lenis?.animatedScroll ?? scroller.scrollTop;
+        },
+        getBoundingClientRect() {
+          return {
+            top: 0,
+            left: 0,
+            width: window.innerWidth,
+            height: window.innerHeight,
+          };
+        },
+        pinType: scroller.style.transform ? "transform" : "fixed",
+      });
+
       onScroll = () => {
         ScrollTrigger.update();
       };
@@ -60,6 +80,9 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
 
       gsap.ticker.add(ticker);
       gsap.ticker.lagSmoothing(0);
+
+      ScrollTrigger.defaults({ scroller });
+      ScrollTrigger.refresh();
     };
 
     setup();
@@ -74,6 +97,9 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
       if (ticker) {
         gsap.ticker.remove(ticker);
       }
+
+      ScrollTrigger.scrollerProxy(document.documentElement, {});
+      ScrollTrigger.defaults({ scroller: window });
     };
   }, [nativeScroll]);
 

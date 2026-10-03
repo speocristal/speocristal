@@ -119,7 +119,7 @@ export function Gallery() {
       aria-labelledby="galerie-heading"
     >
       <Container className="max-w-7xl">
-        <div data-home-reveal data-home-motion="gallery-intro" className="mb-10 flex flex-col gap-5 border-b border-[#cbd2bd] pb-8 sm:mb-12 lg:flex-row lg:items-end lg:justify-between">
+        <div data-home-reveal className="mb-10 flex flex-col gap-5 border-b border-[#cbd2bd] pb-8 sm:mb-12 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-xs font-bold uppercase tracking-[.2em] text-[#78805b]">03 / Galerie</p>
             <h2 id="galerie-heading" className="mt-4 max-w-[13ch] text-4xl font-semibold leading-[1] tracking-[-.065em] text-[#282d23] sm:text-6xl lg:text-7xl">Fragmente din subteran<span className="text-[#8d9a70]">.</span></h2>
@@ -129,20 +129,19 @@ export function Gallery() {
 
         <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(310px,.7fr)] lg:gap-5">
           <button
-            data-home-reveal="photo"
             type="button"
             onClick={() => setActiveId(selectedImage.id)}
             aria-label={`Mărește imaginea: ${selectedImage.label}`}
             className="group relative block min-h-[440px] w-full overflow-hidden rounded-[1.75rem] bg-[#293328] text-left text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#596348] sm:min-h-[620px] lg:min-h-[700px]"
           >
-            <PlaceholderImage key={selectedImage.id} src={selectedImage.src} tone={selectedImage.tone} alt={selectedImage.alt} className="absolute inset-0 size-full" imageClassName="transition-transform duration-700 group-hover:scale-[1.035] motion-reduce:transition-none" sizes="(min-width: 1024px) 65vw, 100vw" />
+            <PlaceholderImage src={selectedImage.src} tone={selectedImage.tone} alt={selectedImage.alt} className="absolute inset-0 size-full" imageClassName="transition-transform duration-700 group-hover:scale-[1.035] motion-reduce:transition-none" sizes="(min-width: 1024px) 65vw, 100vw" />
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#111910]/75 via-transparent to-[#111910]/20" />
             <span className="absolute left-5 top-5 rounded-full border border-white/35 bg-[#273023]/40 px-4 py-2 text-xs font-semibold uppercase tracking-[.13em] backdrop-blur-md sm:left-8 sm:top-8">{String(selectedIndex + 1).padStart(2, "0")} / {String(GALLERY.length).padStart(2, "0")}</span>
             <span className="absolute right-5 top-5 flex size-10 items-center justify-center rounded-full border border-white/35 bg-[#273023]/40 backdrop-blur-md sm:right-8 sm:top-8" aria-hidden><Expand className="size-4" /></span>
             <span className="absolute bottom-6 left-5 right-5 max-w-[16ch] text-3xl font-semibold leading-[1.04] tracking-[-.055em] sm:bottom-9 sm:left-9 sm:text-5xl">{selectedImage.label}</span>
           </button>
 
-          <div data-home-reveal data-home-motion="gallery-panel" className="flex min-w-0 flex-col justify-between rounded-[1.75rem] bg-[#dce1c0] p-5 sm:p-8 lg:p-7">
+          <div data-home-reveal className="flex min-w-0 flex-col justify-between rounded-[1.75rem] bg-[#dce1c0] p-5 sm:p-8 lg:p-7">
             <div className="hidden lg:block"><p className="text-xs font-bold uppercase tracking-[.2em] text-[#667755]">Din interior</p><h3 className="mt-4 max-w-[12ch] text-3xl font-semibold leading-[1.02] tracking-[-.055em] text-[#293322] xl:text-4xl">Alege un cadru și privește mai aproape.</h3></div>
             <div
               className="flex min-w-0 max-w-full gap-2 overflow-x-auto overscroll-x-contain p-0.5 pb-2 [-webkit-overflow-scrolling:touch] lg:grid lg:grid-cols-3 lg:overflow-visible lg:p-0 lg:pb-0"

@@ -12,8 +12,30 @@ type HomeMotionProps = {
 
 const CLEAR_PROPS = "opacity,transform";
 
-/** Evită aplicarea valorilor „from” (ex. translateX) înainte de ScrollTrigger — cauză clasică de scroll orizontal. */
-const SCROLL_FROM = { immediateRender: false, clearProps: CLEAR_PROPS } as const;
+/** `[data-home-reveal]` match-uiește și `data-home-reveal="photo"` — fotografiile rămân afară. */
+const TEXT_REVEAL = "[data-home-reveal]:not([data-home-reveal='photo'])";
+
+/** Fără translate — evită overflow orizontal și „fleacărit” în grid-uri. */
+const SCROLL_FROM = { immediateRender: true, clearProps: CLEAR_PROPS } as const;
+
+function fadeInOnScroll(
+  targets: gsap.DOMTarget,
+  options?: { start?: string; stagger?: number; duration?: number; trigger?: gsap.DOMTarget },
+) {
+  gsap.from(targets, {
+    opacity: 0,
+    duration: options?.duration ?? 0.8,
+    stagger: options?.stagger ?? 0,
+    ease: "power2.out",
+    ...SCROLL_FROM,
+    scrollTrigger: {
+      trigger: options?.trigger ?? targets,
+      start: options?.start ?? "top 88%",
+      once: true,
+      toggleActions: "play none none none",
+    },
+  });
+}
 
 export function HomeMotion({ homePage = false }: HomeMotionProps) {
   useGSAP(() => {
@@ -28,14 +50,8 @@ export function HomeMotion({ homePage = false }: HomeMotionProps) {
         clearProps: CLEAR_PROPS,
       });
 
-      gsap.utils.toArray<HTMLElement>("[data-home-reveal]").forEach((element) => {
-        gsap.from(element, {
-          opacity: 0,
-          duration: 0.9,
-          ease: "power3.out",
-          ...SCROLL_FROM,
-          scrollTrigger: { trigger: element, start: "top 90%", once: true },
-        });
+      gsap.utils.toArray<HTMLElement>(TEXT_REVEAL).forEach((element) => {
+        fadeInOnScroll(element, { start: "top 90%" });
       });
       return;
     }
@@ -62,88 +78,46 @@ export function HomeMotion({ homePage = false }: HomeMotionProps) {
       clearProps: CLEAR_PROPS,
     });
 
-    const manifesto = gsap.utils.toArray<HTMLElement>("#despre [data-home-reveal]");
-    manifesto.forEach((element, index) => {
-      gsap.from(element, {
-        opacity: 0,
-        x: index === 0 || index === 2 || index === 4 ? -32 : 32,
-        duration: index > 1 ? 1.05 : 0.85,
-        ease: "power3.out",
-        ...SCROLL_FROM,
-        scrollTrigger: { trigger: element, start: "top 88%", once: true },
-      });
+    fadeInOnScroll(`#despre ${TEXT_REVEAL}`, {
+      trigger: "#despre",
+      start: "top 82%",
+      stagger: 0.09,
+      duration: 0.75,
     });
 
-    gsap.from("#explorare h2, #explorare h2 + p", {
-      opacity: 0,
-      x: -44,
-      duration: 0.95,
-      stagger: 0.16,
-      ease: "power3.out",
-      ...SCROLL_FROM,
-      scrollTrigger: { trigger: "#explorare", start: "top 70%", once: true },
+    fadeInOnScroll("#explorare [data-panel-content]", {
+      trigger: "#explorare",
+      start: "top 75%",
+      stagger: 0.12,
     });
 
-    gsap.from("#galerie [data-home-motion='gallery-intro']", {
-      opacity: 0,
-      x: -42,
-      duration: 0.9,
-      ease: "power3.out",
-      ...SCROLL_FROM,
-      scrollTrigger: { trigger: "#galerie", start: "top 78%", once: true },
-    });
-    gsap.from("#galerie [data-home-reveal='photo']", {
-      opacity: 0,
-      duration: 1.15,
-      ease: "power3.out",
-      ...SCROLL_FROM,
-      scrollTrigger: { trigger: "#galerie [data-home-reveal='photo']", start: "top 84%", once: true },
-    });
-    gsap.from("#galerie [data-home-motion='gallery-panel']", {
-      opacity: 0,
-      x: 38,
-      duration: 0.95,
-      ease: "power3.out",
-      ...SCROLL_FROM,
-      scrollTrigger: { trigger: "#galerie [data-home-motion='gallery-panel']", start: "top 84%", once: true },
-    });
-
-    gsap.from("#sponsori > [data-home-reveal]", {
-      opacity: 0,
+    fadeInOnScroll(`#galerie ${TEXT_REVEAL}`, {
+      trigger: "#galerie",
+      start: "top 80%",
+      stagger: 0.1,
       duration: 0.85,
-      ease: "power3.out",
-      ...SCROLL_FROM,
-      scrollTrigger: { trigger: "#sponsori", start: "top 76%", once: true },
-    });
-    gsap.from("#sponsori [data-sponsors-carousel]", {
-      opacity: 0,
-      y: 28,
-      duration: 0.85,
-      ease: "power3.out",
-      ...SCROLL_FROM,
-      scrollTrigger: { trigger: "#sponsori [data-sponsors-carousel]", start: "top 88%", once: true },
     });
 
-    gsap.utils.toArray<HTMLElement>("#intrebari [data-home-reveal]").forEach((element, index) => {
-      gsap.from(element, {
-        opacity: 0,
-        x: index === 0 ? -36 : 36,
-        duration: 0.85,
-        ease: "power3.out",
-        ...SCROLL_FROM,
-        scrollTrigger: { trigger: element, start: "top 85%", once: true },
-      });
+    fadeInOnScroll("#sponsori > [data-home-reveal]", {
+      trigger: "#sponsori",
+      start: "top 76%",
+    });
+    fadeInOnScroll("#sponsori [data-sponsors-carousel]", {
+      trigger: "#sponsori",
+      start: "top 82%",
     });
 
-    gsap.utils.toArray<HTMLElement>("footer [data-home-reveal]").forEach((element) => {
-      gsap.from(element, {
-        opacity: 0,
-        duration: 0.8,
-        ease: "power3.out",
-        ...SCROLL_FROM,
-        scrollTrigger: { trigger: element, start: "top 90%", once: true },
-      });
+    fadeInOnScroll(`#intrebari ${TEXT_REVEAL}`, {
+      trigger: "#intrebari",
+      start: "top 85%",
+      stagger: 0.08,
     });
+
+    gsap.utils.toArray<HTMLElement>(`footer ${TEXT_REVEAL}`).forEach((element) => {
+      fadeInOnScroll(element, { start: "top 90%" });
+    });
+
+    requestAnimationFrame(() => ScrollTrigger.refresh());
   }, { dependencies: [homePage] });
 
   return null;

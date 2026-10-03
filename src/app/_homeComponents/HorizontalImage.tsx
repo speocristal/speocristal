@@ -61,14 +61,57 @@ export function HorizontalImage() {
     const cards = gsap.utils.toArray<HTMLElement>("[data-practices-card]", wrapper);
     if (!practices || !heading || !cards.length) return;
     const media = gsap.matchMedia();
+    const refreshScroll = () => {
+      requestAnimationFrame(() => ScrollTrigger.refresh());
+    };
+
     media.add("(min-width: 1024px) and (min-height: 480px) and (prefers-reduced-motion: no-preference)", () => {
       const distance = () => Math.max(0, track.scrollWidth - track.parentElement!.clientWidth);
-      const tween = gsap.to(track, { x: () => -distance(), ease: "none", scrollTrigger: { trigger: wrapper, start: "top top", end: "bottom bottom", scrub: true, invalidateOnRefresh: true } });
-      gsap.timeline({ scrollTrigger: { trigger: practices, containerAnimation: tween, start: "left 82%", once: true } })
-        .from(heading, { opacity: 0, x: -36, duration: 0.8, ease: "power3.out", clearProps: "opacity,transform" })
-        .from(cards, { opacity: 0, y: 48, scale: 0.96, duration: 0.9, stagger: 0.14, ease: "power3.out", clearProps: "opacity,transform" }, "-=0.45");
-      requestAnimationFrame(() => ScrollTrigger.refresh());
-      return () => { tween.scrollTrigger?.kill(); tween.kill(); gsap.set(track, { clearProps: "transform,x" }); };
+      const tween = gsap.to(track, {
+        x: () => -distance(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: wrapper,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
+      });
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: practices,
+          containerAnimation: tween,
+          start: "left 82%",
+          once: true,
+        },
+      })
+        .from(heading, {
+          opacity: 0,
+          x: -36,
+          duration: 0.8,
+          ease: "power3.out",
+          clearProps: "opacity,transform",
+        })
+        .from(
+          cards,
+          {
+            opacity: 0,
+            y: 48,
+            scale: 0.96,
+            duration: 0.9,
+            stagger: 0.14,
+            ease: "power3.out",
+            clearProps: "opacity,transform",
+          },
+          "-=0.45",
+        );
+      refreshScroll();
+      return () => {
+        tween.scrollTrigger?.kill();
+        tween.kill();
+        gsap.set(track, { clearProps: "transform,x" });
+      };
     });
     media.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference), (max-height: 479px) and (prefers-reduced-motion: no-preference)", () => {
       gsap.from(heading, {
@@ -82,7 +125,19 @@ export function HorizontalImage() {
         });
       });
     });
-    return () => media.revert();
+    wrapper.querySelectorAll("img").forEach((img) => {
+      if (img.complete) {
+        return;
+      }
+      img.addEventListener("load", refreshScroll, { once: true });
+    });
+    window.addEventListener("load", refreshScroll);
+    refreshScroll();
+
+    return () => {
+      window.removeEventListener("load", refreshScroll);
+      media.revert();
+    };
   }, { scope: wrapperRef });
 
   return <section ref={wrapperRef} className="home-exploration relative w-full overflow-x-clip bg-[#f5f3ed]" aria-label="Explorare, inițiere și viața clubului">

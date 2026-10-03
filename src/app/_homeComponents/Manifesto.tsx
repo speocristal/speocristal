@@ -5,7 +5,7 @@ import { photos } from "./photos";
 
 export function Manifesto() {
   return (
-    <section id="despre" className="scroll-mt-10 bg-[#f5f3ed] px-5 py-20 text-[#282d23] sm:px-8 sm:py-32 lg:px-12" aria-labelledby="manifest-heading">
+    <section id="despre" className="scroll-mt-10 overflow-x-clip bg-[#f5f3ed] px-5 py-20 text-[#282d23] sm:px-8 sm:py-32 lg:px-12" aria-labelledby="manifest-heading">
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-7 lg:grid-cols-[1.15fr_.85fr] lg:items-end lg:gap-16">
           <div data-home-reveal><p className="mb-5 text-xs font-bold uppercase tracking-[.23em] text-[#777f57]">01 / Cine suntem</p><h2 id="manifest-heading" className="max-w-[14ch] text-5xl font-semibold leading-[.98] tracking-[-.065em] sm:text-7xl lg:text-[5.6rem]">Nu privim muntele doar de la suprafață<span className="text-[#a3aa76]">.</span></h2></div>

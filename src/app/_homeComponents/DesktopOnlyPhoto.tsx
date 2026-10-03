@@ -1,8 +1,5 @@
-"use client";
-
 import type { StaticImageData } from "next/image";
 import { PlaceholderImage } from "@/components/ui/placeholder-image";
-import { useDesktopImages } from "./useDesktopImages";
 
 type DesktopOnlyPhotoProps = {
   src: string | StaticImageData;
@@ -11,14 +8,11 @@ type DesktopOnlyPhotoProps = {
   className: string;
 };
 
+/** Imagini doar pe sm+ — randate în HTML (fără gate client) ca să nu „sare” grid-ul la hidratare. */
 export function DesktopOnlyPhoto({ src, alt, sizes, className }: DesktopOnlyPhotoProps) {
-  const showImage = useDesktopImages();
-
   return (
     <div data-home-reveal="photo" className={className}>
-      {showImage ? (
-        <PlaceholderImage src={src} alt={alt} tone="forest" className="absolute inset-0 size-full" sizes={sizes} />
-      ) : null}
+      <PlaceholderImage src={src} alt={alt} tone="forest" className="absolute inset-0 size-full" sizes={sizes} />
     </div>
   );
 }
