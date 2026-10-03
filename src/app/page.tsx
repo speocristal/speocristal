@@ -7,12 +7,14 @@ import {
   Sponsors,
 } from "./_homeComponents";
 import { PublicHomeHero } from "./_components/PublicHomeHero";
+import { NewArticleNotice } from "./_components/NewArticleNotice";
 import { HomeFooter } from "./_homeComponents/HomeFooter";
 import { HomeHeader } from "./_homeComponents/HomeHeader";
 import { HomeMotion } from "./_homeComponents/HomeMotion";
 import { getHomeFaqForPublic, getHomeSponsorsForPublic } from "@/lib/home-data";
 import { CLUB_NAME } from "@/lib/club";
 import { getPaginaHero } from "@/lib/pagini-hero-data";
+import { getLatestNoutateNotice } from "@/lib/noutati-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   const hero = await getPaginaHero("acasa");
@@ -27,10 +29,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const [hero, faqItems, sponsors] = await Promise.all([
+  const [hero, faqItems, sponsors, latestArticle] = await Promise.all([
     getPaginaHero("acasa"),
     getHomeFaqForPublic(),
     getHomeSponsorsForPublic(),
+    getLatestNoutateNotice().catch(() => null),
   ]);
 
   return (
@@ -46,6 +49,7 @@ export default async function Home() {
         <Faq items={faqItems} />
       </main>
       <HomeFooter />
+      {latestArticle ? <NewArticleNotice article={latestArticle} /> : null}
     </div>
   );
 }

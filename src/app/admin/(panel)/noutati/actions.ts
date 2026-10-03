@@ -191,6 +191,7 @@ async function validatePesteraIds(
 
 function revalidateNoutati() {
   revalidatePath(NOUTATI_PUBLIC_PATH, "layout");
+  revalidatePath("/");
   revalidatePath(NOUTATI_ADMIN_PATH, "layout");
   revalidatePath(PESTERI_PUBLIC_PATH, "layout");
   revalidatePath("/admin");

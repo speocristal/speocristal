@@ -23,6 +23,25 @@ export async function getNoutatiEntries(): Promise<NoutateEntry[]> {
   );
 }
 
+export async function getLatestNoutateNotice() {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("noutati")
+    .select("id, slug, titlu, created_at")
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(`Nu s-a putut încărca ultima noutate: ${error.message}`);
+  }
+
+  if (!data) return null;
+
+  const age = Date.now() - new Date(data.created_at).getTime();
+  return age >= 0 && age < 14 * 24 * 60 * 60 * 1000 ? data : null;
+}
+
 export async function getNoutatiEntriesPage(
   offset: number,
   limit = PUBLIC_LIST_PAGE_SIZE,
