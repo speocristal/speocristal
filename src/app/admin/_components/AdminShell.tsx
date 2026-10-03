@@ -1,8 +1,5 @@
 import type { ReactNode } from "react";
-import { ExternalLinkIcon, LogOutIcon } from "lucide-react";
-import { Button } from "@/components/admin-ui/button";
 import type { PaginaHeroSectionSlug } from "@/lib/pagini-hero";
-import { logout } from "../actions";
 import { AdminSectionTabs } from "./AdminSectionTabs";
 
 type AdminShellProps = {
@@ -25,27 +22,6 @@ export function AdminShell({ children, toolbar, section }: AdminShellProps) {
           {toolbar ? (
             <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
               {toolbar}
-              <Button
-                size="sm"
-                variant="outline"
-                className="rounded-full border-border/50 bg-background/40 backdrop-blur-sm"
-                nativeButton={false}
-                render={<a href="/" target="_blank" rel="noreferrer" />}
-              >
-                <ExternalLinkIcon />
-                Vezi site-ul
-              </Button>
-              <form action={logout}>
-                <Button
-                  type="submit"
-                  size="sm"
-                  variant="outline"
-                  className="rounded-full border-border/50 bg-background/40 backdrop-blur-sm"
-                >
-                  <LogOutIcon />
-                  Deconectare
-                </Button>
-              </form>
             </div>
           ) : null}
         </div>

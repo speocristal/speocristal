@@ -86,8 +86,17 @@ function parsePesteraForm(formData: FormData) {
     fieldErrors.locatie = `Locația nu poate depăși ${PESTERI_LIMITS.locatie} de caractere.`;
   }
 
-  if (isEmptyNoutateHtml(values.descriere)) {
-    fieldErrors.descriere = "Descrierea nu poate fi goală.";
+  const descriereGoala = isEmptyNoutateHtml(values.descriere);
+  const areContinutAlternativ =
+    Boolean(values.imagineCoperta) ||
+    values.galerie.length > 0 ||
+    Boolean(values.rezumat.trim());
+
+  if (descriereGoala && !areContinutAlternativ) {
+    fieldErrors.descriere =
+      "Adaugă text în descriere, un rezumat sau cel puțin o imagine (copertă sau galerie).";
+  } else if (descriereGoala) {
+    values.descriere = "";
   }
 
   if (values.imagineCoperta && !isImageUrl(values.imagineCoperta)) {

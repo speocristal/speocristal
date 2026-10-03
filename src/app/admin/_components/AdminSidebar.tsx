@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import {
   BookOpenIcon,
   ChevronsUpDownIcon,
-  ExternalLinkIcon,
   HomeIcon,
   LayoutDashboardIcon,
   LogOutIcon,
@@ -179,15 +178,6 @@ export function AdminSidebar({
         <SidebarGroup className="mt-auto">
           <SidebarGroupContent>
             <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton
-                  tooltip="Vezi site-ul"
-                  render={<a href="/" target="_blank" rel="noreferrer" />}
-                >
-                  <ExternalLinkIcon />
-                  <span>Vezi site-ul</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
               <SidebarMenuItem>
                 <form action={logout} className="w-full">
                   <SidebarMenuButton type="submit" tooltip="Deconectare">

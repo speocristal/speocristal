@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { EditorContent, useEditor, useEditorState, type Editor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Image from "@tiptap/extension-image";
@@ -79,6 +79,22 @@ export function RichTextEditor({
       setHtml(editor.isEmpty ? "" : editor.getHTML());
     },
   });
+
+  useEffect(() => {
+    if (!editor) {
+      return;
+    }
+    const root = editor.view.dom;
+    const form = root.closest("form");
+    if (!form) {
+      return;
+    }
+    const syncBeforeSubmit = () => {
+      setHtml(editor.isEmpty ? "" : editor.getHTML());
+    };
+    form.addEventListener("submit", syncBeforeSubmit);
+    return () => form.removeEventListener("submit", syncBeforeSubmit);
+  }, [editor]);
 
   const insertImages = async (files: FileList | null) => {
     if (!editor || !files?.length) {

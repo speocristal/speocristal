@@ -181,8 +181,8 @@ export function PesteraForm({ action, entry, submitLabel }: PesteraFormProps) {
         <Field data-invalid={Boolean(errors?.descriere) || undefined}>
           <FieldLabel htmlFor="descriere">Descriere</FieldLabel>
           <FieldDescription>
-            Text formatat și imagini inline. Pentru galeria de sus a paginii, folosește
-            secțiunea de mai jos.
+            Text formatat și imagini inline. Poți salva și doar cu copertă sau galerie — nu
+            e obligatoriu dacă ai deja rezumat sau imagini. Galeria de sus a paginii e mai jos.
           </FieldDescription>
           <RichTextEditor
             id="descriere"
