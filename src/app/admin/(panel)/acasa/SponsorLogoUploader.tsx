@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ImagePlusIcon, Loader2Icon, Trash2Icon } from "lucide-react";
+import { AdminRemoveMediaButton } from "@/app/admin/_components/AdminRemoveMediaButton";
 import { Button } from "@/components/admin-ui/button";
 import {
   ACCEPTED_IMAGE_TYPES,
@@ -85,16 +86,20 @@ export function SponsorLogoUploader({ name, defaultUrl = "", onError }: SponsorL
               alt=""
               className="size-12 rounded-md border border-border object-contain bg-muted/30"
             />
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-sm"
-              className="text-muted-foreground hover:text-destructive"
-              aria-label="Elimină logo"
-              onClick={clearLogo}
-            >
-              <Trash2Icon />
-            </Button>
+            <AdminRemoveMediaButton
+              title="Elimini logo-ul sponsorului?"
+              onConfirm={clearLogo}
+              trigger={
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon-sm"
+                  className="text-muted-foreground hover:text-destructive"
+                  aria-label="Elimină logo"
+                />
+              }
+              triggerChildren={<Trash2Icon />}
+            />
           </>
         ) : (
           <span className="text-xs text-muted-foreground">Fără logo — se afișează numele</span>

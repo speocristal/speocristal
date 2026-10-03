@@ -2,20 +2,10 @@
 
 import { useTransition } from "react";
 import { Trash2Icon } from "lucide-react";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/admin-ui/alert-dialog";
+import { AdminDeleteConfirmDialog } from "@/app/admin/_components/AdminDeleteConfirmDialog";
 import { useAdminToast } from "@/app/admin/_components/AdminToast";
-import { Button } from "@/components/admin-ui/button";
 import { rethrowNavigationErrors } from "@/app/admin/_lib/rethrow-navigation-errors";
+import { Button } from "@/components/admin-ui/button";
 import { deletePesteraEntry } from "./actions";
 
 type DeletePesteraButtonProps = {
@@ -46,40 +36,30 @@ export function DeletePesteraButton({
   };
 
   return (
-    <AlertDialog>
-      <AlertDialogTrigger
-        render={
-          appearance === "icon" ? (
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-sm"
-              className="text-muted-foreground hover:text-destructive"
-              aria-label={`Șterge ${label}`}
-              disabled={pending}
-            />
-          ) : (
-            <Button type="button" variant="outline" disabled={pending} />
-          )
-        }
-      >
-        <Trash2Icon />
-        {appearance === "full" ? (pending ? "Se șterge…" : "Șterge") : null}
-      </AlertDialogTrigger>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>Ștergi peștera „{label}”?</AlertDialogTitle>
-          <AlertDialogDescription>
-            Peștera dispare imediat de pe site. Acțiunea nu poate fi anulată.
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel>Renunță</AlertDialogCancel>
-          <AlertDialogAction type="button" variant="destructive" onClick={handleDelete}>
-            Șterge
-          </AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+    <AdminDeleteConfirmDialog
+      title={`Ștergi peștera „${label}”?`}
+      onConfirm={handleDelete}
+      confirmPending={pending}
+      trigger={
+        appearance === "icon" ? (
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            className="text-muted-foreground hover:text-destructive"
+            aria-label={`Șterge ${label}`}
+            disabled={pending}
+          />
+        ) : (
+          <Button type="button" variant="outline" disabled={pending} />
+        )
+      }
+      triggerChildren={
+        <>
+          <Trash2Icon />
+          {appearance === "full" ? (pending ? "Se șterge…" : "Șterge") : null}
+        </>
+      }
+    />
   );
 }

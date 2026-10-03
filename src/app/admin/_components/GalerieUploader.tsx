@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { ImagePlusIcon, Loader2Icon, XIcon } from "lucide-react";
+import { AdminRemoveMediaButton } from "@/app/admin/_components/AdminRemoveMediaButton";
 import { Button } from "@/components/admin-ui/button";
 import { ACCEPTED_IMAGE_TYPES } from "@/app/admin/(panel)/noutati/upload";
 
@@ -82,16 +83,20 @@ export function GalerieUploader({
                 className="size-full object-cover"
                 loading="lazy"
               />
-              <Button
-                type="button"
-                variant="secondary"
-                size="icon-sm"
-                aria-label={`Scoate imaginea ${index + 1}`}
-                className="absolute top-1 right-1 cursor-pointer shadow-sm"
-                onClick={() => remove(url)}
-              >
-                <XIcon />
-              </Button>
+              <AdminRemoveMediaButton
+                title={`Scoți imaginea ${index + 1} din galerie?`}
+                onConfirm={() => remove(url)}
+                trigger={
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="icon-sm"
+                    aria-label={`Scoate imaginea ${index + 1}`}
+                    className="absolute top-1 right-1 cursor-pointer shadow-sm"
+                  />
+                }
+                triggerChildren={<XIcon />}
+              />
             </li>
           ))}
           {Array.from({ length: pending }).map((_, i) => (

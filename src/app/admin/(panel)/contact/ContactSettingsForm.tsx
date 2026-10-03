@@ -3,17 +3,7 @@
 import { useActionState, useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2Icon, PlusIcon, Trash2Icon } from "lucide-react";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/admin-ui/alert-dialog";
+import { AdminDeleteConfirmDialog } from "@/app/admin/_components/AdminDeleteConfirmDialog";
 import { Button } from "@/components/admin-ui/button";
 import {
   Field,
@@ -225,43 +215,28 @@ export function ContactSettingsForm({ settings }: { settings: ContactPublicInfo 
                   />
                 </Field>
                 <div className="flex items-end pb-0.5">
-                  <AlertDialog>
-                    <AlertDialogTrigger
-                      render={
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="icon-sm"
-                          disabled={rows.length <= 1 || deletePending}
-                          aria-label={`Șterge persoana: ${persoanaPreviewLabel(row.nume)}`}
-                        />
-                      }
-                    >
-                      {deletePending ? (
+                  <AdminDeleteConfirmDialog
+                    title="Ștergi această persoană?"
+                    description={`„${persoanaPreviewLabel(row.nume)}” va fi eliminată definitiv de pe site.`}
+                    onConfirm={() => confirmDeleteRow(index, row.nume)}
+                    confirmPending={deletePending}
+                    trigger={
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="icon-sm"
+                        disabled={rows.length <= 1 || deletePending}
+                        aria-label={`Șterge persoana: ${persoanaPreviewLabel(row.nume)}`}
+                      />
+                    }
+                    triggerChildren={
+                      deletePending ? (
                         <Loader2Icon className="size-4 animate-spin" aria-hidden />
                       ) : (
                         <Trash2Icon className="size-4" />
-                      )}
-                    </AlertDialogTrigger>
-                    <AlertDialogContent>
-                      <AlertDialogHeader>
-                        <AlertDialogTitle>Ștergi această persoană?</AlertDialogTitle>
-                        <AlertDialogDescription>
-                          „{persoanaPreviewLabel(row.nume)}” va fi eliminată definitiv de pe site.
-                        </AlertDialogDescription>
-                      </AlertDialogHeader>
-                      <AlertDialogFooter>
-                        <AlertDialogCancel>Renunță</AlertDialogCancel>
-                        <AlertDialogAction
-                          type="button"
-                          variant="destructive"
-                          onClick={() => confirmDeleteRow(index, row.nume)}
-                        >
-                          Șterge
-                        </AlertDialogAction>
-                      </AlertDialogFooter>
-                    </AlertDialogContent>
-                  </AlertDialog>
+                      )
+                    }
+                  />
                 </div>
               </li>
             ))}

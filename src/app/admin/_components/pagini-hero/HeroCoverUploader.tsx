@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { ImagePlusIcon, Loader2Icon, XIcon } from "lucide-react";
+import { AdminRemoveMediaButton } from "@/app/admin/_components/AdminRemoveMediaButton";
 import { Button } from "@/components/admin-ui/button";
 import { ACCEPTED_IMAGE_TYPES, uploadPaginaHeroImage } from "./upload";
 
@@ -55,16 +56,20 @@ export function HeroCoverUploader({
             <>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={url} alt="Previzualizare header" className="size-full object-cover" />
-              <Button
-                type="button"
-                variant="secondary"
-                size="icon-sm"
-                aria-label="Scoate imaginea personalizată"
-                className="absolute top-1 right-1 shadow-sm"
-                onClick={() => setUrl("")}
-              >
-                <XIcon />
-              </Button>
+              <AdminRemoveMediaButton
+                title="Scoți imaginea personalizată din header?"
+                onConfirm={() => setUrl("")}
+                trigger={
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="icon-sm"
+                    aria-label="Scoate imaginea personalizată"
+                    className="absolute top-1 right-1 shadow-sm"
+                  />
+                }
+                triggerChildren={<XIcon />}
+              />
             </>
           ) : (
             <div className="flex size-full items-center justify-center text-muted-foreground">

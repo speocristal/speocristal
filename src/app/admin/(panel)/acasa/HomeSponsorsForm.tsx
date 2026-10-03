@@ -3,17 +3,7 @@
 import { useActionState, useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2Icon, PlusIcon, Trash2Icon } from "lucide-react";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/admin-ui/alert-dialog";
+import { AdminDeleteConfirmDialog } from "@/app/admin/_components/AdminDeleteConfirmDialog";
 import { useAdminToast } from "@/app/admin/_components/AdminToast";
 import { AdminFormPanel } from "@/app/admin/_components/AdminFormPanel";
 import { Button } from "@/components/admin-ui/button";
@@ -165,44 +155,29 @@ export function HomeSponsorsForm({ sponsori }: { sponsori: HomeSponsorEntry[] })
                 <li key={`${row.key}-${formEpoch}`} className="rounded-xl border border-border/60 p-4">
                   <div className="mb-3 flex items-center justify-between gap-2">
                     <FieldLabel className="mb-0">Sponsor {index + 1}</FieldLabel>
-                    <AlertDialog>
-                      <AlertDialogTrigger
-                        render={
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="icon-sm"
-                            className="text-muted-foreground hover:text-destructive"
-                            aria-label={`Șterge sponsorul: ${sponsorPreviewLabel(row.nume)}`}
-                            disabled={deletePending}
-                          />
-                        }
-                      >
-                        {deletePending ? (
+                    <AdminDeleteConfirmDialog
+                      title="Ștergi acest sponsor?"
+                      description={`„${sponsorPreviewLabel(row.nume)}” va fi eliminat definitiv de pe site.`}
+                      onConfirm={() => confirmDeleteRow(index, row.nume)}
+                      confirmPending={deletePending}
+                      trigger={
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon-sm"
+                          className="text-muted-foreground hover:text-destructive"
+                          aria-label={`Șterge sponsorul: ${sponsorPreviewLabel(row.nume)}`}
+                          disabled={deletePending}
+                        />
+                      }
+                      triggerChildren={
+                        deletePending ? (
                           <Loader2Icon className="animate-spin" aria-hidden />
                         ) : (
                           <Trash2Icon />
-                        )}
-                      </AlertDialogTrigger>
-                      <AlertDialogContent>
-                        <AlertDialogHeader>
-                          <AlertDialogTitle>Ștergi acest sponsor?</AlertDialogTitle>
-                          <AlertDialogDescription>
-                            „{sponsorPreviewLabel(row.nume)}” va fi eliminat definitiv de pe site.
-                          </AlertDialogDescription>
-                        </AlertDialogHeader>
-                        <AlertDialogFooter>
-                          <AlertDialogCancel>Renunță</AlertDialogCancel>
-                          <AlertDialogAction
-                            type="button"
-                            variant="destructive"
-                            onClick={() => confirmDeleteRow(index, row.nume)}
-                          >
-                            Șterge
-                          </AlertDialogAction>
-                        </AlertDialogFooter>
-                      </AlertDialogContent>
-                    </AlertDialog>
+                        )
+                      }
+                    />
                   </div>
                   <div className="grid gap-4 sm:grid-cols-2">
                     <Input name="sponsor_nume" defaultValue={row.nume} placeholder="Nume afișat" />

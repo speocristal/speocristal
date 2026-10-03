@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { CheckIcon, ChevronDownIcon, MountainIcon, XIcon } from "lucide-react";
+import { AdminRemoveMediaButton } from "@/app/admin/_components/AdminRemoveMediaButton";
 import { Badge } from "@/components/admin-ui/badge";
 import { Button } from "@/components/admin-ui/button";
 import { Input } from "@/components/admin-ui/input";
@@ -106,16 +107,20 @@ export function PesteriMultiSelect({
               >
                 <MountainIcon className="size-4 shrink-0 opacity-70" aria-hidden />
                 <span className="max-w-[18rem] truncate">{pestera.titlu}</span>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon-lg"
-                  className="size-7 shrink-0 cursor-pointer rounded-full"
-                  aria-label={`Scoate ${pestera.titlu}`}
-                  onClick={() => remove(pestera.id)}
-                >
-                  <XIcon className="size-4" />
-                </Button>
+                <AdminRemoveMediaButton
+                  title={`Scoți legătura cu „${pestera.titlu}”?`}
+                  onConfirm={() => remove(pestera.id)}
+                  trigger={
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon-lg"
+                      className="size-7 shrink-0 cursor-pointer rounded-full"
+                      aria-label={`Scoate ${pestera.titlu}`}
+                    />
+                  }
+                  triggerChildren={<XIcon className="size-4" />}
+                />
               </Badge>
             </li>
           ))}

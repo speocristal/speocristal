@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ImagePlusIcon, Loader2Icon, XIcon } from "lucide-react";
+import { AdminRemoveMediaButton } from "@/app/admin/_components/AdminRemoveMediaButton";
 import { Button } from "@/components/admin-ui/button";
 import { ACCEPTED_IMAGE_TYPES, uploadNoutateImage } from "./upload";
 
@@ -60,16 +61,20 @@ export function CoverUploader({
             <>
               {/* eslint-disable-next-line @next/next/no-img-element -- previzualizare, dimensiuni necunoscute */}
               <img src={url} alt="Imagine de copertă" className="size-full object-cover" />
-              <Button
-                type="button"
-                variant="secondary"
-                size="icon-sm"
-                aria-label="Scoate imaginea de copertă"
-                className="absolute top-1 right-1 shadow-sm"
-                onClick={() => setUrl("")}
-              >
-                <XIcon />
-              </Button>
+              <AdminRemoveMediaButton
+                title="Scoți imaginea de copertă?"
+                onConfirm={() => setUrl("")}
+                trigger={
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="icon-sm"
+                    aria-label="Scoate imaginea de copertă"
+                    className="absolute top-1 right-1 shadow-sm"
+                  />
+                }
+                triggerChildren={<XIcon />}
+              />
             </>
           ) : (
             <div className="flex size-full items-center justify-center text-muted-foreground">

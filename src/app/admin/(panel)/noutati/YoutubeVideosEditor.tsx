@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { PlusIcon, XIcon } from "lucide-react";
+import { AdminRemoveMediaButton } from "@/app/admin/_components/AdminRemoveMediaButton";
 import { Button } from "@/components/admin-ui/button";
 import { Input } from "@/components/admin-ui/input";
 import { NOUTATI_LIMITS } from "@/lib/noutati";
@@ -56,16 +57,20 @@ export function YoutubeVideosEditor({ name, defaultValue = [] }: YoutubeVideosEd
                 className="size-full object-cover"
                 loading="lazy"
               />
-              <Button
-                type="button"
-                variant="secondary"
-                size="icon-sm"
-                aria-label={`Scoate video-ul ${index + 1}`}
-                className="absolute top-1 right-1 shadow-sm"
-                onClick={() => remove(id)}
-              >
-                <XIcon />
-              </Button>
+              <AdminRemoveMediaButton
+                title={`Scoți video-ul ${index + 1} din listă?`}
+                onConfirm={() => remove(id)}
+                trigger={
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="icon-sm"
+                    aria-label={`Scoate video-ul ${index + 1}`}
+                    className="absolute top-1 right-1 shadow-sm"
+                  />
+                }
+                triggerChildren={<XIcon />}
+              />
             </li>
           ))}
         </ul>

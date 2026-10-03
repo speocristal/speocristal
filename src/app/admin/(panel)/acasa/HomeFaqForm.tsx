@@ -4,17 +4,7 @@ import { useActionState, useEffect, useRef, useState, useTransition } from "reac
 import { useRouter } from "next/navigation";
 import { Loader2Icon, PlusIcon, Trash2Icon } from "lucide-react";
 import { useAdminToast } from "@/app/admin/_components/AdminToast";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/admin-ui/alert-dialog";
+import { AdminDeleteConfirmDialog } from "@/app/admin/_components/AdminDeleteConfirmDialog";
 import { AdminFormPanel } from "@/app/admin/_components/AdminFormPanel";
 import { Button } from "@/components/admin-ui/button";
 import { Field, FieldError, FieldGroup } from "@/components/admin-ui/field";
@@ -150,44 +140,29 @@ export function HomeFaqForm({ faq }: { faq: HomeFaqEntry[] }) {
                     <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                       Întrebarea {index + 1}
                     </span>
-                    <AlertDialog>
-                      <AlertDialogTrigger
-                        render={
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="icon-sm"
-                            className="text-muted-foreground hover:text-destructive"
-                            aria-label={`Șterge întrebarea: ${faqPreviewLabel(row.intrebare)}`}
-                            disabled={faqRows.length <= 1 || deletePending}
-                          />
-                        }
-                      >
-                        {deletePending ? (
+                    <AdminDeleteConfirmDialog
+                      title="Ștergi această întrebare?"
+                      description={`„${faqPreviewLabel(row.intrebare)}” va fi eliminată definitiv de pe site.`}
+                      onConfirm={() => confirmDeleteRow(index, row.intrebare)}
+                      confirmPending={deletePending}
+                      trigger={
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon-sm"
+                          className="text-muted-foreground hover:text-destructive"
+                          aria-label={`Șterge întrebarea: ${faqPreviewLabel(row.intrebare)}`}
+                          disabled={faqRows.length <= 1 || deletePending}
+                        />
+                      }
+                      triggerChildren={
+                        deletePending ? (
                           <Loader2Icon className="animate-spin" aria-hidden />
                         ) : (
                           <Trash2Icon />
-                        )}
-                      </AlertDialogTrigger>
-                      <AlertDialogContent>
-                        <AlertDialogHeader>
-                          <AlertDialogTitle>Ștergi această întrebare?</AlertDialogTitle>
-                          <AlertDialogDescription>
-                            „{faqPreviewLabel(row.intrebare)}” va fi eliminată definitiv de pe site.
-                          </AlertDialogDescription>
-                        </AlertDialogHeader>
-                        <AlertDialogFooter>
-                          <AlertDialogCancel>Renunță</AlertDialogCancel>
-                          <AlertDialogAction
-                            type="button"
-                            variant="destructive"
-                            onClick={() => confirmDeleteRow(index, row.intrebare)}
-                          >
-                            Șterge
-                          </AlertDialogAction>
-                        </AlertDialogFooter>
-                      </AlertDialogContent>
-                    </AlertDialog>
+                        )
+                      }
+                    />
                   </div>
                   <div className="space-y-3">
                     <Input
