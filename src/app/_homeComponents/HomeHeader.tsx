@@ -9,6 +9,7 @@ import { Logo } from "./Logo";
 import { useClubSocial } from "@/app/_components/ClubSocialProvider";
 import { Dialog } from "@/components/ui/dialog";
 import { CLUB_NAME } from "@/lib/club";
+import { REDIRECTIONEAZA_SPEOCRISTAL_URL } from "@/lib/redirectioneaza";
 import { cn } from "@/lib/utils";
 import { CaveBackdrop } from "@/components/ui/cave-backdrop";
 
@@ -88,6 +89,15 @@ export function HomeHeader() {
         </Link>
 
         <div className="site-header-glass hidden min-h-14 w-fit items-center justify-self-end gap-0.5 rounded-full px-1.5 text-white sm:gap-1 sm:px-2 md:flex">
+          <a
+            href={REDIRECTIONEAZA_SPEOCRISTAL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full px-3 py-2 text-xs font-medium text-white/90 transition hover:bg-white/15 hover:text-white focus-visible:outline-2 focus-visible:outline-white lg:text-sm"
+          >
+            Susține 3,5%
+            <span className="sr-only"> (formular 230, se deschide într-o filă nouă)</span>
+          </a>
           <Link
             href="/contact"
             aria-current={isCurrent("/contact") ? "page" : undefined}
