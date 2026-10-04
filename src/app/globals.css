@@ -14,7 +14,7 @@
   :root { --site-header-top: 1.5rem; }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   :root { --site-header-logo-size: 5rem; }
 }
 

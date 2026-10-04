@@ -51,13 +51,13 @@ export function HomeHeader() {
       </a>
       <div
         data-hero-reveal
-        className="mx-auto flex max-w-7xl items-start justify-between gap-3 pt-[var(--site-header-top)] md:grid md:grid-cols-[1fr_auto_1fr] md:items-start md:gap-3"
+        className="mx-auto flex max-w-7xl items-start justify-between gap-3 pt-[var(--site-header-top)] lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-start lg:gap-3"
       >
         <Link
           href="/"
           aria-label={`${CLUB_NAME} — acasă`}
           className={cn(
-            "z-10 flex size-[var(--site-header-logo-size)] shrink-0 items-center justify-center rounded-full transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:hidden",
+            "z-10 flex size-[var(--site-header-logo-size)] shrink-0 items-center justify-center rounded-full transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:hidden",
             menuOpen && "pointer-events-none invisible",
           )}
         >
@@ -66,7 +66,7 @@ export function HomeHeader() {
 
         <nav
           aria-label="Navigare principală"
-          className="site-header-glass hidden min-h-14 w-fit max-w-full items-center gap-1 justify-self-start rounded-full px-2 text-white sm:gap-2 sm:px-3 md:flex"
+          className="site-header-glass hidden min-h-14 w-fit max-w-full items-center gap-1 justify-self-start rounded-full px-2 text-white sm:gap-2 sm:px-3 lg:flex"
         >
           {mainLinks.map((link) => (
             <Link
@@ -83,12 +83,12 @@ export function HomeHeader() {
         <Link
           href="/"
           aria-label={`${CLUB_NAME} — acasă`}
-          className="z-10 hidden size-[var(--site-header-logo-size)] shrink-0 items-center justify-center rounded-full transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:flex"
+          className="z-10 hidden size-[var(--site-header-logo-size)] shrink-0 items-center justify-center rounded-full transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:flex"
         >
           <Logo className="size-[var(--site-header-logo-size)]" priority />
         </Link>
 
-        <div className="site-header-glass hidden min-h-14 w-fit items-center justify-self-end gap-0.5 rounded-full px-1.5 text-white sm:gap-1 sm:px-2 md:flex">
+        <div className="site-header-glass hidden min-h-14 w-fit items-center justify-self-end gap-0.5 rounded-full px-1.5 text-white sm:gap-1 sm:px-2 lg:flex">
           <a
             href={REDIRECTIONEAZA_SPEOCRISTAL_URL}
             target="_blank"
@@ -126,7 +126,7 @@ export function HomeHeader() {
           <Dialog.Trigger
             aria-label="Deschide meniul"
             className={cn(
-              "site-header-glass flex size-11 shrink-0 items-center justify-center rounded-full text-white md:hidden",
+              "site-header-glass flex size-11 shrink-0 items-center justify-center rounded-full text-white lg:hidden",
               menuOpen && "pointer-events-none invisible",
             )}
           >
@@ -139,7 +139,7 @@ export function HomeHeader() {
               aria-label={`${CLUB_NAME} — acasă`}
               onClick={closeMenu}
               className={cn(
-                "fixed z-[calc(var(--z-index-modal)+1)] flex size-[var(--site-header-logo-size)] shrink-0 items-center justify-center rounded-full transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#283025] md:hidden",
+                "fixed z-[calc(var(--z-index-modal)+1)] flex size-[var(--site-header-logo-size)] shrink-0 items-center justify-center rounded-full transition hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#283025] lg:hidden",
                 "left-4 sm:left-8",
                 mobileHeaderTopClass,
                 !menuOpen && "pointer-events-none opacity-0",
@@ -150,7 +150,7 @@ export function HomeHeader() {
             <Dialog.Close
               aria-label="Închide meniul"
               className={cn(
-                "fixed z-[calc(var(--z-index-modal)+1)] !size-11 shrink-0 md:hidden",
+                "fixed z-[calc(var(--z-index-modal)+1)] !size-11 shrink-0 lg:hidden",
                 "border-[#adb8a4] !bg-[rgb(241_240_232/0.96)] !text-[#283025] shadow-sm backdrop-blur-sm",
                 "hover:!bg-[#dfe6d6] focus-visible:!ring-[#283025]",
                 "right-4 sm:right-8",
@@ -223,10 +223,32 @@ export function HomeHeader() {
                         </Link>
                       </li>
                     ))}
+                    <li
+                      data-menu-item
+                      style={{ transitionDelay: `${120 + mobileNavLinks.length * 55}ms` }}
+                      className="border-b border-[#cbd4c1]"
+                    >
+                      <a
+                        href={REDIRECTIONEAZA_SPEOCRISTAL_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={closeMenu}
+                        className="group flex min-h-16 items-center gap-4 py-2 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#293328]"
+                      >
+                        <span className="w-6 shrink-0 self-center text-[10px] font-bold tracking-[.12em] text-[#8b9b7f]">
+                          0{mobileNavLinks.length + 1}
+                        </span>
+                        <span className="flex-1 text-[clamp(1.9rem,7.5vw,3.4rem)] font-semibold leading-[1.05] tracking-[-.065em] text-[#283025] transition-[transform,color] duration-300 group-hover:translate-x-1 group-hover:text-[#617a50]">
+                          Susține 3,5%
+                        </span>
+                        <span aria-hidden className="text-2xl text-[#91a287] transition-transform duration-300 group-hover:translate-x-1">↗</span>
+                        <span className="sr-only"> (formular 230, se deschide într-o filă nouă)</span>
+                      </a>
+                    </li>
                   </ol>
                 </nav>
 
-                <div data-menu-item data-menu-footer style={{ transitionDelay: `${120 + mobileNavLinks.length * 55}ms` }} className="relative z-10 mt-auto px-6 pt-20 sm:px-10 sm:pt-24">
+                <div data-menu-item data-menu-footer style={{ transitionDelay: `${120 + (mobileNavLinks.length + 1) * 55}ms` }} className="relative z-10 mt-auto px-6 pt-20 sm:px-10 sm:pt-24">
                   <div data-menu-drawing aria-hidden className="pointer-events-none absolute -left-6 -right-6 -top-14 h-24 sm:-top-16">
                     <CaveBackdrop variant="floor" className="inset-0 size-full text-[#617452] opacity-40" />
                   </div>
