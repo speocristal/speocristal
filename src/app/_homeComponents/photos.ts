@@ -1,3 +1,5 @@
+import dorelBorodan from "@/assets/imgs/dorel-borodan.jpg";
+import gaborHalasi from "@/assets/imgs/gabor-halasi.jpg";
 import initiere from "@/assets/imgs/initiere1.jpg";
 import stagiu from "@/assets/imgs/stagiu.jpg";
 
@@ -20,6 +22,8 @@ export const photos = {
   caveFormations: unsplash("1774849951056-b8f96100a0dc"),
   caveCeiling: unsplash("1766949205370-34936fbe672b"),
   cavePool: unsplash("1759064094900-92675d259c47"),
+  gaborHalasi,
+  dorelBorodan,
   initiere,
   stagiu,
 } as const;

@@ -354,18 +354,23 @@ body {
     color: var(--muted-foreground);
   }
 
-  /* Header public — frosted glass (nav + CTA) */
+  /* Frosted glass shared by the public header and news notice. */
   .site-header-glass {
     --site-header-glass-noise: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     position: relative;
     isolation: isolate;
-    background: rgb(36 44 34 / 0.38);
-    -webkit-backdrop-filter: blur(44px) saturate(1.55) brightness(1.08);
-    backdrop-filter: blur(44px) saturate(1.55) brightness(1.08);
-    border: 1px solid rgb(255 255 255 / 0.26);
+    background:
+      radial-gradient(ellipse 75% 120% at 18% -85%, rgb(255 255 255 / 0.23), transparent 85%),
+      linear-gradient(160deg, rgb(255 255 255 / 0.11), rgb(255 255 255 / 0.02) 45%, rgb(255 255 255 / 0.07)),
+      rgb(31 41 34 / 0.7);
+    -webkit-backdrop-filter: blur(32px) saturate(1.7) brightness(1.1);
+    backdrop-filter: blur(32px) saturate(1.7) brightness(1.1);
+    border: 1px solid rgb(255 255 255 / 0.33);
     box-shadow:
-      0 18px 50px -14px rgb(0 0 0 / 0.28),
-      inset 0 1px 0 rgb(255 255 255 / 0.22);
+      0 18px 50px -14px rgb(0 0 0 / 0.26),
+      inset 0 1px 0 rgb(255 255 255 / 0.4),
+      inset 1px 0 0 rgb(255 255 255 / 0.1),
+      inset 0 -1px 0 rgb(255 255 255 / 0.08);
   }
 
   .site-header-glass::before {
@@ -388,7 +393,7 @@ body {
     border-radius: inherit;
     pointer-events: none;
     z-index: 0;
-    box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.08);
+    background: radial-gradient(ellipse 60% 100% at 70% -75%, rgb(255 255 255 / 0.2), transparent 90%);
   }
 
   .site-header-glass > * {
@@ -402,34 +407,46 @@ body {
     backdrop-filter: blur(48px) saturate(1.5);
   }
 
-  .site-header-glass-cta {
-    --site-header-glass-noise: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  .site-hero-glass-button {
     position: relative;
     isolation: isolate;
-    background: rgb(255 255 255 / 0.72);
-    -webkit-backdrop-filter: blur(36px) saturate(1.45);
-    backdrop-filter: blur(36px) saturate(1.45);
-    border: 1px solid rgb(255 255 255 / 0.62);
+    overflow: hidden;
+    -webkit-backdrop-filter: blur(26px) saturate(1.6);
+    backdrop-filter: blur(26px) saturate(1.6);
     box-shadow:
-      0 14px 40px -12px rgb(0 0 0 / 0.2),
-      inset 0 1px 0 rgb(255 255 255 / 0.95);
+      0 12px 32px -12px rgb(0 0 0 / 0.28),
+      inset 0 1px 0 rgb(255 255 255 / 0.5),
+      inset 0 -1px 0 rgb(255 255 255 / 0.08);
   }
 
-  .site-header-glass-cta::before {
+  .site-hero-glass-button::before {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
     pointer-events: none;
-    z-index: 0;
-    opacity: 0.04;
-    mix-blend-mode: overlay;
-    background-image: var(--site-header-glass-noise);
-    background-size: 140px 140px;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.28), transparent 50%);
   }
 
-  .site-header-glass-cta:hover {
-    background: rgb(255 255 255 / 0.88);
+  .site-hero-glass-button--primary {
+    background: linear-gradient(145deg, rgb(255 255 255 / 0.18), transparent 60%), rgb(229 231 197 / 0.83);
+    border: 1px solid rgb(255 255 255 / 0.7);
+    color: #263026;
+  }
+
+  .site-hero-glass-button--primary:hover {
+    background-color: rgb(243 245 222 / 0.93);
+  }
+
+  .site-hero-glass-button--secondary {
+    background: linear-gradient(145deg, rgb(255 255 255 / 0.1), transparent 65%), rgb(44 54 46 / 0.3);
+    border: 1px solid rgb(255 255 255 / 0.36);
+    color: #fff;
+  }
+
+  .site-hero-glass-button--secondary:hover {
+    background-color: rgb(75 89 75 / 0.43);
+    border-color: rgb(255 255 255 / 0.58);
   }
 
   .site-mobile-menu-panel {

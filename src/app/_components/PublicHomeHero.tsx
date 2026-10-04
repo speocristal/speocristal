@@ -8,7 +8,7 @@ type PublicHomeHeroProps = {
 };
 
 const CTA_BASE =
-  "inline-flex min-h-12 items-center justify-center gap-3 rounded-full px-6 text-sm font-semibold transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:min-h-14";
+  "site-hero-glass-button inline-flex min-h-12 items-center justify-center gap-3 rounded-full px-6 text-sm font-semibold transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:min-h-14";
 
 function CtaLink({
   href,
@@ -19,9 +19,7 @@ function CtaLink({
   children: ReactNode;
   primary?: boolean;
 }) {
-  const className = primary
-    ? `${CTA_BASE} bg-[#e5e7c5] text-[#263026] hover:bg-white hover:shadow-[0_12px_36px_rgba(0,0,0,.18)]`
-    : `${CTA_BASE} border border-white/45 bg-white/5 text-white backdrop-blur-sm hover:border-white hover:bg-white/15`;
+  const className = `${CTA_BASE} ${primary ? "site-hero-glass-button--primary" : "site-hero-glass-button--secondary"}`;
 
   if (href.startsWith("/")) {
     return (
