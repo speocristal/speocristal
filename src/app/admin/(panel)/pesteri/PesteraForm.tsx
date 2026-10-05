@@ -51,6 +51,13 @@ export function PesteraForm({ action, entry, submitLabel }: PesteraFormProps) {
     imagineCoperta: entry?.imagine_coperta ?? "",
     galerie: entry?.galerie ?? [],
     videouriYoutube: entry?.videouri_youtube ?? [],
+    dezvoltareM: entry?.dezvoltare_m ?? null,
+    denivelareTotalM: entry?.denivelare_total_m ?? null,
+    denivelarePozitivaM: entry?.denivelare_pozitiva_m ?? null,
+    denivelareNegativaM: entry?.denivelare_negativa_m ?? null,
+    extensieM: entry?.extensie_m ?? null,
+    altitudineAbsolutaM: entry?.altitudine_absoluta_m ?? null,
+    altitudineRelativaM: entry?.altitudine_relativa_m ?? null,
   };
   const fieldsKey = state?.values ? JSON.stringify(state.values) : "initial";
 
@@ -143,6 +150,131 @@ export function PesteraForm({ action, entry, submitLabel }: PesteraFormProps) {
           />
           {errors?.locatie ? <FieldError>{errors.locatie}</FieldError> : null}
         </Field>
+
+        <div className="rounded-lg border border-border/80 bg-muted/30 p-4 sm:p-5">
+          <p className="text-sm font-medium">Date tehnice</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Opțional. Apare pe card (cu iconițe pe imagine) și în lista din pagina peșterii.
+            Toate valorile sunt în metri.
+          </p>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <Field data-invalid={Boolean(errors?.dezvoltareM) || undefined}>
+              <FieldLabel htmlFor="dezvoltareM">Dezvoltare</FieldLabel>
+              <Input
+                id="dezvoltareM"
+                name="dezvoltareM"
+                type="number"
+                min={0}
+                step={1}
+                inputMode="numeric"
+                placeholder="ex. 44"
+                defaultValue={values.dezvoltareM ?? ""}
+                aria-invalid={Boolean(errors?.dezvoltareM)}
+              />
+              {errors?.dezvoltareM ? <FieldError>{errors.dezvoltareM}</FieldError> : null}
+            </Field>
+            <Field data-invalid={Boolean(errors?.denivelareTotalM) || undefined}>
+              <FieldLabel htmlFor="denivelareTotalM">Denivelare totală</FieldLabel>
+              <Input
+                id="denivelareTotalM"
+                name="denivelareTotalM"
+                type="number"
+                min={0}
+                step={1}
+                inputMode="numeric"
+                placeholder="ex. 7"
+                defaultValue={values.denivelareTotalM ?? ""}
+                aria-invalid={Boolean(errors?.denivelareTotalM)}
+              />
+              {errors?.denivelareTotalM ? (
+                <FieldError>{errors.denivelareTotalM}</FieldError>
+              ) : null}
+            </Field>
+            <Field data-invalid={Boolean(errors?.denivelarePozitivaM) || undefined}>
+              <FieldLabel htmlFor="denivelarePozitivaM">Denivelare pozitivă (+)</FieldLabel>
+              <Input
+                id="denivelarePozitivaM"
+                name="denivelarePozitivaM"
+                type="number"
+                min={0}
+                step={1}
+                inputMode="numeric"
+                placeholder="ex. 6"
+                defaultValue={values.denivelarePozitivaM ?? ""}
+                aria-invalid={Boolean(errors?.denivelarePozitivaM)}
+              />
+              {errors?.denivelarePozitivaM ? (
+                <FieldError>{errors.denivelarePozitivaM}</FieldError>
+              ) : null}
+            </Field>
+            <Field data-invalid={Boolean(errors?.denivelareNegativaM) || undefined}>
+              <FieldLabel htmlFor="denivelareNegativaM">Denivelare negativă (−)</FieldLabel>
+              <Input
+                id="denivelareNegativaM"
+                name="denivelareNegativaM"
+                type="number"
+                min={0}
+                step={1}
+                inputMode="numeric"
+                placeholder="ex. 1"
+                defaultValue={values.denivelareNegativaM ?? ""}
+                aria-invalid={Boolean(errors?.denivelareNegativaM)}
+              />
+              {errors?.denivelareNegativaM ? (
+                <FieldError>{errors.denivelareNegativaM}</FieldError>
+              ) : (
+                <FieldDescription>Introdu magnitudinea (fără semn minus).</FieldDescription>
+              )}
+            </Field>
+            <Field data-invalid={Boolean(errors?.extensieM) || undefined}>
+              <FieldLabel htmlFor="extensieM">Extensie</FieldLabel>
+              <Input
+                id="extensieM"
+                name="extensieM"
+                type="number"
+                min={0}
+                step={1}
+                inputMode="numeric"
+                defaultValue={values.extensieM ?? ""}
+                aria-invalid={Boolean(errors?.extensieM)}
+              />
+              {errors?.extensieM ? <FieldError>{errors.extensieM}</FieldError> : null}
+            </Field>
+            <Field data-invalid={Boolean(errors?.altitudineAbsolutaM) || undefined}>
+              <FieldLabel htmlFor="altitudineAbsolutaM">Altitudine absolută</FieldLabel>
+              <Input
+                id="altitudineAbsolutaM"
+                name="altitudineAbsolutaM"
+                type="number"
+                min={0}
+                step={1}
+                inputMode="numeric"
+                placeholder="ex. 356"
+                defaultValue={values.altitudineAbsolutaM ?? ""}
+                aria-invalid={Boolean(errors?.altitudineAbsolutaM)}
+              />
+              {errors?.altitudineAbsolutaM ? (
+                <FieldError>{errors.altitudineAbsolutaM}</FieldError>
+              ) : null}
+            </Field>
+            <Field data-invalid={Boolean(errors?.altitudineRelativaM) || undefined}>
+              <FieldLabel htmlFor="altitudineRelativaM">Altitudine relativă</FieldLabel>
+              <Input
+                id="altitudineRelativaM"
+                name="altitudineRelativaM"
+                type="number"
+                min={0}
+                step={1}
+                inputMode="numeric"
+                defaultValue={values.altitudineRelativaM ?? ""}
+                aria-invalid={Boolean(errors?.altitudineRelativaM)}
+              />
+              {errors?.altitudineRelativaM ? (
+                <FieldError>{errors.altitudineRelativaM}</FieldError>
+              ) : null}
+            </Field>
+          </div>
+        </div>
 
         <Field data-invalid={Boolean(errors?.rezumat) || undefined}>
           <FieldLabel htmlFor="rezumat">Rezumat</FieldLabel>

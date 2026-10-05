@@ -4,6 +4,7 @@ import { PublicStorageImage } from "@/app/_components/PublicStorageImage";
 import { pesteraCover, pesteraExcerpt, pesteraPublicPath, type PesteraEntry } from "@/lib/pesteri";
 import { COMPACT_CAROUSEL_IMAGE_CLASS } from "@/app/_components/noutati-compact-carousel";
 import { cn } from "@/lib/utils";
+import { PesteraImageSpecsOverlay } from "@/app/_components/PesteraImageSpecsOverlay";
 import { CardPlaceholder } from "@/components/ui/card-placeholder";
 
 type PesteraListingCardProps = {
@@ -87,6 +88,7 @@ export function PesteraListingCard({
               Peșteră
             </span>
           ) : null}
+          <PesteraImageSpecsOverlay entry={entry} />
         </div>
         <article
           className={cn(

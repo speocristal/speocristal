@@ -14,6 +14,7 @@ import {
 import { isEmptyNoutateHtml, sanitizeNoutateHtml } from "@/lib/noutati-html";
 import { isAllowedPublicImageUrl } from "@/lib/storage-images";
 import { createClient } from "@/lib/supabase/server";
+import { PESTERI_METRI_MAX } from "@/lib/pesteri-specs";
 import { isYoutubeVideoId } from "@/lib/youtube";
 import type { TablesInsert } from "@/lib/supabase/database.types";
 
@@ -25,7 +26,14 @@ type FieldName =
   | "descriere"
   | "imagineCoperta"
   | "galerie"
-  | "videouriYoutube";
+  | "videouriYoutube"
+  | "dezvoltareM"
+  | "denivelareTotalM"
+  | "denivelarePozitivaM"
+  | "denivelareNegativaM"
+  | "extensieM"
+  | "altitudineAbsolutaM"
+  | "altitudineRelativaM";
 
 export type PesteraFormValues = {
   titlu: string;
@@ -36,6 +44,13 @@ export type PesteraFormValues = {
   imagineCoperta: string;
   galerie: string[];
   videouriYoutube: string[];
+  dezvoltareM: number | null;
+  denivelareTotalM: number | null;
+  denivelarePozitivaM: number | null;
+  denivelareNegativaM: number | null;
+  extensieM: number | null;
+  altitudineAbsolutaM: number | null;
+  altitudineRelativaM: number | null;
 };
 
 export type PesteraFormState =
@@ -50,7 +65,30 @@ function isImageUrl(value: string) {
   return isAllowedPublicImageUrl(value, PESTERI_BUCKET);
 }
 
+function parseMetriField(
+  raw: FormDataEntryValue | null,
+  field: FieldName,
+  fieldErrors: Record<string, string>,
+): number | null {
+  const text = String(raw ?? "").trim();
+  if (!text) {
+    return null;
+  }
+  if (!/^\d+$/.test(text)) {
+    fieldErrors[field] = "Introdu un număr întreg (metri).";
+    return null;
+  }
+  const value = Number(text);
+  if (!Number.isInteger(value) || value < 0 || value > PESTERI_METRI_MAX) {
+    fieldErrors[field] = `Valoarea trebuie să fie între 0 și ${PESTERI_METRI_MAX}.`;
+    return null;
+  }
+  return value;
+}
+
 function parsePesteraForm(formData: FormData) {
+  const fieldErrors: Record<string, string> = {};
+
   const values: PesteraFormValues = {
     titlu: String(formData.get("titlu") ?? "").trim(),
     slug: String(formData.get("slug") ?? "").trim().toLowerCase(),
@@ -60,8 +98,34 @@ function parsePesteraForm(formData: FormData) {
     imagineCoperta: String(formData.get("imagineCoperta") ?? "").trim(),
     galerie: formData.getAll("galerie").map(String).filter(Boolean),
     videouriYoutube: formData.getAll("videouriYoutube").map(String).filter(Boolean),
+    dezvoltareM: parseMetriField(formData.get("dezvoltareM"), "dezvoltareM", fieldErrors),
+    denivelareTotalM: parseMetriField(
+      formData.get("denivelareTotalM"),
+      "denivelareTotalM",
+      fieldErrors,
+    ),
+    denivelarePozitivaM: parseMetriField(
+      formData.get("denivelarePozitivaM"),
+      "denivelarePozitivaM",
+      fieldErrors,
+    ),
+    denivelareNegativaM: parseMetriField(
+      formData.get("denivelareNegativaM"),
+      "denivelareNegativaM",
+      fieldErrors,
+    ),
+    extensieM: parseMetriField(formData.get("extensieM"), "extensieM", fieldErrors),
+    altitudineAbsolutaM: parseMetriField(
+      formData.get("altitudineAbsolutaM"),
+      "altitudineAbsolutaM",
+      fieldErrors,
+    ),
+    altitudineRelativaM: parseMetriField(
+      formData.get("altitudineRelativaM"),
+      "altitudineRelativaM",
+      fieldErrors,
+    ),
   };
-  const fieldErrors: NonNullable<PesteraFormState>["fieldErrors"] = {};
 
   if (!values.titlu) {
     fieldErrors.titlu = "Titlul nu poate fi gol.";
@@ -131,6 +195,13 @@ function parsePesteraForm(formData: FormData) {
     imagine_coperta: values.imagineCoperta || null,
     galerie,
     videouri_youtube: videouriYoutube,
+    dezvoltare_m: values.dezvoltareM,
+    denivelare_total_m: values.denivelareTotalM,
+    denivelare_pozitiva_m: values.denivelarePozitivaM,
+    denivelare_negativa_m: values.denivelareNegativaM,
+    extensie_m: values.extensieM,
+    altitudine_absoluta_m: values.altitudineAbsolutaM,
+    altitudine_relativa_m: values.altitudineRelativaM,
   };
 
   return {

@@ -15,6 +15,7 @@ import {
   pesteraPublicPath,
 } from "@/lib/pesteri";
 import { LinkedNoutatiSection } from "@/app/_components/LinkedNoutatiSection";
+import { PesteraHeroSpecs } from "@/app/_components/PesteraHeroSpecs";
 import { PublicArticleHero } from "@/app/_components/PublicArticleHero";
 import { getNoutatiForPestera } from "@/lib/noutati-pesteri-data";
 import { getPesteraByParam } from "@/lib/pesteri-data";
@@ -72,15 +73,30 @@ export default async function PesteraPage({ params }: PageProps<"/pesteri/[id]">
             <Link data-hero-reveal href={PESTERI_PUBLIC_PATH} className="inline-flex items-center gap-3 text-sm font-semibold text-[#e0e5ba] transition hover:gap-5">← Toate peșterile</Link>
             <p data-hero-reveal className="mt-16 text-xs font-bold uppercase tracking-[.2em] text-[#dce1b7] sm:mt-24">Peșteri</p>
             <h1 data-hero-reveal className="mt-6 max-w-5xl text-[clamp(3rem,7vw,7rem)] font-semibold leading-[.98] tracking-[-.075em]">{entry.titlu}</h1>
-            {entry.locatie ? <p data-hero-reveal className="mt-8 inline-flex items-center gap-2 text-base text-white/75 sm:text-lg"><MapPinIcon className="size-5 shrink-0" aria-hidden />{entry.locatie}</p> : null}
-            <div data-hero-reveal className="mt-14 flex items-center justify-between border-t border-white/25 pt-5 text-xs font-semibold uppercase tracking-[.17em] text-white/65"><span>Explorare și documentare</span><span aria-hidden>↓</span></div>
+            {entry.locatie ? (
+              <p
+                data-hero-reveal
+                className="mt-8 inline-flex items-center gap-2 text-base text-white/75 sm:text-lg"
+              >
+                <MapPinIcon className="size-5 shrink-0" aria-hidden />
+                {entry.locatie}
+              </p>
+            ) : null}
+            <PesteraHeroSpecs entry={entry} data-hero-reveal />
+            <div
+              data-hero-reveal
+              className="mt-14 flex items-center justify-between border-t border-white/25 pt-5 text-xs font-semibold uppercase tracking-[.17em] text-white/65"
+            >
+              <span>Explorare și documentare</span>
+              <span aria-hidden>↓</span>
+            </div>
           </PublicArticleHero>
 
           <div className="mx-auto max-w-6xl px-5 pb-24 pt-16 sm:px-8 sm:pt-24">
             {/* HTML curățat la salvare, scris doar de admini. */}
             <div
               data-home-reveal
-              className="articol-continut mx-auto max-w-6xl text-base leading-8 text-[#3f4a3c] sm:text-lg"
+              className="articol-continut text-base leading-8 text-[#3f4a3c] sm:text-lg"
               dangerouslySetInnerHTML={{ __html: entry.descriere }}
             />
             {galerieUrls.length > 0 ? (
