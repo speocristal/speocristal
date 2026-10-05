@@ -14,6 +14,7 @@ import {
 import { isEmptyNoutateHtml, sanitizeNoutateHtml } from "@/lib/noutati-html";
 import { isAllowedPublicImageUrl } from "@/lib/storage-images";
 import { createClient } from "@/lib/supabase/server";
+import { isYoutubeVideoId } from "@/lib/youtube";
 import type { TablesInsert } from "@/lib/supabase/database.types";
 
 type FieldName =
@@ -23,7 +24,8 @@ type FieldName =
   | "locatie"
   | "descriere"
   | "imagineCoperta"
-  | "galerie";
+  | "galerie"
+  | "videouriYoutube";
 
 export type PesteraFormValues = {
   titlu: string;
@@ -33,6 +35,7 @@ export type PesteraFormValues = {
   descriere: string;
   imagineCoperta: string;
   galerie: string[];
+  videouriYoutube: string[];
 };
 
 export type PesteraFormState =
@@ -56,6 +59,7 @@ function parsePesteraForm(formData: FormData) {
     descriere: sanitizeNoutateHtml(String(formData.get("descriere") ?? "")),
     imagineCoperta: String(formData.get("imagineCoperta") ?? "").trim(),
     galerie: formData.getAll("galerie").map(String).filter(Boolean),
+    videouriYoutube: formData.getAll("videouriYoutube").map(String).filter(Boolean),
   };
   const fieldErrors: NonNullable<PesteraFormState>["fieldErrors"] = {};
 
@@ -111,6 +115,13 @@ function parsePesteraForm(formData: FormData) {
     fieldErrors.galerie = "Galeria conține o adresă de imagine nepermisă.";
   }
 
+  const videouriYoutube = [...new Set(values.videouriYoutube)];
+  if (videouriYoutube.length > PESTERI_LIMITS.videouriYoutube) {
+    fieldErrors.videouriYoutube = `Poți adăuga cel mult ${PESTERI_LIMITS.videouriYoutube} video-uri.`;
+  } else if (!videouriYoutube.every(isYoutubeVideoId)) {
+    fieldErrors.videouriYoutube = "Lista conține un link YouTube invalid.";
+  }
+
   const data: TablesInsert<"pesteri"> = {
     titlu: values.titlu,
     slug: values.slug,
@@ -119,6 +130,7 @@ function parsePesteraForm(formData: FormData) {
     descriere: values.descriere,
     imagine_coperta: values.imagineCoperta || null,
     galerie,
+    videouri_youtube: videouriYoutube,
   };
 
   return {

@@ -360,6 +360,7 @@ export type Database = {
           descriere: string;
           imagine_coperta: string | null;
           galerie: string[];
+          videouri_youtube: string[];
           created_at: string;
           updated_at: string;
         };
@@ -372,6 +373,7 @@ export type Database = {
           descriere?: string;
           imagine_coperta?: string | null;
           galerie?: string[];
+          videouri_youtube?: string[];
           created_at?: string;
           updated_at?: string;
         };
@@ -384,6 +386,7 @@ export type Database = {
           descriere?: string;
           imagine_coperta?: string | null;
           galerie?: string[];
+          videouri_youtube?: string[];
           created_at?: string;
           updated_at?: string;
         };

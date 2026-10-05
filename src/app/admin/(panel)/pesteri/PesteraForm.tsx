@@ -21,6 +21,7 @@ import {
 } from "@/lib/pesteri";
 import { CoverUploader } from "./CoverUploader";
 import { GalerieUploader } from "./GalerieUploader";
+import { YoutubeVideosEditor } from "@/app/admin/_components/YoutubeVideosEditor";
 import { RichTextEditor } from "./RichTextEditor";
 import type { PesteraFormState } from "./actions";
 
@@ -49,6 +50,7 @@ export function PesteraForm({ action, entry, submitLabel }: PesteraFormProps) {
     descriere: entry?.descriere ?? "",
     imagineCoperta: entry?.imagine_coperta ?? "",
     galerie: entry?.galerie ?? [],
+    videouriYoutube: entry?.videouri_youtube ?? [],
   };
   const fieldsKey = state?.values ? JSON.stringify(state.values) : "initial";
 
@@ -206,6 +208,21 @@ export function PesteraForm({ action, entry, submitLabel }: PesteraFormProps) {
             onError={setUploadError}
           />
           {errors?.galerie ? <FieldError>{errors.galerie}</FieldError> : null}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.videouriYoutube) || undefined}>
+          <FieldLabel>Galerie video (YouTube)</FieldLabel>
+          <FieldDescription>
+            Link-uri YouTube afișate pe pagina peșterii, cu redare în modal (ca la noutăți).
+          </FieldDescription>
+          <YoutubeVideosEditor
+            name="videouriYoutube"
+            defaultValue={values.videouriYoutube}
+            maxVideos={PESTERI_LIMITS.videouriYoutube}
+          />
+          {errors?.videouriYoutube ? (
+            <FieldError>{errors.videouriYoutube}</FieldError>
+          ) : null}
         </Field>
 
         {uploadError ? (

@@ -16,6 +16,7 @@ export const PESTERI_LIMITS = {
   rezumat: 400,
   locatie: 200,
   galerie: 30,
+  videouriYoutube: 10,
 } as const;
 
 export { NOUTATE_SLUG_RE as PESTERA_SLUG_RE, slugifyTitlu };

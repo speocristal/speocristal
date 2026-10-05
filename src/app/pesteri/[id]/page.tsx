@@ -6,6 +6,7 @@ import { HomeFooter } from "@/app/_homeComponents/HomeFooter";
 import { HomeHeader } from "@/app/_homeComponents/HomeHeader";
 import { HomeMotion } from "@/app/_homeComponents/HomeMotion";
 import { NoutateGalerie } from "@/app/noutati/NoutateGalerie";
+import { NoutateVideoGalerie } from "@/app/noutati/NoutateVideoGalerie";
 import {
   PESTERI_PUBLIC_PATH,
   pesteraCover,
@@ -85,6 +86,12 @@ export default async function PesteraPage({ params }: PageProps<"/pesteri/[id]">
             {galerieUrls.length > 0 ? (
               <div data-home-reveal="photo" className="mt-16">
                 <NoutateGalerie urls={galerieUrls} titlu={entry.titlu} className="mt-0" />
+              </div>
+            ) : null}
+
+            {entry.videouri_youtube.length > 0 ? (
+              <div data-home-reveal className="mt-16">
+                <NoutateVideoGalerie videoIds={entry.videouri_youtube} titlu={entry.titlu} />
               </div>
             ) : null}
           </div>

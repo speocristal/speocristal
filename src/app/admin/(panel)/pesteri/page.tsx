@@ -7,6 +7,7 @@ import {
   MountainIcon,
   PencilIcon,
   PlusIcon,
+  VideoIcon,
 } from "lucide-react";
 import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
@@ -108,15 +109,26 @@ export default async function AdminPesteriPage() {
                     ) : null}
                   </TableCell>
                   <TableCell className="hidden px-5 text-right text-muted-foreground sm:table-cell">
-                    {entry.galerie.length > 0 || entry.imagine_coperta ? (
-                      <span
-                        className="inline-flex items-center gap-1 tabular-nums"
-                        title="Imagini (copertă + galerie)"
-                      >
-                        <ImagesIcon className="size-3.5" aria-hidden />
-                        {entry.galerie.length + (entry.imagine_coperta ? 1 : 0)}
-                      </span>
-                    ) : null}
+                    <div className="inline-flex items-center justify-end gap-3">
+                      {entry.galerie.length > 0 || entry.imagine_coperta ? (
+                        <span
+                          className="inline-flex items-center gap-1 tabular-nums"
+                          title="Imagini (copertă + galerie)"
+                        >
+                          <ImagesIcon className="size-3.5" aria-hidden />
+                          {entry.galerie.length + (entry.imagine_coperta ? 1 : 0)}
+                        </span>
+                      ) : null}
+                      {entry.videouri_youtube.length > 0 ? (
+                        <span
+                          className="inline-flex items-center gap-1 tabular-nums"
+                          title="Video YouTube"
+                        >
+                          <VideoIcon className="size-3.5" aria-hidden />
+                          {entry.videouri_youtube.length}
+                        </span>
+                      ) : null}
+                    </div>
                   </TableCell>
                   <TableCell className="px-5 text-right">
                     <div className="flex items-center justify-end gap-1">
