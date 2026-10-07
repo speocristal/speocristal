@@ -10,17 +10,11 @@ import { useClubSocial } from "@/app/_components/ClubSocialProvider";
 import { Dialog } from "@/components/ui/dialog";
 import { CLUB_NAME } from "@/lib/club";
 import { REDIRECTIONEAZA_SPEOCRISTAL_URL } from "@/lib/redirectioneaza";
+import { SITE_MAIN_NAV } from "@/lib/site-nav";
 import { cn } from "@/lib/utils";
 import { CaveBackdrop } from "@/components/ui/cave-backdrop";
 
-const mainLinks = [
-  { href: "/", label: "Acasă" },
-  { href: "/istorie", label: "Despre noi" },
-  { href: "/pesteri", label: "Peșteri" },
-  { href: "/noutati", label: "Noutăți" },
-  { href: "/evenimente", label: "Evenimente" },
-] as const;
-
+const mainLinks = SITE_MAIN_NAV;
 const mobileNavLinks = [...mainLinks, { href: "/contact", label: "Contact" }] as const;
 
 const mobileHeaderTopClass =

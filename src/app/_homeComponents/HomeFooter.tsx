@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useClubSocial } from "@/app/_components/ClubSocialProvider";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "./icons";
 import { CLUB_NAME } from "@/lib/club";
+import { SITE_FOOTER_NAV } from "@/lib/site-nav";
 import { Logo } from "./Logo";
 
 export function HomeFooter() {
@@ -64,20 +65,25 @@ export function HomeFooter() {
           </div>
           <nav
             aria-label="Navigare subsol"
-            className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/80"
+            className="flex max-w-md flex-wrap gap-x-6 gap-y-3 text-sm text-white/80 sm:max-w-none sm:justify-end"
           >
-            <Link href="/pesteri" className="hover:text-white">
-              Peșteri
-            </Link>
-            <Link href="/istorie" className="hover:text-white">
-              Despre noi
-            </Link>
-            <Link href="/noutati" className="hover:text-white">
-              Noutăți
-            </Link>
-            <Link href="/contact" className="hover:text-white">
-              Contact
-            </Link>
+            {SITE_FOOTER_NAV.map((link) =>
+              link.external ? (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white"
+                >
+                  {link.label}
+                </a>
+              ) : (
+                <Link key={link.href} href={link.href} className="hover:text-white">
+                  {link.label}
+                </Link>
+              ),
+            )}
           </nav>
         </div>
 
