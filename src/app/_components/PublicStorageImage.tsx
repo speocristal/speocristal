@@ -1,6 +1,5 @@
 import Image from "next/image";
-import { NOUTATI_BUCKET } from "@/lib/noutati";
-import { isPublicStorageImageUrl } from "@/lib/storage-images";
+import { isOptimizableMediaImageUrl } from "@/lib/storage-images";
 import { cn } from "@/lib/utils";
 
 type PublicStorageImageProps = {
@@ -21,7 +20,7 @@ export function PublicStorageImage({
   priority,
   loading,
 }: PublicStorageImageProps) {
-  const optimizable = isPublicStorageImageUrl(src, NOUTATI_BUCKET);
+  const optimizable = isOptimizableMediaImageUrl(src);
 
   if (optimizable) {
     return (
