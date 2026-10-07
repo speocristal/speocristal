@@ -1,8 +1,5 @@
 "use client";
 
-import { NOUTATI_BUCKET } from "@/lib/noutati";
-import { createClient } from "@/lib/supabase/client";
-
 export const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 export const ACCEPTED_IMAGE_TYPES = "image/jpeg,image/png,image/webp,image/gif,image/avif";
 
@@ -23,11 +20,10 @@ export function validateAdminImageFile(file: File) {
   }
 }
 
-function useS3UploadFromBrowser() {
-  return Boolean(process.env.NEXT_PUBLIC_MEDIA_URL?.trim());
-}
+/** Încarcă prin API (WebP max 1920px) → S3 sau Supabase Storage. */
+export async function uploadAdminMedia(file: File, objectKey: string): Promise<string> {
+  validateAdminImageFile(file);
 
-async function uploadViaS3Api(file: File, objectKey: string): Promise<string> {
   const formData = new FormData();
   formData.append("file", file);
   formData.append("key", objectKey);
@@ -42,26 +38,4 @@ async function uploadViaS3Api(file: File, objectKey: string): Promise<string> {
     throw new Error(payload?.error ?? `Nu s-a putut încărca „${file.name}”.`);
   }
   return payload.url;
-}
-
-async function uploadViaSupabase(file: File, objectKey: string): Promise<string> {
-  const supabase = createClient();
-  const { error } = await supabase.storage
-    .from(NOUTATI_BUCKET)
-    .upload(objectKey, file, { contentType: file.type, cacheControl: "31536000" });
-
-  if (error) {
-    throw new Error(`Nu s-a putut încărca „${file.name}”: ${error.message}`);
-  }
-
-  return supabase.storage.from(NOUTATI_BUCKET).getPublicUrl(objectKey).data.publicUrl;
-}
-
-/** Încarcă imagine admin → S3 (dacă e configurat) sau Supabase Storage. */
-export async function uploadAdminMedia(file: File, objectKey: string): Promise<string> {
-  validateAdminImageFile(file);
-  if (useS3UploadFromBrowser()) {
-    return uploadViaS3Api(file, objectKey);
-  }
-  return uploadViaSupabase(file, objectKey);
 }

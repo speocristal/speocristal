@@ -1,7 +1,12 @@
 import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/admin/auth";
 import { isS3MediaConfigured } from "@/lib/media-storage";
+import {
+  optimizeUploadImage,
+  uploadObjectKeyWithExtension,
+} from "@/lib/optimize-upload-image";
 import { assertValidObjectKey, putPublicImageObject } from "@/lib/s3-server";
+import { putSupabasePublicImage } from "@/lib/supabase-storage-server";
 
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 const ALLOWED_TYPES = new Set([
@@ -16,13 +21,6 @@ export async function POST(request: Request) {
   const session = await getAdminSession();
   if (!session?.isAdmin) {
     return NextResponse.json({ error: "Neautorizat." }, { status: 401 });
-  }
-
-  if (!isS3MediaConfigured()) {
-    return NextResponse.json(
-      { error: "S3 nu este configurat pe server (variabile AWS)." },
-      { status: 503 },
-    );
   }
 
   let formData: FormData;
@@ -48,9 +46,15 @@ export async function POST(request: Request) {
   }
 
   try {
-    const key = assertValidObjectKey(keyRaw);
-    const bytes = new Uint8Array(await file.arrayBuffer());
-    const url = await putPublicImageObject(key, bytes, file.type);
+    const rawKey = assertValidObjectKey(keyRaw);
+    const input = new Uint8Array(await file.arrayBuffer());
+    const optimized = await optimizeUploadImage(input, file.type);
+    const objectKey = uploadObjectKeyWithExtension(rawKey, optimized.extension);
+
+    const url = isS3MediaConfigured()
+      ? await putPublicImageObject(objectKey, optimized.data, optimized.contentType)
+      : await putSupabasePublicImage(objectKey, optimized.data, optimized.contentType);
+
     return NextResponse.json({ url });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Eroare la upload.";
