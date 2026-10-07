@@ -22,7 +22,7 @@ export function PesteraInfiniteListing({ initialEntries, total }: PesteraInfinit
     <>
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         {entries.map((entry, index) => (
-          <PesteraListingCard key={entry.id} entry={entry} index={index} placeholderIndex={placeholderIndices[index]} featured={index === 0} />
+          <PesteraListingCard key={entry.id} entry={entry} index={index} placeholderIndex={placeholderIndices[index]} />
         ))}
       </ul>
 
