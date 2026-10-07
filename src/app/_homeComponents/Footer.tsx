@@ -6,15 +6,16 @@ import { Button } from "@/components/ui/button";
 import { Container } from "./Container";
 import { FacebookIcon, InstagramIcon, YoutubeIcon } from "./icons";
 import { Logo } from "./Logo";
+import { CLUB_SOCIAL } from "./social-links";
 
 const SOCIAL = [
   {
-    href: "https://facebook.com",
+    href: CLUB_SOCIAL.facebook,
     label: "Facebook",
     icon: FacebookIcon,
   },
   {
-    href: "https://instagram.com",
+    href: CLUB_SOCIAL.instagram,
     label: "Instagram",
     icon: InstagramIcon,
   },
