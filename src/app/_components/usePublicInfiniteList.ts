@@ -9,13 +9,34 @@ type PageResponse<T> = {
   hasMore: boolean;
 };
 
+function buildSearchParams(
+  offset: number,
+  filterParams?: Record<string, string | undefined>,
+) {
+  const params = new URLSearchParams({
+    offset: String(offset),
+    limit: String(PUBLIC_LIST_PAGE_SIZE),
+  });
+  if (filterParams) {
+    for (const [key, value] of Object.entries(filterParams)) {
+      if (value) {
+        params.set(key, value);
+      }
+    }
+  }
+  return params;
+}
+
 export function usePublicInfiniteList<T extends { id: number }>(
   initialEntries: T[],
-  total: number,
+  initialTotal: number,
   apiPath: string,
+  filterParams?: Record<string, string | undefined>,
 ) {
+  const filterKey = JSON.stringify(filterParams ?? {});
   const [entries, setEntries] = useState(initialEntries);
-  const [hasMore, setHasMore] = useState(initialEntries.length < total);
+  const [total, setTotal] = useState(initialTotal);
+  const [hasMore, setHasMore] = useState(initialEntries.length < initialTotal);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
@@ -23,10 +44,13 @@ export function usePublicInfiniteList<T extends { id: number }>(
   const hasMoreRef = useRef(hasMore);
   const offsetRef = useRef(initialEntries.length);
   const apiPathRef = useRef(apiPath);
+  const filterParamsRef = useRef(filterParams);
+  const skipFilterFetchRef = useRef(true);
 
   hasMoreRef.current = hasMore;
   offsetRef.current = entries.length;
   apiPathRef.current = apiPath;
+  filterParamsRef.current = filterParams;
 
   const loadMore = useCallback(async () => {
     if (loadingRef.current || !hasMoreRef.current) return;
@@ -35,10 +59,7 @@ export function usePublicInfiniteList<T extends { id: number }>(
     setError(null);
 
     try {
-      const params = new URLSearchParams({
-        offset: String(offsetRef.current),
-        limit: String(PUBLIC_LIST_PAGE_SIZE),
-      });
+      const params = buildSearchParams(offsetRef.current, filterParamsRef.current);
       const res = await fetch(`${apiPathRef.current}?${params}`);
       if (!res.ok) {
         throw new Error("Eroare la încărcare");
@@ -49,6 +70,7 @@ export function usePublicInfiniteList<T extends { id: number }>(
         const next = data.entries.filter((e) => !seen.has(e.id));
         return [...prev, ...next];
       });
+      setTotal(data.total);
       setHasMore(data.hasMore);
     } catch {
       setError("Nu s-au putut încărca mai multe. Încearcă din nou.");
@@ -57,6 +79,48 @@ export function usePublicInfiniteList<T extends { id: number }>(
       setLoading(false);
     }
   }, []);
+
+  useEffect(() => {
+    if (skipFilterFetchRef.current) {
+      skipFilterFetchRef.current = false;
+      return;
+    }
+
+    let cancelled = false;
+    loadingRef.current = true;
+    setLoading(true);
+    setError(null);
+
+    void (async () => {
+      try {
+        const params = buildSearchParams(0, filterParamsRef.current);
+        const res = await fetch(`${apiPathRef.current}?${params}`);
+        if (!res.ok) {
+          throw new Error("Eroare la încărcare");
+        }
+        const data = (await res.json()) as PageResponse<T>;
+        if (cancelled) {
+          return;
+        }
+        setEntries(data.entries);
+        setTotal(data.total);
+        setHasMore(data.hasMore);
+      } catch {
+        if (!cancelled) {
+          setError("Nu s-au putut filtra articolele. Încearcă din nou.");
+        }
+      } finally {
+        if (!cancelled) {
+          loadingRef.current = false;
+          setLoading(false);
+        }
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [filterKey]);
 
   useEffect(() => {
     if (!hasMore) return;
@@ -76,5 +140,5 @@ export function usePublicInfiniteList<T extends { id: number }>(
     return () => observer.disconnect();
   }, [hasMore, loadMore]);
 
-  return { entries, hasMore, loading, error, sentinelRef, loadMore };
+  return { entries, total, hasMore, loading, error, sentinelRef, loadMore };
 }

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getNoutatiEntriesPage } from "@/lib/noutati-data";
+import { getNoutatiEntriesPage, parseNoutatiCategorieFilter } from "@/lib/noutati-data";
 import { PUBLIC_LIST_PAGE_SIZE } from "@/lib/public-list";
 
 export async function GET(request: Request) {
@@ -12,7 +12,8 @@ export async function GET(request: Request) {
   }
 
   try {
-    const page = await getNoutatiEntriesPage(offset, limit);
+    const categorie = parseNoutatiCategorieFilter(searchParams.get("categorie"));
+    const page = await getNoutatiEntriesPage(offset, limit, categorie);
     return NextResponse.json(page);
   } catch {
     return NextResponse.json(

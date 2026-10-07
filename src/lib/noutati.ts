@@ -67,6 +67,26 @@ export function noutateCategorieValue(entry: Pick<NoutateEntry, "etichete">): No
   return isNoutateCategorie(value) ? value : NOUTATI_CATEGORIE_DEFAULT;
 }
 
+export type NoutatiCategorieFacet = {
+  value: NoutateCategorie;
+  label: string;
+  count: number;
+};
+
+/** Categorii prezente în listă, în ordinea din admin. */
+export function noutatiCategorieFacets(entries: NoutateEntry[]): NoutatiCategorieFacet[] {
+  const counts = new Map<NoutateCategorie, number>();
+  for (const entry of entries) {
+    const value = noutateCategorieValue(entry);
+    counts.set(value, (counts.get(value) ?? 0) + 1);
+  }
+  return NOUTATI_CATEGORII.filter((item) => counts.has(item.value)).map((item) => ({
+    value: item.value,
+    label: item.label,
+    count: counts.get(item.value)!,
+  }));
+}
+
 export const NOUTATI_LIMITS = {
   titlu: 200,
   subtitlu: 300,

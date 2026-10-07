@@ -2,7 +2,11 @@ import "server-only";
 
 import { createClient } from "@/lib/supabase/server";
 import {
+  isNoutateCategorie,
+  noutatiCategorieFacets,
+  noutateCategorieValue,
   noutateDataAfisata,
+  type NoutateCategorie,
   type NoutateEntry,
 } from "@/lib/noutati";
 import { paginatePublicList, PUBLIC_LIST_PAGE_SIZE } from "@/lib/public-list";
@@ -45,9 +49,27 @@ export async function getLatestNoutateNotice() {
 export async function getNoutatiEntriesPage(
   offset: number,
   limit = PUBLIC_LIST_PAGE_SIZE,
+  categorie?: NoutateCategorie | null,
 ) {
-  const all = await getNoutatiEntries();
+  let all = await getNoutatiEntries();
+  if (categorie) {
+    all = all.filter((entry) => noutateCategorieValue(entry) === categorie);
+  }
   return paginatePublicList(all, offset, limit);
+}
+
+export async function getNoutatiCategorieFacets() {
+  const all = await getNoutatiEntries();
+  return noutatiCategorieFacets(all);
+}
+
+export function parseNoutatiCategorieFilter(
+  raw: string | null,
+): NoutateCategorie | null {
+  if (!raw?.trim()) {
+    return null;
+  }
+  return isNoutateCategorie(raw) ? raw : null;
 }
 
 export async function getNoutateEntryById(
