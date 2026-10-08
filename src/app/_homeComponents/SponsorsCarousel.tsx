@@ -59,7 +59,7 @@ function SponsorCard({ sponsor }: { sponsor: HomeSponsorItem }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`${sponsor.name} — site partener`}
-        className={`${CARD_CLASS} hover:bg-[#dce1b0] hover:text-[#293328] focus-visible:bg-[#dce1b0] focus-visible:text-[#293328] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white`}
+        className={`${CARD_CLASS} hover:bg-white/10 focus-visible:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white`}
       >
         <SponsorCardContent sponsor={sponsor} />
       </a>
