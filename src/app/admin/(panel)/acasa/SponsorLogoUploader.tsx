@@ -8,7 +8,7 @@ import {
   ACCEPTED_IMAGE_TYPES,
   uploadPaginaHeroImage,
 } from "@/app/admin/_components/pagini-hero/upload";
-import { isPublicStorageImageUrl } from "@/lib/storage-images";
+import { isAllowedPublicImageUrl } from "@/lib/storage-images";
 import { PAGINI_HERO_BUCKET } from "@/lib/pagini-hero";
 
 type SponsorLogoUploaderProps = {
@@ -22,7 +22,7 @@ function normalizeStoredLogoUrl(value: string) {
   if (!trimmed) {
     return "";
   }
-  if (isPublicStorageImageUrl(trimmed, PAGINI_HERO_BUCKET)) {
+  if (isAllowedPublicImageUrl(trimmed, PAGINI_HERO_BUCKET)) {
     return trimmed;
   }
   return "";

@@ -13,7 +13,7 @@ import {
   type PaginaHeroSectionSlug,
 } from "@/lib/pagini-hero";
 import { getPaginaHeroRow } from "@/lib/pagini-hero-data";
-import { isPublicStorageImageUrl } from "@/lib/storage-images";
+import { isAllowedPublicImageUrl } from "@/lib/storage-images";
 import { createClient } from "@/lib/supabase/server";
 import type { TablesInsert } from "@/lib/supabase/database.types";
 
@@ -150,7 +150,7 @@ function validate(slug: PaginaHeroSectionSlug, values: PaginaHeroFormValues) {
 
   if (
     values.imagineUrl &&
-    !isPublicStorageImageUrl(values.imagineUrl, PAGINI_HERO_BUCKET)
+    !isAllowedPublicImageUrl(values.imagineUrl, PAGINI_HERO_BUCKET)
   ) {
     fieldErrors.imagineUrl = "Imaginea trebuie încărcată din admin.";
   }

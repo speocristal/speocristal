@@ -4,16 +4,14 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import type { HomeSponsorItem } from "@/lib/home-data";
-import { isPublicStorageImageUrl } from "@/lib/storage-images";
-import { PAGINI_HERO_BUCKET } from "@/lib/pagini-hero";
+import { isOptimizableMediaImageUrl } from "@/lib/storage-images";
 
 const CARD_CLASS =
   "group relative flex h-full w-[72vw] shrink-0 flex-col items-center justify-center gap-4 border-b border-r border-white/15 px-4 py-8 text-center transition-colors duration-300 sm:w-[42vw] md:w-[32vw] lg:w-[24vw] xl:w-[20vw]";
 
 function SponsorCardContent({ sponsor }: { sponsor: HomeSponsorItem }) {
   const external = (sponsor.href?.trim() || "").startsWith("http");
-  const optimizable =
-    sponsor.logoUrl && isPublicStorageImageUrl(sponsor.logoUrl, PAGINI_HERO_BUCKET);
+  const optimizable = sponsor.logoUrl && isOptimizableMediaImageUrl(sponsor.logoUrl);
 
   return (
     <>

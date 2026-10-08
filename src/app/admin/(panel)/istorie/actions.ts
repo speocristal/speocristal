@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/admin/auth";
 import { ISTORIE_ADMIN_PATH, ISTORIE_LIMITS, ISTORIE_PUBLIC_PATH } from "@/lib/istorie";
 import { NOUTATI_BUCKET } from "@/lib/noutati";
-import { isPublicStorageImageUrl } from "@/lib/storage-images";
+import { isAllowedPublicImageUrl } from "@/lib/storage-images";
 import { isEmptyNoutateHtml, sanitizeNoutateHtml } from "@/lib/noutati-html";
 import { createClient } from "@/lib/supabase/server";
 
@@ -56,7 +56,7 @@ function parseIstorieForm(formData: FormData) {
   const galerie = [...new Set(values.galerie)];
   if (galerie.length > ISTORIE_LIMITS.galerie) {
     fieldErrors.galerie = `Galeria poate avea cel mult ${ISTORIE_LIMITS.galerie} imagini.`;
-  } else if (!galerie.every((url) => isPublicStorageImageUrl(url, NOUTATI_BUCKET))) {
+  } else if (!galerie.every((url) => isAllowedPublicImageUrl(url, NOUTATI_BUCKET))) {
     fieldErrors.galerie = "Galeria conține o adresă de imagine nepermisă.";
   }
 

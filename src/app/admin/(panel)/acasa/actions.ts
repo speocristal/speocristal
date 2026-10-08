@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/admin/auth";
 import { createClient } from "@/lib/supabase/server";
-import { isPublicStorageImageUrl } from "@/lib/storage-images";
+import { isAllowedPublicImageUrl } from "@/lib/storage-images";
 import { PAGINI_HERO_BUCKET } from "@/lib/pagini-hero";
 
 const MAX_FAQ = 20;
@@ -90,21 +90,23 @@ function validateSponsorRows(sponsori: SponsorRowInput[]) {
     fieldErrors.sponsori = `Maximum ${MAX_SPONSORI} sponsori.`;
   }
 
-  for (const row of sponsori) {
+  for (let index = 0; index < sponsori.length; index++) {
+    const row = sponsori[index];
+    const label = `Sponsor ${index + 1}`;
     if (row.nume.length < 2) {
-      fieldErrors.sponsori = "Fiecare sponsor trebuie să aibă un nume (min. 2 caractere).";
+      fieldErrors.sponsori = `${label}: numele trebuie să aibă cel puțin 2 caractere.`;
       break;
     }
     if (row.nume.length > MAX_NUME) {
-      fieldErrors.sponsori = `Numele sponsorilor pot avea cel mult ${MAX_NUME} caractere.`;
+      fieldErrors.sponsori = `${label}: numele poate avea cel mult ${MAX_NUME} caractere.`;
       break;
     }
     if (row.url && (!isValidHttpUrl(row.url) || row.url.length > MAX_URL)) {
-      fieldErrors.sponsori = "Linkurile sponsorilor trebuie să fie URL-uri https:// valide.";
+      fieldErrors.sponsori = `${label}: link invalid (https:// obligatoriu).`;
       break;
     }
-    if (row.logo_url && !isPublicStorageImageUrl(row.logo_url, PAGINI_HERO_BUCKET)) {
-      fieldErrors.sponsori = "Logo-urile trebuie încărcate din admin (Storage).";
+    if (row.logo_url && !isAllowedPublicImageUrl(row.logo_url, PAGINI_HERO_BUCKET)) {
+      fieldErrors.sponsori = `${label}: logo invalid — încarcă din nou imaginea din admin.`;
       break;
     }
   }
