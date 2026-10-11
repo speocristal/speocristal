@@ -1,6 +1,7 @@
 import "server-only";
 
 import {
+  isPaginaHeroPublica,
   mergePaginaHero,
   type PaginaHeroContent,
   type PaginaHeroRow,
@@ -29,6 +30,11 @@ export async function getPaginaHeroRow(
 export async function getPaginaHero(slug: PaginaHeroSlug): Promise<PaginaHeroContent> {
   const row = await getPaginaHeroRow(slug);
   return mergePaginaHero(slug, row);
+}
+
+export async function getEvenimentePaginaPublica(): Promise<boolean> {
+  const row = await getPaginaHeroRow("evenimente");
+  return isPaginaHeroPublica("evenimente", row);
 }
 
 export async function getAllPaginiHeroRows(): Promise<PaginaHeroRow[]> {

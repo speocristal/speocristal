@@ -20,6 +20,7 @@ const LABELS: Record<string, string> = {
   descriere: "Descriere",
   noutati: "Noutăți",
   pesteri: "Peșteri",
+  evenimente: "Evenimente",
   contact: "Contact",
   mesaje: "Mesaje",
   header: "Header pagină",

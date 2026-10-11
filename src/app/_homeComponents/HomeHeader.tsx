@@ -10,18 +10,18 @@ import { useClubSocial } from "@/app/_components/ClubSocialProvider";
 import { Dialog } from "@/components/ui/dialog";
 import { CLUB_NAME } from "@/lib/club";
 import { REDIRECTIONEAZA_SPEOCRISTAL_URL } from "@/lib/redirectioneaza";
-import { SITE_MAIN_NAV } from "@/lib/site-nav";
+import { useSiteNav } from "@/app/_components/SiteNavProvider";
 import { cn } from "@/lib/utils";
 import { CaveBackdrop } from "@/components/ui/cave-backdrop";
 
-const mainLinks = SITE_MAIN_NAV;
-const mobileNavLinks = [...mainLinks, { href: "/contact", label: "Contact" }] as const;
 
 const mobileHeaderTopClass =
   "top-[calc(var(--site-header-top)+env(safe-area-inset-top,0px))]";
 
 export function HomeHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { mainNav } = useSiteNav();
+  const mobileNavLinks = [...mainNav, { href: "/contact", label: "Contact" }] as const;
   const { facebookHref, instagramHref, whatsappHref } = useClubSocial();
   const socialActions = [
     { href: facebookHref, label: "Facebook", Icon: FacebookIcon },
@@ -62,7 +62,7 @@ export function HomeHeader() {
           aria-label="Navigare principală"
           className="site-header-glass hidden min-h-14 w-fit max-w-full items-center gap-1 justify-self-start rounded-full px-2 text-white sm:gap-2 sm:px-3 lg:flex"
         >
-          {mainLinks.map((link) => (
+          {mainNav.map((link) => (
             <Link
               key={link.href}
               href={link.href}

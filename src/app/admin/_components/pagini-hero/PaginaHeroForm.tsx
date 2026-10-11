@@ -55,6 +55,7 @@ export function PaginaHeroForm({ slug, row }: PaginaHeroFormProps) {
   const router = useRouter();
   const { toast } = useAdminToast();
   const isAcasaHero = slug === "acasa";
+  const isEvenimente = slug === "evenimente";
   const [state, formAction, pending] = useActionState(savePaginaHeroAction, undefined);
   const [uploadError, setUploadError] = useState<string | null>(null);
 
@@ -93,6 +94,7 @@ export function PaginaHeroForm({ slug, row }: PaginaHeroFormProps) {
     }
   }, [errors, toast]);
   const values = state?.values ?? rowToValues(slug, row);
+  const paginaPublica = mergePaginaHero(slug, row).publica;
   const fieldsKey = state?.values ? JSON.stringify(state.values) : "initial";
   const listHref = PAGINA_HERO_SECTION_LIST_PATHS[slug];
 
@@ -111,6 +113,30 @@ export function PaginaHeroForm({ slug, row }: PaginaHeroFormProps) {
             <AlertCircleIcon className="size-4 shrink-0" />
             {state.error}
           </FieldError>
+        ) : null}
+
+        {isEvenimente ? (
+          <AdminFormPanel>
+            <div className="flex items-start gap-3">
+              <input
+                id="publica"
+                name="publica"
+                type="checkbox"
+                value="1"
+                defaultChecked={paginaPublica}
+                className="mt-1 size-4 rounded border-input"
+              />
+              <div>
+                <FieldLabel htmlFor="publica" className="cursor-pointer text-base">
+                  Afișează pagina /evenimente pe site
+                </FieldLabel>
+                <FieldDescription>
+                  Debifează pentru a ascunde pagina din meniu și a returna 404 la /evenimente.
+                  Evenimentele individuale rămân gestionabile la tab-ul Conținut.
+                </FieldDescription>
+              </div>
+            </div>
+          </AdminFormPanel>
         ) : null}
 
         <AdminFormPanel>

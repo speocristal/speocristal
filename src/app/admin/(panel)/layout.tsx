@@ -7,6 +7,7 @@ import {
   SidebarTrigger,
 } from "@/components/admin-ui/sidebar";
 import { requireAdmin } from "@/lib/admin/auth";
+import { getEvenimenteEntriesAdmin } from "@/lib/evenimente-data";
 import { getIstorieEntries } from "@/lib/istorie-data";
 import { getNoutatiEntries } from "@/lib/noutati-data";
 import { getPesteriEntries } from "@/lib/pesteri-data";
@@ -25,17 +26,19 @@ export default async function AdminPanelLayout({
   children,
 }: LayoutProps<"/admin">) {
   // Fiecare pagină/acțiune își face propria verificare; aici doar pentru sidebar.
-  const [session, cookieStore, noutati, pesteri, istorie] = await Promise.all([
+  const [session, cookieStore, noutati, pesteri, evenimente, istorie] = await Promise.all([
     requireAdmin(),
     cookies(),
     getNoutatiEntries(),
     getPesteriEntries(),
+    getEvenimenteEntriesAdmin(),
     getIstorieEntries(),
   ]);
   const sidebarOpen = cookieStore.get("sidebar_state")?.value !== "false";
   const counts = {
     noutati: noutati.length,
     pesteri: pesteri.length,
+    evenimente: evenimente.length,
     istorie: istorie.length,
   };
 

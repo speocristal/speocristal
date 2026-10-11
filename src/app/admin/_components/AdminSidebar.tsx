@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   BookOpenIcon,
+  CalendarIcon,
   ChevronsUpDownIcon,
   HomeIcon,
   LayoutDashboardIcon,
@@ -43,6 +44,7 @@ import { logout } from "../actions";
 type AdminContentCounts = {
   noutati: number;
   pesteri: number;
+  evenimente: number;
   istorie: number;
 };
 
@@ -67,6 +69,13 @@ const CONTENT_LINKS = [
     Icon: MountainIcon,
     exact: false,
     action: { href: "/admin/pesteri/nou", label: "Adaugă peșteră" },
+  },
+  {
+    href: "/admin/evenimente",
+    label: "Evenimente",
+    Icon: CalendarIcon,
+    exact: false,
+    action: { href: "/admin/evenimente/nou", label: "Adaugă eveniment" },
   },
   {
     href: "/admin/istorie",
@@ -144,6 +153,11 @@ export function AdminSidebar({
                         {link.href === "/admin/pesteri" ? (
                           <span className="rounded-full bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums">
                             {counts.pesteri}
+                          </span>
+                        ) : null}
+                        {link.href === "/admin/evenimente" ? (
+                          <span className="rounded-full bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums">
+                            {counts.evenimente}
                           </span>
                         ) : null}
                         {link.href === "/admin/istorie" ? (

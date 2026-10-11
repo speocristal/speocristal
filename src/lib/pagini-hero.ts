@@ -2,7 +2,13 @@ import { photos } from "@/app/_homeComponents/photos";
 import { CLUB_NAME } from "@/lib/club";
 import type { Tables } from "@/lib/supabase/database.types";
 
-export type PaginaHeroSlug = "acasa" | "noutati" | "pesteri" | "istorie" | "contact";
+export type PaginaHeroSlug =
+  | "acasa"
+  | "noutati"
+  | "pesteri"
+  | "istorie"
+  | "contact"
+  | "evenimente";
 
 export type PaginaHeroRow = Tables<"pagini_hero">;
 
@@ -12,10 +18,17 @@ export const PAGINI_HERO_SLUGS: PaginaHeroSlug[] = [
   "pesteri",
   "istorie",
   "contact",
+  "evenimente",
 ];
 
 /** Pagini cu header editabil din tab-urile admin. */
-export type PaginaHeroSectionSlug = "acasa" | "noutati" | "pesteri" | "istorie" | "contact";
+export type PaginaHeroSectionSlug =
+  | "acasa"
+  | "noutati"
+  | "pesteri"
+  | "istorie"
+  | "contact"
+  | "evenimente";
 
 export const PAGINI_HERO_SECTION_SLUGS: PaginaHeroSectionSlug[] = [
   "acasa",
@@ -23,6 +36,7 @@ export const PAGINI_HERO_SECTION_SLUGS: PaginaHeroSectionSlug[] = [
   "pesteri",
   "istorie",
   "contact",
+  "evenimente",
 ];
 
 export const ACASA_ADMIN_FAQ_PATH = "/admin/acasa/faq";
@@ -34,6 +48,7 @@ export const PAGINA_HERO_SECTION_LIST_PATHS: Record<PaginaHeroSectionSlug, strin
   pesteri: "/admin/pesteri",
   istorie: "/admin/istorie",
   contact: "/admin/contact",
+  evenimente: "/admin/evenimente",
 };
 
 export const PAGINA_HERO_SECTION_HEADER_PATHS: Record<PaginaHeroSectionSlug, string> = {
@@ -42,6 +57,7 @@ export const PAGINA_HERO_SECTION_HEADER_PATHS: Record<PaginaHeroSectionSlug, str
   pesteri: "/admin/pesteri/header",
   istorie: "/admin/istorie/header",
   contact: "/admin/contact/header",
+  evenimente: "/admin/evenimente/header",
 };
 
 export function isPaginaHeroSectionSlug(value: string): value is PaginaHeroSectionSlug {
@@ -54,6 +70,7 @@ export const PAGINA_HERO_LABELS: Record<PaginaHeroSlug, string> = {
   pesteri: "Peșteri",
   istorie: "Despre noi",
   contact: "Contact",
+  evenimente: "Evenimente",
 };
 
 export const PAGINA_HERO_PUBLIC_PATHS: Record<PaginaHeroSlug, string> = {
@@ -62,6 +79,7 @@ export const PAGINA_HERO_PUBLIC_PATHS: Record<PaginaHeroSlug, string> = {
   pesteri: "/pesteri",
   istorie: "/istorie",
   contact: "/contact",
+  evenimente: "/evenimente",
 };
 
 export const PAGINI_HERO_LIMITS = {
@@ -80,13 +98,15 @@ export const PAGINI_HERO_LIMITS = {
   metaDescription: 300,
 } as const;
 
-type PaginaHeroDefaults = Omit<PaginaHeroRow, "updated_at" | "imagine_url"> & {
+type PaginaHeroDefaults = Omit<PaginaHeroRow, "updated_at" | "imagine_url" | "publica"> & {
   imagineDefault: string;
+  publica: boolean;
 };
 
 const DEFAULTS: Record<PaginaHeroSlug, PaginaHeroDefaults> = {
   acasa: {
     slug: "acasa",
+    publica: true,
     eticheta: CLUB_NAME,
     titlu: "Clubul de Speologie",
     titlu_linie2: "Cristal Oradea",
@@ -108,6 +128,7 @@ const DEFAULTS: Record<PaginaHeroSlug, PaginaHeroDefaults> = {
   },
   noutati: {
     slug: "noutati",
+    publica: true,
     eticheta: "Jurnalul clubului · Oradea",
     titlu: "Noutăți",
     titlu_linie2: null,
@@ -129,6 +150,7 @@ const DEFAULTS: Record<PaginaHeroSlug, PaginaHeroDefaults> = {
   },
   pesteri: {
     slug: "pesteri",
+    publica: true,
     eticheta: "Sub munte · din arhiva Cristal",
     titlu: "Peșteri",
     titlu_linie2: null,
@@ -150,6 +172,7 @@ const DEFAULTS: Record<PaginaHeroSlug, PaginaHeroDefaults> = {
   },
   istorie: {
     slug: "istorie",
+    publica: true,
     eticheta: CLUB_NAME,
     titlu: "Urmele noastre",
     titlu_linie2: null,
@@ -171,6 +194,7 @@ const DEFAULTS: Record<PaginaHeroSlug, PaginaHeroDefaults> = {
   },
   contact: {
     slug: "contact",
+    publica: true,
     eticheta: CLUB_NAME,
     titlu: "Hai să vorbim",
     titlu_linie2: null,
@@ -188,6 +212,28 @@ const DEFAULTS: Record<PaginaHeroSlug, PaginaHeroDefaults> = {
     meta_title: "Contact",
     meta_description: "Scrie Clubului de Speologie Cristal Oradea.",
     imagineDefault: photos.heroCaveMouth,
+  },
+  evenimente: {
+    slug: "evenimente",
+    publica: true,
+    eticheta: "Calendar club · Oradea",
+    titlu: "Evenimente",
+    titlu_linie2: null,
+    titlu_sufix: ".",
+    descriere:
+      "Ieșiri, tabere și întâlniri deschise — ce urmează la Clubul de Speologie Cristal.",
+    cta_text: "Vezi calendarul",
+    cta_href: "#calendar",
+    cta2_text: null,
+    cta2_href: null,
+    footer_stanga: "Pe teren și în sală",
+    imagine_alt: "Grup de speologi la intrarea unei peșteri",
+    card_eticheta: null,
+    card_text: null,
+    meta_title: "Evenimente",
+    meta_description:
+      "Evenimente și ieșiri ale Clubului de Speologie Cristal Oradea.",
+    imagineDefault: photos.caveEntrance,
   },
 };
 
@@ -208,6 +254,7 @@ export function mergePaginaHero(
   if (!row) {
     return {
       ...defaults,
+      publica: defaults.publica,
       imagine_url: null,
       updated_at: new Date(0).toISOString(),
       imagineSrc: defaults.imagineDefault,
@@ -225,8 +272,13 @@ export function mergePaginaHero(
     slug,
     titlu,
     titlu_linie2,
+    publica: row.publica ?? defaults.publica,
     imagineSrc: row.imagine_url?.trim() || defaults.imagineDefault,
   };
+}
+
+export function isPaginaHeroPublica(slug: PaginaHeroSlug, row: PaginaHeroRow | null) {
+  return mergePaginaHero(slug, row).publica;
 }
 
 const CTA_HREF_RE = /^(#|\/|mailto:|https:\/\/)/i;

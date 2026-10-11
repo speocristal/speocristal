@@ -8,6 +8,15 @@ export const SITE_MAIN_NAV = [
   { href: "/evenimente", label: "Evenimente" },
 ] as const;
 
+export type SiteMainNavLink = (typeof SITE_MAIN_NAV)[number];
+
+export function buildSiteMainNav(options: { evenimenteVisible: boolean }): SiteMainNavLink[] {
+  if (options.evenimenteVisible) {
+    return [...SITE_MAIN_NAV];
+  }
+  return SITE_MAIN_NAV.filter((link) => link.href !== "/evenimente");
+}
+
 export type SiteNavLink = {
   href: string;
   label: string;
@@ -20,3 +29,11 @@ export const SITE_FOOTER_NAV: readonly SiteNavLink[] = [
   { href: "/contact", label: "Contact" },
   { href: REDIRECTIONEAZA_SPEOCRISTAL_URL, label: "Susține 3,5%", external: true },
 ];
+
+export function buildSiteFooterNav(options: { evenimenteVisible: boolean }): SiteNavLink[] {
+  return [
+    ...buildSiteMainNav(options),
+    { href: "/contact", label: "Contact" },
+    { href: REDIRECTIONEAZA_SPEOCRISTAL_URL, label: "Susține 3,5%", external: true },
+  ];
+}

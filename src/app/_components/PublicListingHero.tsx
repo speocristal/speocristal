@@ -35,6 +35,12 @@ const VARIANTS: Record<
       "bg-[linear-gradient(90deg,rgba(18,25,21,.83)_0%,rgba(18,25,21,.46)_65%,rgba(18,25,21,.27)_100%)]",
     headingMaxCh: "max-w-[11ch]",
   },
+  evenimente: {
+    sectionClass: "bg-[#2a3228]",
+    gradientClass:
+      "bg-[linear-gradient(90deg,rgba(22,28,21,.84)_0%,rgba(22,28,21,.44)_65%,rgba(22,28,21,.22)_100%)]",
+    imageClassName: "object-center",
+  },
 };
 
 type PublicListingHeroProps = {

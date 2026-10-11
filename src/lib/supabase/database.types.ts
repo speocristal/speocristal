@@ -224,6 +224,7 @@ export type Database = {
       pagini_hero: {
         Row: {
           slug: string;
+          publica: boolean;
           eticheta: string;
           titlu: string;
           titlu_linie2: string | null;
@@ -244,6 +245,7 @@ export type Database = {
         };
         Insert: {
           slug: string;
+          publica?: boolean;
           eticheta: string;
           titlu: string;
           titlu_linie2?: string | null;
@@ -264,6 +266,7 @@ export type Database = {
         };
         Update: {
           slug?: string;
+          publica?: boolean;
           eticheta?: string;
           titlu?: string;
           titlu_linie2?: string | null;
@@ -408,6 +411,57 @@ export type Database = {
           extensie_m?: number | null;
           altitudine_absoluta_m?: number | null;
           altitudine_relativa_m?: number | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      evenimente: {
+        Row: {
+          id: number;
+          titlu: string;
+          slug: string;
+          data_inceput: string;
+          ora_inceput: string;
+          data_sfarsit: string | null;
+          ora_sfarsit: string | null;
+          locatie: string | null;
+          rezumat: string | null;
+          descriere: string;
+          imagine_coperta: string | null;
+          publicat: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: never;
+          titlu: string;
+          slug: string;
+          data_inceput: string;
+          ora_inceput?: string;
+          data_sfarsit?: string | null;
+          ora_sfarsit?: string | null;
+          locatie?: string | null;
+          rezumat?: string | null;
+          descriere?: string;
+          imagine_coperta?: string | null;
+          publicat?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: never;
+          titlu?: string;
+          slug?: string;
+          data_inceput?: string;
+          ora_inceput?: string;
+          data_sfarsit?: string | null;
+          ora_sfarsit?: string | null;
+          locatie?: string | null;
+          rezumat?: string | null;
+          descriere?: string;
+          imagine_coperta?: string | null;
+          publicat?: boolean;
           created_at?: string;
           updated_at?: string;
         };

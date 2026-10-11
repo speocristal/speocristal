@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import { ClubSocialProvider } from "@/app/_components/ClubSocialProvider";
+import { SiteNavProvider } from "@/app/_components/SiteNavProvider";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { contactWhatsAppForProvider, getContactPublicInfo } from "@/lib/contact-data";
+import { getEvenimentePaginaPublica } from "@/lib/pagini-hero-data";
 import { CLUB_NAME } from "@/lib/club";
 import { DEFAULT_WHATSAPP_MESAJ } from "@/lib/whatsapp";
 import "./globals.css";
@@ -41,9 +43,14 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   let whatsappTelefon = "";
   let whatsappMesaj = DEFAULT_WHATSAPP_MESAJ;
+  let evenimenteVisible = true;
   try {
-    const contact = await getContactPublicInfo();
+    const [contact, evenimentePublica] = await Promise.all([
+      getContactPublicInfo(),
+      getEvenimentePaginaPublica(),
+    ]);
     ({ whatsappTelefon, whatsappMesaj } = contactWhatsAppForProvider(contact));
+    evenimenteVisible = evenimentePublica;
   } catch {
     // Supabase neconfigurat — fallback static
   }
@@ -57,7 +64,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col font-sans">
         <ClubSocialProvider whatsappTelefon={whatsappTelefon} whatsappMesaj={whatsappMesaj}>
-          <SmoothScroll>{children}</SmoothScroll>
+          <SiteNavProvider evenimenteVisible={evenimenteVisible}>
+            <SmoothScroll>{children}</SmoothScroll>
+          </SiteNavProvider>
         </ClubSocialProvider>
       </body>
     </html>

@@ -35,6 +35,21 @@ const FLASH_TOASTS: Record<string, ToastInput & { variant?: "success" }> = {
     description: "Intrarea a fost eliminată de pe site. O poți restaura din lista de peșteri.",
     variant: "success",
   },
+  "eveniment-created": {
+    title: "Eveniment adăugat",
+    description: "Apare în calendar dacă este publicat.",
+    variant: "success",
+  },
+  "eveniment-saved": {
+    title: "Eveniment salvat",
+    description: "Modificările sunt vizibile pe site.",
+    variant: "success",
+  },
+  "eveniment-deleted": {
+    title: "Eveniment șters",
+    description: "A fost eliminat din admin și de pe site.",
+    variant: "success",
+  },
   "versiune-restaurata": {
     title: "Versiune restaurată",
     description: "Conținutul anterior este din nou pe site.",

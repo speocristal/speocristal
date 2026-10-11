@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useClubSocial } from "@/app/_components/ClubSocialProvider";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "./icons";
 import { CLUB_NAME } from "@/lib/club";
-import { SITE_FOOTER_NAV } from "@/lib/site-nav";
+import { useSiteNav } from "@/app/_components/SiteNavProvider";
 import { Logo } from "./Logo";
 
 export function HomeFooter() {
+  const { footerNav } = useSiteNav();
   const { facebookHref, instagramHref, whatsappHref } = useClubSocial();
   const socialActions = [
     { href: facebookHref, label: "Facebook", Icon: FacebookIcon },
@@ -67,7 +68,7 @@ export function HomeFooter() {
             aria-label="Navigare subsol"
             className="flex max-w-md flex-wrap gap-x-6 gap-y-3 text-sm text-white/80 sm:max-w-none sm:justify-end"
           >
-            {SITE_FOOTER_NAV.map((link) =>
+            {footerNav.map((link) =>
               link.external ? (
                 <a
                   key={link.href}

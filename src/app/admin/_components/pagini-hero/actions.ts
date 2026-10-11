@@ -167,6 +167,7 @@ function validate(slug: PaginaHeroSectionSlug, values: PaginaHeroFormValues) {
 
 function revalidateAfterSave(slug: PaginaHeroSectionSlug) {
   revalidatePath(PAGINA_HERO_PUBLIC_PATHS[slug]);
+  revalidatePath("/", "layout");
   revalidatePath(PAGINA_HERO_PUBLIC_PATHS[slug], "layout");
   revalidatePath(PAGINA_HERO_SECTION_LIST_PATHS[slug], "layout");
   revalidatePath(PAGINA_HERO_SECTION_HEADER_PATHS[slug]);
@@ -220,6 +221,10 @@ export async function savePaginaHeroAction(
     card_text: existing?.card_text ?? null,
     meta_title: optionalText(values.metaTitle),
     meta_description: optionalText(values.metaDescription),
+    publica:
+      slug === "evenimente"
+        ? formData.get("publica") === "1"
+        : (existing?.publica ?? true),
   };
 
   const { error } = existing
