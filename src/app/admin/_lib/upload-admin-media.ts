@@ -20,7 +20,7 @@ export function validateAdminImageFile(file: File) {
   }
 }
 
-/** Încarcă prin API (WebP max 1920px) → S3 sau Supabase Storage. */
+/** Încarcă prin API (WebP max 1920px) → Cloudflare R2. */
 export async function uploadAdminMedia(file: File, objectKey: string): Promise<string> {
   validateAdminImageFile(file);
 

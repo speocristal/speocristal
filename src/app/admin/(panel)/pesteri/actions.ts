@@ -6,7 +6,6 @@ import { requireAdmin } from "@/lib/admin/auth";
 import {
   PESTERA_SLUG_RE,
   PESTERI_ADMIN_PATH,
-  PESTERI_BUCKET,
   PESTERI_LIMITS,
   PESTERI_PUBLIC_PATH,
   slugifyTitlu,
@@ -62,7 +61,7 @@ export type PesteraFormState =
   | undefined;
 
 function isImageUrl(value: string) {
-  return isAllowedPublicImageUrl(value, PESTERI_BUCKET);
+  return isAllowedPublicImageUrl(value);
 }
 
 function parseMetriField(

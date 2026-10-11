@@ -1,6 +1,5 @@
 import { photos } from "@/app/_homeComponents/photos";
 import { CLUB_NAME } from "@/lib/club";
-import { NOUTATI_BUCKET } from "@/lib/noutati";
 import type { Tables } from "@/lib/supabase/database.types";
 
 export type PaginaHeroSlug = "acasa" | "noutati" | "pesteri" | "istorie" | "contact";
@@ -64,8 +63,6 @@ export const PAGINA_HERO_PUBLIC_PATHS: Record<PaginaHeroSlug, string> = {
   istorie: "/istorie",
   contact: "/contact",
 };
-
-export const PAGINI_HERO_BUCKET = NOUTATI_BUCKET;
 
 export const PAGINI_HERO_LIMITS = {
   eticheta: 120,

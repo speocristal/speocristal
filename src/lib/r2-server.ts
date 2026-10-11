@@ -1,20 +1,25 @@
 import "server-only";
 
 import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
-import { buildMediaPublicUrl, isS3MediaConfigured } from "@/lib/media-storage";
+import { buildMediaPublicUrl, getR2S3ApiEndpoint, isR2MediaConfigured } from "@/lib/media-storage";
 import { assertValidObjectKey } from "@/lib/media-object-key";
 
 export { assertValidObjectKey };
 
 let client: S3Client | null = null;
 
-function getS3Client() {
+function getR2Client() {
   if (!client) {
+    const endpoint = getR2S3ApiEndpoint();
+    if (!endpoint) {
+      throw new Error("R2_S3_API_ENDPOINT lipsește.");
+    }
     client = new S3Client({
-      region: process.env.AWS_REGION!.trim(),
+      region: process.env.R2_REGION!.trim(),
+      endpoint,
       credentials: {
-        accessKeyId: process.env.AWS_ACCESS_KEY_ID!.trim(),
-        secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY!.trim(),
+        accessKeyId: process.env.R2_ACCESS_KEY_ID!.trim(),
+        secretAccessKey: process.env.R2_SECRET_ACCESS_KEY!.trim(),
       },
     });
   }
@@ -26,14 +31,14 @@ export async function putPublicImageObject(
   body: Uint8Array,
   contentType: string,
 ): Promise<string> {
-  if (!isS3MediaConfigured()) {
-    throw new Error("S3 nu este configurat (variabile AWS lipsă).");
+  if (!isR2MediaConfigured()) {
+    throw new Error("R2 nu este configurat (variabile R2_* lipsă).");
   }
 
   const objectKey = assertValidObjectKey(key);
-  const bucket = process.env.AWS_S3_BUCKET_NAME!.trim();
+  const bucket = process.env.R2_BUCKET_NAME!.trim();
 
-  await getS3Client().send(
+  await getR2Client().send(
     new PutObjectCommand({
       Bucket: bucket,
       Key: objectKey,

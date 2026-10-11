@@ -6,7 +6,6 @@ import { requireAdmin } from "@/lib/admin/auth";
 import {
   isNoutateCategorie,
   NOUTATI_ADMIN_PATH,
-  NOUTATI_BUCKET,
   NOUTATI_CATEGORIE_DEFAULT,
   NOUTATI_LIMITS,
   NOUTATI_PUBLIC_PATH,
@@ -57,7 +56,7 @@ export type NoutateFormState =
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 function isImageUrl(value: string) {
-  return isAllowedPublicImageUrl(value, NOUTATI_BUCKET);
+  return isAllowedPublicImageUrl(value);
 }
 
 function parseNoutateForm(formData: FormData) {

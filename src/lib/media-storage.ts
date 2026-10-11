@@ -1,6 +1,4 @@
-import { NOUTATI_BUCKET } from "@/lib/noutati";
-
-/** URL public de bază pentru fișiere S3 (fără slash final). Ex.: https://bucket.s3.eu-central-1.amazonaws.com */
+/** URL public servit vizitatorilor (R2 custom domain sau r2.dev), fără slash final. */
 export function getMediaPublicBaseUrl(): string | null {
   const raw = process.env.NEXT_PUBLIC_MEDIA_URL?.trim();
   if (!raw) {
@@ -9,13 +7,20 @@ export function getMediaPublicBaseUrl(): string | null {
   return raw.replace(/\/$/, "");
 }
 
-export function isS3MediaConfigured() {
+/** Endpoint S3-compatible pentru API R2 (upload). */
+export function getR2S3ApiEndpoint(): string | undefined {
+  const raw = process.env.R2_S3_API_ENDPOINT?.trim();
+  return raw || undefined;
+}
+
+export function isR2MediaConfigured() {
   return Boolean(
     getMediaPublicBaseUrl() &&
-      process.env.AWS_S3_BUCKET_NAME?.trim() &&
-      process.env.AWS_ACCESS_KEY_ID?.trim() &&
-      process.env.AWS_SECRET_ACCESS_KEY?.trim() &&
-      process.env.AWS_REGION?.trim(),
+      process.env.R2_BUCKET_NAME?.trim() &&
+      process.env.R2_ACCESS_KEY_ID?.trim() &&
+      process.env.R2_SECRET_ACCESS_KEY?.trim() &&
+      process.env.R2_REGION?.trim() &&
+      getR2S3ApiEndpoint(),
   );
 }
 
@@ -28,22 +33,8 @@ export function buildMediaPublicUrl(objectKey: string) {
   return `${base}/${key.split("/").map(encodeURIComponent).join("/")}`;
 }
 
-/** Verifică URL public din bucket-ul Supabase Storage (legacy). */
-export function isPublicStorageImageUrl(value: string, bucket: string) {
-  try {
-    const url = new URL(value);
-    const base = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "");
-    return (
-      url.protocol === "https:" &&
-      url.host === base.host &&
-      url.pathname.startsWith(`/storage/v1/object/public/${bucket}/`)
-    );
-  } catch {
-    return false;
-  }
-}
-
-export function isS3MediaImageUrl(value: string) {
+/** URL pe domeniul media configurat (`NEXT_PUBLIC_MEDIA_URL`). */
+export function isPublicMediaImageUrl(value: string) {
   const base = getMediaPublicBaseUrl();
   if (!base) {
     return false;
@@ -66,16 +57,12 @@ function isHttpsImageUrl(value: string) {
   }
 }
 
-/** Storage S3, Supabase (legacy) sau HTTPS extern. */
-export function isAllowedPublicImageUrl(value: string, bucket = NOUTATI_BUCKET) {
-  return (
-    isS3MediaImageUrl(value) ||
-    isPublicStorageImageUrl(value, bucket) ||
-    isHttpsImageUrl(value)
-  );
+/** Imagini pe R2 (media configurată) sau HTTPS extern (ex. logo partener). */
+export function isAllowedPublicImageUrl(value: string) {
+  return isPublicMediaImageUrl(value) || isHttpsImageUrl(value);
 }
 
-/** Pentru Next/Image — URL optimizabil dacă e pe domeniul media configurat. */
+/** Pentru Next/Image — URL pe domeniul media configurat. */
 export function isOptimizableMediaImageUrl(value: string) {
-  return isS3MediaImageUrl(value) || isPublicStorageImageUrl(value, NOUTATI_BUCKET);
+  return isPublicMediaImageUrl(value);
 }

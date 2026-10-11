@@ -5,9 +5,6 @@ export type NoutateEntry = Tables<"noutati">;
 export const NOUTATI_PUBLIC_PATH = "/noutati";
 export const NOUTATI_ADMIN_PATH = "/admin/noutati";
 
-/** Bucket-ul Supabase Storage pentru imaginile din noutăți (conținut + galerie). */
-export const NOUTATI_BUCKET = "noutati";
-
 /** Categorii predefinite pentru carduri și hero articol (valoare salvată în `etichete[0]`). */
 export const NOUTATI_CATEGORII = [
   { value: "explorare", label: "Explorare" },

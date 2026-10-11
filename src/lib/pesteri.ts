@@ -1,5 +1,5 @@
 import type { Tables } from "@/lib/supabase/database.types";
-import { NOUTATI_BUCKET, NOUTATE_SLUG_RE, slugifyTitlu, stripHtml } from "@/lib/noutati";
+import { NOUTATE_SLUG_RE, slugifyTitlu, stripHtml } from "@/lib/noutati";
 
 export type PesteraEntry = Tables<"pesteri">;
 
@@ -8,8 +8,6 @@ export const PESTERI_ADMIN_PATH = "/admin/pesteri";
 
 /** Imagini peșteri în bucket-ul public, sub prefix `pesteri/`. */
 export const PESTERI_STORAGE_PREFIX = "pesteri";
-export const PESTERI_BUCKET = NOUTATI_BUCKET;
-
 export const PESTERI_LIMITS = {
   titlu: 200,
   slug: 80,

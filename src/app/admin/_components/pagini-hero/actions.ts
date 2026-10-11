@@ -8,7 +8,6 @@ import {
   PAGINA_HERO_PUBLIC_PATHS,
   PAGINA_HERO_SECTION_HEADER_PATHS,
   PAGINA_HERO_SECTION_LIST_PATHS,
-  PAGINI_HERO_BUCKET,
   PAGINI_HERO_LIMITS,
   type PaginaHeroSectionSlug,
 } from "@/lib/pagini-hero";
@@ -150,7 +149,7 @@ function validate(slug: PaginaHeroSectionSlug, values: PaginaHeroFormValues) {
 
   if (
     values.imagineUrl &&
-    !isAllowedPublicImageUrl(values.imagineUrl, PAGINI_HERO_BUCKET)
+    !isAllowedPublicImageUrl(values.imagineUrl)
   ) {
     fieldErrors.imagineUrl = "Imaginea trebuie încărcată din admin.";
   }

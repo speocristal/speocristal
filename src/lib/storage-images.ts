@@ -3,7 +3,6 @@ export {
   getMediaPublicBaseUrl,
   isAllowedPublicImageUrl,
   isOptimizableMediaImageUrl,
-  isPublicStorageImageUrl,
-  isS3MediaConfigured,
-  isS3MediaImageUrl,
+  isPublicMediaImageUrl,
+  isR2MediaConfigured,
 } from "@/lib/media-storage";

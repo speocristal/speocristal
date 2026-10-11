@@ -4,7 +4,6 @@ import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/admin/auth";
 import { createClient } from "@/lib/supabase/server";
 import { isAllowedPublicImageUrl } from "@/lib/storage-images";
-import { PAGINI_HERO_BUCKET } from "@/lib/pagini-hero";
 
 const MAX_FAQ = 20;
 const MAX_SPONSORI = 24;
@@ -105,7 +104,7 @@ function validateSponsorRows(sponsori: SponsorRowInput[]) {
       fieldErrors.sponsori = `${label}: link invalid (https:// obligatoriu).`;
       break;
     }
-    if (row.logo_url && !isAllowedPublicImageUrl(row.logo_url, PAGINI_HERO_BUCKET)) {
+    if (row.logo_url && !isAllowedPublicImageUrl(row.logo_url)) {
       fieldErrors.sponsori = `${label}: logo invalid — încarcă din nou imaginea din admin.`;
       break;
     }
