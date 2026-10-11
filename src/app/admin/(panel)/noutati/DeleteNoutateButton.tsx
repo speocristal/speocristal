@@ -38,6 +38,7 @@ export function DeleteNoutateButton({
   return (
     <AdminDeleteConfirmDialog
       title={`Ștergi noutatea „${label}”?`}
+      description="Dispare de pe site. Ultima variantă rămâne în listă și poate fi restaurată."
       onConfirm={handleDelete}
       confirmPending={pending}
       trigger={

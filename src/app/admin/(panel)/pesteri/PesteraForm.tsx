@@ -23,6 +23,7 @@ import { CoverUploader } from "./CoverUploader";
 import { GalerieUploader } from "./GalerieUploader";
 import { YoutubeVideosEditor } from "@/app/admin/_components/YoutubeVideosEditor";
 import { RichTextEditor } from "./RichTextEditor";
+import { entryFormSyncKey } from "@/app/admin/_lib/entry-form-sync-key";
 import type { PesteraFormState } from "./actions";
 
 type PesteraFormProps = {
@@ -59,7 +60,16 @@ export function PesteraForm({ action, entry, submitLabel }: PesteraFormProps) {
     altitudineAbsolutaM: entry?.altitudine_absoluta_m ?? null,
     altitudineRelativaM: entry?.altitudine_relativa_m ?? null,
   };
-  const fieldsKey = state?.values ? JSON.stringify(state.values) : "initial";
+  const syncKey = entryFormSyncKey(entry);
+  const fieldsKey = state?.values ? JSON.stringify(state.values) : syncKey;
+
+  useEffect(() => {
+    if (state?.values) {
+      return;
+    }
+    setSlug(entry?.slug ?? slugifyTitlu(entry?.titlu ?? ""));
+    setSlugTouched(Boolean(entry?.slug));
+  }, [syncKey, entry?.slug, entry?.titlu, state?.values]);
 
   useEffect(() => {
     if (state?.error) {
@@ -319,6 +329,7 @@ export function PesteraForm({ action, entry, submitLabel }: PesteraFormProps) {
             e obligatoriu dacă ai deja rezumat sau imagini. Galeria de sus a paginii e mai jos.
           </FieldDescription>
           <RichTextEditor
+            key={syncKey}
             id="descriere"
             name="descriere"
             defaultValue={values.descriere}

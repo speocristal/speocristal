@@ -27,6 +27,7 @@ import { GalerieUploader } from "./GalerieUploader";
 import { YoutubeVideosEditor } from "./YoutubeVideosEditor";
 import { PesteriMultiSelect, type PesteraOption } from "./PesteriMultiSelect";
 import { RichTextEditor } from "./RichTextEditor";
+import { entryFormSyncKey } from "@/app/admin/_lib/entry-form-sync-key";
 import type { NoutateFormState } from "./actions";
 
 type NoutateFormProps = {
@@ -66,7 +67,17 @@ export function NoutateForm({
     videouriYoutube: entry?.videouri_youtube ?? [],
     pesteraIds: defaultPesteraIds,
   };
-  const fieldsKey = state?.values ? JSON.stringify(state.values) : "initial";
+  const pesteraKey = [...defaultPesteraIds].sort((a, b) => a - b).join(",");
+  const syncKey = entryFormSyncKey(entry, pesteraKey);
+  const fieldsKey = state?.values ? JSON.stringify(state.values) : syncKey;
+
+  useEffect(() => {
+    if (state?.values) {
+      return;
+    }
+    setSlug(entry?.slug ?? slugifyTitlu(entry?.titlu ?? ""));
+    setSlugTouched(Boolean(entry?.slug));
+  }, [syncKey, entry?.slug, entry?.titlu, state?.values]);
 
   useEffect(() => {
     if (state?.error) {
@@ -214,6 +225,7 @@ export function NoutateForm({
         <Field data-invalid={Boolean(errors?.continut) || undefined}>
           <FieldLabel htmlFor="continut">Detalii / Conținut</FieldLabel>
           <RichTextEditor
+            key={syncKey}
             id="continut"
             name="continut"
             defaultValue={values.continut}
@@ -257,6 +269,7 @@ export function NoutateForm({
             Alege peșterile despre care vorbește anunțul. Apar la finalul paginii publice.
           </FieldDescription>
           <PesteriMultiSelect
+            key={syncKey}
             name="pesteraIds"
             options={pesteraOptions}
             defaultValue={values.pesteraIds}

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { AdminFormPanel } from "@/app/admin/_components/AdminFormPanel";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
+import { VersiuniAnterioare } from "@/app/admin/_components/versiuni/VersiuniAnterioare";
 import { requireAdmin } from "@/lib/admin/auth";
 import { getPesteraIdsForNoutate } from "@/lib/noutati-pesteri-data";
 import { getNoutateEntryById } from "@/lib/noutati-data";
@@ -78,6 +79,7 @@ export default async function EditNoutatePage({
           submitLabel="Salvează"
         />
       </AdminFormPanel>
+      <VersiuniAnterioare entitate="noutate" entitateId={entry.id} />
     </AdminShell>
   );
 }

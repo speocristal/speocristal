@@ -12,6 +12,7 @@ import {
 import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
+import { VersiuniSterse } from "@/app/admin/_components/versiuni/VersiuniSterse";
 import { Badge } from "@/components/admin-ui/badge";
 import { Button } from "@/components/admin-ui/button";
 import {
@@ -165,6 +166,7 @@ export default async function AdminPesteriPage() {
           </Table>
         </AdminBentoTile>
       )}
+      <VersiuniSterse entitate="pestera" />
     </AdminShell>
   );
 }

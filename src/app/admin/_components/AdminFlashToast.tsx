@@ -17,7 +17,7 @@ const FLASH_TOASTS: Record<string, ToastInput & { variant?: "success" }> = {
   },
   "noutati-deleted": {
     title: "Noutate ștearsă",
-    description: "Articolul a fost eliminat de pe site.",
+    description: "Articolul a fost eliminat de pe site. Îl poți restaura din lista de noutăți.",
     variant: "success",
   },
   "pestera-created": {
@@ -32,7 +32,12 @@ const FLASH_TOASTS: Record<string, ToastInput & { variant?: "success" }> = {
   },
   "pestera-deleted": {
     title: "Peșteră ștearsă",
-    description: "Intrarea a fost eliminată de pe site.",
+    description: "Intrarea a fost eliminată de pe site. O poți restaura din lista de peșteri.",
+    variant: "success",
+  },
+  "versiune-restaurata": {
+    title: "Versiune restaurată",
+    description: "Conținutul anterior este din nou pe site.",
     variant: "success",
   },
   "istorie-created": {

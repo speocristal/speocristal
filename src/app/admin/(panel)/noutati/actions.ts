@@ -15,7 +15,7 @@ import {
 import { isAllowedPublicImageUrl } from "@/lib/storage-images";
 import { isEmptyNoutateHtml, sanitizeNoutateHtml } from "@/lib/noutati-html";
 import { isYoutubeVideoId } from "@/lib/youtube";
-import { setNoutatePesteri } from "@/lib/noutati-pesteri-data";
+import { getPesteraIdsForNoutate, setNoutatePesteri } from "@/lib/noutati-pesteri-data";
 import { PESTERI_PUBLIC_PATH } from "@/lib/pesteri";
 import { createClient } from "@/lib/supabase/server";
 import type { TablesInsert } from "@/lib/supabase/database.types";
@@ -188,6 +188,15 @@ async function validatePesteraIds(
   return null;
 }
 
+function sameIdSet(left: number[], right: number[]) {
+  if (left.length !== right.length) {
+    return false;
+  }
+  const a = [...left].sort((x, y) => x - y);
+  const b = [...right].sort((x, y) => x - y);
+  return a.every((id, index) => id === b[index]);
+}
+
 function revalidateNoutati() {
   revalidatePath(NOUTATI_PUBLIC_PATH, "layout");
   revalidatePath("/");
@@ -271,6 +280,19 @@ export async function updateNoutateEntry(
       values: parsed.values,
       fieldErrors: { pesteraIds: pesteraError },
     };
+  }
+
+  const currentPesteraIds = await getPesteraIdsForNoutate(id);
+  if (!sameIdSet(currentPesteraIds, parsed.pesteraIds)) {
+    const { error: archiveError } = await supabase.rpc("arhiveaza_noutate_curenta", {
+      p_id: id,
+    });
+    if (archiveError) {
+      return {
+        values: parsed.values,
+        error: `Nu s-a putut păstra versiunea anterioară: ${archiveError.message}`,
+      };
+    }
   }
 
   const { error, data } = await supabase

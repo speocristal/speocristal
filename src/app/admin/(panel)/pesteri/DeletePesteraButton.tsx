@@ -38,6 +38,7 @@ export function DeletePesteraButton({
   return (
     <AdminDeleteConfirmDialog
       title={`Ștergi peștera „${label}”?`}
+      description="Dispare de pe site. Ultima variantă rămâne în listă și poate fi restaurată."
       onConfirm={handleDelete}
       confirmPending={pending}
       trigger={

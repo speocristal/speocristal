@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { AdminFormPanel } from "@/app/admin/_components/AdminFormPanel";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
+import { VersiuniAnterioare } from "@/app/admin/_components/versiuni/VersiuniAnterioare";
 import { requireAdmin } from "@/lib/admin/auth";
 import { getPesteraEntryById } from "@/lib/pesteri-data";
 import { updatePesteraEntry } from "../actions";
@@ -64,6 +65,7 @@ export default async function EditPesteraPage({
       <AdminFormPanel>
         <PesteraForm action={action} entry={entry} submitLabel="Salvează" />
       </AdminFormPanel>
+      <VersiuniAnterioare entitate="pestera" entitateId={entry.id} />
     </AdminShell>
   );
 }

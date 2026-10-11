@@ -413,6 +413,36 @@ export type Database = {
         };
         Relationships: [];
       };
+      versiuni_continut: {
+        Row: {
+          id: number;
+          entitate: string;
+          entitate_id: number;
+          snapshot: Json;
+          creat_la: string;
+          creat_de: string | null;
+          creat_de_email: string | null;
+        };
+        Insert: {
+          id?: never;
+          entitate: string;
+          entitate_id: number;
+          snapshot: Json;
+          creat_la?: string;
+          creat_de?: string | null;
+          creat_de_email?: string | null;
+        };
+        Update: {
+          id?: never;
+          entitate?: string;
+          entitate_id?: number;
+          snapshot?: Json;
+          creat_la?: string;
+          creat_de?: string | null;
+          creat_de_email?: string | null;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       [_ in never]: never;
@@ -423,7 +453,15 @@ export type Database = {
         Returns: undefined;
       };
       contact_rate_ok: { Args: { p_email: string }; Returns: boolean };
+      arhiveaza_noutate_curenta: {
+        Args: { p_id: number };
+        Returns: undefined;
+      };
       is_admin: { Args: never; Returns: boolean };
+      restaureaza_versiune_continut: {
+        Args: { p_versiune_id: number };
+        Returns: Json;
+      };
       slugify_titlu: { Args: { input: string }; Returns: string };
     };
     Enums: {
