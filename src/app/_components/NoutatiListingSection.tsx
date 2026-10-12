@@ -103,7 +103,7 @@ export function NoutatiListingSection({
           <button
             type="button"
             onClick={() => void loadMore()}
-            className="mt-3 text-sm font-bold text-[#303e2b] underline underline-offset-4"
+            className="mt-3 cursor-pointer text-sm font-bold text-[#303e2b] underline underline-offset-4"
           >
             Încearcă din nou
           </button>

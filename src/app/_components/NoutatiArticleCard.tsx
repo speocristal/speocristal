@@ -51,7 +51,7 @@ export function NoutatiArticleCard({
         href={noutatePublicPath(entry)}
         aria-label={`Citește articolul: ${entry.titlu}`}
         className={cn(
-          "group h-full overflow-hidden bg-white transition-shadow duration-500 hover:shadow-[0_20px_50px_-28px_rgba(27,36,25,.32)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#596348]",
+          "group h-full cursor-pointer overflow-hidden bg-white transition-shadow duration-500 hover:shadow-[0_20px_50px_-28px_rgba(27,36,25,.32)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#596348]",
           compact ? "flex flex-col rounded-[1.25rem] sm:rounded-[1.5rem]" : "block rounded-[1.5rem]",
           featured && !compact ? "lg:grid lg:grid-cols-2" : "",
         )}

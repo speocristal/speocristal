@@ -4,7 +4,7 @@ import type { NoutatiCategorieFacet, NoutateCategorie } from "@/lib/noutati";
 import { cn } from "@/lib/utils";
 
 const badgeBase =
-  "rounded-full px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[.16em] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#596348]";
+  "cursor-pointer rounded-full px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[.16em] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#596348]";
 
 type NoutatiCategorieFiltersProps = {
   facets: NoutatiCategorieFacet[];
