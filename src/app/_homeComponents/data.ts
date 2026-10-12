@@ -41,8 +41,7 @@ export const PRACTICES: PracticeItemProps[] = [
   {
     title: "Inițiere",
     paragraphs: [
-      "Vrei să descoperi dacă speologia este pentru tine? Poți participa la ture dedicate începătorilor, atunci când avem ocazia, sau la stagiul anual de inițiere din luna mai.",
-      "Petrece un weekend „speologic”, descoperă lumea subterană, află cum se desfășoară turele și cunoaște oamenii, valorile și direcția clubului. O primă experiență înainte să faci pasul mai departe.",
+      "Vrei să vezi dacă speologia ți se potrivește? Poți participa la turele pentru începători, organizate ocazional, sau la stagiul anual de inițiere din luna mai. Înveți lucrurile de bază alături de speologi cu experiență.",
     ],
     imageSrc: photos.initiere,
     imageLabel: "Grup de inițiere la gura peșterii",
@@ -51,8 +50,7 @@ export const PRACTICES: PracticeItemProps[] = [
   {
     title: "Explorare",
     paragraphs: [
-      "Explorarea peșterilor este ceea ce ne aduce împreună și direcția în care mergem. Aici găsim sensul și motivația de a merge mai departe, de a pătrunde în necunoscut și de a ne aventura în locuri și condiții tot mai provocatoare.",
-      "Inițiem oameni pentru a-i pregăti să exploreze alături de noi.",
+      "Explorarea peșterilor este principala activitate a clubului și motivul pentru care ne adunăm. Căutăm peșteri sau galerii noi, cartăm și documentăm descoperirile pentru a înțelege mai bine lumea subterană.",
     ],
     imageSrc: photos.stalactites,
     imageLabel: "Formațiuni de stalactite",
@@ -61,8 +59,7 @@ export const PRACTICES: PracticeItemProps[] = [
   {
     title: "Tabere",
     paragraphs: [
-      "Taberele sunt sufletul comunității Cristal. Sunt locul în care ne întâlnim în număr mare, legăm prietenii și transformăm planurile în obiective atinse.",
-      "Colaborăm, explorăm și învățăm unii de la alții, alături de speologi din toată țara. Pentru noi, tabăra înseamnă oameni, aventură și sentimentul că facem parte din ceva mai mare.",
+      "Taberele sunt sufletul comunității Cristal și cea mai productivă formă de activitate a clubului. Ne întâlnim în număr mare, legăm prietenii și transformăm planurile în rezultate. Alături de noi vin prieteni din alte cluburi și speologi de top, care contribuie prin experiența lor la reușita explorărilor.",
     ],
     imageSrc: photos.caverFlare,
     imageLabel: "Speolog cu lumină în galerie",
