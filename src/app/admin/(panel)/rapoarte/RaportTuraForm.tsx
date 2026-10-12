@@ -1,0 +1,371 @@
+"use client";
+
+import { useActionState, useEffect, useState } from "react";
+import { useAdminToast } from "@/app/admin/_components/AdminToast";
+import Link from "next/link";
+import { AlertCircleIcon, XIcon } from "lucide-react";
+import { Button } from "@/components/admin-ui/button";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/admin-ui/field";
+import { Input } from "@/components/admin-ui/input";
+import { Textarea } from "@/components/admin-ui/textarea";
+import { entryFormSyncKey } from "@/app/admin/_lib/entry-form-sync-key";
+import {
+  RAPOARTE_TURA_ADMIN_PATH,
+  RAPOARTE_TURA_LIMITS,
+  type RaportTuraEntry,
+} from "@/lib/rapoarte-tura";
+import { CoverUploader } from "./CoverUploader";
+import { GalerieUploader } from "./GalerieUploader";
+import { RichTextEditor } from "./RichTextEditor";
+import type { RaportTuraFormState } from "./actions";
+
+type RaportTuraFormProps = {
+  action: (
+    previous: RaportTuraFormState,
+    formData: FormData,
+  ) => Promise<RaportTuraFormState>;
+  entry?: RaportTuraEntry;
+  defaultNr?: number;
+  submitLabel: string;
+};
+
+function valuesFromEntry(entry: RaportTuraEntry) {
+  return {
+    nr: String(entry.nr),
+    intocmit: entry.intocmit,
+    dataInceput: entry.data_inceput,
+    dataSfarsit: entry.data_sfarsit ?? "",
+    locul: entry.locul,
+    participanti: entry.participanti,
+    scopul: entry.scopul,
+    locCazare: entry.loc_cazare ?? "",
+    activitatiDerulate: entry.activitati_derulate,
+    activitatiViitoare: entry.activitati_viitoare ?? "",
+    echipamentUtilizat: entry.echipament_utilizat ?? "",
+    echipamentViitor: entry.echipament_viitor ?? "",
+    imagineCoperta: entry.imagine_coperta ?? "",
+    galerie: entry.galerie ?? [],
+  };
+}
+
+export function RaportTuraForm({
+  action,
+  entry,
+  defaultNr,
+  submitLabel,
+}: RaportTuraFormProps) {
+  const { toast } = useAdminToast();
+  const [state, formAction, pending] = useActionState(action, undefined);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const errors = state?.fieldErrors;
+
+  const values =
+    state?.values ??
+    (entry
+      ? valuesFromEntry(entry)
+      : {
+          nr: defaultNr != null ? String(defaultNr) : "",
+          intocmit: "",
+          dataInceput: "",
+          dataSfarsit: "",
+          locul: "",
+          participanti: "",
+          scopul: "",
+          locCazare: "",
+          activitatiDerulate: "",
+          activitatiViitoare: "",
+          echipamentUtilizat: "",
+          echipamentViitor: "",
+          imagineCoperta: "",
+          galerie: [] as string[],
+        });
+
+  const syncKey = entryFormSyncKey(entry, defaultNr != null ? String(defaultNr) : undefined);
+  const fieldsKey = state?.values ? JSON.stringify(state.values) : syncKey;
+
+  useEffect(() => {
+    if (state?.error) {
+      toast({ title: "Nu s-a putut salva", description: state.error, variant: "error" });
+    }
+  }, [state?.error, toast]);
+
+  useEffect(() => {
+    if (!errors) {
+      return;
+    }
+    const message = Object.values(errors).find((value) => typeof value === "string" && value);
+    if (message) {
+      toast({ title: "Verifică formularul", description: message, variant: "error" });
+    }
+  }, [errors, toast]);
+
+  useEffect(() => {
+    if (uploadError) {
+      toast({ title: "Problemă la încărcare", description: uploadError, variant: "error" });
+    }
+  }, [uploadError, toast]);
+
+  return (
+    <form action={formAction}>
+      <FieldGroup key={fieldsKey}>
+        <Field data-invalid={Boolean(errors?.nr) || undefined}>
+          <FieldLabel htmlFor="nr">Raport de tură nr.</FieldLabel>
+          <Input
+            id="nr"
+            name="nr"
+            type="number"
+            min={1}
+            max={RAPOARTE_TURA_LIMITS.nr}
+            required
+            autoFocus={!entry}
+            defaultValue={values.nr}
+            aria-invalid={Boolean(errors?.nr)}
+            className="w-32 tabular-nums"
+          />
+          {errors?.nr ? (
+            <FieldError>{errors.nr}</FieldError>
+          ) : (
+            <FieldDescription>Număr unic în registrul clubului.</FieldDescription>
+          )}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.intocmit) || undefined}>
+          <FieldLabel htmlFor="intocmit">Întocmit</FieldLabel>
+          <Input
+            id="intocmit"
+            name="intocmit"
+            type="text"
+            maxLength={RAPOARTE_TURA_LIMITS.intocmit}
+            required
+            defaultValue={values.intocmit}
+            aria-invalid={Boolean(errors?.intocmit)}
+          />
+          {errors?.intocmit ? <FieldError>{errors.intocmit}</FieldError> : null}
+        </Field>
+
+        <Field
+          data-invalid={
+            Boolean(errors?.dataInceput || errors?.dataSfarsit) || undefined
+          }
+        >
+          <FieldLabel>Data / perioada</FieldLabel>
+          <FieldDescription>
+            Alege din calendar. Pentru o singură zi, lasă sfârșitul gol.
+          </FieldDescription>
+          <div className="flex flex-wrap items-end gap-4">
+            <div className="grid gap-1.5">
+              <span className="text-xs text-muted-foreground">De la</span>
+              <Input
+                id="dataInceput"
+                name="dataInceput"
+                type="date"
+                required
+                defaultValue={values.dataInceput}
+                aria-invalid={Boolean(errors?.dataInceput)}
+                className="w-fit"
+              />
+            </div>
+            <div className="grid gap-1.5">
+              <span className="text-xs text-muted-foreground">Până la (opțional)</span>
+              <Input
+                id="dataSfarsit"
+                name="dataSfarsit"
+                type="date"
+                defaultValue={values.dataSfarsit}
+                min={values.dataInceput || undefined}
+                aria-invalid={Boolean(errors?.dataSfarsit)}
+                className="w-fit"
+              />
+            </div>
+          </div>
+          {errors?.dataInceput ? <FieldError>{errors.dataInceput}</FieldError> : null}
+          {errors?.dataSfarsit ? <FieldError>{errors.dataSfarsit}</FieldError> : null}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.locul) || undefined}>
+          <FieldLabel htmlFor="locul">Locul</FieldLabel>
+          <Textarea
+            id="locul"
+            name="locul"
+            rows={2}
+            maxLength={RAPOARTE_TURA_LIMITS.locul}
+            required
+            defaultValue={values.locul}
+            aria-invalid={Boolean(errors?.locul)}
+          />
+          {errors?.locul ? <FieldError>{errors.locul}</FieldError> : null}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.participanti) || undefined}>
+          <FieldLabel htmlFor="participanti">Participanți</FieldLabel>
+          <Textarea
+            id="participanti"
+            name="participanti"
+            rows={4}
+            maxLength={RAPOARTE_TURA_LIMITS.participanti}
+            required
+            defaultValue={values.participanti}
+            placeholder={"1. Nume Prenume\n2. …"}
+            aria-invalid={Boolean(errors?.participanti)}
+          />
+          {errors?.participanti ? <FieldError>{errors.participanti}</FieldError> : null}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.scopul) || undefined}>
+          <FieldLabel htmlFor="scopul">Scopul</FieldLabel>
+          <Textarea
+            id="scopul"
+            name="scopul"
+            rows={3}
+            maxLength={RAPOARTE_TURA_LIMITS.scopul}
+            required
+            defaultValue={values.scopul}
+            aria-invalid={Boolean(errors?.scopul)}
+          />
+          {errors?.scopul ? <FieldError>{errors.scopul}</FieldError> : null}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.locCazare) || undefined}>
+          <FieldLabel htmlFor="locCazare">Loc de cazare / campare / parcare</FieldLabel>
+          <Textarea
+            id="locCazare"
+            name="locCazare"
+            rows={2}
+            maxLength={RAPOARTE_TURA_LIMITS.locCazare}
+            defaultValue={values.locCazare}
+            aria-invalid={Boolean(errors?.locCazare)}
+          />
+          {errors?.locCazare ? <FieldError>{errors.locCazare}</FieldError> : null}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.activitatiDerulate) || undefined}>
+          <FieldLabel htmlFor="activitatiDerulate">Activități derulate</FieldLabel>
+          <RichTextEditor
+            key={syncKey}
+            id="activitatiDerulate"
+            name="activitatiDerulate"
+            defaultValue={values.activitatiDerulate}
+            invalid={Boolean(errors?.activitatiDerulate)}
+            onUploadError={setUploadError}
+          />
+          {errors?.activitatiDerulate ? (
+            <FieldError>{errors.activitatiDerulate}</FieldError>
+          ) : null}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.activitatiViitoare) || undefined}>
+          <FieldLabel htmlFor="activitatiViitoare">Activități viitoare necesare</FieldLabel>
+          <Textarea
+            id="activitatiViitoare"
+            name="activitatiViitoare"
+            rows={3}
+            maxLength={RAPOARTE_TURA_LIMITS.activitatiViitoare}
+            defaultValue={values.activitatiViitoare}
+            aria-invalid={Boolean(errors?.activitatiViitoare)}
+          />
+          {errors?.activitatiViitoare ? (
+            <FieldError>{errors.activitatiViitoare}</FieldError>
+          ) : null}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.echipamentUtilizat) || undefined}>
+          <FieldLabel htmlFor="echipamentUtilizat">Echipament utilizat</FieldLabel>
+          <Textarea
+            id="echipamentUtilizat"
+            name="echipamentUtilizat"
+            rows={3}
+            maxLength={RAPOARTE_TURA_LIMITS.echipamentUtilizat}
+            defaultValue={values.echipamentUtilizat}
+            aria-invalid={Boolean(errors?.echipamentUtilizat)}
+          />
+          {errors?.echipamentUtilizat ? (
+            <FieldError>{errors.echipamentUtilizat}</FieldError>
+          ) : null}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.echipamentViitor) || undefined}>
+          <FieldLabel htmlFor="echipamentViitor">
+            Echipament suplimentar necesar pentru activități viitoare
+          </FieldLabel>
+          <Textarea
+            id="echipamentViitor"
+            name="echipamentViitor"
+            rows={3}
+            maxLength={RAPOARTE_TURA_LIMITS.echipamentViitor}
+            defaultValue={values.echipamentViitor}
+            aria-invalid={Boolean(errors?.echipamentViitor)}
+          />
+          {errors?.echipamentViitor ? (
+            <FieldError>{errors.echipamentViitor}</FieldError>
+          ) : null}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.imagineCoperta) || undefined}>
+          <FieldLabel>Imagine de copertă</FieldLabel>
+          <FieldDescription>Opțional — atașament foto de pe tură.</FieldDescription>
+          <CoverUploader
+            name="imagineCoperta"
+            defaultValue={values.imagineCoperta}
+            onError={setUploadError}
+          />
+          {errors?.imagineCoperta ? (
+            <FieldError>{errors.imagineCoperta}</FieldError>
+          ) : null}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.galerie) || undefined}>
+          <FieldLabel>Galerie foto</FieldLabel>
+          <FieldDescription>Imagini suplimentare de pe tură.</FieldDescription>
+          <GalerieUploader
+            name="galerie"
+            defaultValue={values.galerie}
+            onError={setUploadError}
+          />
+          {errors?.galerie ? <FieldError>{errors.galerie}</FieldError> : null}
+        </Field>
+
+        {uploadError ? (
+          <FieldError className="flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2">
+            <AlertCircleIcon className="size-4 shrink-0" />
+            <span className="flex-1">{uploadError}</span>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-xs"
+              aria-label="Închide"
+              onClick={() => setUploadError(null)}
+            >
+              <XIcon />
+            </Button>
+          </FieldError>
+        ) : null}
+
+        {state?.error ? (
+          <FieldError className="flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2">
+            <AlertCircleIcon className="size-4 shrink-0" />
+            {state.error}
+          </FieldError>
+        ) : null}
+
+        <div className="flex flex-wrap items-center gap-2 border-t pt-6">
+          <Button type="submit" disabled={pending}>
+            {pending ? "Se salvează…" : submitLabel}
+          </Button>
+          <Button
+            variant="ghost"
+            nativeButton={false}
+            render={<Link href={RAPOARTE_TURA_ADMIN_PATH} />}
+          >
+            Renunță
+          </Button>
+        </div>
+      </FieldGroup>
+    </form>
+  );
+}

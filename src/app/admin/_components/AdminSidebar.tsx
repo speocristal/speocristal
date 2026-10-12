@@ -48,6 +48,7 @@ type AdminContentCounts = {
   pesteri: number;
   evenimente: number;
   istorie: number;
+  rapoarteTura: number;
 };
 
 const DASHBOARD_LINK = {
@@ -106,6 +107,7 @@ const RAPOARTE_LINKS = [
     label: "Rapoarte de tură",
     Icon: ClipboardListIcon,
     exact: false,
+    action: { href: "/admin/rapoarte/nou", label: "Adaugă raport" },
   },
 ] as const;
 
@@ -241,8 +243,28 @@ export function AdminSidebar({
                     render={<Link href={link.href} onClick={closeMobile} />}
                   >
                     <link.Icon />
-                    <span>{link.label}</span>
+                    <span className="flex flex-1 items-center justify-between gap-2">
+                      <span>{link.label}</span>
+                      <span className="rounded-full bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums">
+                        {counts.rapoarteTura}
+                      </span>
+                    </span>
                   </SidebarMenuButton>
+                  {"action" in link ? (
+                    <SidebarMenuAction
+                      showOnHover
+                      render={
+                        <Link
+                          href={link.action.href}
+                          aria-label={link.action.label}
+                          title={link.action.label}
+                          onClick={closeMobile}
+                        />
+                      }
+                    >
+                      <PlusIcon />
+                    </SidebarMenuAction>
+                  ) : null}
                 </SidebarMenuItem>
               ))}
             </SidebarMenu>

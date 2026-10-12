@@ -11,6 +11,7 @@ import { getEvenimenteEntriesAdmin } from "@/lib/evenimente-data";
 import { getIstorieEntries } from "@/lib/istorie-data";
 import { getNoutatiEntries } from "@/lib/noutati-data";
 import { getPesteriEntries } from "@/lib/pesteri-data";
+import { getRapoarteTuraEntries } from "@/lib/rapoarte-tura-data";
 import { AdminBreadcrumb } from "../_components/AdminBreadcrumb";
 import { AdminSidebar } from "../_components/AdminSidebar";
 import { AdminThemeProvider } from "../_components/AdminThemeProvider";
@@ -26,20 +27,23 @@ export default async function AdminPanelLayout({
   children,
 }: LayoutProps<"/admin">) {
   // Fiecare pagină/acțiune își face propria verificare; aici doar pentru sidebar.
-  const [session, cookieStore, noutati, pesteri, evenimente, istorie] = await Promise.all([
-    requireAdmin(),
-    cookies(),
-    getNoutatiEntries(),
-    getPesteriEntries(),
-    getEvenimenteEntriesAdmin(),
-    getIstorieEntries(),
-  ]);
+  const [session, cookieStore, noutati, pesteri, evenimente, istorie, rapoarteTura] =
+    await Promise.all([
+      requireAdmin(),
+      cookies(),
+      getNoutatiEntries(),
+      getPesteriEntries(),
+      getEvenimenteEntriesAdmin(),
+      getIstorieEntries(),
+      getRapoarteTuraEntries(),
+    ]);
   const sidebarOpen = cookieStore.get("sidebar_state")?.value !== "false";
   const counts = {
     noutati: noutati.length,
     pesteri: pesteri.length,
     evenimente: evenimente.length,
     istorie: istorie.length,
+    rapoarteTura: rapoarteTura.length,
   };
 
   return (

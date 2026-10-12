@@ -50,6 +50,31 @@ const FLASH_TOASTS: Record<string, ToastInput & { variant?: "success" }> = {
     description: "A fost eliminat din admin și de pe site.",
     variant: "success",
   },
+  "raport-tura-created": {
+    title: "Raport adăugat",
+    description: "Apare în lista de rapoarte de tură.",
+    variant: "success",
+  },
+  "raport-tura-saved": {
+    title: "Raport salvat",
+    description: "Modificările au fost înregistrate.",
+    variant: "success",
+  },
+  "raport-tura-deleted": {
+    title: "Raport mutat în istoric",
+    description: "Îl găsești la Istoric șterse — poți restaura sau șterge definitiv.",
+    variant: "success",
+  },
+  "raport-tura-restored": {
+    title: "Raport restaurat",
+    description: "A revenit în lista principală.",
+    variant: "success",
+  },
+  "raport-tura-purged": {
+    title: "Raport șters definitiv",
+    description: "A fost eliminat complet din baza de date.",
+    variant: "success",
+  },
   "versiune-restaurata": {
     title: "Versiune restaurată",
     description: "Conținutul anterior este din nou pe site.",

@@ -66,7 +66,7 @@ export function AdminDashboard() {
             Rapoarte de tură
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Documentează ieșirile clubului — începem cu zona de rapoarte în admin.
+            Documentează ieșirile clubului — listă și formulare în admin.
           </p>
         </div>
         <Link
@@ -79,7 +79,7 @@ export function AdminDashboard() {
           <span className="min-w-0 flex-1">
             <span className="block text-base font-semibold">Rapoarte de tură</span>
             <span className="mt-1 block text-sm leading-5 text-muted-foreground">
-              Listă și redactare rapoarte — în construcție.
+              Adaugă rapoarte, editează conținut și galerii foto.
             </span>
           </span>
           <ArrowRightIcon

@@ -467,6 +467,72 @@ export type Database = {
         };
         Relationships: [];
       };
+      rapoarte_tura: {
+        Row: {
+          id: number;
+          nr: number;
+          slug: string;
+          intocmit: string;
+          data_inceput: string;
+          data_sfarsit: string | null;
+          locul: string;
+          participanti: string;
+          scopul: string;
+          loc_cazare: string | null;
+          activitati_derulate: string;
+          activitati_viitoare: string | null;
+          echipament_utilizat: string | null;
+          echipament_viitor: string | null;
+          imagine_coperta: string | null;
+          galerie: string[];
+          sters_la: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: never;
+          nr: number;
+          slug: string;
+          intocmit?: string;
+          data_inceput: string;
+          data_sfarsit?: string | null;
+          locul?: string;
+          participanti?: string;
+          scopul?: string;
+          loc_cazare?: string | null;
+          activitati_derulate?: string;
+          activitati_viitoare?: string | null;
+          echipament_utilizat?: string | null;
+          echipament_viitor?: string | null;
+          imagine_coperta?: string | null;
+          galerie?: string[];
+          sters_la?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: never;
+          nr?: number;
+          slug?: string;
+          intocmit?: string;
+          data_inceput?: string;
+          data_sfarsit?: string | null;
+          locul?: string;
+          participanti?: string;
+          scopul?: string;
+          loc_cazare?: string | null;
+          activitati_derulate?: string;
+          activitati_viitoare?: string | null;
+          echipament_utilizat?: string | null;
+          echipament_viitor?: string | null;
+          imagine_coperta?: string | null;
+          galerie?: string[];
+          sters_la?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       versiuni_continut: {
         Row: {
           id: number;
