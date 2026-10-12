@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { getClubAge } from "@/lib/club";
 import { PlaceholderImage } from "@/components/ui/placeholder-image";
 import { DesktopOnlyPhoto } from "./DesktopOnlyPhoto";
 import { photos } from "./photos";
@@ -7,8 +6,8 @@ import { photos } from "./photos";
 const archivePortraits = [
   {
     src: photos.gaborHalasi,
-    alt: "Gabor Halasi, speolog al clubului Cristal",
-    name: "Gabor Halasi",
+    alt: "Gábor Halasi, speolog al clubului Cristal",
+    name: "Gábor Halasi",
   },
   {
     src: photos.dorelBorodan,
@@ -18,8 +17,6 @@ const archivePortraits = [
 ] as const;
 
 export function Manifesto() {
-  const clubAge = getClubAge();
-
   return (
     <section
       id="despre"
@@ -36,16 +33,16 @@ export function Manifesto() {
               id="manifest-heading"
               className="max-w-[14ch] text-5xl font-semibold leading-[.98] tracking-[-.065em] sm:text-7xl lg:text-[5.6rem]"
             >
-              De peste {clubAge} de ani, explorăm împreună
+              De peste patru decenii, explorăm împreună
               <span className="text-[#a3aa76]">.</span>
             </h2>
           </div>
           <div data-home-reveal className="max-w-lg pb-2">
             <p className="text-lg leading-8 text-[#5a6154]">
-              Povestea Cristal a început cu o întâlnire la Vadu Crișului, în 1980, și a prins contur
-              la Oradea, pe 19 noiembrie 1981, odată cu înființarea clubului. De atunci, generații
-              de speologi au explorat și cartat peșteri, au documentat descoperiri și au transmis
-              mai departe experiența lor.
+              Povestea Cristal a început cu întâlnirea dintre Gábor Halasi și Dorel Borodan la Vadu
+              Crișului, în 1980, și a prins contur la Oradea, pe 19 noiembrie 1981, odată cu
+              înființarea clubului. De atunci, generații de speologi au explorat și cartat peșteri,
+              au documentat descoperiri și au transmis mai departe experiența lor.
             </p>
             <Link
               href="/istorie"
@@ -68,9 +65,6 @@ export function Manifesto() {
               className="absolute inset-0 size-full object-cover"
               sizes="(min-width: 640px) 40vw, 100vw"
             />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 to-transparent p-6 text-white">
-              <span className="text-xs font-semibold uppercase tracking-[.18em]">Învățăm împreună</span>
-            </div>
           </div>
 
           <div className="grid gap-4 sm:col-span-7 sm:gap-5">
@@ -113,7 +107,7 @@ export function Manifesto() {
                   Din 1981 · Oradea
                 </span>
                 <p className="text-2xl font-semibold leading-tight tracking-[-.04em] sm:text-3xl">
-                  O istorie scrisă în peșteri, de generații de oameni pasionați.
+                  O istorie scrisă în peșteri de generații de speologi.
                 </p>
                 <span aria-hidden className="text-3xl">
                   ↗
