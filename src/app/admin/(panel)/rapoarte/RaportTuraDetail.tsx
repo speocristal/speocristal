@@ -136,6 +136,26 @@ export function RaportTuraDetail({ entry, pesteriClub = [] }: RaportTuraDetailPr
           <MultilineText value={entry.echipament_viitor ?? ""} />
         </DetailSection>
 
+        <DetailSection label="Echipament lăsat în peșteră">
+          <MultilineText value={entry.echipament_lasat_in_pestera ?? ""} />
+        </DetailSection>
+
+        {entry.fisa_echipare?.trim() ? (
+          <section className="border-t border-border/60 pt-6">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+              Fișă de echipare
+            </h2>
+            <div className="mt-3 max-w-xl overflow-hidden rounded-md border bg-muted">
+              {/* eslint-disable-next-line @next/next/no-img-element -- admin previzualizare */}
+              <img
+                src={entry.fisa_echipare}
+                alt="Fișă de echipare"
+                className="h-auto w-full object-contain"
+              />
+            </div>
+          </section>
+        ) : null}
+
         {galerieUrls.length > 0 ? (
           <section className="border-t border-border/60 pt-8">
             <NoutateGalerie urls={galerieUrls} titlu={title} layout="mosaic" />

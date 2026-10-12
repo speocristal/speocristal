@@ -58,6 +58,8 @@ function valuesFromEntry(entry: RaportTuraEntry) {
     activitatiViitoare: entry.activitati_viitoare ?? "",
     echipamentUtilizat: entry.echipament_utilizat ?? "",
     echipamentViitor: entry.echipament_viitor ?? "",
+    echipamentLasatInPestera: entry.echipament_lasat_in_pestera ?? "",
+    fisaEchipare: entry.fisa_echipare ?? "",
     imagineCoperta: entry.imagine_coperta ?? "",
     galerie: entry.galerie ?? [],
     pesteriClubIds: [] as number[],
@@ -96,6 +98,8 @@ export function RaportTuraForm({
           activitatiViitoare: "",
           echipamentUtilizat: "",
           echipamentViitor: "",
+          echipamentLasatInPestera: "",
+          fisaEchipare: "",
           imagineCoperta: "",
           galerie: [] as string[],
           pesteriClubIds: defaultPesteriClubIds,
@@ -359,6 +363,35 @@ export function RaportTuraForm({
           {errors?.echipamentViitor ? (
             <FieldError>{errors.echipamentViitor}</FieldError>
           ) : null}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.echipamentLasatInPestera) || undefined}>
+          <FieldLabel htmlFor="echipamentLasatInPestera">
+            Echipament lăsat în peșteră
+          </FieldLabel>
+          <Textarea
+            id="echipamentLasatInPestera"
+            name="echipamentLasatInPestera"
+            rows={3}
+            maxLength={RAPOARTE_TURA_LIMITS.echipamentLasatInPestera}
+            defaultValue={values.echipamentLasatInPestera}
+            aria-invalid={Boolean(errors?.echipamentLasatInPestera)}
+          />
+          {errors?.echipamentLasatInPestera ? (
+            <FieldError>{errors.echipamentLasatInPestera}</FieldError>
+          ) : null}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.fisaEchipare) || undefined}>
+          <FieldLabel>Fișă de echipare</FieldLabel>
+          <FieldDescription>Opțional — fotografie a fișei completate.</FieldDescription>
+          <CoverUploader
+            name="fisaEchipare"
+            defaultValue={values.fisaEchipare}
+            imageLabel="Fișă de echipare"
+            onError={setUploadError}
+          />
+          {errors?.fisaEchipare ? <FieldError>{errors.fisaEchipare}</FieldError> : null}
         </Field>
 
         <Field data-invalid={Boolean(errors?.imagineCoperta) || undefined}>

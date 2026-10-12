@@ -32,6 +32,8 @@ type FieldName =
   | "activitatiViitoare"
   | "echipamentUtilizat"
   | "echipamentViitor"
+  | "echipamentLasatInPestera"
+  | "fisaEchipare"
   | "imagineCoperta"
   | "galerie"
   | "pesteriClubIds";
@@ -50,6 +52,8 @@ export type RaportTuraFormValues = {
   activitatiViitoare: string;
   echipamentUtilizat: string;
   echipamentViitor: string;
+  echipamentLasatInPestera: string;
+  fisaEchipare: string;
   imagineCoperta: string;
   galerie: string[];
   pesteriClubIds: number[];
@@ -96,6 +100,10 @@ function parseRaportTuraForm(formData: FormData) {
     activitatiViitoare: normalizeMultiline(String(formData.get("activitatiViitoare") ?? "")),
     echipamentUtilizat: normalizeMultiline(String(formData.get("echipamentUtilizat") ?? "")),
     echipamentViitor: normalizeMultiline(String(formData.get("echipamentViitor") ?? "")),
+    echipamentLasatInPestera: normalizeMultiline(
+      String(formData.get("echipamentLasatInPestera") ?? ""),
+    ),
+    fisaEchipare: String(formData.get("fisaEchipare") ?? "").trim(),
     imagineCoperta: String(formData.get("imagineCoperta") ?? "").trim(),
     galerie: formData.getAll("galerie").map(String).filter(Boolean),
     pesteriClubIds: formData
@@ -181,6 +189,16 @@ function parseRaportTuraForm(formData: FormData) {
     fieldErrors.echipamentViitor = `Max. ${RAPOARTE_TURA_LIMITS.echipamentViitor} caractere.`;
   }
 
+  if (
+    values.echipamentLasatInPestera.length > RAPOARTE_TURA_LIMITS.echipamentLasatInPestera
+  ) {
+    fieldErrors.echipamentLasatInPestera = `Max. ${RAPOARTE_TURA_LIMITS.echipamentLasatInPestera} caractere.`;
+  }
+
+  if (values.fisaEchipare && !isImageUrl(values.fisaEchipare)) {
+    fieldErrors.fisaEchipare = "Fișa de echipare nu este o adresă permisă.";
+  }
+
   if (values.imagineCoperta && !isImageUrl(values.imagineCoperta)) {
     fieldErrors.imagineCoperta = "Imaginea de copertă nu este o adresă permisă.";
   }
@@ -216,6 +234,8 @@ function parseRaportTuraForm(formData: FormData) {
           activitati_viitoare: values.activitatiViitoare || null,
           echipament_utilizat: values.echipamentUtilizat || null,
           echipament_viitor: values.echipamentViitor || null,
+          echipament_lasat_in_pestera: values.echipamentLasatInPestera || null,
+          fisa_echipare: values.fisaEchipare || null,
           imagine_coperta: values.imagineCoperta || null,
           galerie,
         }

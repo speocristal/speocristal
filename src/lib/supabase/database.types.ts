@@ -532,6 +532,8 @@ export type Database = {
           activitati_viitoare: string | null;
           echipament_utilizat: string | null;
           echipament_viitor: string | null;
+          echipament_lasat_in_pestera: string | null;
+          fisa_echipare: string | null;
           imagine_coperta: string | null;
           galerie: string[];
           sters_la: string | null;
@@ -554,6 +556,8 @@ export type Database = {
           activitati_viitoare?: string | null;
           echipament_utilizat?: string | null;
           echipament_viitor?: string | null;
+          echipament_lasat_in_pestera?: string | null;
+          fisa_echipare?: string | null;
           imagine_coperta?: string | null;
           galerie?: string[];
           sters_la?: string | null;
@@ -576,6 +580,8 @@ export type Database = {
           activitati_viitoare?: string | null;
           echipament_utilizat?: string | null;
           echipament_viitor?: string | null;
+          echipament_lasat_in_pestera?: string | null;
+          fisa_echipare?: string | null;
           imagine_coperta?: string | null;
           galerie?: string[];
           sters_la?: string | null;

@@ -10,12 +10,15 @@ type CoverUploaderProps = {
   name: string;
   defaultValue?: string | null;
   onError?: (message: string) => void;
+  /** Text pentru previzualizare și dialog ștergere. */
+  imageLabel?: string;
 };
 
 export function CoverUploader({
   name,
   defaultValue = null,
   onError,
+  imageLabel = "Imagine de copertă",
 }: CoverUploaderProps) {
   const [url, setUrl] = useState(defaultValue ?? "");
   const [pending, setPending] = useState(false);
@@ -59,16 +62,16 @@ export function CoverUploader({
           {url && !pending ? (
             <>
               {/* eslint-disable-next-line @next/next/no-img-element -- previzualizare */}
-              <img src={url} alt="Imagine de copertă" className="size-full object-cover" />
+              <img src={url} alt={imageLabel} className="size-full object-cover" />
               <AdminRemoveMediaButton
-                title="Scoți imaginea de copertă?"
+                title={`Scoți ${imageLabel.toLowerCase()}?`}
                 onConfirm={() => setUrl("")}
                 trigger={
                   <Button
                     type="button"
                     variant="secondary"
                     size="icon-sm"
-                    aria-label="Scoate imaginea de copertă"
+                    aria-label={`Scoate ${imageLabel.toLowerCase()}`}
                     className="absolute top-1 right-1 shadow-sm"
                   />
                 }

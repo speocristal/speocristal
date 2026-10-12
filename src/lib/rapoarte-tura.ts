@@ -16,6 +16,7 @@ export const RAPOARTE_TURA_LIMITS = {
   activitatiViitoare: 4000,
   echipamentUtilizat: 2000,
   echipamentViitor: 2000,
+  echipamentLasatInPestera: 2000,
   galerie: NOUTATI_LIMITS.galerie,
   pesteriClub: 20,
 } as const;
