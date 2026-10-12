@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PlaceholderImage } from "@/components/ui/placeholder-image";
 import type { PaginaHeroContent, PaginaHeroSlug } from "@/lib/pagini-hero";
+import { cn } from "@/lib/utils";
 
 const VARIANTS: Record<
   Exclude<PaginaHeroSlug, "acasa">,
@@ -49,10 +50,23 @@ type PublicListingHeroProps = {
   headingId: string;
 };
 
-function CtaLink({ text, href }: { text: string; href: string }) {
-  const className =
-    "mt-9 inline-flex min-h-12 items-center rounded-full bg-white px-6 text-sm font-bold text-[#283025] transition hover:bg-[#e3e7c0]";
-  const arrow = href.startsWith("mailto:") ? "↗" : "↘";
+function CtaLink({
+  text,
+  href,
+  primary = true,
+}: {
+  text: string;
+  href: string;
+  primary?: boolean;
+}) {
+  const className = cn(
+    "inline-flex min-h-12 cursor-pointer items-center rounded-full px-6 text-sm font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
+    primary
+      ? "bg-white text-[#283025] hover:bg-[#e3e7c0]"
+      : "border border-white/50 bg-white/10 text-white backdrop-blur-md hover:bg-white/20",
+  );
+  const isExternal = href.startsWith("http");
+  const arrow = href.startsWith("mailto:") || isExternal ? "↗" : "↘";
 
   if (href.startsWith("/") || href.startsWith("mailto:")) {
     return (
@@ -63,7 +77,12 @@ function CtaLink({ text, href }: { text: string; href: string }) {
   }
 
   return (
-    <a data-hero-reveal href={href} className={className}>
+    <a
+      data-hero-reveal
+      href={href}
+      className={className}
+      {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+    >
       {text} <span aria-hidden className="ml-5">{arrow}</span>
     </a>
   );
@@ -110,8 +129,18 @@ export function PublicListingHero({ slug, hero, headingId }: PublicListingHeroPr
           >
             {hero.descriere}
           </p>
-          {hero.cta_text ? (
-            <CtaLink text={hero.cta_text} href={hero.cta_href} />
+          {hero.cta_text || (hero.cta2_text && hero.cta2_href) ? (
+            <div
+              data-hero-reveal
+              className="mt-9 flex max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:flex-wrap"
+            >
+              {hero.cta_text ? (
+                <CtaLink text={hero.cta_text} href={hero.cta_href} primary={false} />
+              ) : null}
+              {hero.cta2_text && hero.cta2_href ? (
+                <CtaLink text={hero.cta2_text} href={hero.cta2_href} primary={false} />
+              ) : null}
+            </div>
           ) : null}
         </div>
         <div

@@ -49,7 +49,15 @@ export default async function ContactPage() {
       <HomeMotion />
       <HomeHeader />
       <main id="continut">
-        <PublicListingHero slug="contact" hero={hero} headingId="contact-heading" />
+        <PublicListingHero
+          slug="contact"
+          hero={{
+            ...hero,
+            cta2_text: "Scrie-ne pe WhatsApp",
+            cta2_href: contactInfo.whatsappHref,
+          }}
+          headingId="contact-heading"
+        />
 
         <section
           id="mesaj"
@@ -70,7 +78,7 @@ export default async function ContactPage() {
                 </h2>
               </div>
               <p data-home-reveal className="max-w-md text-base leading-8 text-[#687362] lg:justify-self-end">
-                Fie că vrei să participi la o tură, să afli mai multe despre club sau să ne propui o colaborare, scrie-ne. Ne bucurăm să te cunoaștem.
+                Ai o întrebare sau o propunere de colaborare? Ne poți scrie prin formular sau pe e-mail. Dacă preferi să vorbim, sună-ne. Ne-ar face plăcere să te cunoaștem.
               </p>
             </div>
 
@@ -86,10 +94,10 @@ export default async function ContactPage() {
                   Scrie-ne
                 </p>
                 <h3 className="mt-3 max-w-[18ch] text-3xl font-semibold leading-[1.08] tracking-[-.06em] sm:text-4xl">
-                  Spune-ne ce ai vrea să descoperi.
+                  Spune-ne ce te interesează.
                 </h3>
                 <p className="mt-4 max-w-xl text-sm leading-7 text-[#687362] sm:text-base">
-                  Lasă-ne un mesaj aici și revenim către tine cât de curând putem.
+                  Lasă-ne un mesaj și îți răspundem cât de curând putem.
                 </p>
                 <div className="mt-9 border-t border-[#e3e7dc] pt-8 sm:mt-10 sm:pt-10">
                   <ContactForm />
@@ -148,11 +156,14 @@ export default async function ContactPage() {
                   <p className="text-xs font-bold uppercase tracking-[.18em] text-[#dce4b7]">
                     Din Oradea, împreună
                   </p>
-                  <p className="mt-3 max-w-[24ch] text-sm leading-6 text-white/75">
-                    Ne găsești în orașul de unde pornesc multe dintre poveștile noastre.
+                  <p className="mt-3 max-w-[28ch] text-sm leading-6 text-white/75">
+                    Vezi pe hartă unde ne găsești și cum poți ajunge la noi.
                   </p>
-                  <a href="#locatie" className="mt-6 inline-flex items-center gap-3 text-sm font-semibold text-white transition hover:gap-4 hover:text-[#dce4b7]">
-                    Vezi locația <ArrowDownRight aria-hidden className="size-4" />
+                  <a
+                    href="#locatie"
+                    className="mt-6 inline-flex cursor-pointer items-center gap-3 text-sm font-semibold text-white transition hover:gap-4 hover:text-[#dce4b7]"
+                  >
+                    Vezi pe hartă <ArrowDownRight aria-hidden className="size-4" />
                   </a>
                 </div>
               </aside>
