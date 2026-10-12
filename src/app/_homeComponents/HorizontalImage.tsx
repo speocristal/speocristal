@@ -44,11 +44,30 @@ function PracticesPanel({ showExtraImages }: { showExtraImages: boolean }) {
 }
 
 function ValuesPanel() {
-  return <article data-exploration-panel="values" data-panel-content className="flex w-full shrink-0 flex-col justify-between bg-[#dce1c0] px-6 py-20 text-[#293322] sm:px-10 lg:px-16">
-    <p className="text-xs font-bold uppercase tracking-[.2em] text-[#68734e]">Dincolo de traseu</p>
-    <h2 className="my-14 max-w-[11ch] text-5xl font-semibold leading-[.97] tracking-[-.07em] sm:text-7xl">Învățăm. Explorăm. <span className="font-display font-normal italic">Protejăm.</span></h2>
-    <div className="grid gap-5 border-t border-[#82906a]/50 pt-6 text-sm leading-7 sm:grid-cols-2 sm:gap-10"><p>Pregătirea și grija față de echipă merg cu noi în fiecare peșteră.</p><p>Respectăm locurile pe care le explorăm și oamenii alături de care pornim la drum.</p></div>
-  </article>;
+  return (
+    <article
+      data-exploration-panel="values"
+      data-panel-content
+      className="flex w-full shrink-0 flex-col justify-between bg-[#dce1c0] px-6 py-20 text-[#293322] sm:px-10 lg:px-16"
+    >
+      <p className="max-w-xl text-xs font-bold uppercase tracking-[.2em] text-[#68734e]">
+        Dincolo de explorare: grijă și respect
+      </p>
+      <h2 className="my-10 max-w-[12ch] text-5xl font-semibold leading-[.97] tracking-[-.07em] sm:my-14 sm:text-7xl">
+        Învățăm.
+        <br />
+        Explorăm.
+        <br />
+        <span className="font-display font-normal italic">Protejăm.</span>
+      </h2>
+      <div className="grid gap-5 border-t border-[#82906a]/50 pt-6 text-sm leading-7 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-6">
+        <p>Avem grijă unii de alții și punem siguranța echipei pe primul loc.</p>
+        <p>Protejăm peșterile, formațiunile și viețuitoarele din subteran.</p>
+        <p>Protejăm carstul și natura, în subteran și la suprafață.</p>
+        <p>Respectăm oamenii și obiceiurile comunităților în care mergem.</p>
+      </div>
+    </article>
+  );
 }
 
 function EndPanel() {
