@@ -148,11 +148,6 @@ export function EvenimenteCalendar({ items }: EvenimenteCalendarProps) {
           );
         })}
       </div>
-
-      <p className="border-t border-[#e3e7dc] px-5 py-4 text-xs leading-5 text-[#687362] sm:px-8">
-        Apasă pe un eveniment pentru detalii. Evenimentele pe mai multe zile apar în fiecare zi a
-        intervalului.
-      </p>
     </div>
   );
 }
