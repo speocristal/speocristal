@@ -10,9 +10,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/admin-ui/table";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireAdministrator } from "@/lib/admin/auth";
 import {
-  raportTuraExcerpt,
+  raportTuraNumeList,
   raportTuraListTitle,
   raportTuraPerioadaLabel,
 } from "@/lib/rapoarte-tura";
@@ -32,7 +32,7 @@ const stersFormatter = new Intl.DateTimeFormat("ro-RO", {
 });
 
 export default async function AdminRapoarteStersePage() {
-  await requireAdmin();
+  await requireAdministrator();
   const entries = await getRapoarteTuraSterse();
 
   return (
@@ -57,7 +57,7 @@ export default async function AdminRapoarteStersePage() {
           <Table className="admin-bento-table">
             <TableHeader>
               <TableRow className="hover:bg-transparent">
-                <TableHead className="h-11 w-20 px-5">Nr.</TableHead>
+                <TableHead className="h-11 min-w-[8rem] px-5">Nume</TableHead>
                 <TableHead className="px-5">Data / perioada</TableHead>
                 <TableHead className="px-5">Locul</TableHead>
                 <TableHead className="hidden px-5 md:table-cell">Șters la</TableHead>
@@ -69,15 +69,14 @@ export default async function AdminRapoarteStersePage() {
                 const title = raportTuraListTitle(entry);
                 return (
                   <TableRow key={entry.id} className="hover:bg-muted/30">
-                    <TableCell className="px-5 font-medium tabular-nums">{entry.nr}</TableCell>
+                    <TableCell className="max-w-xs px-5 whitespace-normal text-muted-foreground">
+                      <span className="line-clamp-2">{raportTuraNumeList(entry)}</span>
+                    </TableCell>
                     <TableCell className="px-5 text-muted-foreground whitespace-normal">
                       {raportTuraPerioadaLabel(entry)}
                     </TableCell>
                     <TableCell className="max-w-xl px-5 whitespace-normal">
                       <span className="font-medium">{entry.locul}</span>
-                      <p className="mt-0.5 line-clamp-1 text-muted-foreground">
-                        {raportTuraExcerpt(entry, 100)}
-                      </p>
                     </TableCell>
                     <TableCell className="hidden px-5 text-muted-foreground md:table-cell tabular-nums">
                       {entry.sters_la

@@ -38,7 +38,7 @@ const MAIN_ACTIONS = [
   },
 ] as const;
 
-export function AdminDashboard() {
+export function AdminDashboard({ showSiteContent = true }: { showSiteContent?: boolean }) {
   return (
     <AdminShell>
       <div className="flex flex-wrap items-center justify-between gap-4 pb-2">
@@ -89,35 +89,37 @@ export function AdminDashboard() {
         </Link>
       </section>
 
-      <nav aria-label="Acțiuni principale" className="grid gap-4 sm:grid-cols-2">
-        {MAIN_ACTIONS.map((action, index) => (
-          <Link
-            key={action.href}
-            href={action.href}
-            className="admin-bento-tile group flex items-center gap-4 p-5 transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:p-6 motion-reduce:transform-none"
-          >
-            <span
-              className={`flex size-12 shrink-0 items-center justify-center rounded-2xl ${
-                index === 0
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-primary/10 text-primary"
-              }`}
+      {showSiteContent ? (
+        <nav aria-label="Acțiuni principale" className="grid gap-4 sm:grid-cols-2">
+          {MAIN_ACTIONS.map((action, index) => (
+            <Link
+              key={action.href}
+              href={action.href}
+              className="admin-bento-tile group flex items-center gap-4 p-5 transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:p-6 motion-reduce:transform-none"
             >
-              <action.icon className="size-5" aria-hidden="true" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-base font-semibold">{action.label}</span>
-              <span className="mt-1 block text-sm leading-5 text-muted-foreground">
-                {action.description}
+              <span
+                className={`flex size-12 shrink-0 items-center justify-center rounded-2xl ${
+                  index === 0
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-primary/10 text-primary"
+                }`}
+              >
+                <action.icon className="size-5" aria-hidden="true" />
               </span>
-            </span>
-            <ArrowRightIcon
-              className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground"
-              aria-hidden="true"
-            />
-          </Link>
-        ))}
-      </nav>
+              <span className="min-w-0 flex-1">
+                <span className="block text-base font-semibold">{action.label}</span>
+                <span className="mt-1 block text-sm leading-5 text-muted-foreground">
+                  {action.description}
+                </span>
+              </span>
+              <ArrowRightIcon
+                className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground"
+                aria-hidden="true"
+              />
+            </Link>
+          ))}
+        </nav>
+      ) : null}
     </AdminShell>
   );
 }

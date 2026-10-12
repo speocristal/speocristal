@@ -33,10 +33,13 @@ type RaportTuraFormProps = {
   entry?: RaportTuraEntry;
   defaultNr?: number;
   submitLabel: string;
+  /** După „Renunță” — implicit lista de rapoarte. */
+  cancelHref?: string;
 };
 
 function valuesFromEntry(entry: RaportTuraEntry) {
   return {
+    nume: entry.nume,
     nr: String(entry.nr),
     intocmit: entry.intocmit,
     dataInceput: entry.data_inceput,
@@ -59,6 +62,7 @@ export function RaportTuraForm({
   entry,
   defaultNr,
   submitLabel,
+  cancelHref = RAPOARTE_TURA_ADMIN_PATH,
 }: RaportTuraFormProps) {
   const { toast } = useAdminToast();
   const [state, formAction, pending] = useActionState(action, undefined);
@@ -70,6 +74,7 @@ export function RaportTuraForm({
     (entry
       ? valuesFromEntry(entry)
       : {
+          nume: "",
           nr: defaultNr != null ? String(defaultNr) : "",
           intocmit: "",
           dataInceput: "",
@@ -114,6 +119,28 @@ export function RaportTuraForm({
   return (
     <form action={formAction}>
       <FieldGroup key={fieldsKey}>
+        <Field data-invalid={Boolean(errors?.nume) || undefined}>
+          <FieldLabel htmlFor="nume">Nume raport</FieldLabel>
+          <Input
+            id="nume"
+            name="nume"
+            type="text"
+            maxLength={RAPOARTE_TURA_LIMITS.nume}
+            required
+            autoFocus={!entry}
+            defaultValue={values.nume}
+            placeholder="ex. Oradea — cățărare, aprilie 2026"
+            aria-invalid={Boolean(errors?.nume)}
+          />
+          {errors?.nume ? (
+            <FieldError>{errors.nume}</FieldError>
+          ) : (
+            <FieldDescription>
+              Denumire scurtă — apare în listă și ca titlu al paginii.
+            </FieldDescription>
+          )}
+        </Field>
+
         <Field data-invalid={Boolean(errors?.nr) || undefined}>
           <FieldLabel htmlFor="nr">Raport de tură nr.</FieldLabel>
           <Input
@@ -123,7 +150,6 @@ export function RaportTuraForm({
             min={1}
             max={RAPOARTE_TURA_LIMITS.nr}
             required
-            autoFocus={!entry}
             defaultValue={values.nr}
             aria-invalid={Boolean(errors?.nr)}
             className="w-32 tabular-nums"
@@ -245,7 +271,7 @@ export function RaportTuraForm({
         </Field>
 
         <Field data-invalid={Boolean(errors?.activitatiDerulate) || undefined}>
-          <FieldLabel htmlFor="activitatiDerulate">Activități derulate</FieldLabel>
+          <FieldLabel htmlFor="activitatiDerulate">Descriere tură</FieldLabel>
           <RichTextEditor
             key={syncKey}
             id="activitatiDerulate"
@@ -357,11 +383,7 @@ export function RaportTuraForm({
           <Button type="submit" disabled={pending}>
             {pending ? "Se salvează…" : submitLabel}
           </Button>
-          <Button
-            variant="ghost"
-            nativeButton={false}
-            render={<Link href={RAPOARTE_TURA_ADMIN_PATH} />}
-          >
+          <Button variant="ghost" nativeButton={false} render={<Link href={cancelHref} />}>
             Renunță
           </Button>
         </div>

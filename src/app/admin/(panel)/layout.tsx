@@ -27,16 +27,19 @@ export default async function AdminPanelLayout({
   children,
 }: LayoutProps<"/admin">) {
   // Fiecare pagină/acțiune își face propria verificare; aici doar pentru sidebar.
-  const [session, cookieStore, noutati, pesteri, evenimente, istorie, rapoarteTura] =
-    await Promise.all([
-      requireAdmin(),
-      cookies(),
-      getNoutatiEntries(),
-      getPesteriEntries(),
-      getEvenimenteEntriesAdmin(),
-      getIstorieEntries(),
-      getRapoarteTuraEntries(),
-    ]);
+  const session = await requireAdmin();
+  const cookieStore = await cookies();
+  const rapoarteTura = await getRapoarteTuraEntries();
+
+  const [noutati, pesteri, evenimente, istorie] = session.isAdministrator
+    ? await Promise.all([
+        getNoutatiEntries(),
+        getPesteriEntries(),
+        getEvenimenteEntriesAdmin(),
+        getIstorieEntries(),
+      ])
+    : [[], [], [], []];
+
   const sidebarOpen = cookieStore.get("sidebar_state")?.value !== "false";
   const counts = {
     noutati: noutati.length,
@@ -54,7 +57,11 @@ export default async function AdminPanelLayout({
             defaultOpen={sidebarOpen}
             className="relative z-[1] h-svh min-h-0 overflow-hidden bg-transparent!"
           >
-            <AdminSidebar email={session.email} counts={counts} />
+            <AdminSidebar
+              email={session.email}
+              counts={counts}
+              showSiteContent={session.isAdministrator}
+            />
             <SidebarInset className="admin-main-panel flex min-h-0 flex-1 flex-col overflow-hidden shadow-none! md:rounded-[1.75rem]! md:shadow-none!">
               <div className="admin-main-panel-scroll flex min-h-0 flex-1 flex-col overflow-y-auto">
                 <div className="flex flex-col p-4 pt-5 sm:p-6 sm:pt-6 lg:p-8">

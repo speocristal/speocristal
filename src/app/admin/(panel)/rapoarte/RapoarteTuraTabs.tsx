@@ -8,22 +8,32 @@ import { RAPOARTE_TURA_ADMIN_PATH } from "@/lib/rapoarte-tura";
 const STERSE_PATH = `${RAPOARTE_TURA_ADMIN_PATH}/sterse`;
 
 type RapoarteTuraTabsProps = {
+  /** Doar rolul admin vede tab-ul Istoric șterse. */
+  showSterseTab?: boolean;
   stersCount?: number;
   className?: string;
 };
 
-export function RapoarteTuraTabs({ stersCount = 0, className }: RapoarteTuraTabsProps) {
+export function RapoarteTuraTabs({
+  showSterseTab = true,
+  stersCount = 0,
+  className,
+}: RapoarteTuraTabsProps) {
   const pathname = usePathname();
   const onSterse = pathname === STERSE_PATH || pathname.startsWith(`${STERSE_PATH}/`);
 
   const tabs = [
     { href: RAPOARTE_TURA_ADMIN_PATH, label: "Rapoarte", active: !onSterse },
-    {
-      href: STERSE_PATH,
-      label: "Istoric șterse",
-      active: onSterse,
-      badge: stersCount > 0 ? stersCount : undefined,
-    },
+    ...(showSterseTab
+      ? [
+          {
+            href: STERSE_PATH,
+            label: "Istoric șterse",
+            active: onSterse,
+            badge: stersCount > 0 ? stersCount : undefined,
+          },
+        ]
+      : []),
   ] as const;
 
   return (

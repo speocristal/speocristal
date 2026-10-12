@@ -118,9 +118,12 @@ function sidebarLinkActive(pathname: string, href: string, exact: boolean) {
 export function AdminSidebar({
   email,
   counts,
+  showSiteContent = true,
 }: {
   email: string;
   counts: AdminContentCounts;
+  /** false pentru rol editor — ascunde „Conținut site”. */
+  showSiteContent?: boolean;
 }) {
   const pathname = usePathname();
   const { isMobile, setOpenMobile } = useSidebar();
@@ -166,13 +169,15 @@ export function AdminSidebar({
           </SidebarGroupContent>
         </SidebarGroup>
 
-        <SidebarSeparator className="mx-0" />
+        {showSiteContent ? (
+          <>
+            <SidebarSeparator className="mx-0" />
 
-        <SidebarGroup>
-          <SidebarGroupLabel>Conținut site</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {CONTENT_LINKS.map((link) => {
+            <SidebarGroup>
+              <SidebarGroupLabel>Conținut site</SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {CONTENT_LINKS.map((link) => {
                 const active = sidebarLinkActive(pathname, link.href, link.exact);
 
                 return (
@@ -224,10 +229,12 @@ export function AdminSidebar({
                     ) : null}
                   </SidebarMenuItem>
                 );
-              })}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+                  })}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+          </>
+        ) : null}
 
         <SidebarSeparator className="mx-0" />
 
@@ -289,16 +296,29 @@ export function AdminSidebar({
 
       <SidebarFooter>
         <SidebarMenu>
-          <SidebarMenuItem className="px-1 pb-2">
-            <Button
-              className="admin-sidebar-cta h-10"
-              nativeButton={false}
-              render={<Link href="/admin/noutati/nou" onClick={closeMobile} />}
-            >
-              <PlusIcon />
-              Adaugă noutate
-            </Button>
-          </SidebarMenuItem>
+          {showSiteContent ? (
+            <SidebarMenuItem className="px-1 pb-2">
+              <Button
+                className="admin-sidebar-cta h-10"
+                nativeButton={false}
+                render={<Link href="/admin/noutati/nou" onClick={closeMobile} />}
+              >
+                <PlusIcon />
+                Adaugă noutate
+              </Button>
+            </SidebarMenuItem>
+          ) : (
+            <SidebarMenuItem className="px-1 pb-2">
+              <Button
+                className="admin-sidebar-cta h-10"
+                nativeButton={false}
+                render={<Link href="/admin/rapoarte/nou" onClick={closeMobile} />}
+              >
+                <PlusIcon />
+                Adaugă raport
+              </Button>
+            </SidebarMenuItem>
+          )}
           <SidebarMenuItem>
             <DropdownMenu>
               <DropdownMenuTrigger

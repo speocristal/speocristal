@@ -27,6 +27,7 @@ const LABELS: Record<string, string> = {
   mesaje: "Mesaje",
   header: "Header pagină",
   nou: "Adaugă",
+  edit: "Editează",
 };
 
 function labelFor(segment: string) {
@@ -34,7 +35,7 @@ function labelFor(segment: string) {
     return LABELS[segment];
   }
 
-  return /^\d+$/.test(segment) ? "Editează" : segment;
+  return /^\d+$/.test(segment) ? "Raport" : segment;
 }
 
 export function AdminBreadcrumb() {

@@ -156,14 +156,17 @@ export type Database = {
         Row: {
           created_at: string;
           email: string;
+          role: string;
         };
         Insert: {
           created_at?: string;
           email: string;
+          role?: string;
         };
         Update: {
           created_at?: string;
           email?: string;
+          role?: string;
         };
         Relationships: [];
       };
@@ -471,6 +474,7 @@ export type Database = {
         Row: {
           id: number;
           nr: number;
+          nume: string;
           slug: string;
           intocmit: string;
           data_inceput: string;
@@ -492,6 +496,7 @@ export type Database = {
         Insert: {
           id?: never;
           nr: number;
+          nume?: string;
           slug: string;
           intocmit?: string;
           data_inceput: string;
@@ -513,6 +518,7 @@ export type Database = {
         Update: {
           id?: never;
           nr?: number;
+          nume?: string;
           slug?: string;
           intocmit?: string;
           data_inceput?: string;
@@ -578,6 +584,7 @@ export type Database = {
         Returns: undefined;
       };
       is_admin: { Args: never; Returns: boolean };
+      is_administrator: { Args: never; Returns: boolean };
       restaureaza_versiune_continut: {
         Args: { p_versiune_id: number };
         Returns: Json;

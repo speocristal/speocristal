@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireAdmin, requireAdministrator } from "@/lib/admin/auth";
 import { isEmptyNoutateHtml, sanitizeNoutateHtml } from "@/lib/noutati-html";
 import {
   RAPOARTE_TURA_ADMIN_PATH,
@@ -14,6 +14,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { TablesInsert } from "@/lib/supabase/database.types";
 
 type FieldName =
+  | "nume"
   | "nr"
   | "intocmit"
   | "dataInceput"
@@ -30,6 +31,7 @@ type FieldName =
   | "galerie";
 
 export type RaportTuraFormValues = {
+  nume: string;
   nr: string;
   intocmit: string;
   dataInceput: string;
@@ -74,6 +76,7 @@ function parseIsoDate(value: string) {
 
 function parseRaportTuraForm(formData: FormData) {
   const values: RaportTuraFormValues = {
+    nume: String(formData.get("nume") ?? "").trim(),
     nr: String(formData.get("nr") ?? "").trim(),
     intocmit: String(formData.get("intocmit") ?? "").trim(),
     dataInceput: String(formData.get("dataInceput") ?? "").trim(),
@@ -90,6 +93,12 @@ function parseRaportTuraForm(formData: FormData) {
     galerie: formData.getAll("galerie").map(String).filter(Boolean),
   };
   const fieldErrors: NonNullable<RaportTuraFormState>["fieldErrors"] = {};
+
+  if (!values.nume) {
+    fieldErrors.nume = "Numele raportului este obligatoriu.";
+  } else if (values.nume.length > RAPOARTE_TURA_LIMITS.nume) {
+    fieldErrors.nume = `Max. ${RAPOARTE_TURA_LIMITS.nume} caractere.`;
+  }
 
   const nr = Number(values.nr);
   if (!values.nr) {
@@ -146,7 +155,7 @@ function parseRaportTuraForm(formData: FormData) {
   }
 
   if (isEmptyNoutateHtml(values.activitatiDerulate)) {
-    fieldErrors.activitatiDerulate = "Activitățile derulate nu pot fi goale.";
+    fieldErrors.activitatiDerulate = "Descrierea turei nu poate fi goală.";
   }
 
   if (values.activitatiViitoare.length > RAPOARTE_TURA_LIMITS.activitatiViitoare) {
@@ -178,6 +187,7 @@ function parseRaportTuraForm(formData: FormData) {
     Number.isInteger(nr) && nr > 0 && dataInceput
       ? {
           nr,
+          nume: values.nume,
           slug,
           intocmit: values.intocmit,
           data_inceput: dataInceput,
@@ -307,7 +317,7 @@ export async function updateRaportTuraEntry(
   }
 
   revalidateRapoarteTura();
-  redirect(`${RAPOARTE_TURA_ADMIN_PATH}?adminToast=raport-tura-saved`);
+  redirect(`${RAPOARTE_TURA_ADMIN_PATH}/${id}?adminToast=raport-tura-saved`);
 }
 
 export async function deleteRaportTuraEntry(formData: FormData) {
@@ -340,7 +350,7 @@ export async function deleteRaportTuraEntry(formData: FormData) {
 }
 
 export async function restoreRaportTuraEntry(formData: FormData) {
-  await requireAdmin();
+  await requireAdministrator();
 
   const id = Number(formData.get("id"));
   if (!Number.isInteger(id) || id <= 0) {
@@ -393,7 +403,7 @@ export async function restoreRaportTuraEntry(formData: FormData) {
 }
 
 export async function purgeRaportTuraEntry(formData: FormData) {
-  await requireAdmin();
+  await requireAdministrator();
 
   const id = Number(formData.get("id"));
   if (!Number.isInteger(id) || id <= 0) {

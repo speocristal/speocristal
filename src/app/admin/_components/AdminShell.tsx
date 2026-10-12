@@ -5,17 +5,21 @@ import { AdminSectionTabs } from "./AdminSectionTabs";
 type AdminShellProps = {
   children: ReactNode;
   toolbar?: ReactNode;
+  /** Acțiuni în stânga rândului de toolbar (ex. înapoi la listă). */
+  toolbarStart?: ReactNode;
   /** Afișează sub-tab-urile Conținut / Header pagină în secțiunea respectivă. */
   section?: PaginaHeroSectionSlug;
 };
 
-export function AdminShell({ children, toolbar, section }: AdminShellProps) {
+export function AdminShell({ children, toolbar, toolbarStart, section }: AdminShellProps) {
   return (
     <div className="admin-dashboard space-y-4">
-      {section || toolbar ? (
+      {section || toolbar || toolbarStart ? (
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pb-2">
           {section ? (
             <AdminSectionTabs section={section} className="min-w-0 shrink-0" />
+          ) : toolbarStart ? (
+            <div className="flex min-w-0 flex-wrap items-center gap-2">{toolbarStart}</div>
           ) : (
             <span className="min-w-0 flex-1" aria-hidden />
           )}

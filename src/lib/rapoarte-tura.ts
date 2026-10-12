@@ -6,6 +6,7 @@ export type RaportTuraEntry = Tables<"rapoarte_tura">;
 export const RAPOARTE_TURA_ADMIN_PATH = "/admin/rapoarte";
 
 export const RAPOARTE_TURA_LIMITS = {
+  nume: 200,
   nr: 99999,
   intocmit: 200,
   locul: 500,
@@ -49,12 +50,46 @@ export function raportTuraPerioadaLabel(
   return `${startLabel} – ${endLabel}`;
 }
 
-export function raportTuraListTitle(entry: Pick<RaportTuraEntry, "nr" | "locul">) {
+export function raportTuraListTitle(
+  entry: Pick<RaportTuraEntry, "nr" | "nume" | "locul" | "scopul" | "activitati_derulate">,
+) {
+  const nume = entry.nume?.trim();
+  if (nume) {
+    return nume;
+  }
   const loc = entry.locul?.trim();
-  return loc ? `Raport nr. ${entry.nr} — ${loc}` : `Raport nr. ${entry.nr}`;
+  const scop = entry.scopul?.trim();
+  if (loc && scop) {
+    return `${loc} — ${scop}`;
+  }
+  if (loc) {
+    return loc;
+  }
+  if (scop) {
+    return scop;
+  }
+  const excerpt = raportTuraExcerpt(entry, 80);
+  if (excerpt) {
+    return excerpt;
+  }
+  return `Raport nr. ${entry.nr}`;
 }
 
-export function raportTuraExcerpt(
+/** Text scurt pentru coloana „Nume” din listă. */
+export function raportTuraNumeList(
+  entry: Pick<RaportTuraEntry, "nr" | "nume" | "locul" | "scopul" | "activitati_derulate">,
+  max = 120,
+) {
+  const label = raportTuraListTitle(entry);
+  if (label.length <= max) {
+    return label;
+  }
+  const cut = label.slice(0, max);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${(lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).trimEnd()}…`;
+}
+
+function raportTuraExcerpt(
   entry: Pick<RaportTuraEntry, "scopul" | "activitati_derulate">,
   max = 180,
 ) {

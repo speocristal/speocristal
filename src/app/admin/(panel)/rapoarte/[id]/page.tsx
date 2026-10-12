@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AdminFormPanel } from "@/app/admin/_components/AdminFormPanel";
+import { ArrowLeftIcon, PencilIcon } from "lucide-react";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
+import { Button } from "@/components/admin-ui/button";
 import { requireAdmin } from "@/lib/admin/auth";
-import { raportTuraListTitle } from "@/lib/rapoarte-tura";
+import {
+  raportTuraListTitle,
+  RAPOARTE_TURA_ADMIN_PATH,
+} from "@/lib/rapoarte-tura";
 import { getRaportTuraEntryById } from "@/lib/rapoarte-tura-data";
-import { updateRaportTuraEntry } from "../actions";
-import { DeleteRaportTuraButton } from "../DeleteRaportTuraButton";
-import { RaportTuraForm } from "../RaportTuraForm";
+import { RaportTuraDetail } from "../RaportTuraDetail";
 
 const dateFormatter = new Intl.DateTimeFormat("ro-RO", {
   day: "numeric",
@@ -31,11 +34,11 @@ export async function generateMetadata({
   const entry = parsed ? await getRaportTuraEntryById(parsed) : null;
 
   return {
-    title: entry ? `Editează: ${raportTuraListTitle(entry)}` : "Editează raport",
+    title: entry ? raportTuraListTitle(entry) : "Raport de tură",
   };
 }
 
-export default async function EditRaportTuraPage({
+export default async function RaportTuraDetailPage({
   params,
 }: PageProps<"/admin/rapoarte/[id]">) {
   await requireAdmin();
@@ -51,24 +54,33 @@ export default async function EditRaportTuraPage({
     notFound();
   }
 
-  const action = updateRaportTuraEntry.bind(null, entry.id);
+  const title = raportTuraListTitle(entry);
+  const editHref = `${RAPOARTE_TURA_ADMIN_PATH}/${entry.id}/edit`;
 
   return (
-    <AdminShell>
+    <AdminShell
+      toolbarStart={
+        <Button
+          variant="outline"
+          nativeButton={false}
+          render={<Link href={RAPOARTE_TURA_ADMIN_PATH} />}
+        >
+          <ArrowLeftIcon />
+          Înapoi
+        </Button>
+      }
+    >
       <AdminPageIntro
-        title={`Editează: ${raportTuraListTitle(entry)}`}
+        title={title}
         description={`Ultima modificare: ${dateFormatter.format(new Date(entry.updated_at))}`}
         actions={
-          <DeleteRaportTuraButton
-            id={entry.id}
-            label={raportTuraListTitle(entry)}
-            appearance="full"
-          />
+          <Button nativeButton={false} render={<Link href={editHref} />}>
+            <PencilIcon />
+            Editează
+          </Button>
         }
       />
-      <AdminFormPanel>
-        <RaportTuraForm action={action} entry={entry} submitLabel="Salvează" />
-      </AdminFormPanel>
+      <RaportTuraDetail entry={entry} />
     </AdminShell>
   );
 }

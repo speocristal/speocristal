@@ -15,7 +15,7 @@ import {
 } from "@/components/admin-ui/table";
 import { requireAdmin } from "@/lib/admin/auth";
 import {
-  raportTuraExcerpt,
+  raportTuraNumeList,
   raportTuraListTitle,
   raportTuraPerioadaLabel,
   RAPOARTE_TURA_ADMIN_PATH,
@@ -27,17 +27,18 @@ import { RapoarteTuraTabs } from "./RapoarteTuraTabs";
 export const metadata: Metadata = { title: "Rapoarte de tură" };
 
 export default async function AdminRapoartePage() {
-  await requireAdmin();
-  const [entries, sters] = await Promise.all([
-    getRapoarteTuraEntries(),
-    getRapoarteTuraSterse(),
-  ]);
+  const session = await requireAdmin();
+  const entries = await getRapoarteTuraEntries();
+  const sters = session.isAdministrator ? await getRapoarteTuraSterse() : [];
 
   return (
     <AdminShell
       toolbar={
         <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2">
-          <RapoarteTuraTabs stersCount={sters.length} />
+          <RapoarteTuraTabs
+            showSterseTab={session.isAdministrator}
+            stersCount={sters.length}
+          />
           <Button nativeButton={false} render={<Link href={`${RAPOARTE_TURA_ADMIN_PATH}/nou`} />}>
             <PlusIcon />
             Adaugă raport
@@ -64,7 +65,7 @@ export default async function AdminRapoartePage() {
           <Table className="admin-bento-table">
             <TableHeader>
               <TableRow className="hover:bg-transparent">
-                <TableHead className="h-11 w-20 px-5">Nr.</TableHead>
+                <TableHead className="h-11 min-w-[8rem] px-5">Nume</TableHead>
                 <TableHead className="px-5">Data / perioada</TableHead>
                 <TableHead className="px-5">Locul</TableHead>
                 <TableHead className="hidden px-5 md:table-cell">Întocmit</TableHead>
@@ -79,35 +80,44 @@ export default async function AdminRapoartePage() {
             <TableBody>
               {entries.map((entry) => {
                 const title = raportTuraListTitle(entry);
+                const detailHref = `${RAPOARTE_TURA_ADMIN_PATH}/${entry.id}`;
+                const editHref = `${detailHref}/edit`;
+                const imageCount =
+                  entry.galerie.length + (entry.imagine_coperta ? 1 : 0);
+
                 return (
                   <TableRow key={entry.id} className="hover:bg-muted/30">
-                    <TableCell className="px-5 font-medium tabular-nums">{entry.nr}</TableCell>
+                    <TableCell className="max-w-xs px-5 whitespace-normal">
+                      <Link
+                        href={detailHref}
+                        className="line-clamp-2 font-medium hover:underline"
+                      >
+                        {raportTuraNumeList(entry)}
+                      </Link>
+                    </TableCell>
                     <TableCell className="px-5 text-muted-foreground whitespace-normal">
-                      {raportTuraPerioadaLabel(entry)}
+                      <Link href={detailHref} className="hover:underline">
+                        {raportTuraPerioadaLabel(entry)}
+                      </Link>
                     </TableCell>
                     <TableCell className="max-w-xl px-5 whitespace-normal">
-                      <Link
-                        href={`${RAPOARTE_TURA_ADMIN_PATH}/${entry.id}`}
-                        className="font-medium hover:underline"
-                      >
+                      <Link href={detailHref} className="font-medium hover:underline">
                         {entry.locul}
                       </Link>
-                      <p className="mt-0.5 line-clamp-1 text-muted-foreground">
-                        {raportTuraExcerpt(entry, 100)}
-                      </p>
                     </TableCell>
                     <TableCell className="hidden px-5 md:table-cell text-muted-foreground">
                       {entry.intocmit}
                     </TableCell>
                     <TableCell className="hidden px-5 text-right text-muted-foreground lg:table-cell">
-                      {entry.galerie.length > 0 || entry.imagine_coperta ? (
-                        <span
-                          className="inline-flex items-center gap-1 tabular-nums"
+                      {imageCount > 0 ? (
+                        <Link
+                          href={detailHref}
+                          className="inline-flex items-center gap-1 tabular-nums hover:text-foreground"
                           title="Imagini (copertă + galerie)"
                         >
                           <ImagesIcon className="size-3.5" aria-hidden />
-                          {entry.galerie.length + (entry.imagine_coperta ? 1 : 0)}
-                        </span>
+                          {imageCount}
+                        </Link>
                       ) : null}
                     </TableCell>
                     <TableCell className="px-5 text-right">
@@ -117,7 +127,7 @@ export default async function AdminRapoartePage() {
                           size="icon-sm"
                           aria-label={`Editează ${title}`}
                           nativeButton={false}
-                          render={<Link href={`${RAPOARTE_TURA_ADMIN_PATH}/${entry.id}`} />}
+                          render={<Link href={editHref} />}
                         >
                           <PencilIcon />
                         </Button>
