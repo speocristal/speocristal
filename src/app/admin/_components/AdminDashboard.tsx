@@ -2,6 +2,7 @@ import Link from "next/link";
 import {
   ArrowRightIcon,
   BookOpenIcon,
+  ClipboardListIcon,
   ExternalLinkIcon,
   MailIcon,
   MountainIcon,
@@ -58,6 +59,35 @@ export function AdminDashboard() {
           <span className="sr-only"> (se deschide într-o filă nouă)</span>
         </Button>
       </div>
+
+      <section aria-labelledby="rapoarte-dashboard-heading" className="space-y-4">
+        <div>
+          <h2 id="rapoarte-dashboard-heading" className="text-lg font-semibold tracking-tight">
+            Rapoarte de tură
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Documentează ieșirile clubului — începem cu zona de rapoarte în admin.
+          </p>
+        </div>
+        <Link
+          href="/admin/rapoarte"
+          className="admin-bento-tile group flex items-center gap-4 p-5 transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:p-6 motion-reduce:transform-none"
+        >
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+            <ClipboardListIcon className="size-5" aria-hidden="true" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-base font-semibold">Rapoarte de tură</span>
+            <span className="mt-1 block text-sm leading-5 text-muted-foreground">
+              Listă și redactare rapoarte — în construcție.
+            </span>
+          </span>
+          <ArrowRightIcon
+            className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground"
+            aria-hidden="true"
+          />
+        </Link>
+      </section>
 
       <nav aria-label="Acțiuni principale" className="grid gap-4 sm:grid-cols-2">
         {MAIN_ACTIONS.map((action, index) => (

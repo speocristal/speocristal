@@ -7,6 +7,7 @@ import {
   CalendarIcon,
   ChevronsUpDownIcon,
   HomeIcon,
+  ClipboardListIcon,
   LayoutDashboardIcon,
   LogOutIcon,
   MailIcon,
@@ -37,6 +38,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
+  SidebarSeparator,
   useSidebar,
 } from "@/components/admin-ui/sidebar";
 import { logout } from "../actions";
@@ -48,8 +50,14 @@ type AdminContentCounts = {
   istorie: number;
 };
 
+const DASHBOARD_LINK = {
+  href: "/admin",
+  label: "Panou",
+  Icon: LayoutDashboardIcon,
+  exact: true,
+} as const;
+
 const CONTENT_LINKS = [
-  { href: "/admin", label: "Panou", Icon: LayoutDashboardIcon, exact: true },
   {
     href: "/admin/acasa/faq",
     label: "Acasă",
@@ -92,6 +100,19 @@ const CONTENT_LINKS = [
   },
 ] as const;
 
+const RAPOARTE_LINKS = [
+  {
+    href: "/admin/rapoarte",
+    label: "Rapoarte de tură",
+    Icon: ClipboardListIcon,
+    exact: false,
+  },
+] as const;
+
+function sidebarLinkActive(pathname: string, href: string, exact: boolean) {
+  return exact ? pathname === href : pathname.startsWith(href);
+}
+
 export function AdminSidebar({
   email,
   counts,
@@ -127,13 +148,30 @@ export function AdminSidebar({
 
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Conținut</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  isActive={sidebarLinkActive(pathname, DASHBOARD_LINK.href, DASHBOARD_LINK.exact)}
+                  tooltip={DASHBOARD_LINK.label}
+                  render={<Link href={DASHBOARD_LINK.href} onClick={closeMobile} />}
+                >
+                  <DASHBOARD_LINK.Icon />
+                  <span>{DASHBOARD_LINK.label}</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarSeparator className="mx-0" />
+
+        <SidebarGroup>
+          <SidebarGroupLabel>Conținut site</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {CONTENT_LINKS.map((link) => {
-                const active = link.exact
-                  ? pathname === link.href
-                  : pathname.startsWith(link.href);
+                const active = sidebarLinkActive(pathname, link.href, link.exact);
 
                 return (
                   <SidebarMenuItem key={link.href}>
@@ -185,6 +223,28 @@ export function AdminSidebar({
                   </SidebarMenuItem>
                 );
               })}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarSeparator className="mx-0" />
+
+        <SidebarGroup>
+          <SidebarGroupLabel>Rapoarte</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {RAPOARTE_LINKS.map((link) => (
+                <SidebarMenuItem key={link.href}>
+                  <SidebarMenuButton
+                    isActive={sidebarLinkActive(pathname, link.href, link.exact)}
+                    tooltip={link.label}
+                    render={<Link href={link.href} onClick={closeMobile} />}
+                  >
+                    <link.Icon />
+                    <span>{link.label}</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
