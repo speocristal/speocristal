@@ -55,7 +55,8 @@ export default async function AdminEvenimentePage() {
         icon={<CalendarIcon className="size-5" aria-hidden />}
         description={
           <>
-            {entries.length} {entries.length === 1 ? "eveniment" : "evenimente"}
+            {entries.length} {entries.length === 1 ? "eveniment" : "evenimente"} · apar în calendarul
+            public
             {paginaHero.publica ? (
               <>
                 {" "}

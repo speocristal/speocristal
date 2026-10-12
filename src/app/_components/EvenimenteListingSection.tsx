@@ -1,4 +1,6 @@
 import { EvenimentCard } from "@/app/_components/EvenimentCard";
+import { EvenimenteCalendar } from "@/app/_components/EvenimenteCalendar";
+import { evenimentCalendarItems } from "@/lib/evenimente-calendar";
 import { evenimentCover, partitionEvenimente, type EvenimentEntry } from "@/lib/evenimente";
 import { getPlaceholderIndices } from "@/components/ui/card-placeholder";
 
@@ -32,8 +34,10 @@ export function EvenimenteListingSection({ entries }: EvenimenteListingSectionPr
         <p className="shrink-0 text-sm text-[#687362]">{countLabel}</p>
       </div>
 
+      <EvenimenteCalendar items={evenimentCalendarItems(entries)} />
+
       {upcoming.length > 0 ? (
-        <div className="space-y-8">
+        <div className="mt-16 space-y-8 border-t border-[#cdd2be] pt-16">
           <p
             data-home-reveal
             className="text-xs font-bold uppercase tracking-[.2em] text-[#778262]"
@@ -55,7 +59,7 @@ export function EvenimenteListingSection({ entries }: EvenimenteListingSectionPr
       ) : null}
 
       {past.length > 0 ? (
-        <div className={upcoming.length > 0 ? "mt-16 space-y-8 border-t border-[#cdd2be] pt-16" : "space-y-8"}>
+        <div className={upcoming.length > 0 ? "mt-16 space-y-8 border-t border-[#cdd2be] pt-16" : "mt-16 space-y-8 border-t border-[#cdd2be] pt-16"}>
           <p
             data-home-reveal
             className="text-xs font-bold uppercase tracking-[.2em] text-[#778262]"
