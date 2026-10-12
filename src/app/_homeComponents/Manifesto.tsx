@@ -16,6 +16,17 @@ const archivePortraits = [
   },
 ] as const;
 
+const manifestoPhotoImageClass = "grayscale contrast-[1.03]";
+
+function ManifestoPhotoScrim() {
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-0 z-[1] bg-[#2c3028]/25"
+    />
+  );
+}
+
 export function Manifesto() {
   return (
     <section
@@ -62,9 +73,11 @@ export function Manifesto() {
               src={photos.initiere}
               tone="forest"
               alt="Participanți la o ieșire de inițiere în speologie"
-              className="absolute inset-0 size-full object-cover"
+              className="absolute inset-0 size-full"
+              imageClassName={manifestoPhotoImageClass}
               sizes="(min-width: 640px) 40vw, 100vw"
             />
+            <ManifestoPhotoScrim />
           </div>
 
           <div className="grid gap-4 sm:col-span-7 sm:gap-5">
@@ -80,10 +93,11 @@ export function Manifesto() {
                     alt={portrait.alt}
                     tone="forest"
                     className="absolute inset-0 size-full"
-                    imageClassName="object-[0_-20px] grayscale"
+                    imageClassName={`object-[0_-20px] ${manifestoPhotoImageClass}`}
                     sizes="29vw"
                   />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent px-4 pb-4 pt-10">
+                  <ManifestoPhotoScrim />
+                  <div className="absolute inset-x-0 bottom-0 z-[2] bg-gradient-to-t from-black/80 via-black/35 to-transparent px-4 pb-4 pt-10">
                     <span className="text-[11px] font-semibold uppercase tracking-[.14em] text-white/90">
                       {portrait.name}
                     </span>
@@ -97,6 +111,8 @@ export function Manifesto() {
                 src={photos.stagiu}
                 alt="Membri ai clubului la un stagiu de speologie"
                 sizes="30vw"
+                imageClassName={manifestoPhotoImageClass}
+                scrim
                 className="relative hidden min-h-[240px] overflow-hidden rounded-[1.75rem] bg-[#293126] sm:block"
               />
               <div
