@@ -1,5 +1,9 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
+import { Badge } from "@/components/admin-ui/badge";
+import type { PesteraClubLinkSummary } from "@/lib/rapoarte-tura-pesteri-club-data";
+import { PESTERI_CLUB_ADMIN_PATH } from "@/lib/pesteri-club";
 import { NoutateGalerie } from "@/app/noutati/NoutateGalerie";
 import { noutateGalerieUrls } from "@/lib/noutati";
 import {
@@ -34,9 +38,10 @@ function MultilineText({ value }: { value: string }) {
 
 type RaportTuraDetailProps = {
   entry: RaportTuraEntry;
+  pesteriClub?: PesteraClubLinkSummary[];
 };
 
-export function RaportTuraDetail({ entry }: RaportTuraDetailProps) {
+export function RaportTuraDetail({ entry, pesteriClub = [] }: RaportTuraDetailProps) {
   const galerieUrls = noutateGalerieUrls(entry);
   const title = raportTuraListTitle(entry);
 
@@ -62,6 +67,30 @@ export function RaportTuraDetail({ entry }: RaportTuraDetailProps) {
           Data / perioada
         </dt>
         <dd className="mb-4 tabular-nums sm:mb-0">{raportTuraPerioadaLabel(entry)}</dd>
+
+        <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+          Peșteri (registru)
+        </dt>
+        <dd className="mb-4 sm:mb-0">
+          {pesteriClub.length === 0 ? (
+            <span className="text-muted-foreground">—</span>
+          ) : (
+            <ul className="flex flex-wrap gap-2">
+              {pesteriClub.map((pestera) => (
+                <li key={pestera.id}>
+                  <Link href={`${PESTERI_CLUB_ADMIN_PATH}/${pestera.id}`}>
+                    <Badge
+                      variant="secondary"
+                      className="rounded-full font-normal hover:bg-secondary/80"
+                    >
+                      {pestera.nume}
+                    </Badge>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </dd>
 
         <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
           Locul

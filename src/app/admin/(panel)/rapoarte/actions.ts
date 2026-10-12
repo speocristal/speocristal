@@ -10,6 +10,11 @@ import {
   raportTuraSlugForNr,
 } from "@/lib/rapoarte-tura";
 import { isAllowedPublicImageUrl } from "@/lib/storage-images";
+import {
+  filterValidActivePesteraClubIds,
+  setRaportPesteriClub,
+} from "@/lib/rapoarte-tura-pesteri-club-data";
+import { PESTERI_CLUB_ADMIN_PATH } from "@/lib/pesteri-club";
 import { createClient } from "@/lib/supabase/server";
 import type { TablesInsert } from "@/lib/supabase/database.types";
 
@@ -28,7 +33,8 @@ type FieldName =
   | "echipamentUtilizat"
   | "echipamentViitor"
   | "imagineCoperta"
-  | "galerie";
+  | "galerie"
+  | "pesteriClubIds";
 
 export type RaportTuraFormValues = {
   nume: string;
@@ -46,6 +52,7 @@ export type RaportTuraFormValues = {
   echipamentViitor: string;
   imagineCoperta: string;
   galerie: string[];
+  pesteriClubIds: number[];
 };
 
 export type RaportTuraFormState =
@@ -91,6 +98,10 @@ function parseRaportTuraForm(formData: FormData) {
     echipamentViitor: normalizeMultiline(String(formData.get("echipamentViitor") ?? "")),
     imagineCoperta: String(formData.get("imagineCoperta") ?? "").trim(),
     galerie: formData.getAll("galerie").map(String).filter(Boolean),
+    pesteriClubIds: formData
+      .getAll("pesteriClubIds")
+      .map((value) => Number(value))
+      .filter((id) => Number.isInteger(id) && id > 0),
   };
   const fieldErrors: NonNullable<RaportTuraFormState>["fieldErrors"] = {};
 
@@ -181,6 +192,11 @@ function parseRaportTuraForm(formData: FormData) {
     fieldErrors.galerie = "Galeria conține o adresă de imagine nepermisă.";
   }
 
+  const uniquePesteriClubIds = [...new Set(values.pesteriClubIds)];
+  if (uniquePesteriClubIds.length > RAPOARTE_TURA_LIMITS.pesteriClub) {
+    fieldErrors.pesteriClubIds = `Poți selecta cel mult ${RAPOARTE_TURA_LIMITS.pesteriClub} peșteri.`;
+  }
+
   const slug = Number.isInteger(nr) && nr > 0 ? raportTuraSlugForNr(nr) : "";
 
   const data: TablesInsert<"rapoarte_tura"> | null =
@@ -206,12 +222,21 @@ function parseRaportTuraForm(formData: FormData) {
       : null;
 
   return {
-    values,
+    values: { ...values, pesteriClubIds: uniquePesteriClubIds },
     fieldErrors,
     hasErrors: Object.keys(fieldErrors).length > 0,
     data,
     nr: Number.isInteger(nr) && nr > 0 ? nr : null,
+    pesteriClubIds: uniquePesteriClubIds,
   };
+}
+
+async function resolvePesteraClubIds(ids: number[]) {
+  const valid = await filterValidActivePesteraClubIds(ids);
+  if (valid.length !== ids.length) {
+    return { error: "Una sau mai multe peșteri selectate nu mai sunt în registru." as const };
+  }
+  return { ids: valid };
 }
 
 async function nrAlreadyUsed(
@@ -232,6 +257,7 @@ async function nrAlreadyUsed(
 
 function revalidateRapoarteTura() {
   revalidatePath(RAPOARTE_TURA_ADMIN_PATH, "layout");
+  revalidatePath(PESTERI_CLUB_ADMIN_PATH, "layout");
   revalidatePath("/admin");
 }
 
@@ -262,12 +288,34 @@ export async function createRaportTuraEntry(
     };
   }
 
-  const { error } = await supabase.from("rapoarte_tura").insert(parsed.data);
+  const pesteriResolved = await resolvePesteraClubIds(parsed.pesteriClubIds);
+  if ("error" in pesteriResolved) {
+    return {
+      values: parsed.values,
+      fieldErrors: { pesteriClubIds: pesteriResolved.error },
+    };
+  }
+
+  const { data: inserted, error } = await supabase
+    .from("rapoarte_tura")
+    .insert(parsed.data)
+    .select("id")
+    .single();
 
   if (error) {
     return {
       values: parsed.values,
       error: saveErrorMessage(error, parsed.nr),
+    };
+  }
+
+  try {
+    await setRaportPesteriClub(inserted.id, pesteriResolved.ids);
+  } catch (linkError) {
+    await supabase.from("rapoarte_tura").delete().eq("id", inserted.id);
+    return {
+      values: parsed.values,
+      error: linkError instanceof Error ? linkError.message : "Nu s-au putut salva peșterile.",
     };
   }
 
@@ -313,6 +361,23 @@ export async function updateRaportTuraEntry(
     return {
       values: parsed.values,
       error: "Raportul nu a fost găsit sau nu ai drepturi să îl modifici.",
+    };
+  }
+
+  const pesteriResolved = await resolvePesteraClubIds(parsed.pesteriClubIds);
+  if ("error" in pesteriResolved) {
+    return {
+      values: parsed.values,
+      fieldErrors: { pesteriClubIds: pesteriResolved.error },
+    };
+  }
+
+  try {
+    await setRaportPesteriClub(id, pesteriResolved.ids);
+  } catch (linkError) {
+    return {
+      values: parsed.values,
+      error: linkError instanceof Error ? linkError.message : "Nu s-au putut salva peșterile.",
     };
   }
 

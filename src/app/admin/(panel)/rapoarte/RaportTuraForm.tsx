@@ -24,6 +24,10 @@ import { CoverUploader } from "./CoverUploader";
 import { GalerieUploader } from "./GalerieUploader";
 import { RichTextEditor } from "./RichTextEditor";
 import type { RaportTuraFormState } from "./actions";
+import {
+  PesteriClubMultiSelect,
+  type PesteraClubOption,
+} from "./PesteriClubMultiSelect";
 
 type RaportTuraFormProps = {
   action: (
@@ -35,6 +39,8 @@ type RaportTuraFormProps = {
   submitLabel: string;
   /** După „Renunță” — implicit lista de rapoarte. */
   cancelHref?: string;
+  pesteriClubOptions: PesteraClubOption[];
+  defaultPesteriClubIds?: number[];
 };
 
 function valuesFromEntry(entry: RaportTuraEntry) {
@@ -54,6 +60,7 @@ function valuesFromEntry(entry: RaportTuraEntry) {
     echipamentViitor: entry.echipament_viitor ?? "",
     imagineCoperta: entry.imagine_coperta ?? "",
     galerie: entry.galerie ?? [],
+    pesteriClubIds: [] as number[],
   };
 }
 
@@ -63,6 +70,8 @@ export function RaportTuraForm({
   defaultNr,
   submitLabel,
   cancelHref = RAPOARTE_TURA_ADMIN_PATH,
+  pesteriClubOptions,
+  defaultPesteriClubIds = [],
 }: RaportTuraFormProps) {
   const { toast } = useAdminToast();
   const [state, formAction, pending] = useActionState(action, undefined);
@@ -72,7 +81,7 @@ export function RaportTuraForm({
   const values =
     state?.values ??
     (entry
-      ? valuesFromEntry(entry)
+      ? { ...valuesFromEntry(entry), pesteriClubIds: defaultPesteriClubIds }
       : {
           nume: "",
           nr: defaultNr != null ? String(defaultNr) : "",
@@ -89,7 +98,10 @@ export function RaportTuraForm({
           echipamentViitor: "",
           imagineCoperta: "",
           galerie: [] as string[],
+          pesteriClubIds: defaultPesteriClubIds,
         });
+
+  const pesteriClubIds = values.pesteriClubIds;
 
   const syncKey = entryFormSyncKey(entry, defaultNr != null ? String(defaultNr) : undefined);
   const fieldsKey = state?.values ? JSON.stringify(state.values) : syncKey;
@@ -212,6 +224,23 @@ export function RaportTuraForm({
           </div>
           {errors?.dataInceput ? <FieldError>{errors.dataInceput}</FieldError> : null}
           {errors?.dataSfarsit ? <FieldError>{errors.dataSfarsit}</FieldError> : null}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.pesteriClubIds) || undefined}>
+          <FieldLabel>Peșteri (registru)</FieldLabel>
+          <PesteriClubMultiSelect
+            key={`pesteri-club-${pesteriClubIds.join(",")}`}
+            name="pesteriClubIds"
+            options={pesteriClubOptions}
+            defaultValue={pesteriClubIds}
+          />
+          {errors?.pesteriClubIds ? (
+            <FieldError>{errors.pesteriClubIds}</FieldError>
+          ) : (
+            <FieldDescription>
+              Alege una sau mai multe peșteri vizitate — din registrul intern al clubului.
+            </FieldDescription>
+          )}
         </Field>
 
         <Field data-invalid={Boolean(errors?.locul) || undefined}>

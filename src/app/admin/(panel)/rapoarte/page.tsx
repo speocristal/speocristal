@@ -20,7 +20,10 @@ import {
   raportTuraPerioadaLabel,
   RAPOARTE_TURA_ADMIN_PATH,
 } from "@/lib/rapoarte-tura";
+import { getPesteriClubMapForRapoarte } from "@/lib/rapoarte-tura-pesteri-club-data";
+import { PESTERI_CLUB_ADMIN_PATH } from "@/lib/pesteri-club";
 import { getRapoarteTuraEntries, getRapoarteTuraSterse } from "@/lib/rapoarte-tura-data";
+import { Badge } from "@/components/admin-ui/badge";
 import { DeleteRaportTuraButton } from "./DeleteRaportTuraButton";
 import { RapoarteTuraTabs } from "./RapoarteTuraTabs";
 
@@ -29,7 +32,10 @@ export const metadata: Metadata = { title: "Rapoarte de tură" };
 export default async function AdminRapoartePage() {
   const session = await requireAdmin();
   const entries = await getRapoarteTuraEntries();
-  const sters = session.isAdministrator ? await getRapoarteTuraSterse() : [];
+  const [sters, pesteriByRaport] = await Promise.all([
+    session.isAdministrator ? getRapoarteTuraSterse() : Promise.resolve([]),
+    getPesteriClubMapForRapoarte(entries.map((e) => e.id)),
+  ]);
 
   return (
     <AdminShell
@@ -68,6 +74,7 @@ export default async function AdminRapoartePage() {
                 <TableHead className="h-11 min-w-[8rem] px-5">Nume</TableHead>
                 <TableHead className="px-5">Data / perioada</TableHead>
                 <TableHead className="px-5">Locul</TableHead>
+                <TableHead className="hidden min-w-[10rem] px-5 lg:table-cell">Peșteri</TableHead>
                 <TableHead className="hidden px-5 md:table-cell">Întocmit</TableHead>
                 <TableHead className="hidden px-5 text-right lg:table-cell">
                   <span className="sr-only">Imagini</span>
@@ -84,6 +91,7 @@ export default async function AdminRapoartePage() {
                 const editHref = `${detailHref}/edit`;
                 const imageCount =
                   entry.galerie.length + (entry.imagine_coperta ? 1 : 0);
+                const pesteri = pesteriByRaport.get(entry.id) ?? [];
 
                 return (
                   <TableRow key={entry.id} className="hover:bg-muted/30">
@@ -104,6 +112,26 @@ export default async function AdminRapoartePage() {
                       <Link href={detailHref} className="font-medium hover:underline">
                         {entry.locul}
                       </Link>
+                    </TableCell>
+                    <TableCell className="hidden max-w-xs px-5 whitespace-normal lg:table-cell">
+                      {pesteri.length === 0 ? (
+                        <span className="text-muted-foreground">—</span>
+                      ) : (
+                        <ul className="flex flex-wrap gap-1.5">
+                          {pesteri.map((pestera) => (
+                            <li key={pestera.id}>
+                              <Link href={`${PESTERI_CLUB_ADMIN_PATH}/${pestera.id}`}>
+                                <Badge
+                                  variant="secondary"
+                                  className="max-w-[12rem] truncate rounded-full font-normal hover:bg-secondary/80"
+                                >
+                                  {pestera.nume}
+                                </Badge>
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </TableCell>
                     <TableCell className="hidden px-5 md:table-cell text-muted-foreground">
                       {entry.intocmit}

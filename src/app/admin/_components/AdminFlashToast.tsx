@@ -32,7 +32,32 @@ const FLASH_TOASTS: Record<string, ToastInput & { variant?: "success" }> = {
   },
   "pestera-deleted": {
     title: "Peșteră ștearsă",
-    description: "Intrarea a fost eliminată de pe site. O poți restaura din lista de peșteri.",
+    description: "A fost eliminată de pe site. Ultima variantă rămâne în listă și poate fi restaurată.",
+    variant: "success",
+  },
+  "pestera-club-created": {
+    title: "Intrare adăugată",
+    description: "Apare în registrul intern de peșteri.",
+    variant: "success",
+  },
+  "pestera-club-saved": {
+    title: "Intrare salvată",
+    description: "Modificările au fost înregistrate.",
+    variant: "success",
+  },
+  "pestera-club-deleted": {
+    title: "Intrare mutată în istoric",
+    description: "O găsești la Istoric șterse — poți restaura sau șterge definitiv.",
+    variant: "success",
+  },
+  "pestera-club-restored": {
+    title: "Intrare restaurată",
+    description: "A revenit în registrul principal.",
+    variant: "success",
+  },
+  "pestera-club-purged": {
+    title: "Intrare ștearsă definitiv",
+    description: "A fost eliminată complet din registru.",
     variant: "success",
   },
   "eveniment-created": {

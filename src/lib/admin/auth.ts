@@ -78,6 +78,7 @@ export async function requireAdmin(): Promise<AdminSession> {
 }
 
 const RAPOARTE_ADMIN_PREFIX = "/admin/rapoarte";
+const PESTERI_CLUB_ADMIN_PREFIX = "/admin/pesteri-club";
 
 /** Rute din sidebar „Conținut site” — doar admins.role = admin. */
 export function isSiteContentAdminPath(pathname: string) {
@@ -85,6 +86,12 @@ export function isSiteContentAdminPath(pathname: string) {
     return false;
   }
   if (pathname === RAPOARTE_ADMIN_PREFIX || pathname.startsWith(`${RAPOARTE_ADMIN_PREFIX}/`)) {
+    return false;
+  }
+  if (
+    pathname === PESTERI_CLUB_ADMIN_PREFIX ||
+    pathname.startsWith(`${PESTERI_CLUB_ADMIN_PREFIX}/`)
+  ) {
     return false;
   }
   return true;

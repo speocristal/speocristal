@@ -17,6 +17,7 @@ export const RAPOARTE_TURA_LIMITS = {
   echipamentUtilizat: 2000,
   echipamentViitor: 2000,
   galerie: NOUTATI_LIMITS.galerie,
+  pesteriClub: 20,
 } as const;
 
 /** Slug intern, generat din numărul raportului. */

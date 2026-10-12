@@ -10,6 +10,7 @@ import { requireAdmin } from "@/lib/admin/auth";
 import { getEvenimenteEntriesAdmin } from "@/lib/evenimente-data";
 import { getIstorieEntries } from "@/lib/istorie-data";
 import { getNoutatiEntries } from "@/lib/noutati-data";
+import { getPesteriClubEntries } from "@/lib/pesteri-club-data";
 import { getPesteriEntries } from "@/lib/pesteri-data";
 import { getRapoarteTuraEntries } from "@/lib/rapoarte-tura-data";
 import { AdminBreadcrumb } from "../_components/AdminBreadcrumb";
@@ -29,14 +30,17 @@ export default async function AdminPanelLayout({
   // Fiecare pagină/acțiune își face propria verificare; aici doar pentru sidebar.
   const session = await requireAdmin();
   const cookieStore = await cookies();
-  const rapoarteTura = await getRapoarteTuraEntries();
+  const [rapoarteTura, pesteriClub] = await Promise.all([
+    getRapoarteTuraEntries(),
+    getPesteriClubEntries(),
+  ]);
 
-  const [noutati, pesteri, evenimente, istorie] = session.isAdministrator
+  const [noutati, evenimente, istorie, pesteri] = session.isAdministrator
     ? await Promise.all([
         getNoutatiEntries(),
-        getPesteriEntries(),
         getEvenimenteEntriesAdmin(),
         getIstorieEntries(),
+        getPesteriEntries(),
       ])
     : [[], [], [], []];
 
@@ -44,6 +48,7 @@ export default async function AdminPanelLayout({
   const counts = {
     noutati: noutati.length,
     pesteri: pesteri.length,
+    pesteriClub: pesteriClub.length,
     evenimente: evenimente.length,
     istorie: istorie.length,
     rapoarteTura: rapoarteTura.length,

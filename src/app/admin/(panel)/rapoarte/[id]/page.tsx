@@ -10,6 +10,7 @@ import {
   raportTuraListTitle,
   RAPOARTE_TURA_ADMIN_PATH,
 } from "@/lib/rapoarte-tura";
+import { getPesteriClubForRaport } from "@/lib/rapoarte-tura-pesteri-club-data";
 import { getRaportTuraEntryById } from "@/lib/rapoarte-tura-data";
 import { RaportTuraDetail } from "../RaportTuraDetail";
 
@@ -49,7 +50,10 @@ export default async function RaportTuraDetailPage({
     notFound();
   }
 
-  const entry = await getRaportTuraEntryById(parsed);
+  const [entry, pesteriClub] = await Promise.all([
+    getRaportTuraEntryById(parsed),
+    getPesteriClubForRaport(parsed),
+  ]);
   if (!entry) {
     notFound();
   }
@@ -80,7 +84,7 @@ export default async function RaportTuraDetailPage({
           </Button>
         }
       />
-      <RaportTuraDetail entry={entry} />
+      <RaportTuraDetail entry={entry} pesteriClub={pesteriClub} />
     </AdminShell>
   );
 }

@@ -419,6 +419,33 @@ export type Database = {
         };
         Relationships: [];
       };
+      pesteri_club: {
+        Row: {
+          id: number;
+          nume: string;
+          slug: string;
+          sters_la: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: never;
+          nume: string;
+          slug: string;
+          sters_la?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: never;
+          nume?: string;
+          slug?: string;
+          sters_la?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       evenimente: {
         Row: {
           id: number;
@@ -467,6 +494,24 @@ export type Database = {
           publicat?: boolean;
           created_at?: string;
           updated_at?: string;
+        };
+        Relationships: [];
+      };
+      rapoarte_tura_pesteri_club: {
+        Row: {
+          raport_id: number;
+          pestera_club_id: number;
+          created_at: string;
+        };
+        Insert: {
+          raport_id: number;
+          pestera_club_id: number;
+          created_at?: string;
+        };
+        Update: {
+          raport_id?: number;
+          pestera_club_id?: number;
+          created_at?: string;
         };
         Relationships: [];
       };

@@ -46,6 +46,7 @@ import { logout } from "../actions";
 type AdminContentCounts = {
   noutati: number;
   pesteri: number;
+  pesteriClub: number;
   evenimente: number;
   istorie: number;
   rapoarteTura: number;
@@ -73,13 +74,6 @@ const CONTENT_LINKS = [
     action: { href: "/admin/noutati/nou", label: "Adaugă noutate" },
   },
   {
-    href: "/admin/pesteri",
-    label: "Peșteri",
-    Icon: MountainIcon,
-    exact: false,
-    action: { href: "/admin/pesteri/nou", label: "Adaugă peșteră" },
-  },
-  {
     href: "/admin/evenimente",
     label: "Evenimente",
     Icon: CalendarIcon,
@@ -99,15 +93,32 @@ const CONTENT_LINKS = [
     Icon: MailIcon,
     exact: false,
   },
+  {
+    href: "/admin/pesteri",
+    label: "Peșteri (site)",
+    Icon: MountainIcon,
+    exact: false,
+    action: { href: "/admin/pesteri/nou", label: "Adaugă peșteră pe site" },
+    countKey: "pesteri" as const,
+  },
 ] as const;
 
-const RAPOARTE_LINKS = [
+const CLUB_LINKS = [
   {
     href: "/admin/rapoarte",
     label: "Rapoarte de tură",
     Icon: ClipboardListIcon,
     exact: false,
     action: { href: "/admin/rapoarte/nou", label: "Adaugă raport" },
+    countKey: "rapoarteTura" as const,
+  },
+  {
+    href: "/admin/pesteri-club",
+    label: "Registru peșteri",
+    Icon: MountainIcon,
+    exact: false,
+    action: { href: "/admin/pesteri-club/nou", label: "Adaugă în registru" },
+    countKey: "pesteriClub" as const,
   },
 ] as const;
 
@@ -195,11 +206,6 @@ export function AdminSidebar({
                             {counts.noutati}
                           </span>
                         ) : null}
-                        {link.href === "/admin/pesteri" ? (
-                          <span className="rounded-full bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums">
-                            {counts.pesteri}
-                          </span>
-                        ) : null}
                         {link.href === "/admin/evenimente" ? (
                           <span className="rounded-full bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums">
                             {counts.evenimente}
@@ -208,6 +214,11 @@ export function AdminSidebar({
                         {link.href === "/admin/istorie" ? (
                           <span className="rounded-full bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums">
                             {counts.istorie}
+                          </span>
+                        ) : null}
+                        {"countKey" in link && link.countKey === "pesteri" ? (
+                          <span className="rounded-full bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums">
+                            {counts.pesteri}
                           </span>
                         ) : null}
                       </span>
@@ -239,10 +250,10 @@ export function AdminSidebar({
         <SidebarSeparator className="mx-0" />
 
         <SidebarGroup>
-          <SidebarGroupLabel>Rapoarte</SidebarGroupLabel>
+          <SidebarGroupLabel>Rapoarte & peșteri</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {RAPOARTE_LINKS.map((link) => (
+              {CLUB_LINKS.map((link) => (
                 <SidebarMenuItem key={link.href}>
                   <SidebarMenuButton
                     isActive={sidebarLinkActive(pathname, link.href, link.exact)}
@@ -253,7 +264,7 @@ export function AdminSidebar({
                     <span className="flex flex-1 items-center justify-between gap-2">
                       <span>{link.label}</span>
                       <span className="rounded-full bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums">
-                        {counts.rapoarteTura}
+                        {counts[link.countKey]}
                       </span>
                     </span>
                   </SidebarMenuButton>

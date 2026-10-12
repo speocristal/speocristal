@@ -5,6 +5,8 @@ import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { requireAdmin } from "@/lib/admin/auth";
 import { raportTuraListTitle, RAPOARTE_TURA_ADMIN_PATH } from "@/lib/rapoarte-tura";
+import { getPesteriClubEntries } from "@/lib/pesteri-club-data";
+import { getPesteraClubIdsForRaport } from "@/lib/rapoarte-tura-pesteri-club-data";
 import { getRaportTuraEntryById } from "@/lib/rapoarte-tura-data";
 import { updateRaportTuraEntry } from "../../actions";
 import { DeleteRaportTuraButton } from "../../DeleteRaportTuraButton";
@@ -46,10 +48,20 @@ export default async function EditRaportTuraPage({
     notFound();
   }
 
-  const entry = await getRaportTuraEntryById(parsed);
+  const [entry, pesteriClub, pesteriClubIds] = await Promise.all([
+    getRaportTuraEntryById(parsed),
+    getPesteriClubEntries(),
+    getPesteraClubIdsForRaport(parsed),
+  ]);
   if (!entry) {
     notFound();
   }
+
+  const pesteriClubOptions = pesteriClub.map((p) => ({
+    id: p.id,
+    nume: p.nume,
+    slug: p.slug,
+  }));
 
   const action = updateRaportTuraEntry.bind(null, entry.id);
   const detailHref = `${RAPOARTE_TURA_ADMIN_PATH}/${entry.id}`;
@@ -71,6 +83,8 @@ export default async function EditRaportTuraPage({
         <RaportTuraForm
           action={action}
           entry={entry}
+          pesteriClubOptions={pesteriClubOptions}
+          defaultPesteriClubIds={pesteriClubIds}
           submitLabel="Salvează"
           cancelHref={detailHref}
         />
