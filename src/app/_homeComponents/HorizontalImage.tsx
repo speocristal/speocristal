@@ -27,8 +27,7 @@ function ImagePanel() {
         <div className="mt-7 max-w-xl space-y-4 text-base leading-8 text-white/85">
           <p>
             Din curiozitate, explorăm. Din pasiune, revenim. Din respect, protejăm. Alătură-te nouă și
-            urmează-ți curiozitatea! / Hai să descoperim împreună lumea subterană! / Vino cu noi
-            dincolo de intrarea în peșteră!
+            urmează-ți curiozitatea!
           </p>
         </div>
       </div>
