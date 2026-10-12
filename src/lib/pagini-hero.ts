@@ -112,7 +112,7 @@ const DEFAULTS: Record<PaginaHeroSlug, PaginaHeroDefaults> = {
     titlu_linie2: "Cristal Oradea",
     titlu_sufix: ".",
     descriere:
-      "Explorăm peșteri, învățăm unii de la alții și descoperim ce se ascunde sub munte.",
+      "Cercetăm zone carstice, descoperim, explorăm și protejăm peșteri, legăm prietenii care continuă și la suprafață. Hai cu noi în lumea subterană!",
     cta_text: "Descoperă clubul",
     cta_href: "#despre",
     cta2_text: "Vino cu noi",

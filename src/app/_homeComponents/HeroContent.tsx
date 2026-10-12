@@ -7,7 +7,7 @@ import { SplitChars } from "./SplitChars";
 
 const HEADING = "Clubul de Speologie Cristal Oradea";
 const SUBTITLE =
-  "Explorare și cunoastere în pesteri și zone carstice. Hai să descoperim împreună lumea subterană!";
+  "Cercetăm zone carstice, descoperim, explorăm și protejăm peșteri, legăm prietenii care continuă și la suprafață. Hai cu noi în lumea subterană!";
 
 export function HeroContent() {
   const rootRef = useRef<HTMLDivElement>(null);
