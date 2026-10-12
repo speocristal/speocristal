@@ -24,7 +24,7 @@ function ImagePanel() {
           <br />
           <span className="font-display font-normal italic text-[#e0dfa9]">Fii parte din ea.</span>
         </h2>
-        <div className="mt-7 max-w-xl space-y-4 text-base leading-8 text-white/85">
+        <div className="mt-7 max-w-lg space-y-4 text-base leading-8 text-white/85">
           <p>
             Din curiozitate, explorăm. Din pasiune, revenim. Din respect, protejăm. Alătură-te nouă și
             urmează-ți curiozitatea!
