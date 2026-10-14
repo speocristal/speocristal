@@ -124,7 +124,9 @@ export function Gallery() {
             <p className="text-xs font-bold uppercase tracking-[.2em] text-[#78805b]">03 / Galerie</p>
             <h2 id="galerie-heading" className="mt-4 max-w-[13ch] text-4xl font-semibold leading-[1] tracking-[-.065em] text-[#282d23] sm:text-6xl lg:text-7xl">Fragmente din subteran<span className="text-[#8d9a70]">.</span></h2>
           </div>
-          <p className="max-w-sm text-base leading-7 text-[#667160]">Lumina, roca și oamenii care ne inspiră să mergem mai departe.</p>
+          <p className="max-w-md text-base leading-7 text-[#667160] sm:leading-8">
+            Ce dezvăluie lumina frontalelor noastre și oamenii alături de care mergem mai departe.
+          </p>
         </div>
 
         <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(310px,.7fr)] lg:gap-5">
@@ -142,7 +144,12 @@ export function Gallery() {
           </button>
 
           <div data-home-reveal className="flex min-w-0 flex-col justify-between rounded-[1.75rem] bg-[#dce1c0] p-5 sm:p-8 lg:p-7">
-            <div className="hidden lg:block"><p className="text-xs font-bold uppercase tracking-[.2em] text-[#667755]">Din interior</p><h3 className="mt-4 max-w-[12ch] text-3xl font-semibold leading-[1.02] tracking-[-.055em] text-[#293322] xl:text-4xl">Alege un cadru și privește mai aproape.</h3></div>
+            <div className="hidden lg:block">
+              <p className="text-xs font-bold uppercase tracking-[.2em] text-[#667755]">Din interior</p>
+              <h3 className="mt-4 max-w-[14ch] text-3xl font-semibold leading-[1.02] tracking-[-.055em] text-[#293322] xl:text-4xl">
+                Alege o imagine și privește-o de aproape.
+              </h3>
+            </div>
             <div
               className="flex min-w-0 max-w-full gap-2 overflow-x-auto overscroll-x-contain p-0.5 pb-2 [-webkit-overflow-scrolling:touch] lg:grid lg:grid-cols-3 lg:overflow-visible lg:p-0 lg:pb-0"
               aria-label="Alege o fotografie"
