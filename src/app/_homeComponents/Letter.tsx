@@ -65,10 +65,13 @@ export function Faq({ items }: { items: HomeFaqItem[] }) {
         <div data-home-reveal className="lg:sticky lg:top-36 lg:self-start">
           <p className="text-xs font-bold uppercase tracking-[.2em] text-[#78805b]">05 / Înainte de prima ieșire</p>
           <h2 id="intrebari-heading" className="mt-5 max-w-[12ch] text-5xl font-semibold leading-[.98] tracking-[-.075em] sm:text-6xl lg:text-7xl">Ai întrebări?<span className="text-[#8d9a70]"> Avem răspunsuri.</span></h2>
-          <p className="mt-7 max-w-md text-base leading-8 text-[#667160] sm:text-lg">Cum începi, ce iei cu tine și la ce să te aștepți — răspundem la cele mai frecvente întrebări.</p>
+          <p className="mt-7 max-w-md text-base leading-8 text-[#667160] sm:text-lg">
+            Vrei să vii cu noi? Află cum poți începe, ce echipament îți trebuie și la ce să te
+            aștepți.
+          </p>
           <div className="mt-10 border-t border-[#cbd2bd] pt-6">
             <p className="text-sm font-semibold text-[#4e5b47]">Nu ai găsit ce căutai?</p>
-            <Link href="/contact" className="mt-4 inline-flex min-h-12 items-center gap-5 rounded-full bg-[#293328] px-6 text-sm font-bold text-white transition hover:bg-[#4d6047] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#293328]">Scrie-ne <ArrowUpRight aria-hidden className="size-4" /></Link>
+            <Link href="/contact#mesaj" className="mt-4 inline-flex min-h-12 items-center gap-5 rounded-full bg-[#293328] px-6 text-sm font-bold text-white transition hover:bg-[#4d6047] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#293328]">Scrie-ne <ArrowUpRight aria-hidden className="size-4" /></Link>
           </div>
         </div>
 

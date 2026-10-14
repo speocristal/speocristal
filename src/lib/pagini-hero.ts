@@ -174,11 +174,11 @@ const DEFAULTS: Record<PaginaHeroSlug, PaginaHeroDefaults> = {
     slug: "istorie",
     publica: true,
     eticheta: CLUB_NAME,
-    titlu: "Urmele noastre",
+    titlu: "Povestea noastră",
     titlu_linie2: null,
     titlu_sufix: ".",
     descriere:
-      "O cronologie a oamenilor, întâlnirilor și descoperirilor care au construit clubul.",
+      "O cronologie a oamenilor, explorărilor și descoperirilor din istoria clubului.",
     cta_text: "Parcurge cronologia",
     cta_href: "#despre",
     cta2_text: null,

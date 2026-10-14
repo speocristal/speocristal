@@ -269,23 +269,78 @@ export const TESTIMONIALS: TestimonialProps[] = [
 
 export const FAQ_ITEMS: FaqItemProps[] = [
   {
-    title: "Am nevoie de experiență ca să vin?",
+    title: "Pot veni dacă nu am experiență?",
     content:
-      "Nu pentru ieșirile de inițiere. Traseele ușoare și medii sunt gândite să te învețe ritmul, echipamentul și regulile. Pentru verticală și sifoane cerem pregătire prealabilă.",
+      "Da, poți începe fără experiență, în turele dedicate începătorilor sau la stagiul de inițiere. Ne spui că este prima ta ieșire, iar noi îți explicăm ce presupune și alegem împreună o activitate potrivită. Pentru explorările mai dificile, pregătirea se construiește treptat.",
   },
   {
     title: "Ce echipament trebuie să am?",
     content:
-      "La prima ieșire îți punem la dispoziție cască, frontală și echipament de bază. Haine de schimb, bocanci cu talpă bună și o atitudine calmă sunt ale tale.",
+      "Echipamentul de bază include o salopetă, o cască cu sursă de lumină electrică și cizme de cauciuc sau bocanci, în funcție de tură. Înainte de plecare îți spunem exact ce trebuie să aduci și dacă este nevoie de echipament suplimentar. Vorbește cu noi înainte să cumperi ceva, ca să alegi lucruri potrivite.",
   },
   {
-    title: "Sunt acțiunile potrivite pentru copii?",
+    title: "Pot participa și copiii?",
     content:
-      "Da, pe trasee de inițiere, cu acordul părinților și un raport clar adulți/copii. Nu coborâm în avene sau sifoane cu minori nepregătiți.",
+      "Participarea copiilor se discută pentru fiecare activitate, în funcție de vârstă, dificultate și condițiile de însoțire. Scrie-ne înainte, spune-ne vârsta copilului și îți putem spune ce activități sunt potrivite și în ce condiții poate participa.",
   },
   {
-    title: "Cum mă alătur unei expediții?",
+    title: "Cum pot deveni membru al clubului?",
     content:
-      "Scrie-ne la contact sau vino la o întâlnire de club. Îți explicăm calendarul, nivelul traseelor și ce urmează ca să devii membru activ.",
+      "Primul pas este să ne cunoaștem. În fiecare joi ne adunăm, discutăm și pregătim următoarele explorări. Scrie-ne sau sună-ne dacă vrei să vii la o întâlnire. Îți povestim despre activitatea clubului și îți explicăm pașii pentru înscriere. Ne poți contacta în orice perioadă a anului.",
+  },
+  {
+    title: "Cum pot participa la o tură?",
+    content:
+      "Pentru a participa la turele noastre, trebuie să fii membru al clubului. Scrie-ne sau sună-ne ca să ne cunoaștem și să îți explicăm pașii pentru înscriere. Îți spunem ce ieșiri pregătim și care sunt potrivite pentru experiența ta. Înainte de plecare discutăm despre traseu, echipament, transport și celelalte detalii.",
+  },
+  {
+    title: "Trebuie să am o condiție fizică foarte bună?",
+    content:
+      "Pentru început, contează să alegem o tură potrivită pregătirii tale. Unele ieșiri presupun un efort moderat, altele cer rezistență și experiență. Spune-ne cum te descurci la mers pe teren și dacă ai limitări care pot influența participarea, ca să discutăm ce ți se potrivește.",
+  },
+  {
+    title: "Pot veni dacă nu cunosc pe nimeni din club?",
+    content:
+      "Da. Nu trebuie să cunoști deja pe cineva ca să ne scrii sau să vii să ne întâlnești. Spune-ne că vrei să ne cunoști și te așteptăm la una dintre întâlnirile clubului. De aici încep multe dintre prieteniile noastre.",
+  },
+  {
+    title: "Pot împrumuta echipament de la club?",
+    content:
+      "Discutăm înainte de fiecare activitate ce echipament îți trebuie și ce poate pune clubul la dispoziție. Posibilitatea de împrumut depinde de echipamentul disponibil și de numărul participanților. Confirmă cu noi înainte de tură ce primești și ce trebuie să aduci.",
+  },
+  {
+    title: "Cât durează o tură și cum ajungem la peșteră?",
+    content:
+      "Depinde de loc, de drumul până la intrare și de obiectivul turei. Unele ieșiri ocupă câteva ore, altele o zi întreagă sau mai multe zile. Înainte de plecare stabilim transportul, locul de întâlnire și durata estimată, ca să îți poți organiza timpul.",
+  },
+  {
+    title: "Ce costuri presupune participarea?",
+    content:
+      "Costurile diferă de la o activitate la alta și pot include transportul, cazarea sau alte cheltuieli comune. Pentru stagiile de formare și tabere îți comunicăm separat condițiile de participare. Discutăm toate aceste lucruri înainte să te hotărăști.",
+  },
+  {
+    title: "Când organizați următorul stagiu de inițiere?",
+    content:
+      "Stagiul anual de inițiere are loc în luna mai. Anunțăm din timp perioada, programul și condițiile de participare pe site și pe paginile clubului. Ne poți scrie și înainte de publicarea anunțului, dacă vrei să afli mai multe.",
+  },
+  {
+    title: "Pot participa la o tură înainte să devin membru?",
+    content:
+      "Turele clubului sunt dedicate membrilor. Înainte să te înscrii, poți veni la întâlnirile noastre de joi, să ne cunoști și să afli ce presupun activitățile. Scrie-ne sau sună-ne și îți explicăm pașii pentru a te alătura clubului.",
+  },
+  {
+    title: "Ce presupune să fii membru al clubului?",
+    content:
+      "Ai alături o echipă cu care să explorezi, să înveți și să legi prietenii. Ai acces la echipamentul colectiv al clubului, iar pentru activitățile pe care le organizăm ne ocupăm de avizele și autorizațiile necesare. Cristal este membru al Federației Române de Speologie. Prin club poți cunoaște speologi din alte cluburi și poți participa la stagii, tabere și alte activități naționale și internaționale. Să fii membru înseamnă și să contribui la viața clubului, să ai grijă de colegi și să protejezi peșterile și locurile în care mergem. La înscriere discutăm despre cotizație și responsabilitățile fiecăruia.",
+  },
+  {
+    title: "Pot veni dacă mi-e teamă de întuneric, înălțime sau spații înguste?",
+    content:
+      "Mulți dintre colegii noștri au început cu astfel de temeri și le-au depășit în timp, prin experiență și cu sprijinul echipei. Spune-ne ce te neliniștește, ca să alegem o activitate potrivită pentru început. Avansăm treptat, fără presiunea de a face ceva pentru care nu te simți pregătit.",
+  },
+  {
+    title: "Cum pot ajuta clubul dacă nu particip la explorări?",
+    content:
+      "Poți contribui prin sprijin financiar, echipamente, materiale sau prin timpul și priceperea ta. Și tu ai un loc în echipa noastră, de acasă sau din birou. Scrie-ne și vedem împreună cum ne poți ajuta să explorăm și să protejăm peșterile.",
   },
 ];

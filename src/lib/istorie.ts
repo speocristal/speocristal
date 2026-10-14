@@ -17,10 +17,10 @@ export const ISTORIE_INTRO_LIMITS = {
 } as const;
 
 const ISTORIE_INTRO_DEFAULTS: Pick<IstorieSectiuneIntroRow, "eticheta" | "titlu" | "continut"> = {
-  eticheta: "Înainte de cronologie",
+  eticheta: "Din istoria clubului",
   titlu: "O poveste subterană",
   continut:
-    "<p>Clubul de Speologie Cristal Oradea are o tradiție de explorare, documentare și formare. Mai jos găsești reperele care au marcat drumul nostru — an de an, ieșire cu ieșire.</p>",
+    "<p>De-a lungul anilor, am explorat și cartat peșteri, am documentat descoperiri și am transmis mai departe experiența noastră. Cronologia de mai jos adună o parte dintre activitățile și întâmplările din istoria clubului.</p>",
 };
 
 export function mergeIstorieIntro(
