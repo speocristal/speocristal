@@ -117,7 +117,7 @@ export default async function IstoriePage() {
               </div>
               {entries.length > 0 ? (
                 <p className="border-l-2 border-[#9cac7e] pl-4 text-sm text-[#687362]">
-                  {entries.length} {entries.length === 1 ? "moment" : "momente"} din povestea clubului
+                  {entries.length} {entries.length === 1 ? "reper" : "repere"} din povestea clubului
                 </p>
               ) : null}
             </div>
@@ -131,10 +131,11 @@ export default async function IstoriePage() {
                 {entries.map((entry, index) => {
                   const periodLabel = formatAn(entry.an, entry.an_sfarsit);
                   const html = istorieDescriereAsHtml(entry.descriere);
+                  const reperNumber = entries.length - index;
                   return (
                     <li key={entry.id} data-home-reveal className="grid gap-7 border-t border-[#cdd2be] py-10 sm:py-14 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-14">
                       <div>
-                        <p className="mb-3 text-[10px] font-bold uppercase tracking-[.2em] text-[#7a876d]">Momentul {String(index + 1).padStart(2, "0")}</p>
+                        <p className="mb-3 text-[10px] font-bold uppercase tracking-[.2em] text-[#7a876d]">Momentul {String(reperNumber).padStart(2, "0")}</p>
                         <h3 className={`${entry.an_sfarsit ? "text-[clamp(2.25rem,3vw,2.75rem)]" : "text-[clamp(2.75rem,5vw,4.5rem)]"} font-semibold leading-none tracking-[-.07em] text-[#3e5338]`}>{periodLabel}</h3>
                       </div>
                       <article className="min-w-0">
