@@ -28,13 +28,14 @@ export function HomeFooter() {
           </div>
           <div data-home-reveal className="lg:justify-self-end">
             <p className="max-w-sm text-base leading-7 text-white/70">
-              Ai întrebări despre club sau despre cum poți participa? Scrie-ne și pornim conversația de aici.
+              Vrei să vii cu noi? Scrie-ne și îți spunem mai multe despre următoarele ture și despre cum
+              te poți alătura clubului.
             </p>
             <Link
-              href="/contact"
+              href="/contact#mesaj"
               className="mt-7 inline-flex min-h-12 items-center rounded-full bg-[#e0e5ba] px-6 text-sm font-bold text-[#273023] transition hover:bg-white"
             >
-              Contactează-ne <span aria-hidden className="ml-5">↗</span>
+              Scrie-ne <span aria-hidden className="ml-5">↗</span>
             </Link>
           </div>
         </div>

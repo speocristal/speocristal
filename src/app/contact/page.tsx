@@ -68,7 +68,7 @@ export default async function ContactPage() {
             <div className="mb-12 grid gap-7 border-b border-[#cdd2be] pb-10 lg:mb-14 lg:grid-cols-[1.25fr_.75fr] lg:items-end">
               <div data-home-reveal>
                 <p className="text-xs font-bold uppercase tracking-[.2em] text-[#778262]">
-                  01 / Intrăm în legătură
+                  01 / Hai să ne cunoaștem
                 </p>
                 <h2
                   id="contact-details-heading"
@@ -153,11 +153,12 @@ export default async function ContactPage() {
                   </div>
                 </div>
                 <div className="relative mt-12 border-t border-white/25 pt-6">
-                  <p className="text-xs font-bold uppercase tracking-[.18em] text-[#dce4b7]">
-                    Din Oradea, împreună
+                  <p className="text-sm font-semibold leading-snug text-white">
+                    Din Oradea, spre peșteri
                   </p>
-                  <p className="mt-3 max-w-[28ch] text-sm leading-6 text-white/75">
-                    Vezi pe hartă unde ne găsești și cum poți ajunge la noi.
+                  <p className="mt-3 text-sm leading-6 text-white/75">
+                    În fiecare joi ne adunăm, facem planuri și pregătim următoarele explorări.
+                    Scrie-ne sau sună-ne dacă vrei să vii să ne cunoști.
                   </p>
                   <a
                     href="#locatie"
@@ -179,16 +180,17 @@ export default async function ContactPage() {
           <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[minmax(17rem,.68fr)_minmax(0,1.32fr)] lg:items-center lg:gap-14">
             <div data-home-reveal>
               <p className="text-xs font-bold uppercase tracking-[.2em] text-[#667552]">
-                02 / Pe hartă
+                02 / Unde ne găsești
               </p>
               <h2
                 id="contact-map-heading"
                 className="mt-5 max-w-[11ch] text-4xl font-semibold leading-[.98] tracking-[-.07em] sm:text-6xl"
               >
-                Punctul nostru din Oradea.
+                Ne întâlnim în Oradea.
               </h2>
               <p className="mt-7 max-w-sm text-base leading-8 text-[#54614f]">
-                Dacă ajungi în oraș, găsești locația indicată mai jos. Deschide traseul în Google Maps pentru orientare.
+                Vrei să vii să ne cunoști? Scrie-ne sau sună-ne înainte. Găsești mai jos adresa, iar
+                harta te ajută să ajungi la noi.
               </p>
               <div className="mt-9 flex items-start gap-4 border-t border-[#aab596] pt-6">
                 <MapPin aria-hidden className="mt-1 size-5 shrink-0 text-[#485e3f]" />
