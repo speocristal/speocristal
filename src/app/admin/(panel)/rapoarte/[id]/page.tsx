@@ -12,6 +12,7 @@ import {
 } from "@/lib/rapoarte-tura";
 import { getPesteriClubForRaport } from "@/lib/rapoarte-tura-pesteri-club-data";
 import { getRaportTuraEntryById } from "@/lib/rapoarte-tura-data";
+import { DownloadRaportTuraButton } from "../DownloadRaportTuraButton";
 import { RaportTuraDetail } from "../RaportTuraDetail";
 
 const dateFormatter = new Intl.DateTimeFormat("ro-RO", {
@@ -78,10 +79,13 @@ export default async function RaportTuraDetailPage({
         title={title}
         description={`Ultima modificare: ${dateFormatter.format(new Date(entry.updated_at))}`}
         actions={
-          <Button nativeButton={false} render={<Link href={editHref} />}>
-            <PencilIcon />
-            Editează
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <DownloadRaportTuraButton raportId={entry.id} />
+            <Button nativeButton={false} render={<Link href={editHref} />}>
+              <PencilIcon />
+              Editează
+            </Button>
+          </div>
         }
       />
       <RaportTuraDetail entry={entry} pesteriClub={pesteriClub} />

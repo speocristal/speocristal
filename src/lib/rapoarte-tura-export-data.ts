@@ -1,0 +1,113 @@
+import "server-only";
+
+import { stripHtml } from "@/lib/noutati";
+import type { PesteraClubLinkSummary } from "@/lib/rapoarte-tura-pesteri-club-data";
+import {
+  raportTuraListTitle,
+  raportTuraPerioadaLabel,
+  type RaportTuraEntry,
+} from "@/lib/rapoarte-tura";
+
+export type RaportTuraExportField = { label: string; value: string };
+
+export type RaportTuraExportSection = { heading: string; body: string };
+
+export type RaportTuraExportAttachment = { label: string; url: string };
+
+export type RaportTuraExportPayload = {
+  title: string;
+  subtitle: string;
+  filenameBase: string;
+  fields: RaportTuraExportField[];
+  sections: RaportTuraExportSection[];
+  attachments: RaportTuraExportAttachment[];
+};
+
+function display(value: string | null | undefined, fallback = "—") {
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : fallback;
+}
+
+function multilineBody(value: string | null | undefined) {
+  return value?.trim() ?? "";
+}
+
+export function raportTuraExportFilenameBase(entry: Pick<RaportTuraEntry, "nr" | "nume" | "slug">) {
+  const fromNume = entry.nume
+    .trim()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-zA-Z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 60);
+
+  return fromNume ? `raport-${entry.nr}-${fromNume}` : `raport-${entry.nr}`;
+}
+
+export function buildRaportTuraExportPayload(
+  entry: RaportTuraEntry,
+  pesteriClub: PesteraClubLinkSummary[],
+): RaportTuraExportPayload {
+  const pesteriLabel =
+    pesteriClub.length > 0 ? pesteriClub.map((p) => p.nume).join(", ") : "—";
+
+  const fields: RaportTuraExportField[] = [
+    { label: "Nume raport", value: display(entry.nume) },
+    { label: "Număr", value: String(entry.nr) },
+    { label: "Întocmit", value: display(entry.intocmit) },
+    { label: "Data / perioada", value: raportTuraPerioadaLabel(entry) },
+    { label: "Peșteri (registru)", value: pesteriLabel },
+    { label: "Locul", value: display(entry.locul) },
+    { label: "Scopul", value: display(entry.scopul) },
+    {
+      label: "Loc de cazare / campare / parcare",
+      value: display(entry.loc_cazare, "—"),
+    },
+  ];
+
+  const sections: RaportTuraExportSection[] = [
+    { heading: "Participanți", body: multilineBody(entry.participanti) },
+    {
+      heading: "Descriere tură",
+      body: stripHtml(entry.activitati_derulate ?? ""),
+    },
+    {
+      heading: "Activități viitoare necesare",
+      body: multilineBody(entry.activitati_viitoare),
+    },
+    {
+      heading: "Echipament utilizat",
+      body: multilineBody(entry.echipament_utilizat),
+    },
+    {
+      heading: "Echipament suplimentar pentru activități viitoare",
+      body: multilineBody(entry.echipament_viitor),
+    },
+    {
+      heading: "Echipament lăsat în peșteră",
+      body: multilineBody(entry.echipament_lasat_in_pestera),
+    },
+  ].filter((section) => section.body.length > 0);
+
+  const attachments: RaportTuraExportAttachment[] = [];
+  if (entry.fisa_echipare?.trim()) {
+    attachments.push({ label: "Fișă de echipare", url: entry.fisa_echipare.trim() });
+  }
+  if (entry.imagine_coperta?.trim()) {
+    attachments.push({ label: "Imagine de copertă", url: entry.imagine_coperta.trim() });
+  }
+  for (const [index, url] of entry.galerie.entries()) {
+    if (url?.trim()) {
+      attachments.push({ label: `Galerie foto ${index + 1}`, url: url.trim() });
+    }
+  }
+
+  return {
+    title: `Raport de tură nr. ${entry.nr}`,
+    subtitle: raportTuraListTitle(entry),
+    filenameBase: raportTuraExportFilenameBase(entry),
+    fields,
+    sections,
+    attachments,
+  };
+}
