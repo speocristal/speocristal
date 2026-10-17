@@ -15,7 +15,7 @@ import {
   getRaportTuraCompletari,
 } from "@/lib/rapoarte-tura-completari-data";
 import {
-  raportTuraGalerieUrls,
+  raportTuraCompletareGalerieUrls,
   raportTuraListTitle,
   raportTuraUserHasCompletareRow,
 } from "@/lib/rapoarte-tura";
@@ -104,7 +104,7 @@ export default async function MemberRaportDetailPage({ params }: PageParams) {
             <RaportTuraCompletareDialog
               raportId={entry.id}
               defaultValue={myCompletare?.completare ?? ""}
-              defaultGalerie={raportTuraGalerieUrls(entry)}
+              defaultGalerie={raportTuraCompletareGalerieUrls(myCompletare ?? { galerie: [] })}
               hasUserCompletare={raportTuraUserHasCompletareRow(myCompletare)}
               formKey={`${entry.id}:${myCompletare?.updated_at ?? "new"}:${session.userId}`}
               revalidatePath={detailPath}

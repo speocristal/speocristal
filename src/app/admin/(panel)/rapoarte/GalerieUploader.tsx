@@ -7,14 +7,18 @@ import { uploadRaportTuraImage } from "./upload";
 type GalerieUploaderProps = {
   name: string;
   defaultValue?: string[];
+  maxImages?: number;
   onError?: (message: string) => void;
 };
 
-export function GalerieUploader(props: GalerieUploaderProps) {
+export function GalerieUploader({
+  maxImages = RAPOARTE_TURA_LIMITS.galerie,
+  ...props
+}: GalerieUploaderProps) {
   return (
     <GalerieUploaderBase
       {...props}
-      maxImages={RAPOARTE_TURA_LIMITS.galerie}
+      maxImages={maxImages}
       uploadImage={uploadRaportTuraImage}
     />
   );

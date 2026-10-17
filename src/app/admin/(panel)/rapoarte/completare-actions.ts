@@ -44,9 +44,9 @@ export async function saveRaportTuraCompletare(
   const completare = sanitizeNoutateHtml(String(formData.get("completare") ?? ""));
   const galerie = [...new Set(formData.getAll("galerie").map(String).filter(Boolean))];
 
-  if (galerie.length > RAPOARTE_TURA_LIMITS.galerie) {
+  if (galerie.length > RAPOARTE_TURA_LIMITS.completareGalerie) {
     return {
-      error: `Galeria poate avea cel mult ${RAPOARTE_TURA_LIMITS.galerie} imagini.`,
+      error: `Galeria completării poate avea cel mult ${RAPOARTE_TURA_LIMITS.completareGalerie} imagini.`,
     };
   }
 
@@ -70,8 +70,8 @@ export async function saveRaportTuraCompletare(
     if (msg.includes("Întocmitul poate edita")) {
       return { error: "Ești întocmitul raportului — folosește Editează pentru modificări." };
     }
-    if (msg.includes("Galeria poate avea")) {
-      return { error: msg };
+    if (msg.includes("Galeria completării poate avea") || msg.includes("Galeria poate avea")) {
+      return { error: msg.replace(/^Galeria poate avea/, "Galeria completării poate avea") };
     }
     if (msg.includes("Adaugă text")) {
       return { error: "Adaugă text sau cel puțin o imagine în completare." };

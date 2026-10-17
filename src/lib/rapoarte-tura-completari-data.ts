@@ -8,6 +8,7 @@ export type RaportTuraCompletareRow = {
   user_id: string;
   autor: string;
   completare: string;
+  galerie: string[];
   created_at: string;
   updated_at: string;
 };
@@ -18,7 +19,7 @@ export async function getRaportTuraCompletari(
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("rapoarte_tura_completari")
-    .select("id, raport_id, user_id, autor, completare, created_at, updated_at")
+    .select("id, raport_id, user_id, autor, completare, galerie, created_at, updated_at")
     .eq("raport_id", raportId)
     .order("updated_at", { ascending: true });
 
@@ -26,7 +27,10 @@ export async function getRaportTuraCompletari(
     throw new Error(`Nu s-au putut încărca completările: ${error.message}`);
   }
 
-  return data ?? [];
+  return (data ?? []).map((row) => ({
+    ...row,
+    galerie: row.galerie ?? [],
+  }));
 }
 
 export function findRaportTuraCompletareForUser(

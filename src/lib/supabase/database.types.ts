@@ -570,6 +570,7 @@ export type Database = {
           user_id: string;
           autor: string;
           completare: string;
+          galerie: string[];
           created_at: string;
           updated_at: string;
         };
@@ -579,6 +580,7 @@ export type Database = {
           user_id: string;
           autor: string;
           completare?: string;
+          galerie?: string[];
           created_at?: string;
           updated_at?: string;
         };
@@ -588,6 +590,7 @@ export type Database = {
           user_id?: string;
           autor?: string;
           completare?: string;
+          galerie?: string[];
           created_at?: string;
           updated_at?: string;
         };

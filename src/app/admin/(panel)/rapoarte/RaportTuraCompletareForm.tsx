@@ -73,9 +73,14 @@ export function RaportTuraCompletareForm({
       <Field>
         <FieldLabel>Galerie foto</FieldLabel>
         <FieldDescription>
-          Aceeași galerie ca la raport — poți adăuga imagini (max. {RAPOARTE_TURA_LIMITS.galerie}).
+          Doar imaginile tale la această completare (max. {RAPOARTE_TURA_LIMITS.completareGalerie}).
         </FieldDescription>
-        <GalerieUploader name="galerie" defaultValue={defaultGalerie} onError={setUploadError} />
+        <GalerieUploader
+          name="galerie"
+          defaultValue={defaultGalerie}
+          maxImages={RAPOARTE_TURA_LIMITS.completareGalerie}
+          onError={setUploadError}
+        />
       </Field>
 
       {uploadError ? (
@@ -125,7 +130,7 @@ export function RaportTuraCompletareForm({
         {hasExisting ? "Actualizează completarea" : "Adaugă completare"}
       </h2>
       <p className="mt-2 text-sm text-muted-foreground">
-        Nu ești întocmitul acestui raport — poți adăuga text formatat și imagini în galeria raportului.
+        Nu ești întocmitul acestui raport — poți adăuga text și imagini la completarea ta personală.
       </p>
       <div className="mt-4">{form}</div>
     </section>

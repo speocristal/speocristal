@@ -13,6 +13,7 @@ import {
 } from "@/lib/member/profile-lookup";
 import { parseParticipantNames } from "@/lib/member/picker";
 import {
+  raportTuraCompletareGalerieUrls,
   raportTuraGalerieUrls,
   raportTuraIntocmitLaLabel,
   raportTuraListTitle,
@@ -73,7 +74,11 @@ export function RaportTuraDetail({
     completari,
     membriLookups,
   );
-  const completariCuText = completariAltii.filter((c) => !isEmptyNoutateHtml(c.completare));
+  const completariVizibile = completariAltii.filter((c) => {
+    const hasText = !isEmptyNoutateHtml(c.completare);
+    const hasGalerie = raportTuraCompletareGalerieUrls(c).length > 0;
+    return hasText || hasGalerie;
+  });
   const participantNames = parseParticipantNames(entry.participanti ?? "");
   const intocmitProfile = resolveMembruProfile(membriLookups, { name: entry.intocmit });
   const hasDescriere =
@@ -212,31 +217,44 @@ export function RaportTuraDetail({
           </section>
         ) : null}
 
-        {completariCuText.map((c) => {
+        {completariVizibile.map((c) => {
           const autor = c.autor.trim();
           const profile = resolveMembruProfile(membriLookups, {
             name: autor,
             userId: c.user_id,
           });
+          const completareGalerie = raportTuraCompletareGalerieUrls(c);
+          const hasText = !isEmptyNoutateHtml(c.completare);
           return (
-          <section key={c.id} className="border-t border-border/60 pt-6">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-              Completare
-            </h2>
-            <div className="mt-3">
-              <RaportMembruInline
-                displayName={autor}
-                profile={profile}
-                profileHref={profile ? membruProfileHref(profile.id) : null}
-                className="font-medium text-foreground"
-              />
-            </div>
-            <div
-              className="articol-continut mt-3 text-sm leading-7 sm:text-base"
-              dangerouslySetInnerHTML={{ __html: c.completare }}
-            />
-          </section>
-        );
+            <section key={c.id} className="border-t border-border/60 pt-6">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                Completare
+              </h2>
+              <div className="mt-3">
+                <RaportMembruInline
+                  displayName={autor}
+                  profile={profile}
+                  profileHref={profile ? membruProfileHref(profile.id) : null}
+                  className="font-medium text-foreground"
+                />
+              </div>
+              {hasText ? (
+                <div
+                  className="articol-continut mt-3 text-sm leading-7 sm:text-base"
+                  dangerouslySetInnerHTML={{ __html: c.completare }}
+                />
+              ) : null}
+              {completareGalerie.length > 0 ? (
+                <div className={hasText ? "mt-4" : "mt-3"}>
+                  <NoutateGalerie
+                    urls={completareGalerie}
+                    titlu={`${title} — completare ${autor}`}
+                    layout="mosaic"
+                  />
+                </div>
+              ) : null}
+            </section>
+          );
         })}
 
         <ReportTextSection label="Activități viitoare necesare" value={entry.activitati_viitoare} />

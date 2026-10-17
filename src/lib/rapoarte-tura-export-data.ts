@@ -7,6 +7,7 @@ import { filterCompletariNotFromIntocmit } from "@/lib/rapoarte-tura-completari-
 import type { MembruProfileLookups } from "@/lib/member/profile-lookup";
 import { isEmptyNoutateHtml } from "@/lib/noutati-html";
 import {
+  raportTuraCompletareGalerieUrls,
   raportTuraGalerieUrls,
   raportTuraListTitle,
   raportTuraIntocmitLaLabel,
@@ -88,7 +89,10 @@ export function buildRaportTuraExportPayload(
       body: stripHtml(entry.activitati_derulate ?? ""),
     },
     ...completariExport
-      .filter((c) => !isEmptyNoutateHtml(c.completare))
+      .filter(
+        (c) =>
+          !isEmptyNoutateHtml(c.completare) || raportTuraCompletareGalerieUrls(c).length > 0,
+      )
       .map((c) => ({
         heading: `Completare (${c.autor.trim()})`,
         body: stripHtml(c.completare),
@@ -117,6 +121,15 @@ export function buildRaportTuraExportPayload(
   }
   for (const [index, url] of raportTuraGalerieUrls(entry).entries()) {
     attachments.push({ label: `Galerie foto ${index + 1}`, url });
+  }
+  for (const c of completariExport) {
+    const autor = c.autor.trim();
+    for (const [index, url] of raportTuraCompletareGalerieUrls(c).entries()) {
+      attachments.push({
+        label: `Completare ${autor} — imagine ${index + 1}`,
+        url,
+      });
+    }
   }
   for (const [index, url] of (entry.galerie_sedinta ?? []).entries()) {
     const trimmed = url?.trim();

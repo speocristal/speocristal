@@ -20,6 +20,22 @@ export function raportTuraGalerieUrls(entry: Pick<RaportTuraEntry, "galerie" | "
   return urls;
 }
 
+export function raportTuraCompletareGalerieUrls(
+  row: Pick<{ galerie?: string[] | null }, "galerie">,
+) {
+  const seen = new Set<string>();
+  const urls: string[] = [];
+  for (const url of row.galerie ?? []) {
+    const trimmed = url?.trim();
+    if (!trimmed || seen.has(trimmed)) {
+      continue;
+    }
+    seen.add(trimmed);
+    urls.push(trimmed);
+  }
+  return urls;
+}
+
 /** Utilizatorul a salvat deja o completare (inclusiv doar galerie). */
 export function raportTuraUserHasCompletareRow(
   row: { id: number } | null | undefined,
@@ -40,6 +56,8 @@ export const RAPOARTE_TURA_LIMITS = {
   echipamentViitor: 2000,
   echipamentLasatInPestera: 2000,
   galerie: 15,
+  /** Imagini în completarea personală a unui membru. */
+  completareGalerie: 15,
   galerieSedinta: 5,
   pesteriClub: 20,
 } as const;

@@ -47,8 +47,8 @@ export function RaportTuraCompletareDialog({
         <DialogHeader className="shrink-0 gap-2 border-b border-border/60 px-4 py-4 pr-12">
           <DialogTitle>{hasExisting ? "Actualizează completarea" : "Adaugă completare"}</DialogTitle>
           <DialogDescription>
-            Nu ești întocmitul acestui raport — textul apare sub descriere (cu numele tău la
-            „Completat”); imaginile intră în galeria comună a raportului.
+            Nu ești întocmitul acestui raport — textul și imaginile apar la completarea ta (cu numele
+            tău), separat de galeria raportului.
           </DialogDescription>
         </DialogHeader>
         <RaportTuraCompletareForm
