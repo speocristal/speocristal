@@ -28,6 +28,50 @@ type RapoarteTuraListPanelProps = {
   pesteriLinkBasePath?: string;
 };
 
+const mobileInlineLabelClassName = "font-medium text-muted-foreground";
+
+function RaportTuraRowActions({
+  title,
+  entryId,
+  detailHref,
+  editHref,
+  canEdit,
+  canDelete,
+}: {
+  title: string;
+  entryId: number;
+  detailHref: string;
+  editHref: string;
+  canEdit: boolean;
+  canDelete: boolean;
+}) {
+  return (
+    <div className="flex shrink-0 items-center justify-end gap-1">
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        aria-label={`Deschide ${title}`}
+        nativeButton={false}
+        render={<Link href={detailHref} />}
+      >
+        <ExternalLinkIcon />
+      </Button>
+      {canEdit ? (
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          aria-label={`Editează ${title}`}
+          nativeButton={false}
+          render={<Link href={editHref} />}
+        >
+          <PencilIcon />
+        </Button>
+      ) : null}
+      {canEdit && canDelete ? <DeleteRaportTuraButton id={entryId} label={title} /> : null}
+    </div>
+  );
+}
+
 export function RapoarteTuraListPanel({
   entries,
   pesteriByRaport,
@@ -48,7 +92,69 @@ export function RapoarteTuraListPanel({
 
   return (
     <AdminBentoTile className="gap-0 overflow-hidden p-0 sm:p-0">
-      <Table className="admin-bento-table">
+      <ul className="divide-y divide-border/60 md:hidden">
+        {entries.map((entry) => {
+          const title = raportTuraListTitle(entry);
+          const detailHref = `${basePath}/${entry.id}`;
+          const editHref = `${detailHref}/edit`;
+          const pesteri = pesteriByRaport.get(entry.id) ?? [];
+
+          return (
+            <li key={entry.id} className="px-4 py-4 sm:px-5">
+              <div className="flex items-start gap-2">
+                <Link
+                  href={detailHref}
+                  className="min-w-0 flex-1 font-medium leading-snug hover:underline"
+                >
+                  {raportTuraNumeList(entry)}
+                </Link>
+                <RaportTuraRowActions
+                  title={title}
+                  detailHref={detailHref}
+                  editHref={editHref}
+                  canEdit={canEdit}
+                  canDelete={canDelete}
+                  entryId={entry.id}
+                />
+              </div>
+              <div className="mt-2 space-y-1 text-sm">
+                <p className="text-muted-foreground">
+                  <span className={mobileInlineLabelClassName}>Data: </span>
+                  <span className="tabular-nums text-foreground">
+                    {raportTuraPerioadaLabel(entry)}
+                  </span>
+                </p>
+                <p className="min-w-0 text-muted-foreground">
+                  <span className={mobileInlineLabelClassName}>Peșteră: </span>
+                  {pesteri.length === 0 ? (
+                    <span>—</span>
+                  ) : (
+                    <span className="inline text-foreground">
+                      {pesteri.map((pestera, index) => (
+                        <span key={pestera.id}>
+                          {index > 0 ? ", " : null}
+                          {pesteriLinkBasePath ? (
+                            <Link
+                              href={`${pesteriLinkBasePath}/${pestera.id}`}
+                              className="font-medium text-primary underline decoration-primary/35 underline-offset-[3px] transition-colors hover:decoration-primary"
+                            >
+                              {pestera.nume}
+                            </Link>
+                          ) : (
+                            pestera.nume
+                          )}
+                        </span>
+                      ))}
+                    </span>
+                  )}
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+
+      <Table className="admin-bento-table hidden md:table">
         <TableHeader>
           <TableRow className="hover:bg-transparent">
             <TableHead className="h-11 min-w-[8rem] px-5">Nume</TableHead>
@@ -122,31 +228,14 @@ export function RapoarteTuraListPanel({
                   ) : null}
                 </TableCell>
                 <TableCell className="px-5 text-right">
-                  <div className="flex items-center justify-end gap-1">
-                    <Button
-                      variant="ghost"
-                      size="icon-sm"
-                      aria-label={`Deschide ${title}`}
-                      nativeButton={false}
-                      render={<Link href={detailHref} />}
-                    >
-                      <ExternalLinkIcon />
-                    </Button>
-                    {canEdit ? (
-                      <Button
-                        variant="ghost"
-                        size="icon-sm"
-                        aria-label={`Editează ${title}`}
-                        nativeButton={false}
-                        render={<Link href={editHref} />}
-                      >
-                        <PencilIcon />
-                      </Button>
-                    ) : null}
-                    {canEdit && canDelete ? (
-                      <DeleteRaportTuraButton id={entry.id} label={title} />
-                    ) : null}
-                  </div>
+                  <RaportTuraRowActions
+                    title={title}
+                    detailHref={detailHref}
+                    editHref={editHref}
+                    canEdit={canEdit}
+                    canDelete={canDelete}
+                    entryId={entry.id}
+                  />
                 </TableCell>
               </TableRow>
             );
