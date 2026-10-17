@@ -27,9 +27,10 @@ export default function AdminLoginPage() {
             >
               <Logo className="size-14" priority />
             </Link>
-            <CardTitle className="text-xl">Administrare</CardTitle>
+            <CardTitle className="text-xl">Autentificare</CardTitle>
             <CardDescription>
-              Clubul de Speologie Cristal Oradea · acces doar pentru administratori
+              Clubul de Speologie Cristal Oradea · conturile de membru se activează doar
+              prin invitație
             </CardDescription>
           </CardHeader>
           <CardContent>

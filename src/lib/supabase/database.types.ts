@@ -170,6 +170,51 @@ export type Database = {
         };
         Relationships: [];
       };
+      membri: {
+        Row: {
+          id: string;
+          user_id: string | null;
+          email: string;
+          status: string;
+          cerut_la: string;
+          aprobat_la: string | null;
+          aprobat_de: string | null;
+          respins_la: string | null;
+          notes: string | null;
+          nume: string | null;
+          prenume: string | null;
+          telefon: string | null;
+        };
+        Insert: {
+          id?: string;
+          user_id?: string | null;
+          email: string;
+          status?: string;
+          cerut_la?: string;
+          aprobat_la?: string | null;
+          aprobat_de?: string | null;
+          respins_la?: string | null;
+          notes?: string | null;
+          nume?: string | null;
+          prenume?: string | null;
+          telefon?: string | null;
+        };
+        Update: {
+          id?: string;
+          user_id?: string | null;
+          email?: string;
+          status?: string;
+          cerut_la?: string;
+          aprobat_la?: string | null;
+          aprobat_de?: string | null;
+          respins_la?: string | null;
+          notes?: string | null;
+          nume?: string | null;
+          prenume?: string | null;
+          telefon?: string | null;
+        };
+        Relationships: [];
+      };
       istorie_sectiune_intro: {
         Row: {
           id: number;

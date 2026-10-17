@@ -14,6 +14,7 @@ import {
   MountainIcon,
   NewspaperIcon,
   PlusIcon,
+  UsersIcon,
 } from "lucide-react";
 import { Button } from "@/components/admin-ui/button";
 import { Logo } from "@/app/_homeComponents/Logo";
@@ -130,11 +131,16 @@ export function AdminSidebar({
   email,
   counts,
   showSiteContent = true,
+  showMembri = false,
+  pendingMembriCount = 0,
 }: {
   email: string;
   counts: AdminContentCounts;
   /** false pentru rol editor — ascunde „Conținut site”. */
   showSiteContent?: boolean;
+  /** Doar administrator — cereri membri. */
+  showMembri?: boolean;
+  pendingMembriCount?: number;
 }) {
   const pathname = usePathname();
   const { isMobile, setOpenMobile } = useSidebar();
@@ -288,6 +294,36 @@ export function AdminSidebar({
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
+
+        {showMembri ? (
+          <>
+            <SidebarSeparator className="mx-0" />
+            <SidebarGroup>
+              <SidebarGroupLabel>Membri</SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton
+                      isActive={sidebarLinkActive(pathname, "/admin/membri", false)}
+                      tooltip="Membri club"
+                      render={<Link href="/admin/membri" onClick={closeMobile} />}
+                    >
+                      <UsersIcon />
+                      <span className="flex flex-1 items-center justify-between gap-2">
+                        <span>Membri club</span>
+                        {pendingMembriCount > 0 ? (
+                          <span className="rounded-full bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums">
+                            {pendingMembriCount}
+                          </span>
+                        ) : null}
+                      </span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+          </>
+        ) : null}
 
         <SidebarGroup className="mt-auto">
           <SidebarGroupContent>

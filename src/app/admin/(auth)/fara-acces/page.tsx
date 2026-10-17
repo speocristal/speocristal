@@ -11,10 +11,15 @@ import {
   CardTitle,
 } from "@/components/admin-ui/card";
 import { ADMIN_LOGIN_PATH, getAdminSession } from "@/lib/admin/auth";
+import {
+  getMemberByEmail,
+  MEMBER_HOME_PATH,
+  MEMBER_SETUP_PATH,
+} from "@/lib/member/auth";
 import { logout } from "../../actions";
 
 export const metadata: Metadata = {
-  title: "Fără acces · Administrare",
+  title: "Fără acces",
 };
 
 export default async function NoAccessPage() {
@@ -28,6 +33,30 @@ export default async function NoAccessPage() {
     redirect("/admin");
   }
 
+  const member = await getMemberByEmail(session.email);
+
+  if (member?.status === "approved") {
+    redirect(MEMBER_HOME_PATH);
+  }
+
+  if (member?.status === "invited") {
+    redirect(MEMBER_SETUP_PATH);
+  }
+
+  const title =
+    member?.status === "rejected"
+      ? "Acces revocat"
+      : member?.status === "suspended"
+        ? "Cont suspendat"
+        : "Contul nu are acces";
+
+  const description =
+    member?.status === "rejected"
+      ? "Accesul tău la spațiul membrilor a fost revocat. Contactează un administrator al clubului."
+      : member?.status === "suspended"
+        ? "Accesul tău a fost suspendat. Contactează un administrator al clubului."
+        : "Ești autentificat, dar nu ai un profil de membru activ. Conturile se creează doar prin invitație de la un administrator.";
+
   return (
     <main className="flex min-h-svh items-center justify-center px-4 py-16">
       <Card className="w-full max-w-md">
@@ -35,16 +64,11 @@ export default async function NoAccessPage() {
           <span className="mb-2 inline-flex size-10 items-center justify-center rounded-md bg-muted">
             <ShieldOffIcon className="size-5" />
           </span>
-          <CardTitle>Contul nu are drepturi de administrare</CardTitle>
-          <CardDescription>
-            Ești autentificat, dar emailul nu este în lista de administratori.
-          </CardDescription>
+          <CardTitle>{title}</CardTitle>
+          <CardDescription>{description}</CardDescription>
         </CardHeader>
         <CardContent className="text-center text-sm">
           <code className="rounded bg-muted px-1.5 py-0.5">{session.email}</code>
-          <p className="mt-3 text-muted-foreground">
-            Cere unui administrator să te adauge, apoi reautentifică-te.
-          </p>
         </CardContent>
         <CardFooter className="justify-center">
           <form action={logout}>

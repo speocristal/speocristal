@@ -71,6 +71,11 @@ export async function requireAdmin(): Promise<AdminSession> {
   }
 
   if (!session.isAdmin) {
+    const { getMemberByEmail, MEMBER_HOME_PATH } = await import("@/lib/member/auth");
+    const member = await getMemberByEmail(session.email);
+    if (member?.status === "approved") {
+      redirect(MEMBER_HOME_PATH);
+    }
     redirect(ADMIN_NO_ACCESS_PATH);
   }
 

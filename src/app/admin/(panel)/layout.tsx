@@ -12,6 +12,7 @@ import { getIstorieEntries } from "@/lib/istorie-data";
 import { getNoutatiEntries } from "@/lib/noutati-data";
 import { getPesteriClubEntries } from "@/lib/pesteri-club-data";
 import { getPesteriEntries } from "@/lib/pesteri-data";
+import { getMembriForAdmin } from "@/lib/member/data";
 import { getRapoarteTuraEntries } from "@/lib/rapoarte-tura-data";
 import { AdminBreadcrumb } from "../_components/AdminBreadcrumb";
 import { AdminSidebar } from "../_components/AdminSidebar";
@@ -30,9 +31,10 @@ export default async function AdminPanelLayout({
   // Fiecare pagină/acțiune își face propria verificare; aici doar pentru sidebar.
   const session = await requireAdmin();
   const cookieStore = await cookies();
-  const [rapoarteTura, pesteriClub] = await Promise.all([
+  const [rapoarteTura, pesteriClub, membriRows] = await Promise.all([
     getRapoarteTuraEntries(),
     getPesteriClubEntries(),
+    session.isAdministrator ? getMembriForAdmin() : Promise.resolve([]),
   ]);
 
   const [noutati, evenimente, istorie, pesteri] = session.isAdministrator
@@ -43,6 +45,8 @@ export default async function AdminPanelLayout({
         getPesteriEntries(),
       ])
     : [[], [], [], []];
+
+  const pendingMembriCount = membriRows.filter((m) => m.status === "invited").length;
 
   const sidebarOpen = cookieStore.get("sidebar_state")?.value !== "false";
   const counts = {
@@ -66,6 +70,8 @@ export default async function AdminPanelLayout({
               email={session.email}
               counts={counts}
               showSiteContent={session.isAdministrator}
+              showMembri={session.isAdministrator}
+              pendingMembriCount={pendingMembriCount}
             />
             <SidebarInset className="admin-main-panel flex min-h-0 flex-1 flex-col overflow-hidden shadow-none! md:rounded-[1.75rem]! md:shadow-none!">
               <div className="admin-main-panel-scroll flex min-h-0 flex-1 flex-col overflow-y-auto">

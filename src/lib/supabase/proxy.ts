@@ -3,11 +3,26 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getSupabaseEnv } from "./env";
 
 const LOGIN_PATH = "/admin/login";
+const AUTH_REDIRECT_PATH = "/admin/auth/redirect";
+const AUTH_CALLBACK_PREFIX = "/admin/auth/callback";
+const AUTH_CONFIRM_PATH = "/admin/auth/confirm";
+
+const PUBLIC_PATHS = new Set([LOGIN_PATH, AUTH_CONFIRM_PATH]);
+
+function isPublicAdminPath(pathname: string) {
+  if (PUBLIC_PATHS.has(pathname)) {
+    return true;
+  }
+  if (pathname.startsWith(AUTH_CALLBACK_PREFIX)) {
+    return true;
+  }
+  return false;
+}
 
 /**
  * Reîmprospătează sesiunea Supabase (cookies) și face verificarea optimistă
- * de acces pentru /admin. Verificarea reală (user + rol de admin) se face
- * în fiecare pagină și Server Action prin `requireAdmin()`.
+ * de acces pentru /admin. Verificarea reală (user + rol) se face în layout-uri
+ * și Server Actions.
  */
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -33,24 +48,21 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  // Nu pune cod între createServerClient și getClaims: altfel utilizatorii
-  // pot fi delogați aleator.
   const { data } = await supabase.auth.getClaims();
   const isAuthenticated = Boolean(data?.claims);
 
   const { pathname } = request.nextUrl;
-  const isLoginPage = pathname === LOGIN_PATH;
 
-  if (!isAuthenticated && !isLoginPage) {
+  if (!isAuthenticated && !isPublicAdminPath(pathname)) {
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = LOGIN_PATH;
     redirectUrl.search = "";
     return NextResponse.redirect(redirectUrl);
   }
 
-  if (isAuthenticated && isLoginPage) {
+  if (isAuthenticated && pathname === LOGIN_PATH) {
     const redirectUrl = request.nextUrl.clone();
-    redirectUrl.pathname = "/admin";
+    redirectUrl.pathname = AUTH_REDIRECT_PATH;
     redirectUrl.search = "";
     return NextResponse.redirect(redirectUrl);
   }
