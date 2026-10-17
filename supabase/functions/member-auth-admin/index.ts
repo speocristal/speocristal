@@ -123,6 +123,30 @@ async function upsertMembruInvited(
   });
 }
 
+/** Cont creat manual în Auth fără rând în public.membri. */
+async function findAuthUserByEmail(
+  service: ReturnType<typeof createClient>,
+  email: string,
+) {
+  for (let page = 1; page <= 10; page += 1) {
+    const { data, error } = await service.auth.admin.listUsers({
+      page,
+      perPage: 200,
+    });
+    if (error || !data?.users?.length) {
+      return null;
+    }
+    const match = data.users.find((u) => u.email?.toLowerCase() === email);
+    if (match) {
+      return match;
+    }
+    if (data.users.length < 200) {
+      return null;
+    }
+  }
+  return null;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
@@ -289,45 +313,50 @@ Deno.serve(async (req) => {
     return respond({ ok: false, error: "Există deja un membru activ cu acest email." });
   }
 
-  // Invitație nouă: user Auth inexistent → inviteUserByEmail; altfel → generateLink mai jos
+  // Invitație nouă: user Auth inexistent → inviteUserByEmail; altfel → generateLink + public.membri
   let skipToGenerateLink = false;
 
   if (action === "invite" && !existing) {
-    const { data: inviteData, error: inviteError } =
-      await service.auth.admin.inviteUserByEmail(email, { redirectTo: inviteRedirect });
+    const authOnly = await findAuthUserByEmail(service, email);
+    if (authOnly) {
+      skipToGenerateLink = true;
+    } else {
+      const { data: inviteData, error: inviteError } =
+        await service.auth.admin.inviteUserByEmail(email, { redirectTo: inviteRedirect });
 
-    const alreadyRegistered =
-      inviteError?.message?.toLowerCase().includes("already") ?? false;
+      const alreadyRegistered =
+        inviteError?.message?.toLowerCase().includes("already") ?? false;
 
-    if (!inviteError && inviteData.user?.id) {
-      const { error: insertError } = await upsertMembruInvited(service, {
-        email,
-        userId: inviteData.user.id,
-        adminUserId,
-      });
+      if (!inviteError && inviteData.user?.id) {
+        const { error: insertError } = await upsertMembruInvited(service, {
+          email,
+          userId: inviteData.user.id,
+          adminUserId,
+        });
 
-      if (insertError) {
+        if (insertError) {
+          return respond({
+            ok: false,
+            error: "Invitația Auth a fost creată, dar profilul membru nu s-a salvat.",
+          });
+        }
+
         return respond({
-          ok: false,
-          error: "Invitația Auth a fost creată, dar profilul membru nu s-a salvat.",
+          ok: true,
+          message: `Invitație trimisă la ${email} (email Supabase Auth).`,
         });
       }
 
-      return respond({
-        ok: true,
-        message: `Invitație trimisă la ${email} (email Supabase Auth).`,
-      });
-    }
-
-    if (alreadyRegistered) {
-      skipToGenerateLink = true;
-    } else if (inviteError) {
-      return respond({
-        ok: false,
-        error:
-          inviteError.message ??
-          "Nu am putut crea invitația. Verifică Authentication → Emails în Supabase.",
-      });
+      if (alreadyRegistered) {
+        skipToGenerateLink = true;
+      } else if (inviteError) {
+        return respond({
+          ok: false,
+          error:
+            inviteError.message ??
+            "Nu am putut crea invitația. Verifică Authentication → Emails în Supabase.",
+        });
+      }
     }
   }
 

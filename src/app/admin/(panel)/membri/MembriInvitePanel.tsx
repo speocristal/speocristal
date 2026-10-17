@@ -110,9 +110,11 @@ export function MembriInvitePanel({ rows }: { rows: MembruRow[] }) {
       <section className="rounded-xl border border-border/60 bg-card/40 p-4 sm:p-6">
         <InviteForm />
         <p className="mt-3 text-sm text-muted-foreground">
-          Invitația pleacă prin email Supabase Auth (fără Resend). Poți retrimite de câte ori
-          vrei. Dacă emailul nu merge, primești link de copiat manual. Ștergerea cererii
-          elimină și contul Auth, ca să poți invita din nou același email.
+          Invitația pleacă prin email Supabase Auth (fără Resend). Panoul „Membri club” folosește
+          registrul intern (tabelul membri), nu lista Authentication → Users — dacă emailul există
+          doar în Auth, trimite invitația și de aici cu același adresă ca să apară pe site. Poți
+          retrimite de câte ori vrei; dacă emailul nu merge, primești link de copiat. Ștergerea
+          cererii elimină și contul Auth.
         </p>
       </section>
 
