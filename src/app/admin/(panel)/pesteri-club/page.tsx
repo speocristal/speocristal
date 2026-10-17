@@ -28,16 +28,16 @@ import { PesteriClubTabs } from "./PesteriClubTabs";
 export const metadata: Metadata = { title: "Registru peșteri" };
 
 export default async function AdminPesteriClubPage() {
-  const session = await requireAdmin();
+  await requireAdmin();
   const entries = await getPesteriClubEntries();
-  const sters = session.isAdministrator ? await getPesteriClubSterse() : [];
+  const sters = await getPesteriClubSterse();
 
   return (
     <AdminShell
       toolbar={
         <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <PesteriClubTabs
-            showSterseTab={session.isAdministrator}
+            showSterseTab
             stersCount={sters.length}
           />
           <Button

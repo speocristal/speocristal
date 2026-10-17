@@ -119,7 +119,7 @@ function sidebarLinkActive(pathname: string, href: string, exact: boolean) {
 }
 
 function panelRoleLabel(isAdministrator: boolean) {
-  return isAdministrator ? "Administrator" : "Editor panou";
+  return isAdministrator ? "Administrator" : "Editor";
 }
 
 export function AdminSidebar({

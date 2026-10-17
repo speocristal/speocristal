@@ -190,8 +190,8 @@ Deno.serve(async (req) => {
     .eq("email", adminEmail)
     .maybeSingle();
 
-  if (adminRow?.role !== "admin") {
-    return respond({ ok: false, error: "Doar administratorii pot invita membri." }, 403);
+  if (!adminRow) {
+    return respond({ ok: false, error: "Unauthorized" }, 403);
   }
 
   let body: { action?: Action; email?: string };
@@ -208,6 +208,13 @@ Deno.serve(async (req) => {
 
   if (!action || !email) {
     return respond({ ok: false, error: "Missing action or email" }, 400);
+  }
+
+  if (
+    (action === "invite" || action === "resend_invite") &&
+    adminRow.role !== "admin"
+  ) {
+    return respond({ ok: false, error: "Doar administratorii pot invita membri." }, 403);
   }
 
   const adminUserId = userData.user.id;

@@ -2,7 +2,7 @@ import type { AdminSession } from "@/lib/admin/auth";
 import type { MemberStatus } from "@/lib/member/auth";
 
 export function adminPanelRoleLabel(isAdministrator: boolean) {
-  return isAdministrator ? "Administrator" : "Editor panou";
+  return isAdministrator ? "Administrator" : "Editor";
 }
 
 export function sessionRoleLabel(session: AdminSession) {

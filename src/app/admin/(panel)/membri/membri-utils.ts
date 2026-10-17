@@ -35,11 +35,18 @@ export function statusMembruLabel(status: MembruRow["status"]) {
 }
 
 export const MEMBRU_ASSIGNABLE_ROLS = [
-  { value: "membru_club", label: "Membru club" },
-  { value: "editor", label: "Editor panou" },
-  { value: "administrator", label: "Administrator panou" },
+  { value: "membru_club", label: "Membru" },
+  { value: "editor", label: "Editor" },
+  { value: "administrator", label: "Administrator" },
   { value: "suspendat", label: "Suspendat" },
 ] as const;
+
+export function membriAssignableRolOptions(canAssignAdministrator: boolean) {
+  if (canAssignAdministrator) {
+    return MEMBRU_ASSIGNABLE_ROLS;
+  }
+  return MEMBRU_ASSIGNABLE_ROLS.filter((option) => option.value !== "administrator");
+}
 
 export type MembruAssignableRol = (typeof MEMBRU_ASSIGNABLE_ROLS)[number]["value"];
 
@@ -65,14 +72,14 @@ export function membruRolLabel(
   panelRole: AdminRole | null | undefined,
 ) {
   if (panelRole === "admin") {
-    return "Administrator panou";
+    return "Administrator";
   }
   if (panelRole === "editor") {
-    return "Editor panou";
+    return "Editor";
   }
   switch (row.status) {
     case "approved":
-      return "Membru club";
+      return "Membru";
     case "invited":
       return "Invitat";
     case "rejected":

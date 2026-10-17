@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { FunctionsHttpError } from "@supabase/supabase-js";
-import { requireAdministrator } from "@/lib/admin/auth";
+import { requireAdmin, requireAdministrator } from "@/lib/admin/auth";
 import { createClient } from "@/lib/supabase/server";
 
 export type MembriActionState =
@@ -42,7 +42,11 @@ async function invokeMemberAuth(
   action: "invite" | "resend_invite" | "recovery" | "delete_member",
   email: string,
 ): Promise<MembriActionState> {
-  await requireAdministrator();
+  if (action === "invite" || action === "resend_invite") {
+    await requireAdministrator();
+  } else {
+    await requireAdmin();
+  }
 
   const supabase = await createClient();
   const { data, error } = await supabase.functions.invoke("member-auth-admin", {
@@ -121,13 +125,18 @@ const ROL_ERRORS: Record<string, string> = {
   "Membrul nu există în registru.": "Membrul nu există în registru.",
   "Nu poți retrage ultimul administrator al panoului.":
     "Nu poți retrage ultimul administrator al panoului.",
+  "Doar administratorii pot promova administratori.":
+    "Doar administratorii pot promova administratori.",
+  "Nu poți modifica rolul unui administrator.":
+    "Nu poți modifica rolul unui administrator.",
+  "Nu îți poți modifica propriul rol.": "Nu îți poți modifica propriul rol.",
 };
 
 export async function updateMembruRol(
   _prev: MembriActionState,
   formData: FormData,
 ): Promise<MembriActionState> {
-  await requireAdministrator();
+  const session = await requireAdmin();
 
   const email = String(formData.get("email") ?? "")
     .trim()
@@ -141,6 +150,14 @@ export async function updateMembruRol(
   const allowed = new Set(["membru_club", "editor", "administrator", "suspendat"]);
   if (!allowed.has(rol)) {
     return { error: "Rol invalid." };
+  }
+
+  if (rol === "administrator" && !session.isAdministrator) {
+    return { error: "Doar administratorii pot promova administratori." };
+  }
+
+  if (email === session.email.toLowerCase()) {
+    return { error: "Nu îți poți modifica propriul rol." };
   }
 
   const supabase = await createClient();

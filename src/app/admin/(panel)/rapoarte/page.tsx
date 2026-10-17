@@ -18,7 +18,7 @@ export default async function AdminRapoartePage() {
   const session = await requireAdmin();
   const entries = await getRapoarteTuraEntries();
   const [sters, pesteriByRaport] = await Promise.all([
-    session.isAdministrator ? getRapoarteTuraSterse() : Promise.resolve([]),
+    getRapoarteTuraSterse(),
     getPesteriClubMapForRapoarte(entries.map((e) => e.id)),
   ]);
 
@@ -27,7 +27,7 @@ export default async function AdminRapoartePage() {
       toolbar={
         <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <RapoarteTuraTabs
-            showSterseTab={session.isAdministrator}
+            showSterseTab
             stersCount={sters.length}
           />
           <Button nativeButton={false} render={<Link href={`${RAPOARTE_TURA_ADMIN_PATH}/nou`} />}>

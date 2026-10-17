@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
-import { requireAdministrator } from "@/lib/admin/auth";
+import { requireAdmin } from "@/lib/admin/auth";
 import { getAdminPanelRolesByEmail } from "@/lib/admin/admin-roles-data";
 import { getMembriForAdmin } from "@/lib/member/data";
 import { MembriClubTabs } from "./MembriClubTabs";
@@ -11,7 +11,7 @@ import { isPendingInvite } from "./membri-utils";
 export const metadata: Metadata = { title: "Membri club" };
 
 export default async function AdminMembriPage() {
-  const session = await requireAdministrator();
+  const session = await requireAdmin();
   const [rows, panelRolesByEmail] = await Promise.all([
     getMembriForAdmin(),
     getAdminPanelRolesByEmail(),
@@ -33,7 +33,9 @@ export default async function AdminMembriPage() {
       />
       <MembriListPanel
         rows={rows}
-        canManage={session.isAdministrator}
+        canManage
+        canAssignAdministrator={session.isAdministrator}
+        sessionEmail={session.email}
         panelRolesByEmail={panelRolesByEmail}
       />
     </AdminShell>

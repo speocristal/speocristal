@@ -10,7 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/admin-ui/table";
-import { requireAdministrator } from "@/lib/admin/auth";
+import { requireAdmin } from "@/lib/admin/auth";
 import {
   raportTuraNumeList,
   raportTuraListTitle,
@@ -32,7 +32,7 @@ const stersFormatter = new Intl.DateTimeFormat("ro-RO", {
 });
 
 export default async function AdminRapoarteStersePage() {
-  await requireAdministrator();
+  await requireAdmin();
   const entries = await getRapoarteTuraSterse();
 
   return (

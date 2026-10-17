@@ -12,7 +12,7 @@ export type AdminSession = {
   email: string;
   isAdmin: boolean;
   role: AdminRole;
-  /** Rol `admin` — acces la istoric șterse și acțiuni sensibile. */
+  /** Rol `admin` — invitații membri, promovare administrator. */
   isAdministrator: boolean;
 };
 
@@ -113,13 +113,7 @@ export async function requireAdministrator(): Promise<AdminSession> {
   return session;
 }
 
-/** Blochează editorii pe secțiunea Conținut site; îi duce la rapoarte. */
+/** @deprecated Editorii au acces la conținut site; folosește requireAdmin(). */
 export async function requireSiteContentAdministrator(): Promise<AdminSession> {
-  const session = await requireAdmin();
-
-  if (!session.isAdministrator) {
-    redirect(RAPOARTE_ADMIN_PREFIX);
-  }
-
-  return session;
+  return requireAdmin();
 }

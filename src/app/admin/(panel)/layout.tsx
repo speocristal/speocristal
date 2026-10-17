@@ -31,20 +31,16 @@ export default async function AdminPanelLayout({
   // Fiecare pagină/acțiune își face propria verificare; aici doar pentru sidebar.
   const session = await requireAdmin();
   const cookieStore = await cookies();
-  const [rapoarteTura, pesteriClub, membriRows] = await Promise.all([
-    getRapoarteTuraEntries(),
-    getPesteriClubEntries(),
-    session.isAdministrator ? getMembriForAdmin() : Promise.resolve([]),
-  ]);
-
-  const [noutati, evenimente, istorie, pesteri] = session.isAdministrator
-    ? await Promise.all([
-        getNoutatiEntries(),
-        getEvenimenteEntriesAdmin(),
-        getIstorieEntries(),
-        getPesteriEntries(),
-      ])
-    : [[], [], [], []];
+  const [rapoarteTura, pesteriClub, membriRows, noutati, evenimente, istorie, pesteri] =
+    await Promise.all([
+      getRapoarteTuraEntries(),
+      getPesteriClubEntries(),
+      getMembriForAdmin(),
+      getNoutatiEntries(),
+      getEvenimenteEntriesAdmin(),
+      getIstorieEntries(),
+      getPesteriEntries(),
+    ]);
 
   const pendingMembriCount = membriRows.filter(
     (m) => m.status === "invited" || m.status === "rejected",
@@ -71,8 +67,8 @@ export default async function AdminPanelLayout({
             <AdminSidebar
               email={session.email}
               counts={counts}
-              showSiteContent={session.isAdministrator}
-              showMembri={session.isAdministrator}
+              showSiteContent
+              showMembri
               pendingMembriCount={pendingMembriCount}
               isAdministrator={session.isAdministrator}
             />

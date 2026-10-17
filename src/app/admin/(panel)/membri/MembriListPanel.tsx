@@ -93,12 +93,19 @@ function sortMembriForList(a: MembruRow, b: MembruRow) {
 export function MembriListPanel({
   rows,
   canManage,
+  canAssignAdministrator = false,
+  sessionEmail = "",
   panelRolesByEmail = {},
 }: {
   rows: MembruRow[];
   canManage: boolean;
+  /** Doar administratorii pot promova administratori. */
+  canAssignAdministrator?: boolean;
+  /** Contul curent — nu își poate schimba propriul rol. */
+  sessionEmail?: string;
   panelRolesByEmail?: Record<string, AdminRole>;
 }) {
+  const sessionEmailLower = sessionEmail.toLowerCase();
   const sorted = [...rows].sort(sortMembriForList);
   const activeCount = rows.filter((r) => r.status === "approved").length;
 
@@ -138,6 +145,8 @@ export function MembriListPanel({
                     row={row}
                     panelRole={panelRolesByEmail[row.email.toLowerCase()]}
                     canManage={canManage}
+                    canAssignAdministrator={canAssignAdministrator}
+                    isSelf={row.email.toLowerCase() === sessionEmailLower}
                   />
                 </TableCell>
                 {canManage ? (

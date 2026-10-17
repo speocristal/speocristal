@@ -3,5 +3,5 @@ import { AdminDashboard } from "../_components/AdminDashboard";
 
 export default async function AdminHomePage() {
   const session = await requireAdmin();
-  return <AdminDashboard showSiteContent={session.isAdministrator} />;
+  return <AdminDashboard showSiteContent />;
 }
