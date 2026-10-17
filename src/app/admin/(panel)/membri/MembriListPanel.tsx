@@ -106,6 +106,8 @@ export function MembriListPanel({
   canAssignAdministrator = false,
   sessionEmail = "",
   panelRolesByEmail = {},
+  tureYear,
+  tureCurrentYearByMemberId = {},
 }: {
   rows: MembruRow[];
   canManage: boolean;
@@ -114,6 +116,9 @@ export function MembriListPanel({
   /** Contul curent — nu își poate schimba propriul rol. */
   sessionEmail?: string;
   panelRolesByEmail?: Record<string, AdminRole>;
+  /** An pentru coloana „Ture …”. */
+  tureYear?: number;
+  tureCurrentYearByMemberId?: Record<string, number>;
 }) {
   const sessionEmailLower = sessionEmail.toLowerCase();
   const [nameSearch, setNameSearch] = useState("");
@@ -172,6 +177,9 @@ export function MembriListPanel({
             <TableRow>
               <TableHead>Nume</TableHead>
               <TableHead>Telefon</TableHead>
+              {tureYear != null ? (
+                <TableHead className="whitespace-nowrap">Ture {tureYear}</TableHead>
+              ) : null}
               <TableHead>Status</TableHead>
               <TableHead>Rol</TableHead>
               {canManage ? (
@@ -202,6 +210,11 @@ export function MembriListPanel({
                 <TableCell>
                   <TelefonLink telefon={row.telefon} className="text-muted-foreground" />
                 </TableCell>
+                {tureYear != null ? (
+                  <TableCell className="tabular-nums text-muted-foreground">
+                    {tureCurrentYearByMemberId[row.id] ?? 0}
+                  </TableCell>
+                ) : null}
                 <TableCell>{statusMembruLabel(row.status)}</TableCell>
                 <TableCell>
                   <MembruRolSelect
