@@ -35,7 +35,12 @@ export async function getRaportTuraCompletari(
 
 export function findRaportTuraCompletareForUser(
   rows: RaportTuraCompletareRow[],
-  userId: string,
+  userId: string | null | undefined,
 ) {
-  return rows.find((row) => row.user_id === userId) ?? null;
+  const uid = userId?.trim();
+  if (!uid) {
+    return null;
+  }
+  const row = rows.find((entry) => entry.user_id === uid);
+  return row ?? null;
 }

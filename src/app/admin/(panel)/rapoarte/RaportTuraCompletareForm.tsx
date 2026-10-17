@@ -62,7 +62,7 @@ export function RaportTuraCompletareForm({
         <FieldLabel htmlFor={`completare-${raportId}`}>Completare</FieldLabel>
         <RichTextEditor
           key={formKey}
-          id={`completare-${raportId}`}
+          id={`completare-${raportId}-${formKey}`}
           name="completare"
           defaultValue={defaultValue}
           onUploadError={setUploadError}

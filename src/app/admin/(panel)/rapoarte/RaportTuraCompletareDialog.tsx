@@ -51,16 +51,18 @@ export function RaportTuraCompletareDialog({
             tău), separat de galeria raportului.
           </DialogDescription>
         </DialogHeader>
-        <RaportTuraCompletareForm
-          raportId={raportId}
-          defaultValue={defaultValue}
-          defaultGalerie={defaultGalerie}
-          formKey={formKey}
-          revalidatePath={revalidatePath}
-          hasUserCompletare={hasUserCompletare}
-          onSaved={() => setOpen(false)}
-          layout="dialog"
-        />
+        {open ? (
+          <RaportTuraCompletareForm
+            raportId={raportId}
+            defaultValue={defaultValue}
+            defaultGalerie={defaultGalerie}
+            formKey={formKey}
+            revalidatePath={revalidatePath}
+            hasUserCompletare={hasUserCompletare}
+            onSaved={() => setOpen(false)}
+            layout="dialog"
+          />
+        ) : null}
       </DialogContent>
     </Dialog>
   );

@@ -37,7 +37,7 @@ export async function saveRaportTuraCompletare(
   if (!entry) {
     return { error: "Raportul nu a fost găsit." };
   }
-  if (await raportUserIsIntocmit(entry.intocmit, session.email)) {
+  if (await raportUserIsIntocmit(entry.intocmit, session.email, session.userId)) {
     return { error: "Ești întocmitul raportului — folosește Editează pentru modificări." };
   }
 

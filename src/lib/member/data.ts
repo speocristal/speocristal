@@ -119,8 +119,26 @@ async function fetchMembriRows(): Promise<MembruRow[]> {
     "membri_lista_pentru_rapoarte",
   );
 
-  if (!rpcError && rpcData) {
+  if (!rpcError && rpcData && rpcData.length > 0) {
     return rpcData.map(mapMembruRow);
+  }
+
+  const { data: director, error: directorError } = await supabase.rpc("membri_director_club");
+  if (!directorError && director && director.length > 0) {
+    return director
+      .filter((row) => row.activ)
+      .map((row) => ({
+        id: row.id,
+        userId: row.user_id ?? null,
+        email: row.email,
+        status: "approved" as MemberStatus,
+        cerutLa: "",
+        aprobatLa: null,
+        nume: row.nume,
+        prenume: row.prenume,
+        telefon: row.telefon,
+        avatarUrl: row.avatar_url?.trim() ? row.avatar_url.trim() : null,
+      }));
   }
 
   const { data, error } = await supabase

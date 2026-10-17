@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { ArrowLeftIcon } from "lucide-react";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
@@ -10,11 +10,7 @@ import { getRapoarteTuraMentioningMembru } from "@/lib/rapoarte-tura-membru-ment
 import { Button } from "@/components/admin-ui/button";
 import { requireApprovedMember } from "@/lib/member/auth";
 import { getMembruProfileForClubMember } from "@/lib/member/club-profile";
-import {
-  MEMBER_DIRECTORY_PATH,
-  MEMBER_PROFILE_PATH,
-  MEMBER_RAPOARTE_PATH,
-} from "@/lib/member/paths";
+import { MEMBER_DIRECTORY_PATH, MEMBER_RAPOARTE_PATH } from "@/lib/member/paths";
 
 type PageParams = { params: Promise<{ id: string }> };
 
@@ -42,15 +38,11 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
 }
 
 export default async function MemberMembruProfilePage({ params }: PageParams) {
-  const { member: self } = await requireApprovedMember();
+  await requireApprovedMember();
   const { id } = await params;
   const parsed = parseId(id);
   if (!parsed) {
     notFound();
-  }
-
-  if (self.id === parsed) {
-    redirect(MEMBER_PROFILE_PATH);
   }
 
   const member = await getMembruProfileForClubMember(parsed);

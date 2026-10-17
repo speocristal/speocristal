@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { ArrowLeftIcon } from "lucide-react";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
@@ -13,7 +13,6 @@ import { getAdminPanelRolesByEmail } from "@/lib/admin/admin-roles-data";
 import { adminPanelRoleLabel } from "@/lib/account/profile-labels";
 import { requireAdmin } from "@/lib/admin/auth";
 import { getMembruById } from "@/lib/member/data";
-import { ADMIN_PROFILE_PATH } from "@/lib/member/paths";
 import { displayMembruName, isMembruInClubList } from "../membri-utils";
 
 type PageParams = { params: Promise<{ id: string }> };
@@ -31,7 +30,7 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
 }
 
 export default async function AdminMembruProfilePage({ params }: PageParams) {
-  const session = await requireAdmin();
+  await requireAdmin();
   const { id } = await params;
   const parsed = parseId(id);
   if (!parsed) {
@@ -48,10 +47,6 @@ export default async function AdminMembruProfilePage({ params }: PageParams) {
   }
 
   const rapoarte = await getRapoarteTuraMentioningMembru(member);
-
-  if (member.email.toLowerCase() === session.email.toLowerCase()) {
-    redirect(ADMIN_PROFILE_PATH);
-  }
 
   const panelRole = panelRolesByEmail[member.email.toLowerCase()];
   const panelRoleLabel = panelRole ? adminPanelRoleLabel(panelRole) : null;

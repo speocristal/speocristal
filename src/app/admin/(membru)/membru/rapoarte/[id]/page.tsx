@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
 }
 
 export default async function MemberRaportDetailPage({ params }: PageParams) {
-  const { session } = await requireApprovedMember();
+  const { session, member } = await requireApprovedMember();
 
   const { id } = await params;
   const parsed = parseId(id);
@@ -80,8 +80,13 @@ export default async function MemberRaportDetailPage({ params }: PageParams) {
   }
 
   const detailPath = `${MEMBER_RAPOARTE_PATH}/${entry.id}`;
-  const canComplete = await canUserCompleteRaport(entry.intocmit, session.email);
-  const myCompletare = findRaportTuraCompletareForUser(completari, session.userId);
+  const viewerUserId = member.userId ?? session.userId;
+  const canComplete = await canUserCompleteRaport(
+    entry.intocmit,
+    session.email,
+    viewerUserId,
+  );
+  const myCompletare = findRaportTuraCompletareForUser(completari, viewerUserId);
 
   return (
     <AdminShell
@@ -106,7 +111,7 @@ export default async function MemberRaportDetailPage({ params }: PageParams) {
               defaultValue={myCompletare?.completare ?? ""}
               defaultGalerie={raportTuraCompletareGalerieUrls(myCompletare ?? { galerie: [] })}
               hasUserCompletare={raportTuraUserHasCompletareRow(myCompletare)}
-              formKey={`${entry.id}:${myCompletare?.updated_at ?? "new"}:${session.userId}`}
+              formKey={`${entry.id}:${myCompletare?.updated_at ?? "new"}:${viewerUserId}`}
               revalidatePath={detailPath}
             />
           ) : undefined

@@ -76,7 +76,11 @@ export default async function RaportTuraDetailPage({
   const title = raportTuraListTitle(entry);
   const editHref = `${RAPOARTE_TURA_ADMIN_PATH}/${entry.id}/edit`;
   const detailPath = `${RAPOARTE_TURA_ADMIN_PATH}/${entry.id}`;
-  const canComplete = await canUserCompleteRaport(entry.intocmit, session.email);
+  const canComplete = await canUserCompleteRaport(
+    entry.intocmit,
+    session.email,
+    session.userId,
+  );
   const myCompletare = findRaportTuraCompletareForUser(completari, session.userId);
 
   return (
