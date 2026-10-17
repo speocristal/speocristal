@@ -10,6 +10,7 @@ import { ACCEPTED_IMAGE_TYPES } from "@/app/admin/_lib/upload-admin-media";
 import { useAdminToast } from "@/app/admin/_components/AdminToast";
 import { Button } from "@/components/admin-ui/button";
 import type { ProfileAvatarSource } from "@/lib/account/avatar";
+import { PROFILE_AVATAR_MAX_PX } from "@/lib/media/profile-avatar";
 
 type UserProfileAvatarFormProps = ProfileAvatarSource & {
   userId: string;
@@ -100,7 +101,9 @@ export function UserProfileAvatarForm({
         </div>
       ) : null}
       <p className="w-full text-sm text-muted-foreground">
-        JPG, PNG, WebP, GIF sau AVIF — max. 10 MB. Fără imagine, avatarul afișează inițialele tale.
+        JPG, PNG, WebP, GIF sau AVIF — max. 10 MB. La salvare, imaginea e redimensionată la{" "}
+        {PROFILE_AVATAR_MAX_PX}×{PROFILE_AVATAR_MAX_PX} px (WebP). Fără imagine, avatarul afișează
+        inițialele tale.
       </p>
     </div>
   );

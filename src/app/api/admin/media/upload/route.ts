@@ -3,6 +3,7 @@ import { getAdminSession } from "@/lib/admin/auth";
 import { getMemberByEmail } from "@/lib/member/auth";
 import { isR2MediaConfigured } from "@/lib/media-storage";
 import {
+  optimizeProfileAvatarImage,
   optimizeUploadImage,
   uploadObjectKeyWithExtension,
 } from "@/lib/optimize-upload-image";
@@ -82,7 +83,9 @@ export async function POST(request: Request) {
 
   try {
     const input = new Uint8Array(await file.arrayBuffer());
-    const optimized = await optimizeUploadImage(input, file.type);
+    const optimized = avatarUpload
+      ? await optimizeProfileAvatarImage(input, file.type)
+      : await optimizeUploadImage(input, file.type);
     const objectKey = uploadObjectKeyWithExtension(rawKey, optimized.extension);
 
     const url = await putPublicImageObject(objectKey, optimized.data, optimized.contentType, {

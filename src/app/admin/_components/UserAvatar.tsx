@@ -5,6 +5,7 @@ import {
   profileAvatarUrl,
   type ProfileAvatarSource,
 } from "@/lib/account/avatar";
+import { PROFILE_AVATAR_MAX_PX } from "@/lib/media/profile-avatar";
 
 type UserAvatarProps = ProfileAvatarSource & {
   className?: string;
@@ -30,7 +31,16 @@ export function UserAvatar({ className, size = "sm", ...source }: UserAvatarProp
     return (
       <span className={cn(box, "bg-muted ring-1 ring-black/8 dark:ring-white/12")}>
         {/* eslint-disable-next-line @next/next/no-img-element -- URL R2 extern, dimensiuni mici */}
-        <img key={url} src={url} alt="" className="size-full object-cover" />
+        <img
+          key={url}
+          src={url}
+          alt=""
+          width={PROFILE_AVATAR_MAX_PX}
+          height={PROFILE_AVATAR_MAX_PX}
+          decoding="async"
+          loading="lazy"
+          className="size-full object-cover"
+        />
       </span>
     );
   }

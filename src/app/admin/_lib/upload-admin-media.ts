@@ -20,7 +20,7 @@ export function validateAdminImageFile(file: File) {
   }
 }
 
-/** Încarcă prin API (WebP max 1920px) → Cloudflare R2. */
+/** Încarcă prin API (WebP; avatare 64×64, galerii max 1920px lățime) → Cloudflare R2. */
 export async function uploadAdminMedia(file: File, objectKey: string): Promise<string> {
   validateAdminImageFile(file);
 
