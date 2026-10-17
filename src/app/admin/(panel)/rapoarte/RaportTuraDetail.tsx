@@ -183,7 +183,7 @@ export function RaportTuraDetail({
             <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
               Participanți
             </h2>
-            <ol className="mt-3 space-y-2 text-sm leading-7 sm:text-base">
+            <ul className="mt-3 flex flex-wrap gap-10 text-sm sm:text-base">
               {participantNames.map((name, index) => {
                 const profile = findMembruProfileByName(name, membriLookups);
                 return (
@@ -196,7 +196,7 @@ export function RaportTuraDetail({
                   </li>
                 );
               })}
-            </ol>
+            </ul>
           </section>
         ) : null}
 
