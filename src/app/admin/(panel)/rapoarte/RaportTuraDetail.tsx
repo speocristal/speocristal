@@ -85,10 +85,10 @@ function DetailField({
       {hideOnMobile ? null : hideMobileLabel ? (
         <div className="w-full text-sm leading-snug sm:hidden">{children}</div>
       ) : (
-        <p className="flex flex-wrap items-baseline gap-x-1.5 text-sm leading-snug sm:hidden">
+        <div className="flex flex-wrap items-baseline gap-x-1.5 text-sm leading-snug sm:hidden">
           <span className="shrink-0 font-medium text-muted-foreground">{label}:</span>
-          <span className="min-w-0 break-words">{children}</span>
-        </p>
+          <div className="min-w-0 break-words">{children}</div>
+        </div>
       )}
       <div className="hidden sm:block">
         <dt className={detailLabelClassName}>{label}</dt>
@@ -203,9 +203,9 @@ export function RaportTuraDetail({
         {participantNames.length > 0 ? (
           <section className="border-t border-border/60 pt-4 sm:pt-6">
             <h2 className={cn(detailLabelClassName, "hidden sm:block")}>Participanți</h2>
-            <p className="text-sm sm:hidden">
+            <div className="text-sm sm:hidden">
               <span className="font-medium text-muted-foreground">Participanți: </span>
-            </p>
+            </div>
             <ul className="mt-1.5 flex flex-wrap gap-3 text-sm sm:mt-3 sm:gap-10 sm:text-base">
               {participantNames.map((name, index) => {
                 const profile = findMembruProfileByName(name, membriLookups);
