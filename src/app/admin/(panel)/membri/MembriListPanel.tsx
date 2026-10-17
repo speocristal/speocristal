@@ -1,0 +1,143 @@
+"use client";
+
+import { useActionState } from "react";
+import { Button } from "@/components/admin-ui/button";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/admin-ui/table";
+import type { MembruRow } from "@/lib/member/data";
+import {
+  deleteMembruCerere,
+  sendMembruPasswordReset,
+} from "./actions";
+import { useMembriAction } from "./membri-shared";
+import {
+  displayMembruName,
+  formatMembruDate,
+  statusMembruLabel,
+} from "./membri-utils";
+
+function MemberRowActions({
+  row,
+  canManage,
+}: {
+  row: MembruRow;
+  canManage: boolean;
+}) {
+  const wrapReset = useMembriAction(sendMembruPasswordReset);
+  const wrapDelete = useMembriAction(deleteMembruCerere);
+
+  const [, resetAction, resetPending] = useActionState(wrapReset, undefined);
+  const [, deleteAction, deletePending] = useActionState(wrapDelete, undefined);
+
+  if (!canManage || row.status !== "approved") {
+    return null;
+  }
+
+  const busy = resetPending || deletePending;
+
+  return (
+    <div className="flex flex-wrap justify-end gap-2">
+      <form action={resetAction}>
+        <input type="hidden" name="email" value={row.email} />
+        <Button type="submit" size="sm" variant="outline" disabled={busy}>
+          Reset parolă
+        </Button>
+      </form>
+      <form
+        action={deleteAction}
+        onSubmit={(event) => {
+          if (
+            !confirm(
+              `Ștergi membrul ${row.email}? Poți invita din nou acest email după ștergere.`,
+            )
+          ) {
+            event.preventDefault();
+          }
+        }}
+      >
+        <input type="hidden" name="email" value={row.email} />
+        <Button type="submit" size="sm" variant="outline" disabled={busy}>
+          Șterge membru
+        </Button>
+      </form>
+    </div>
+  );
+}
+
+function sortMembriForList(a: MembruRow, b: MembruRow) {
+  if (a.status === "approved" && b.status !== "approved") return -1;
+  if (a.status !== "approved" && b.status === "approved") return 1;
+  const nameA = displayMembruName(a);
+  const nameB = displayMembruName(b);
+  if (nameA !== "—" && nameB === "—") return -1;
+  if (nameA === "—" && nameB !== "—") return 1;
+  return a.email.localeCompare(b.email, "ro");
+}
+
+export function MembriListPanel({
+  rows,
+  canManage,
+}: {
+  rows: MembruRow[];
+  canManage: boolean;
+}) {
+  const sorted = [...rows].sort(sortMembriForList);
+  const activeCount = rows.filter((r) => r.status === "approved").length;
+
+  return (
+    <section>
+      <p className="text-sm text-muted-foreground">
+        {activeCount} {activeCount === 1 ? "membru activ" : "membri activi"} din{" "}
+        {rows.length} înregistrări.
+      </p>
+      {sorted.length === 0 ? (
+        <p className="mt-4 text-sm text-muted-foreground">Niciun membru în club încă.</p>
+      ) : (
+        <Table className="admin-bento-table mt-4">
+          <TableHeader>
+            <TableRow>
+              <TableHead>Nume</TableHead>
+              <TableHead>Email</TableHead>
+              <TableHead>Telefon</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead>În club din</TableHead>
+              {canManage ? (
+                <TableHead className="text-right">Acțiuni</TableHead>
+              ) : null}
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {sorted.map((row) => (
+              <TableRow key={row.id}>
+                <TableCell>{displayMembruName(row)}</TableCell>
+                <TableCell>{row.email}</TableCell>
+                <TableCell className="text-muted-foreground">
+                  {row.telefon ?? "—"}
+                </TableCell>
+                <TableCell>{statusMembruLabel(row.status)}</TableCell>
+                <TableCell className="text-muted-foreground">
+                  {row.aprobatLa
+                    ? formatMembruDate(row.aprobatLa)
+                    : row.status === "invited"
+                      ? formatMembruDate(row.cerutLa)
+                      : "—"}
+                </TableCell>
+                {canManage ? (
+                  <TableCell className="text-right">
+                    <MemberRowActions row={row} canManage={canManage} />
+                  </TableCell>
+                ) : null}
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      )}
+    </section>
+  );
+}

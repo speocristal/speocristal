@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { CheckIcon, ChevronDownIcon, MountainIcon, XIcon } from "lucide-react";
+import { useEffect, useId, useMemo, useRef, useState, useTransition } from "react";
+import { CheckIcon, ChevronDownIcon, MountainIcon, PlusIcon, XIcon } from "lucide-react";
 import { AdminRemoveMediaButton } from "@/app/admin/_components/AdminRemoveMediaButton";
+import { useAdminToast } from "@/app/admin/_components/AdminToast";
 import { Badge } from "@/components/admin-ui/badge";
 import { Button } from "@/components/admin-ui/button";
 import { Input } from "@/components/admin-ui/input";
+import { createPesteraClubQuick } from "@/app/admin/(panel)/pesteri-club/actions";
+import { PESTERI_CLUB_LIMITS } from "@/lib/pesteri-club";
 import { RAPOARTE_TURA_LIMITS } from "@/lib/rapoarte-tura";
 import { cn } from "@/lib/utils";
 
@@ -35,22 +38,31 @@ export function PesteriClubMultiSelect({
   defaultValue = [],
 }: PesteriClubMultiSelectProps) {
   const listId = useId();
+  const newNumeId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
+  const { toast } = useAdminToast();
+  const [localOptions, setLocalOptions] = useState(options);
   const [selectedIds, setSelectedIds] = useState<number[]>(defaultValue);
   const [query, setQuery] = useState("");
+  const [newNume, setNewNume] = useState("");
   const [open, setOpen] = useState(false);
+  const [adding, startAdding] = useTransition();
+
+  useEffect(() => {
+    setLocalOptions(options);
+  }, [options]);
 
   const selected = useMemo(
     () =>
       selectedIds
-        .map((id) => options.find((o) => o.id === id))
+        .map((id) => localOptions.find((o) => o.id === id))
         .filter((o): o is PesteraClubOption => o != null),
-    [options, selectedIds],
+    [localOptions, selectedIds],
   );
 
   const filtered = useMemo(() => {
     const q = normalizeSearch(query);
-    return options
+    return localOptions
       .filter((o) => !selectedIds.includes(o.id))
       .filter((o) => {
         if (!q) {
@@ -60,7 +72,7 @@ export function PesteriClubMultiSelect({
         return haystack.includes(q);
       })
       .slice(0, 12);
-  }, [options, query, selectedIds]);
+  }, [localOptions, query, selectedIds]);
 
   useEffect(() => {
     const onPointerDown = (event: MouseEvent) => {
@@ -89,6 +101,50 @@ export function PesteriClubMultiSelect({
   };
 
   const atLimit = selectedIds.length >= RAPOARTE_TURA_LIMITS.pesteriClub;
+
+  const quickAdd = () => {
+    const nume = newNume.trim() || query.trim();
+    if (!nume) {
+      toast({
+        title: "Introdu numele peșterii",
+        description: "Sau scrie în câmpul de căutare de mai sus.",
+        variant: "error",
+      });
+      return;
+    }
+    if (atLimit) {
+      return;
+    }
+
+    startAdding(async () => {
+      const result = await createPesteraClubQuick(nume);
+      if (!result.ok) {
+        toast({ title: result.error, variant: "error" });
+        return;
+      }
+
+      const pestera = result.pestera;
+      setLocalOptions((current) => {
+        if (current.some((o) => o.id === pestera.id)) {
+          return current;
+        }
+        return [...current, pestera].sort((a, b) =>
+          a.nume.localeCompare(b.nume, "ro"),
+        );
+      });
+      setSelectedIds((current) =>
+        current.includes(pestera.id) ? current : [...current, pestera.id],
+      );
+      setNewNume("");
+      setQuery("");
+      setOpen(false);
+      toast({
+        title: `„${pestera.nume}” a fost adăugată în registru`,
+        description: "Peștera este selectată pentru acest raport.",
+        variant: "success",
+      });
+    });
+  };
 
   return (
     <div ref={rootRef} className="grid gap-3">
@@ -135,14 +191,14 @@ export function PesteriClubMultiSelect({
             aria-controls={listId}
             aria-autocomplete="list"
             placeholder={
-              options.length === 0
-                ? "Nu există intrări — adaugă în Registru peșteri"
-                : atLimit
-                  ? `Maximum ${RAPOARTE_TURA_LIMITS.pesteriClub} peșteri`
+              atLimit
+                ? `Maximum ${RAPOARTE_TURA_LIMITS.pesteriClub} peșteri`
+                : localOptions.length === 0
+                  ? "Caută sau adaugă peșteră nouă…"
                   : "Caută peșteră din registru…"
             }
             value={query}
-            disabled={options.length === 0 || atLimit}
+            disabled={atLimit}
             onFocus={() => setOpen(true)}
             onChange={(event) => {
               setQuery(event.target.value);
@@ -164,14 +220,14 @@ export function PesteriClubMultiSelect({
             variant="outline"
             size="icon"
             aria-label="Deschide lista de peșteri"
-            disabled={options.length === 0 || atLimit}
+            disabled={localOptions.length === 0 || atLimit}
             onClick={() => setOpen((v) => !v)}
           >
             <ChevronDownIcon className={cn("size-4 transition-transform", open && "rotate-180")} />
           </Button>
         </div>
 
-        {open && options.length > 0 && !atLimit ? (
+        {open && localOptions.length > 0 && !atLimit ? (
           <ul
             id={listId}
             role="listbox"
@@ -199,9 +255,44 @@ export function PesteriClubMultiSelect({
         ) : null}
       </div>
 
+      {!atLimit ? (
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
+          <div className="min-w-0 flex-1 space-y-1.5">
+            <label htmlFor={newNumeId} className="text-xs font-medium text-muted-foreground">
+              Peșteră nouă (registru club)
+            </label>
+            <Input
+              id={newNumeId}
+              type="text"
+              maxLength={PESTERI_CLUB_LIMITS.nume}
+              placeholder="ex. Peștera Zapodie"
+              value={newNume}
+              disabled={adding}
+              onChange={(event) => setNewNume(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") {
+                  event.preventDefault();
+                  quickAdd();
+                }
+              }}
+            />
+          </div>
+          <Button
+            type="button"
+            variant="secondary"
+            className="shrink-0"
+            disabled={adding}
+            onClick={quickAdd}
+          >
+            <PlusIcon className="size-4" />
+            {adding ? "Se adaugă…" : "Adaugă peșteră"}
+          </Button>
+        </div>
+      ) : null}
+
       <p className="text-xs text-muted-foreground">
         {selectedIds.length}/{RAPOARTE_TURA_LIMITS.pesteriClub} selectate · din registrul intern,
-        nu de pe site
+        nu de pe site. „Adaugă peșteră” o salvează în registru și o leagă de raport.
       </p>
     </div>
   );

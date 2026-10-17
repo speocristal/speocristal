@@ -46,7 +46,12 @@ export default async function AdminPanelLayout({
       ])
     : [[], [], [], []];
 
-  const pendingMembriCount = membriRows.filter((m) => m.status === "invited").length;
+  const pendingMembriCount = membriRows.filter(
+    (m) =>
+      m.status === "invited" ||
+      m.status === "rejected" ||
+      m.status === "suspended",
+  ).length;
 
   const sidebarOpen = cookieStore.get("sidebar_state")?.value !== "false";
   const counts = {

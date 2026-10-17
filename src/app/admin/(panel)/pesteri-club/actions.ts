@@ -54,7 +54,40 @@ function parseForm(formData: FormData) {
 function revalidateAll() {
   revalidatePath(PESTERI_CLUB_ADMIN_PATH, "layout");
   revalidatePath(`${PESTERI_CLUB_ADMIN_PATH}/sterse`, "page");
+  revalidatePath("/admin/rapoarte", "layout");
   revalidatePath("/admin");
+}
+
+export type PesteraClubQuickResult =
+  | { ok: true; pestera: { id: number; nume: string; slug: string } }
+  | { ok: false; error: string; fieldError?: string };
+
+/** Creează peșteră în registru fără redirect (ex. din formular raport). */
+export async function createPesteraClubQuick(numeRaw: string): Promise<PesteraClubQuickResult> {
+  await requireAdmin();
+
+  const formData = new FormData();
+  formData.set("nume", numeRaw);
+  const parsed = parseForm(formData);
+
+  if (parsed.hasErrors || !parsed.data) {
+    const msg = parsed.fieldErrors?.nume ?? "Numele peșterii nu este valid.";
+    return { ok: false, error: msg, fieldError: parsed.fieldErrors?.nume };
+  }
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("pesteri_club")
+    .insert(parsed.data)
+    .select("id, nume, slug")
+    .single();
+
+  if (error) {
+    return { ok: false, error: saveError(error) };
+  }
+
+  revalidateAll();
+  return { ok: true, pestera: data };
 }
 
 function saveError(error: { code?: string; message: string }) {

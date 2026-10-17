@@ -3,21 +3,31 @@ import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { requireAdministrator } from "@/lib/admin/auth";
 import { getMembriForAdmin } from "@/lib/member/data";
-import { MembriPanel } from "./MembriPanel";
+import { MembriClubTabs } from "./MembriClubTabs";
+import { MembriListPanel } from "./MembriListPanel";
+import { isPendingInvite } from "./membri-utils";
 
-export const metadata: Metadata = { title: "Membri" };
+export const metadata: Metadata = { title: "Membri club" };
 
 export default async function AdminMembriPage() {
-  await requireAdministrator();
+  const session = await requireAdministrator();
   const rows = await getMembriForAdmin();
+  const pendingInviteCount = rows.filter((r) => isPendingInvite(r.status)).length;
 
   return (
-    <AdminShell>
+    <AdminShell
+      toolbarStart={
+        <MembriClubTabs
+          showInviteTab={session.isAdministrator}
+          pendingInviteCount={pendingInviteCount}
+        />
+      }
+    >
       <AdminPageIntro
         title="Membri club"
-        description="Invită membri pe email (Supabase Auth, fără Resend). Ei își setează parola și datele din link. La retrimite poți primi link de copiat manual."
+        description="Lista membrilor clubului — nume, contact și status cont."
       />
-      <MembriPanel rows={rows} />
+      <MembriListPanel rows={rows} canManage={session.isAdministrator} />
     </AdminShell>
   );
 }
