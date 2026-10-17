@@ -16,11 +16,9 @@ import {
   sendMembruPasswordReset,
 } from "./actions";
 import { useMembriAction } from "./membri-shared";
-import {
-  displayMembruName,
-  formatMembruDate,
-  statusMembruLabel,
-} from "./membri-utils";
+import type { AdminRole } from "@/lib/admin/auth";
+import { MembruRolSelect } from "./MembruRolSelect";
+import { displayMembruName, statusMembruLabel } from "./membri-utils";
 
 function MemberRowActions({
   row,
@@ -83,9 +81,11 @@ function sortMembriForList(a: MembruRow, b: MembruRow) {
 export function MembriListPanel({
   rows,
   canManage,
+  panelRolesByEmail = {},
 }: {
   rows: MembruRow[];
   canManage: boolean;
+  panelRolesByEmail?: Record<string, AdminRole>;
 }) {
   const sorted = [...rows].sort(sortMembriForList);
   const activeCount = rows.filter((r) => r.status === "approved").length;
@@ -106,7 +106,7 @@ export function MembriListPanel({
               <TableHead>Email</TableHead>
               <TableHead>Telefon</TableHead>
               <TableHead>Status</TableHead>
-              <TableHead>În club din</TableHead>
+              <TableHead>Rol</TableHead>
               {canManage ? (
                 <TableHead className="text-right">Acțiuni</TableHead>
               ) : null}
@@ -121,12 +121,12 @@ export function MembriListPanel({
                   {row.telefon ?? "—"}
                 </TableCell>
                 <TableCell>{statusMembruLabel(row.status)}</TableCell>
-                <TableCell className="text-muted-foreground">
-                  {row.aprobatLa
-                    ? formatMembruDate(row.aprobatLa)
-                    : row.status === "invited"
-                      ? formatMembruDate(row.cerutLa)
-                      : "—"}
+                <TableCell>
+                  <MembruRolSelect
+                    row={row}
+                    panelRole={panelRolesByEmail[row.email.toLowerCase()]}
+                    canManage={canManage}
+                  />
                 </TableCell>
                 {canManage ? (
                   <TableCell className="text-right">

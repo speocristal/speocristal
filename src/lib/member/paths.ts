@@ -1,0 +1,4 @@
+export const MEMBER_HOME_PATH = "/admin/membru";
+export const MEMBER_RAPOARTE_PATH = "/admin/membru/rapoarte";
+export const MEMBER_DIRECTORY_PATH = "/admin/membru/membri";
+export const MEMBER_SETUP_PATH = "/admin/cont-nou";

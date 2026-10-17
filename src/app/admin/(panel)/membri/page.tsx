@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { requireAdministrator } from "@/lib/admin/auth";
+import { getAdminPanelRolesByEmail } from "@/lib/admin/admin-roles-data";
 import { getMembriForAdmin } from "@/lib/member/data";
 import { MembriClubTabs } from "./MembriClubTabs";
 import { MembriListPanel } from "./MembriListPanel";
@@ -11,7 +12,10 @@ export const metadata: Metadata = { title: "Membri club" };
 
 export default async function AdminMembriPage() {
   const session = await requireAdministrator();
-  const rows = await getMembriForAdmin();
+  const [rows, panelRolesByEmail] = await Promise.all([
+    getMembriForAdmin(),
+    getAdminPanelRolesByEmail(),
+  ]);
   const pendingInviteCount = rows.filter((r) => isPendingInvite(r.status)).length;
 
   return (
@@ -27,7 +31,11 @@ export default async function AdminMembriPage() {
         title="Membri club"
         description="Lista membrilor clubului — nume, contact și status cont."
       />
-      <MembriListPanel rows={rows} canManage={session.isAdministrator} />
+      <MembriListPanel
+        rows={rows}
+        canManage={session.isAdministrator}
+        panelRolesByEmail={panelRolesByEmail}
+      />
     </AdminShell>
   );
 }

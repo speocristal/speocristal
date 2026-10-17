@@ -23,6 +23,30 @@ export async function getMembriForRapoartePicker(): Promise<MembruRow[]> {
   return fetchMembriRows();
 }
 
+export type MembruDirectorRow = {
+  prenume: string | null;
+  nume: string | null;
+  email: string;
+  telefon: string | null;
+};
+
+/** Director club — doar membri activi, nume / email / telefon. */
+export async function getMembriDirectorClub(): Promise<MembruDirectorRow[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("membri_director_club");
+
+  if (error) {
+    throw error;
+  }
+
+  return (data ?? []).map((row) => ({
+    prenume: row.prenume,
+    nume: row.nume,
+    email: row.email,
+    telefon: row.telefon,
+  }));
+}
+
 function mapMembruRow(row: {
   id: string;
   email: string;

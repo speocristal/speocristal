@@ -694,6 +694,23 @@ export type Database = {
           telefon: string | null;
         }[];
       };
+      admins_roluri_pentru_lista_membri: {
+        Args: never;
+        Returns: { email: string; role: string }[];
+      };
+      membru_set_rol: {
+        Args: { p_email: string; p_rol: string };
+        Returns: undefined;
+      };
+      membri_director_club: {
+        Args: never;
+        Returns: {
+          prenume: string | null;
+          nume: string | null;
+          email: string;
+          telefon: string | null;
+        }[];
+      };
       restaureaza_versiune_continut: {
         Args: { p_versiune_id: number };
         Returns: Json;

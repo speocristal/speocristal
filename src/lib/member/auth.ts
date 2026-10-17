@@ -6,9 +6,17 @@ import {
   getAdminSession,
 } from "@/lib/admin/auth";
 import { createClient } from "@/lib/supabase/server";
+import {
+  MEMBER_HOME_PATH,
+  MEMBER_SETUP_PATH,
+} from "./paths";
 
-export const MEMBER_HOME_PATH = "/admin/membru";
-export const MEMBER_SETUP_PATH = "/admin/cont-nou";
+export {
+  MEMBER_DIRECTORY_PATH,
+  MEMBER_HOME_PATH,
+  MEMBER_RAPOARTE_PATH,
+  MEMBER_SETUP_PATH,
+} from "./paths";
 
 export type MemberStatus = "invited" | "approved" | "rejected" | "suspended";
 

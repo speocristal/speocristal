@@ -114,6 +114,55 @@ export async function sendMembruPasswordReset(
   return invokeMemberAuth("recovery", email);
 }
 
+const ROL_ERRORS: Record<string, string> = {
+  "Acces interzis.": "Nu ai drepturi de administrator.",
+  "Email invalid.": "Email invalid.",
+  "Rol invalid.": "Rol invalid.",
+  "Membrul nu există în registru.": "Membrul nu există în registru.",
+  "Nu poți retrage ultimul administrator al panoului.":
+    "Nu poți retrage ultimul administrator al panoului.",
+};
+
+export async function updateMembruRol(
+  _prev: MembriActionState,
+  formData: FormData,
+): Promise<MembriActionState> {
+  await requireAdministrator();
+
+  const email = String(formData.get("email") ?? "")
+    .trim()
+    .toLowerCase();
+  const rol = String(formData.get("rol") ?? "").trim();
+
+  if (!email) {
+    return { error: "Email lipsă." };
+  }
+
+  const allowed = new Set(["membru_club", "editor", "administrator", "suspendat"]);
+  if (!allowed.has(rol)) {
+    return { error: "Rol invalid." };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("membru_set_rol", {
+    p_email: email,
+    p_rol: rol,
+  });
+
+  if (error) {
+    const msg = error.message ?? "";
+    for (const [key, label] of Object.entries(ROL_ERRORS)) {
+      if (msg.includes(key)) {
+        return { error: label };
+      }
+    }
+    return { error: msg || "Nu s-a putut actualiza rolul." };
+  }
+
+  revalidatePath("/admin/membri");
+  return { success: "Rol actualizat." };
+}
+
 export async function deleteMembruCerere(
   _prev: MembriActionState,
   formData: FormData,

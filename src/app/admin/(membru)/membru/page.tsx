@@ -1,24 +1,34 @@
+import Link from "next/link";
+import { ClipboardListIcon, UsersIcon } from "lucide-react";
+import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
+import { AdminShell } from "@/app/admin/_components/AdminShell";
+import { Button } from "@/components/admin-ui/button";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/admin-ui/card";
+  MEMBER_DIRECTORY_PATH,
+  MEMBER_RAPOARTE_PATH,
+} from "@/lib/member/auth";
 
 export default function MemberHomePage() {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Bun venit</CardTitle>
-        <CardDescription>
-          Ești autentificat ca membru al clubului. Conținutul va apărea aici pe măsură ce
-          îl adăugăm.
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="text-sm text-muted-foreground">
-        Momentan nu există alte secțiuni — revino curând.
-      </CardContent>
-    </Card>
+    <AdminShell>
+      <AdminPageIntro
+        title="Spațiul membrilor"
+        description="Rapoarte de tură (consultare) și lista membrilor clubului."
+      />
+      <div className="flex flex-wrap gap-3">
+        <Button nativeButton={false} render={<Link href={MEMBER_RAPOARTE_PATH} />}>
+          <ClipboardListIcon className="size-4" aria-hidden />
+          Rapoarte de tură
+        </Button>
+        <Button
+          variant="outline"
+          nativeButton={false}
+          render={<Link href={MEMBER_DIRECTORY_PATH} />}
+        >
+          <UsersIcon className="size-4" aria-hidden />
+          Membri club
+        </Button>
+      </div>
+    </AdminShell>
   );
 }
