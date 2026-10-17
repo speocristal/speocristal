@@ -1,0 +1,101 @@
+"use client";
+
+import { useRef, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { ImagePlusIcon, Loader2Icon, Trash2Icon } from "lucide-react";
+import { updateOwnAvatar } from "@/app/admin/actions";
+import { UserAvatar } from "@/app/admin/_components/UserAvatar";
+import { uploadProfileAvatar } from "@/app/admin/_lib/upload-profile-avatar";
+import { ACCEPTED_IMAGE_TYPES } from "@/app/admin/_lib/upload-admin-media";
+import { useAdminToast } from "@/app/admin/_components/AdminToast";
+import { Button } from "@/components/admin-ui/button";
+import type { ProfileAvatarSource } from "@/lib/account/avatar";
+
+type UserProfileAvatarFormProps = ProfileAvatarSource & {
+  userId: string;
+  canEdit: boolean;
+};
+
+export function UserProfileAvatarForm({
+  userId,
+  canEdit,
+  ...source
+}: UserProfileAvatarFormProps) {
+  const router = useRouter();
+  const { toast } = useAdminToast();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [pending, startTransition] = useTransition();
+  const [uploading, setUploading] = useState(false);
+
+  const busy = pending || uploading;
+
+  const saveUrl = (url: string | null) => {
+    startTransition(async () => {
+      const result = await updateOwnAvatar(url);
+      if (result?.error) {
+        toast({ title: result.error, variant: "error" });
+        return;
+      }
+      toast({ title: url ? "Imagine de profil salvată." : "Imagine de profil ștearsă.", variant: "success" });
+      router.refresh();
+    });
+  };
+
+  const onPick = async (file: File | undefined) => {
+    if (!file || !canEdit) {
+      return;
+    }
+    setUploading(true);
+    try {
+      const url = await uploadProfileAvatar(file, userId);
+      saveUrl(url);
+    } catch (error) {
+      toast({
+        title: "Nu s-a putut încărca imaginea",
+        description: error instanceof Error ? error.message : undefined,
+        variant: "error",
+      });
+    } finally {
+      setUploading(false);
+      if (inputRef.current) {
+        inputRef.current.value = "";
+      }
+    }
+  };
+
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <UserAvatar {...source} size="lg" />
+      {canEdit ? (
+        <div className="flex flex-wrap items-center gap-2">
+          <input
+            ref={inputRef}
+            type="file"
+            accept={ACCEPTED_IMAGE_TYPES}
+            className="sr-only"
+            disabled={busy}
+            onChange={(e) => void onPick(e.target.files?.[0])}
+          />
+          <Button
+            type="button"
+            variant="outline"
+            disabled={busy}
+            onClick={() => inputRef.current?.click()}
+          >
+            {uploading ? <Loader2Icon className="animate-spin" /> : <ImagePlusIcon />}
+            {source.avatarUrl ? "Schimbă imaginea" : "Încarcă imagine"}
+          </Button>
+          {source.avatarUrl ? (
+            <Button type="button" variant="ghost" disabled={busy} onClick={() => saveUrl(null)}>
+              <Trash2Icon />
+              Elimină
+            </Button>
+          ) : null}
+        </div>
+      ) : null}
+      <p className="w-full text-sm text-muted-foreground">
+        JPG, PNG, WebP, GIF sau AVIF — max. 10 MB. Fără imagine, avatarul afișează inițialele tale.
+      </p>
+    </div>
+  );
+}

@@ -6,6 +6,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/admin-ui/sidebar";
+import { sidebarProfileFromMember } from "@/lib/account/sidebar-profile";
 import { requireApprovedMember } from "@/lib/member/auth";
 import { AdminBreadcrumb } from "../_components/AdminBreadcrumb";
 import { ClubMemberSidebar } from "../_components/ClubMemberSidebar";
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
 export default async function MemberShellLayout({
   children,
 }: LayoutProps<"/admin">) {
-  const { session } = await requireApprovedMember();
+  const { session, member } = await requireApprovedMember();
   const cookieStore = await cookies();
   const sidebarOpen = cookieStore.get("sidebar_state")?.value !== "false";
 
@@ -33,7 +34,10 @@ export default async function MemberShellLayout({
           defaultOpen={sidebarOpen}
           className="relative z-[1] h-svh min-h-0 overflow-hidden bg-transparent!"
         >
-          <ClubMemberSidebar email={session.email} />
+          <ClubMemberSidebar
+            email={session.email}
+            profile={sidebarProfileFromMember(session.email, member)}
+          />
           <SidebarInset className="admin-main-panel flex min-h-0 flex-1 flex-col overflow-hidden shadow-none! md:rounded-[1.75rem]! md:shadow-none!">
             <div className="admin-main-panel-scroll flex min-h-0 flex-1 flex-col overflow-y-auto">
               <div className="flex flex-col p-4 pt-5 sm:p-6 sm:pt-6 lg:p-8">

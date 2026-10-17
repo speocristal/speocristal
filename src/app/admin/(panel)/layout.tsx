@@ -12,6 +12,8 @@ import { getIstorieEntries } from "@/lib/istorie-data";
 import { getNoutatiEntries } from "@/lib/noutati-data";
 import { getPesteriClubEntries } from "@/lib/pesteri-club-data";
 import { getPesteriEntries } from "@/lib/pesteri-data";
+import { sidebarProfileFromMember } from "@/lib/account/sidebar-profile";
+import { getCurrentMemberProfile } from "@/lib/member/auth";
 import { getMembriForAdmin } from "@/lib/member/data";
 import { getRapoarteTuraEntries } from "@/lib/rapoarte-tura-data";
 import { AdminBreadcrumb } from "../_components/AdminBreadcrumb";
@@ -31,7 +33,7 @@ export default async function AdminPanelLayout({
   // Fiecare pagină/acțiune își face propria verificare; aici doar pentru sidebar.
   const session = await requireAdmin();
   const cookieStore = await cookies();
-  const [rapoarteTura, pesteriClub, membriRows, noutati, evenimente, istorie, pesteri] =
+  const [rapoarteTura, pesteriClub, membriRows, noutati, evenimente, istorie, pesteri, memberProfile] =
     await Promise.all([
       getRapoarteTuraEntries(),
       getPesteriClubEntries(),
@@ -40,6 +42,7 @@ export default async function AdminPanelLayout({
       getEvenimenteEntriesAdmin(),
       getIstorieEntries(),
       getPesteriEntries(),
+      getCurrentMemberProfile(),
     ]);
 
   const pendingMembriCount = membriRows.filter(
@@ -66,6 +69,7 @@ export default async function AdminPanelLayout({
           >
             <AdminSidebar
               email={session.email}
+              profile={sidebarProfileFromMember(session.email, memberProfile)}
               counts={counts}
               showSiteContent={session.canManageSiteContent}
               showMembri

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/admin/auth";
+import { getMemberByEmail } from "@/lib/member/auth";
 import { isR2MediaConfigured } from "@/lib/media-storage";
 import {
   optimizeUploadImage,
@@ -16,9 +17,14 @@ const ALLOWED_TYPES = new Set([
   "image/avif",
 ]);
 
+function isOwnAvatarKey(key: string, userId: string) {
+  const prefix = `avatars/${userId}/`;
+  return key.startsWith(prefix) && key.length > prefix.length;
+}
+
 export async function POST(request: Request) {
   const session = await getAdminSession();
-  if (!session?.isAdmin) {
+  if (!session) {
     return NextResponse.json({ error: "Neautorizat." }, { status: 401 });
   }
 
@@ -46,6 +52,26 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Lipsește fișierul sau calea." }, { status: 400 });
   }
 
+  let rawKey: string;
+  try {
+    rawKey = assertValidObjectKey(keyRaw);
+  } catch {
+    return NextResponse.json({ error: "Cheie fișier invalidă." }, { status: 400 });
+  }
+
+  const avatarUpload = isOwnAvatarKey(rawKey, session.userId);
+
+  if (!session.isAdmin && !avatarUpload) {
+    return NextResponse.json({ error: "Neautorizat." }, { status: 401 });
+  }
+
+  if (avatarUpload && !session.isAdmin) {
+    const member = await getMemberByEmail(session.email);
+    if (!member || member.status !== "approved") {
+      return NextResponse.json({ error: "Neautorizat." }, { status: 403 });
+    }
+  }
+
   if (!ALLOWED_TYPES.has(file.type)) {
     return NextResponse.json({ error: "Tip de fișier nepermis." }, { status: 400 });
   }
@@ -55,7 +81,6 @@ export async function POST(request: Request) {
   }
 
   try {
-    const rawKey = assertValidObjectKey(keyRaw);
     const input = new Uint8Array(await file.arrayBuffer());
     const optimized = await optimizeUploadImage(input, file.type);
     const objectKey = uploadObjectKeyWithExtension(rawKey, optimized.extension);

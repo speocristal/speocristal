@@ -53,6 +53,17 @@ function isoDateParts(iso: string) {
   return { year: y, month: m, day: d };
 }
 
+const raportTuraIntocmitLaFormatter = new Intl.DateTimeFormat("ro-RO", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+
+/** Data la care raportul a fost creat (întocmit) în sistem. */
+export function raportTuraIntocmitLaLabel(iso: string) {
+  return raportTuraIntocmitLaFormatter.format(new Date(iso));
+}
+
 /** Afișare „18-19.04.2026” sau „18.04.2026”. */
 export function raportTuraPerioadaLabel(
   entry: Pick<RaportTuraEntry, "data_inceput" | "data_sfarsit">,

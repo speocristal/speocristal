@@ -5,6 +5,7 @@ import type { MemberStatus } from "@/lib/member/auth";
 
 export type MembruRow = {
   id: string;
+  userId: string | null;
   email: string;
   status: MemberStatus;
   cerutLa: string;
@@ -12,7 +13,10 @@ export type MembruRow = {
   nume: string | null;
   prenume: string | null;
   telefon: string | null;
+  avatarUrl: string | null;
 };
+
+export type MembruProfileRow = MembruRow;
 
 /** Toți membrii din registru — inclusiv suspendați (doar administrator, via RLS). */
 export async function getMembriForAdmin(): Promise<MembruRow[]> {
@@ -20,7 +24,7 @@ export async function getMembriForAdmin(): Promise<MembruRow[]> {
 
   const { data, error } = await supabase
     .from("membri")
-    .select("id, email, status, cerut_la, aprobat_la, nume, prenume, telefon")
+    .select("id, user_id, email, status, cerut_la, aprobat_la, nume, prenume, telefon, avatar_url")
     .order("cerut_la", { ascending: false });
 
   if (error) {
@@ -36,12 +40,29 @@ export async function getMembriForRapoartePicker(): Promise<MembruRow[]> {
 }
 
 export type MembruDirectorRow = {
+  id: string;
   prenume: string | null;
   nume: string | null;
   email: string;
   telefon: string | null;
   activ: boolean;
+  avatarUrl: string | null;
 };
+
+export async function getMembruById(id: string): Promise<MembruProfileRow | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("membri")
+    .select("id, user_id, email, status, cerut_la, aprobat_la, nume, prenume, telefon, avatar_url")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error || !data) {
+    return null;
+  }
+
+  return mapMembruRow(data);
+}
 
 /** Director club — activi + inactivi (suspendat), nume / email / telefon. */
 export async function getMembriDirectorClub(): Promise<MembruDirectorRow[]> {
@@ -53,16 +74,19 @@ export async function getMembriDirectorClub(): Promise<MembruDirectorRow[]> {
   }
 
   return (data ?? []).map((row) => ({
+    id: row.id,
     prenume: row.prenume,
     nume: row.nume,
     email: row.email,
     telefon: row.telefon,
     activ: row.activ ?? true,
+    avatarUrl: row.avatar_url?.trim() ? row.avatar_url.trim() : null,
   }));
 }
 
 function mapMembruRow(row: {
   id: string;
+  user_id?: string | null;
   email: string;
   status: string;
   cerut_la: string;
@@ -70,9 +94,11 @@ function mapMembruRow(row: {
   nume: string | null;
   prenume: string | null;
   telefon: string | null;
+  avatar_url?: string | null;
 }): MembruRow {
   return {
     id: row.id,
+    userId: row.user_id ?? null,
     email: row.email,
     status: row.status as MemberStatus,
     cerutLa: row.cerut_la,
@@ -80,6 +106,7 @@ function mapMembruRow(row: {
     nume: row.nume,
     prenume: row.prenume,
     telefon: row.telefon,
+    avatarUrl: row.avatar_url?.trim() ? row.avatar_url.trim() : null,
   };
 }
 
@@ -96,7 +123,7 @@ async function fetchMembriRows(): Promise<MembruRow[]> {
 
   const { data, error } = await supabase
     .from("membri")
-    .select("id, email, status, cerut_la, aprobat_la, nume, prenume, telefon")
+    .select("id, user_id, email, status, cerut_la, aprobat_la, nume, prenume, telefon, avatar_url")
     .eq("status", "approved")
     .order("cerut_la", { ascending: false });
 

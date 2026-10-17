@@ -3,10 +3,13 @@ import "server-only";
 import { stripHtml } from "@/lib/noutati";
 import type { PesteraClubLinkSummary } from "@/lib/rapoarte-tura-pesteri-club-data";
 import type { RaportTuraCompletareRow } from "@/lib/rapoarte-tura-completari-data";
+import { filterCompletariNotFromIntocmit } from "@/lib/rapoarte-tura-completari-display";
+import type { MembruProfileLookups } from "@/lib/member/profile-lookup";
 import { isEmptyNoutateHtml } from "@/lib/noutati-html";
 import {
   raportTuraGalerieUrls,
   raportTuraListTitle,
+  raportTuraIntocmitLaLabel,
   raportTuraPerioadaLabel,
   type RaportTuraEntry,
 } from "@/lib/rapoarte-tura";
@@ -51,16 +54,22 @@ export function buildRaportTuraExportPayload(
   entry: RaportTuraEntry,
   pesteriClub: PesteraClubLinkSummary[],
   completari: RaportTuraCompletareRow[] = [],
+  membriLookups?: MembruProfileLookups,
 ): RaportTuraExportPayload {
   const pesteriLabel =
     pesteriClub.length > 0 ? pesteriClub.map((p) => p.nume).join(", ") : "—";
+
+  const completariExport = membriLookups
+    ? filterCompletariNotFromIntocmit(entry.intocmit, completari, membriLookups)
+    : completari;
 
   const fields: RaportTuraExportField[] = [
     { label: "Nume raport", value: display(entry.nume) },
     { label: "Număr", value: String(entry.nr) },
     { label: "Întocmit", value: display(entry.intocmit) },
-    ...(completari.length > 0
-      ? [{ label: "Completări", value: completari.map((c) => c.autor.trim()).join(", ") }]
+    { label: "Data întocmirii", value: raportTuraIntocmitLaLabel(entry.created_at) },
+    ...(completariExport.length > 0
+      ? [{ label: "Completări", value: completariExport.map((c) => c.autor.trim()).join(", ") }]
       : []),
     { label: "Data / perioada", value: raportTuraPerioadaLabel(entry) },
     { label: "Peșteri (registru)", value: pesteriLabel },
@@ -78,7 +87,7 @@ export function buildRaportTuraExportPayload(
       heading: "Descriere tură",
       body: stripHtml(entry.activitati_derulate ?? ""),
     },
-    ...completari
+    ...completariExport
       .filter((c) => !isEmptyNoutateHtml(c.completare))
       .map((c) => ({
         heading: `Completare (${c.autor.trim()})`,

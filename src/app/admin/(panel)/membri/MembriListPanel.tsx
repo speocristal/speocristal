@@ -1,7 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
+import { UserAvatar } from "@/app/admin/_components/UserAvatar";
 import { Button } from "@/components/admin-ui/button";
+import { adminMembruProfilePath } from "@/lib/member/paths";
 import {
   Table,
   TableBody,
@@ -140,9 +143,29 @@ export function MembriListPanel({
               const panelRole = panelRolesByEmail[row.email.toLowerCase()];
               const rowKey = `${row.id}:${row.status}:${panelRole ?? "membru"}`;
               return (
-              <TableRow key={rowKey}>
-                <TableCell>{displayMembruName(row)}</TableCell>
-                <TableCell>{row.email}</TableCell>
+              <TableRow key={rowKey} className="group">
+                <TableCell>
+                  <Link
+                    href={adminMembruProfilePath(row.id)}
+                    className="flex items-center gap-3 font-medium text-foreground hover:underline"
+                  >
+                    <UserAvatar
+                      email={row.email}
+                      prenume={row.prenume}
+                      nume={row.nume}
+                      avatarUrl={row.avatarUrl}
+                    />
+                    {displayMembruName(row)}
+                  </Link>
+                </TableCell>
+                <TableCell>
+                  <Link
+                    href={adminMembruProfilePath(row.id)}
+                    className="text-muted-foreground hover:text-foreground hover:underline"
+                  >
+                    {row.email}
+                  </Link>
+                </TableCell>
                 <TableCell className="text-muted-foreground">
                   {row.telefon ?? "—"}
                 </TableCell>

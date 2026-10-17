@@ -2,6 +2,7 @@ import type { AdminSession } from "@/lib/admin/auth";
 import type { MemberRecord } from "@/lib/member/auth";
 import { memberStatusLabel, sessionRoleLabel } from "@/lib/account/profile-labels";
 import { UserChangePasswordForm } from "./UserChangePasswordForm";
+import { UserProfileAvatarForm } from "./UserProfileAvatarForm";
 import { UserProfileContactForm } from "./UserProfileContactForm";
 
 function AccountInfoRow({ label, value }: { label: string; value: string }) {
@@ -26,6 +27,23 @@ export function UserProfilePanel({
 
   return (
     <div className="space-y-8">
+      <section className="admin-form-panel max-w-2xl space-y-4 rounded-2xl border p-4 sm:p-6">
+        <div>
+          <h2 className="text-sm font-semibold">Imagine de profil</h2>
+          <p className="text-sm text-muted-foreground">
+            Apare în meniul din stânga și în lista membrilor.
+          </p>
+        </div>
+        <UserProfileAvatarForm
+          userId={session.userId}
+          email={email}
+          prenume={member?.prenume}
+          nume={member?.nume}
+          avatarUrl={member?.avatarUrl}
+          canEdit={canEditContact}
+        />
+      </section>
+
       <section className="admin-form-panel max-w-2xl rounded-2xl border p-4 sm:p-6">
         <h2 className="text-sm font-semibold">Cont</h2>
         <dl className="mt-3">

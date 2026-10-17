@@ -19,6 +19,9 @@ import {
   raportTuraListTitle,
   raportTuraUserHasCompletareRow,
 } from "@/lib/rapoarte-tura";
+import { getMembriDirectorClub } from "@/lib/member/data";
+import { memberMembruProfilePath } from "@/lib/member/paths";
+import { buildMembruProfileLookups } from "@/lib/member/profile-lookup";
 import { getPesteriClubForRaport } from "@/lib/rapoarte-tura-pesteri-club-data";
 import { getRaportTuraEntryById } from "@/lib/rapoarte-tura-data";
 
@@ -56,11 +59,21 @@ export default async function MemberRaportDetailPage({ params }: PageParams) {
     notFound();
   }
 
-  const [entry, pesteriClub, completari] = await Promise.all([
+  const [entry, pesteriClub, completari, director] = await Promise.all([
     getRaportTuraEntryById(parsed),
     getPesteriClubForRaport(parsed),
     getRaportTuraCompletari(parsed),
+    getMembriDirectorClub(),
   ]);
+  const membriLookups = buildMembruProfileLookups(
+    director.map((row) => ({
+      id: row.id,
+      email: row.email,
+      prenume: row.prenume,
+      nume: row.nume,
+      avatarUrl: row.avatarUrl,
+    })),
+  );
   if (!entry) {
     notFound();
   }
@@ -98,7 +111,13 @@ export default async function MemberRaportDetailPage({ params }: PageParams) {
           ) : undefined
         }
       />
-      <RaportTuraDetail entry={entry} pesteriClub={pesteriClub} completari={completari} />
+      <RaportTuraDetail
+        entry={entry}
+        pesteriClub={pesteriClub}
+        completari={completari}
+        membriLookups={membriLookups}
+        membruProfileHref={memberMembruProfilePath}
+      />
     </AdminShell>
   );
 }

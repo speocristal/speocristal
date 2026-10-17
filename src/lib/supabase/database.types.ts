@@ -184,6 +184,7 @@ export type Database = {
           nume: string | null;
           prenume: string | null;
           telefon: string | null;
+          avatar_url: string | null;
         };
         Insert: {
           id?: string;
@@ -198,6 +199,7 @@ export type Database = {
           nume?: string | null;
           prenume?: string | null;
           telefon?: string | null;
+          avatar_url?: string | null;
         };
         Update: {
           id?: string;
@@ -212,6 +214,7 @@ export type Database = {
           nume?: string | null;
           prenume?: string | null;
           telefon?: string | null;
+          avatar_url?: string | null;
         };
         Relationships: [];
       };
@@ -751,11 +754,13 @@ export type Database = {
       membri_director_club: {
         Args: never;
         Returns: {
+          id: string;
           prenume: string | null;
           nume: string | null;
           email: string;
           telefon: string | null;
           activ: boolean;
+          avatar_url: string | null;
         }[];
       };
       membri_update_profil: {
@@ -778,7 +783,12 @@ export type Database = {
           nume: string | null;
           prenume: string | null;
           telefon: string | null;
+          avatar_url: string | null;
         }[];
+      };
+      membri_salveaza_avatar: {
+        Args: { p_avatar_url: string | null };
+        Returns: undefined;
       };
       restaureaza_versiune_continut: {
         Args: { p_versiune_id: number };

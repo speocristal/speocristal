@@ -6,11 +6,13 @@ import { ADMIN_LOGIN_PATH, getAdminSession } from "@/lib/admin/auth";
 import {
   ADMIN_PROFILE_PATH,
   MEMBER_DIRECTORY_PATH,
+  MEMBER_HOME_PATH,
   MEMBER_PROFILE_PATH,
 } from "@/lib/member/paths";
 import { getMemberByEmail } from "@/lib/member/auth";
 import { redirectAfterAuth } from "@/lib/member/post-auth-redirect";
 import { MIN_PASSWORD_LENGTH } from "@/lib/member/password";
+import { isAllowedPublicImageUrl } from "@/lib/storage-images";
 import { createClient } from "@/lib/supabase/server";
 
 export type LoginState = { error?: string } | undefined;
@@ -259,6 +261,40 @@ export async function updateOwnProfile(
   revalidatePath(MEMBER_DIRECTORY_PATH);
   revalidatePath("/admin/membri");
   return { success: true };
+}
+
+export async function updateOwnAvatar(avatarUrl: string | null): Promise<{ error?: string }> {
+  const session = await getAdminSession();
+  if (!session) {
+    return { error: "Sesiunea a expirat. Autentifică-te din nou." };
+  }
+
+  const member = await getMemberByEmail(session.email);
+  if (!session.isAdmin && (!member || member.status !== "approved")) {
+    return { error: "Profilul nu poate fi editat." };
+  }
+
+  const url = avatarUrl?.trim() ?? "";
+  if (url && !isAllowedPublicImageUrl(url)) {
+    return { error: "Adresa imaginii nu este permisă." };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("membri_salveaza_avatar", {
+    p_avatar_url: url || null,
+  });
+
+  if (error) {
+    return { error: "Nu am putut salva imaginea de profil." };
+  }
+
+  revalidatePath(ADMIN_PROFILE_PATH);
+  revalidatePath(MEMBER_PROFILE_PATH);
+  revalidatePath(MEMBER_DIRECTORY_PATH);
+  revalidatePath("/admin/membri");
+  revalidatePath("/admin");
+  revalidatePath(MEMBER_HOME_PATH);
+  return {};
 }
 
 export type ChangeOwnPasswordState =

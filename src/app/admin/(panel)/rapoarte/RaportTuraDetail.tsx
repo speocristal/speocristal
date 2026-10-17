@@ -1,23 +1,46 @@
 import Link from "next/link";
 import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
-import { Badge } from "@/components/admin-ui/badge";
 import type { PesteraClubLinkSummary } from "@/lib/rapoarte-tura-pesteri-club-data";
 import { PESTERI_CLUB_ADMIN_PATH } from "@/lib/pesteri-club";
 import { NoutateGalerie } from "@/app/noutati/NoutateGalerie";
 import { isEmptyNoutateHtml } from "@/lib/noutati-html";
 import type { RaportTuraCompletareRow } from "@/lib/rapoarte-tura-completari-data";
+import { filterCompletariNotFromIntocmit } from "@/lib/rapoarte-tura-completari-display";
+import {
+  findMembruProfileByName,
+  findMembruProfileByUserId,
+  type MembruProfileLookups,
+} from "@/lib/member/profile-lookup";
+import { parseParticipantNames } from "@/lib/member/picker";
 import {
   raportTuraGalerieUrls,
+  raportTuraIntocmitLaLabel,
   raportTuraListTitle,
   raportTuraPerioadaLabel,
   type RaportTuraEntry,
 } from "@/lib/rapoarte-tura";
+import { RaportMembruInline } from "./RaportMembruInline";
 
 type RaportTuraDetailProps = {
   entry: RaportTuraEntry;
   pesteriClub?: PesteraClubLinkSummary[];
   completari?: RaportTuraCompletareRow[];
+  membriLookups: MembruProfileLookups;
+  membruProfileHref: (membruId: string) => string;
 };
+
+function resolveMembruProfile(
+  lookups: MembruProfileLookups,
+  opts: { name: string; userId?: string | null },
+) {
+  if (opts.userId) {
+    const byUser = findMembruProfileByUserId(opts.userId, lookups);
+    if (byUser) {
+      return byUser;
+    }
+  }
+  return findMembruProfileByName(opts.name, lookups);
+}
 
 function ReportTextSection({ label, value }: { label: string; value: string | null | undefined }) {
   const trimmed = value?.trim() ?? "";
@@ -41,10 +64,18 @@ export function RaportTuraDetail({
   entry,
   pesteriClub = [],
   completari = [],
+  membriLookups,
+  membruProfileHref,
 }: RaportTuraDetailProps) {
   const galerieUrls = raportTuraGalerieUrls(entry);
-  const completariCuText = completari.filter((c) => !isEmptyNoutateHtml(c.completare));
-  const completariAutori = completari.map((c) => c.autor.trim()).filter(Boolean);
+  const completariAltii = filterCompletariNotFromIntocmit(
+    entry.intocmit,
+    completari,
+    membriLookups,
+  );
+  const completariCuText = completariAltii.filter((c) => !isEmptyNoutateHtml(c.completare));
+  const participantNames = parseParticipantNames(entry.participanti ?? "");
+  const intocmitProfile = resolveMembruProfile(membriLookups, { name: entry.intocmit });
   const hasDescriere =
     Boolean(entry.activitati_derulate?.trim()) &&
     !isEmptyNoutateHtml(entry.activitati_derulate ?? "");
@@ -61,14 +92,41 @@ export function RaportTuraDetail({
         <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
           Întocmit
         </dt>
-        <dd className="mb-4 sm:mb-0">{entry.intocmit}</dd>
+        <dd className="mb-4 sm:mb-0">
+          <RaportMembruInline
+            displayName={entry.intocmit}
+            profile={intocmitProfile}
+            profileHref={intocmitProfile ? membruProfileHref(intocmitProfile.id) : null}
+          />
+        </dd>
 
-        {completariAutori.length > 0 ? (
+        <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+          Data întocmirii
+        </dt>
+        <dd className="mb-4 tabular-nums sm:mb-0">{raportTuraIntocmitLaLabel(entry.created_at)}</dd>
+
+        {completariAltii.length > 0 ? (
           <>
             <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
               Completări
             </dt>
-            <dd className="mb-4 sm:mb-0">{completariAutori.join(", ")}</dd>
+            <dd className="mb-4 flex flex-wrap gap-x-4 gap-y-2 sm:mb-0">
+              {completariAltii.map((c) => {
+                const name = c.autor.trim();
+                const profile = resolveMembruProfile(membriLookups, {
+                  name,
+                  userId: c.user_id,
+                });
+                return (
+                  <RaportMembruInline
+                    key={c.id}
+                    displayName={name}
+                    profile={profile}
+                    profileHref={profile ? membruProfileHref(profile.id) : null}
+                  />
+                );
+              })}
+            </dd>
           </>
         ) : null}
 
@@ -84,16 +142,14 @@ export function RaportTuraDetail({
           {pesteriClub.length === 0 ? (
             <span className="text-muted-foreground">—</span>
           ) : (
-            <ul className="flex flex-wrap gap-2">
+            <ul className="flex flex-wrap gap-x-3 gap-y-1">
               {pesteriClub.map((pestera) => (
                 <li key={pestera.id}>
-                  <Link href={`${PESTERI_CLUB_ADMIN_PATH}/${pestera.id}`}>
-                    <Badge
-                      variant="secondary"
-                      className="rounded-full font-normal hover:bg-secondary/80"
-                    >
-                      {pestera.nume}
-                    </Badge>
+                  <Link
+                    href={`${PESTERI_CLUB_ADMIN_PATH}/${pestera.id}`}
+                    className="font-medium text-foreground underline-offset-4 hover:underline"
+                  >
+                    {pestera.nume}
                   </Link>
                 </li>
               ))}
@@ -122,7 +178,27 @@ export function RaportTuraDetail({
       </dl>
 
       <div className="mt-8 space-y-6 [&>section:first-child]:border-t-0 [&>section:first-child]:pt-0">
-        <ReportTextSection label="Participanți" value={entry.participanti} />
+        {participantNames.length > 0 ? (
+          <section className="border-t border-border/60 pt-6">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+              Participanți
+            </h2>
+            <ol className="mt-3 space-y-2 text-sm leading-7 sm:text-base">
+              {participantNames.map((name, index) => {
+                const profile = findMembruProfileByName(name, membriLookups);
+                return (
+                  <li key={`${index}-${name}`}>
+                    <RaportMembruInline
+                      displayName={name}
+                      profile={profile}
+                      profileHref={profile ? membruProfileHref(profile.id) : null}
+                    />
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        ) : null}
 
         {hasDescriere ? (
           <section className="border-t border-border/60 pt-6">
@@ -136,17 +212,32 @@ export function RaportTuraDetail({
           </section>
         ) : null}
 
-        {completariCuText.map((c) => (
+        {completariCuText.map((c) => {
+          const autor = c.autor.trim();
+          const profile = resolveMembruProfile(membriLookups, {
+            name: autor,
+            userId: c.user_id,
+          });
+          return (
           <section key={c.id} className="border-t border-border/60 pt-6">
             <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-              Completare — {c.autor.trim()}
+              Completare
             </h2>
+            <div className="mt-3">
+              <RaportMembruInline
+                displayName={autor}
+                profile={profile}
+                profileHref={profile ? membruProfileHref(profile.id) : null}
+                className="font-medium text-foreground"
+              />
+            </div>
             <div
               className="articol-continut mt-3 text-sm leading-7 sm:text-base"
               dangerouslySetInnerHTML={{ __html: c.completare }}
             />
           </section>
-        ))}
+        );
+        })}
 
         <ReportTextSection label="Activități viitoare necesare" value={entry.activitati_viitoare} />
         <ReportTextSection label="Echipament utilizat" value={entry.echipament_utilizat} />

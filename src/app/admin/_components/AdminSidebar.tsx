@@ -33,7 +33,9 @@ import {
   SidebarSeparator,
   useSidebar,
 } from "@/components/admin-ui/sidebar";
+import type { ProfileAvatarSource } from "@/lib/account/avatar";
 import { adminPanelRoleLabel } from "@/lib/account/profile-labels";
+import { UserAvatar } from "@/app/admin/_components/UserAvatar";
 import type { AdminRole } from "@/lib/admin/auth";
 import { logout } from "../actions";
 
@@ -122,6 +124,7 @@ function sidebarLinkActive(pathname: string, href: string, exact: boolean) {
 
 export function AdminSidebar({
   email,
+  profile,
   counts,
   showSiteContent = true,
   showMembri = false,
@@ -129,6 +132,7 @@ export function AdminSidebar({
   panelRole = "admin",
 }: {
   email: string;
+  profile: ProfileAvatarSource;
   counts: AdminContentCounts;
   /** false pentru editor club — ascunde „Conținut site”. */
   showSiteContent?: boolean;
@@ -139,7 +143,6 @@ export function AdminSidebar({
   const pathname = usePathname();
   const { setOpenMobile } = useSidebar();
   const closeMobile = () => setOpenMobile(false);
-  const initials = email.slice(0, 2).toUpperCase();
   const roleLabel = adminPanelRoleLabel(panelRole);
 
   return (
@@ -153,9 +156,7 @@ export function AdminSidebar({
               tooltip="Contul meu"
               render={<Link href={ADMIN_PROFILE_PATH} onClick={closeMobile} />}
             >
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-sidebar-primary text-xs font-medium text-sidebar-primary-foreground">
-                {initials}
-              </span>
+              <UserAvatar {...profile} email={profile.email || email} />
               <div className="grid flex-1 text-left leading-tight">
                 <span className="truncate text-sm font-medium">{roleLabel}</span>
                 <span className="truncate text-xs text-sidebar-foreground/70">

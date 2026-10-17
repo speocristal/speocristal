@@ -30,6 +30,7 @@ export type MemberRecord = {
   nume: string | null;
   prenume: string | null;
   telefon: string | null;
+  avatarUrl: string | null;
 };
 
 function mapMemberRecord(row: {
@@ -42,6 +43,7 @@ function mapMemberRecord(row: {
   nume: string | null;
   prenume: string | null;
   telefon: string | null;
+  avatar_url?: string | null;
 }): MemberRecord {
   return {
     id: row.id,
@@ -53,6 +55,7 @@ function mapMemberRecord(row: {
     nume: row.nume,
     prenume: row.prenume,
     telefon: row.telefon,
+    avatarUrl: row.avatar_url?.trim() ? row.avatar_url.trim() : null,
   };
 }
 
@@ -77,7 +80,7 @@ export const getMemberByEmail = cache(async (email: string): Promise<MemberRecor
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("membri")
-    .select("id, user_id, email, status, cerut_la, aprobat_la, nume, prenume, telefon")
+    .select("id, user_id, email, status, cerut_la, aprobat_la, nume, prenume, telefon, avatar_url")
     .eq("email", email.toLowerCase())
     .maybeSingle();
 

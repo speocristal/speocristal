@@ -19,6 +19,8 @@ import {
   SidebarRail,
   useSidebar,
 } from "@/components/admin-ui/sidebar";
+import { UserAvatar } from "@/app/admin/_components/UserAvatar";
+import type { ProfileAvatarSource } from "@/lib/account/avatar";
 import {
   MEMBER_DIRECTORY_PATH,
   MEMBER_HOME_PATH,
@@ -36,11 +38,16 @@ function isActive(pathname: string, href: string, exact: boolean) {
   return exact ? pathname === href : pathname.startsWith(href);
 }
 
-export function ClubMemberSidebar({ email }: { email: string }) {
+export function ClubMemberSidebar({
+  email,
+  profile,
+}: {
+  email: string;
+  profile: ProfileAvatarSource;
+}) {
   const pathname = usePathname();
   const { setOpenMobile } = useSidebar();
   const closeMobile = () => setOpenMobile(false);
-  const initials = email.slice(0, 2).toUpperCase();
 
   return (
     <Sidebar collapsible="icon" variant="inset">
@@ -53,9 +60,7 @@ export function ClubMemberSidebar({ email }: { email: string }) {
               tooltip="Contul meu"
               render={<Link href={MEMBER_PROFILE_PATH} onClick={closeMobile} />}
             >
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-sidebar-primary text-xs font-medium text-sidebar-primary-foreground">
-                {initials}
-              </span>
+              <UserAvatar {...profile} email={profile.email || email} />
               <div className="grid flex-1 text-left leading-tight">
                 <span className="truncate text-sm font-medium">Membru club</span>
                 <span className="truncate text-xs text-sidebar-foreground/70">
