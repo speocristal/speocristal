@@ -28,7 +28,7 @@ import { ChevronLeftIcon, ChevronRightIcon, PanelLeftIcon } from "lucide-react"
 const SIDEBAR_COOKIE_NAME = "sidebar_state"
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
 const SIDEBAR_WIDTH = "16rem"
-const SIDEBAR_WIDTH_MOBILE = "18rem"
+const SIDEBAR_WIDTH_MOBILE = "100%"
 const SIDEBAR_WIDTH_ICON = "3rem"
 const SIDEBAR_KEYBOARD_SHORTCUT = "b"
 
@@ -187,17 +187,18 @@ function Sidebar({
           data-sidebar="sidebar"
           data-slot="sidebar"
           data-mobile="true"
-          className="w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
+          className="w-full max-w-full border-0 bg-sidebar p-0 text-sidebar-foreground data-[side=left]:w-full data-[side=right]:w-full sm:max-w-none [&>button]:top-4 [&>button]:right-4 [&>button]:z-20 [&>button]:size-11 [&>button]:rounded-full [&>button]:bg-white/10 [&>button]:text-sidebar-foreground [&>button]:hover:bg-white/16"
           style={
             {
               "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
             } as React.CSSProperties
           }
           side={side}
+          showCloseButton
         >
           <SheetHeader className="sr-only">
-            <SheetTitle>Sidebar</SheetTitle>
-            <SheetDescription>Displays the mobile sidebar.</SheetDescription>
+            <SheetTitle>Meniu navigare</SheetTitle>
+            <SheetDescription>Navigare panou administrare</SheetDescription>
           </SheetHeader>
           <div className="flex h-full w-full flex-col">{children}</div>
         </SheetContent>
@@ -536,7 +537,12 @@ function SidebarMenuButton({
     defaultTagName: "button",
     props: mergeProps<"button">(
       {
-        className: cn(sidebarMenuButtonVariants({ variant, size }), className),
+        className: cn(
+          sidebarMenuButtonVariants({ variant, size }),
+          isMobile &&
+            "data-active:!bg-transparent data-active:shadow-none data-active:font-semibold hover:data-active:!bg-transparent data-active:text-sidebar-foreground",
+          className
+        ),
       },
       props
     ),
