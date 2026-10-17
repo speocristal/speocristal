@@ -8,8 +8,7 @@ import { Button } from "@/components/admin-ui/button";
 import { RaportTuraDetail } from "@/app/admin/(panel)/rapoarte/RaportTuraDetail";
 import { RaportTuraCompletareDialog } from "@/app/admin/(panel)/rapoarte/RaportTuraCompletareDialog";
 import { requireApprovedMember } from "@/lib/member/auth";
-import { raportIntocmitMatchesUser } from "@/lib/rapoarte-tura-intocmit";
-import { getRaportViewerLabel } from "@/lib/rapoarte-tura-viewer";
+import { canUserCompleteRaport } from "@/lib/rapoarte-tura-intocmit";
 import { MEMBER_RAPOARTE_PATH } from "@/lib/member/auth";
 import {
   findRaportTuraCompletareForUser,
@@ -67,8 +66,7 @@ export default async function MemberRaportDetailPage({ params }: PageParams) {
   }
 
   const detailPath = `${MEMBER_RAPOARTE_PATH}/${entry.id}`;
-  const viewerLabel = await getRaportViewerLabel(session.email);
-  const canComplete = !raportIntocmitMatchesUser(entry.intocmit, viewerLabel);
+  const canComplete = await canUserCompleteRaport(entry.intocmit, session.email);
   const myCompletare = findRaportTuraCompletareForUser(completari, session.userId);
 
   return (

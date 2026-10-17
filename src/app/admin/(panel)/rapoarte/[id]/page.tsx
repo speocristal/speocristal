@@ -6,8 +6,7 @@ import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { Button } from "@/components/admin-ui/button";
 import { requireAdmin } from "@/lib/admin/auth";
-import { raportIntocmitMatchesUser } from "@/lib/rapoarte-tura-intocmit";
-import { getRaportViewerLabel } from "@/lib/rapoarte-tura-viewer";
+import { canUserCompleteRaport } from "@/lib/rapoarte-tura-intocmit";
 import { RaportTuraCompletareDialog } from "../RaportTuraCompletareDialog";
 import {
   findRaportTuraCompletareForUser,
@@ -72,8 +71,7 @@ export default async function RaportTuraDetailPage({
   const title = raportTuraListTitle(entry);
   const editHref = `${RAPOARTE_TURA_ADMIN_PATH}/${entry.id}/edit`;
   const detailPath = `${RAPOARTE_TURA_ADMIN_PATH}/${entry.id}`;
-  const viewerLabel = await getRaportViewerLabel(session.email);
-  const canComplete = !raportIntocmitMatchesUser(entry.intocmit, viewerLabel);
+  const canComplete = await canUserCompleteRaport(entry.intocmit, session.email);
   const myCompletare = findRaportTuraCompletareForUser(completari, session.userId);
 
   return (

@@ -3,6 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { getAdminSession } from "@/lib/admin/auth";
 import { requireApprovedMember } from "@/lib/member/auth";
+import { raportUserIsIntocmit } from "@/lib/rapoarte-tura-intocmit";
+import { getRaportTuraEntryById } from "@/lib/rapoarte-tura-data";
 import { isEmptyNoutateHtml, sanitizeNoutateHtml } from "@/lib/noutati-html";
 import { RAPOARTE_TURA_LIMITS } from "@/lib/rapoarte-tura";
 import { isAllowedPublicImageUrl } from "@/lib/storage-images";
@@ -25,6 +27,19 @@ export async function saveRaportTuraCompletare(
   formData: FormData,
 ): Promise<RaportCompletareState> {
   await assertCanContributeToRaport();
+
+  const session = await getAdminSession();
+  if (!session) {
+    return { error: "Nu ești autentificat." };
+  }
+
+  const entry = await getRaportTuraEntryById(raportId);
+  if (!entry) {
+    return { error: "Raportul nu a fost găsit." };
+  }
+  if (await raportUserIsIntocmit(entry.intocmit, session.email)) {
+    return { error: "Ești întocmitul raportului — folosește Editează pentru modificări." };
+  }
 
   const completare = sanitizeNoutateHtml(String(formData.get("completare") ?? ""));
   const galerie = [...new Set(formData.getAll("galerie").map(String).filter(Boolean))];
