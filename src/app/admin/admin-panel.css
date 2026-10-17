@@ -377,6 +377,30 @@
   border-color: oklch(1 0 0 / 0.25);
 }
 
+/* Evită rând „selectat” pe touch (hover blocat pe ultimul tap). !important bate hover:bg-muted/50 din Table. */
+.admin-app .admin-bento-table [data-slot="table-row"] {
+  background-color: transparent;
+}
+
+.admin-app .admin-bento-table [data-slot="table-row"]:hover {
+  background-color: transparent !important;
+}
+
+@media (hover: hover) {
+  .admin-app .admin-bento-table [data-slot="table-row"]:hover {
+    background-color: color-mix(in oklch, var(--muted) 30%, transparent) !important;
+  }
+}
+
+/* Nu colora întreg rândul la focus pe link (un rând gri, restul albe). */
+.admin-app .admin-bento-table [data-slot="table-row"]:focus-within {
+  background-color: transparent;
+}
+
+.admin-app .admin-bento-table [data-slot="table-row"]:has([aria-expanded="true"]) {
+  background-color: color-mix(in oklch, var(--muted) 22%, transparent);
+}
+
 .admin-app .admin-bento-table thead tr {
   background: oklch(1 0 0 / 0.28);
 }

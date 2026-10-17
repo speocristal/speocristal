@@ -24,7 +24,16 @@ function stareLabel(activ: boolean) {
   return activ ? "Activ" : "Inactiv";
 }
 
+function sortMembriDirectorRows(a: MembruDirectorRow, b: MembruDirectorRow) {
+  const nameA = displayName(a);
+  const nameB = displayName(b);
+  if (nameA === "—" && nameB !== "—") return 1;
+  if (nameA !== "—" && nameB === "—") return -1;
+  return nameA.localeCompare(nameB, "ro");
+}
+
 export function MembriDirectoryPanel({ rows }: { rows: MembruDirectorRow[] }) {
+  const sorted = [...rows].sort(sortMembriDirectorRows);
   const activeCount = rows.filter((r) => r.activ).length;
   const inactiveCount = rows.length - activeCount;
 
@@ -47,19 +56,22 @@ export function MembriDirectoryPanel({ rows }: { rows: MembruDirectorRow[] }) {
       <AdminBentoTile className="gap-0 overflow-hidden p-0 sm:p-0">
         <Table className="admin-bento-table">
           <TableHeader>
-            <TableRow>
-              <TableHead>Nume</TableHead>
-              <TableHead>Telefon</TableHead>
-              <TableHead>Stare</TableHead>
+            <TableRow className="hover:bg-transparent">
+              <TableHead className="h-11 px-5">Nume</TableHead>
+              <TableHead className="px-5">Telefon</TableHead>
+              <TableHead className="px-5">Stare</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {rows.map((row) => (
-              <TableRow key={row.id} className={row.activ ? undefined : "opacity-70"}>
-                <TableCell>
+            {sorted.map((row) => (
+              <TableRow
+                key={row.id}
+                className={row.activ ? undefined : "opacity-70"}
+              >
+                <TableCell className="px-5">
                   <Link
                     href={memberMembruProfilePath(row.id)}
-                    className="flex items-center gap-3 font-medium hover:underline"
+                    className="flex items-center gap-3 font-medium text-foreground hover:underline"
                   >
                     <UserAvatar
                       email={row.email}
@@ -70,10 +82,10 @@ export function MembriDirectoryPanel({ rows }: { rows: MembruDirectorRow[] }) {
                     {displayName(row)}
                   </Link>
                 </TableCell>
-                <TableCell>
+                <TableCell className="px-5">
                   <TelefonLink telefon={row.telefon} className="text-muted-foreground" />
                 </TableCell>
-                <TableCell>{stareLabel(row.activ)}</TableCell>
+                <TableCell className="px-5">{stareLabel(row.activ)}</TableCell>
               </TableRow>
             ))}
           </TableBody>

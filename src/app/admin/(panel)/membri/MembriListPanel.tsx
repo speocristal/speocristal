@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { SearchIcon } from "lucide-react";
 import { useActionState, useMemo, useState } from "react";
+import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
 import { TelefonLink } from "@/app/admin/_components/TelefonLink";
 import { UserAvatar } from "@/app/admin/_components/UserAvatar";
 import { Button } from "@/components/admin-ui/button";
@@ -172,18 +173,19 @@ export function MembriListPanel({
           Niciun membru nu corespunde căutării.
         </p>
       ) : (
-        <Table className="admin-bento-table mt-4">
+        <AdminBentoTile className="mt-4 gap-0 overflow-hidden p-0 sm:p-0">
+        <Table className="admin-bento-table">
           <TableHeader>
-            <TableRow>
-              <TableHead>Nume</TableHead>
-              <TableHead>Telefon</TableHead>
+            <TableRow className="hover:bg-transparent">
+              <TableHead className="h-11 px-5">Nume</TableHead>
+              <TableHead className="px-5">Telefon</TableHead>
               {tureYear != null ? (
-                <TableHead className="whitespace-nowrap">Ture {tureYear}</TableHead>
+                <TableHead className="whitespace-nowrap px-5">Ture {tureYear}</TableHead>
               ) : null}
-              <TableHead>Status</TableHead>
-              <TableHead>Rol</TableHead>
+              <TableHead className="px-5">Status</TableHead>
+              <TableHead className="px-5">Rol</TableHead>
               {canManage ? (
-                <TableHead className="text-right">Acțiuni</TableHead>
+                <TableHead className="px-5 text-right">Acțiuni</TableHead>
               ) : null}
             </TableRow>
           </TableHeader>
@@ -192,8 +194,8 @@ export function MembriListPanel({
               const panelRole = panelRolesByEmail[row.email.toLowerCase()];
               const rowKey = `${row.id}:${row.status}:${panelRole ?? "membru"}`;
               return (
-              <TableRow key={rowKey} className="group">
-                <TableCell>
+              <TableRow key={rowKey}>
+                <TableCell className="px-5">
                   <Link
                     href={adminMembruProfilePath(row.id)}
                     className="flex items-center gap-3 font-medium text-foreground hover:underline"
@@ -207,16 +209,16 @@ export function MembriListPanel({
                     {displayMembruName(row)}
                   </Link>
                 </TableCell>
-                <TableCell>
+                <TableCell className="px-5">
                   <TelefonLink telefon={row.telefon} className="text-muted-foreground" />
                 </TableCell>
                 {tureYear != null ? (
-                  <TableCell className="tabular-nums text-muted-foreground">
+                  <TableCell className="px-5 tabular-nums text-muted-foreground">
                     {tureCurrentYearByMemberId[row.id] ?? 0}
                   </TableCell>
                 ) : null}
-                <TableCell>{statusMembruLabel(row.status)}</TableCell>
-                <TableCell>
+                <TableCell className="px-5">{statusMembruLabel(row.status)}</TableCell>
+                <TableCell className="px-5">
                   <MembruRolSelect
                     row={row}
                     panelRole={panelRole}
@@ -226,7 +228,7 @@ export function MembriListPanel({
                   />
                 </TableCell>
                 {canManage ? (
-                  <TableCell className="text-right">
+                  <TableCell className="px-5 text-right">
                     <MemberRowActions
                       row={row}
                       canManage={canManage}
@@ -240,6 +242,7 @@ export function MembriListPanel({
             })}
           </TableBody>
         </Table>
+        </AdminBentoTile>
       )}
     </section>
   );
