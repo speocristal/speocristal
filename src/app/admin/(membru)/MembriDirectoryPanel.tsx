@@ -71,7 +71,7 @@ export function MembriDirectoryPanel({ rows }: { rows: MembruDirectorRow[] }) {
                 <TableCell className="px-5">
                   <Link
                     href={memberMembruProfilePath(row.id)}
-                    className="flex items-center gap-3 font-medium text-foreground hover:underline"
+                    className="group flex items-center gap-3 font-medium text-foreground"
                   >
                     <UserAvatar
                       email={row.email}
@@ -79,7 +79,7 @@ export function MembriDirectoryPanel({ rows }: { rows: MembruDirectorRow[] }) {
                       nume={row.nume}
                       avatarUrl={row.avatarUrl}
                     />
-                    {displayName(row)}
+                    <span className="group-hover:underline">{displayName(row)}</span>
                   </Link>
                 </TableCell>
                 <TableCell className="px-5">

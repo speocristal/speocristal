@@ -198,7 +198,7 @@ export function MembriListPanel({
                 <TableCell className="px-5">
                   <Link
                     href={adminMembruProfilePath(row.id)}
-                    className="flex items-center gap-3 font-medium text-foreground hover:underline"
+                    className="group flex items-center gap-3 font-medium text-foreground"
                   >
                     <UserAvatar
                       email={row.email}
@@ -206,7 +206,7 @@ export function MembriListPanel({
                       nume={row.nume}
                       avatarUrl={row.avatarUrl}
                     />
-                    {displayMembruName(row)}
+                    <span className="group-hover:underline">{displayMembruName(row)}</span>
                   </Link>
                 </TableCell>
                 <TableCell className="px-5">
