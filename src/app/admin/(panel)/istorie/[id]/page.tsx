@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { AdminFormPanel } from "@/app/admin/_components/AdminFormPanel";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireModeratorPanel } from "@/lib/admin/auth";
 import { formatAn } from "@/lib/istorie";
 import { getIstorieEntryById } from "@/lib/istorie-data";
 import { updateIstorieEntry } from "../actions";
@@ -38,7 +38,7 @@ export async function generateMetadata({
 export default async function EditIstoriePage({
   params,
 }: PageProps<"/admin/istorie/[id]">) {
-  await requireAdmin();
+  await requireModeratorPanel();
 
   const { id } = await params;
   const parsed = parseId(id);

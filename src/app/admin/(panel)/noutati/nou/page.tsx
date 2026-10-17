@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AdminFormPanel } from "@/app/admin/_components/AdminFormPanel";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireModeratorPanel } from "@/lib/admin/auth";
 import { getPesteriEntries } from "@/lib/pesteri-data";
 import { createNoutateEntry } from "../actions";
 import { NoutateForm } from "../NoutateForm";
@@ -11,7 +11,7 @@ import { toPesteraOptions } from "../pestera-options";
 export const metadata: Metadata = { title: "Adaugă noutate" };
 
 export default async function NewNoutatePage() {
-  await requireAdmin();
+  await requireModeratorPanel();
   const pesteraOptions = toPesteraOptions(await getPesteriEntries());
 
   return (

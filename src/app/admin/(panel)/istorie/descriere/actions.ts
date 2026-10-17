@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireModeratorPanel } from "@/lib/admin/auth";
 import {
   ISTORIE_ADMIN_DESCRIERE_PATH,
   ISTORIE_ADMIN_PATH,
@@ -64,7 +64,7 @@ export async function saveIstorieIntroAction(
   _previous: IstorieIntroFormState,
   formData: FormData,
 ): Promise<IstorieIntroFormState> {
-  await requireAdmin();
+  await requireModeratorPanel();
 
   const parsed = parseIntroForm(formData);
   if (parsed.hasErrors) {

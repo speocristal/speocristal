@@ -5,16 +5,49 @@ import { createClient } from "@/lib/supabase/server";
 export const ADMIN_LOGIN_PATH = "/admin/login";
 export const ADMIN_NO_ACCESS_PATH = "/admin/fara-acces";
 
-export type AdminRole = "admin" | "editor";
+/** Rol din `public.admins.role`. */
+export type AdminRole = "admin" | "moderator" | "editor";
 
 export type AdminSession = {
   userId: string;
   email: string;
   isAdmin: boolean;
   role: AdminRole;
-  /** Rol `admin` — invitații membri, promovare administrator. */
+  /** Rol `admin` — invitații membri, istoric șterse, promovare administrator/moderator. */
   isAdministrator: boolean;
+  /** Conținut site + gestionare membri + ștergeri rapoarte/registru. */
+  canManageSiteContent: boolean;
+  /** Poate șterge rapoarte / intrări registru (moderator + administrator). */
+  canDeleteClubEntries: boolean;
+  /** Poate schimba roluri și acțiuni pe lista membri (moderator + administrator). */
+  canManageMembri: boolean;
 };
+
+function mapAdminRole(dbRole: string | null | undefined): AdminRole {
+  if (dbRole === "moderator") {
+    return "moderator";
+  }
+  if (dbRole === "editor") {
+    return "editor";
+  }
+  return "admin";
+}
+
+function enrichSession(
+  base: Omit<
+    AdminSession,
+    "canManageSiteContent" | "canDeleteClubEntries" | "canManageMembri"
+  >,
+): AdminSession {
+  const canManageSiteContent =
+    base.role === "admin" || base.role === "moderator";
+  return {
+    ...base,
+    canManageSiteContent,
+    canDeleteClubEntries: canManageSiteContent,
+    canManageMembri: canManageSiteContent,
+  };
+}
 
 /**
  * Sesiunea curentă, verificată criptografic (JWT) și îmbogățită cu rolul de
@@ -38,25 +71,22 @@ export const getAdminSession = cache(async (): Promise<AdminSession | null> => {
     return null;
   }
 
-  // Rol din public.admins.role (Table Editor Supabase).
   const { data: admin } = await supabase
     .from("admins")
     .select("email, role")
     .eq("email", email)
     .maybeSingle();
 
-  const dbRole = admin?.role;
-  const role: AdminRole = dbRole === "editor" ? "editor" : "admin";
-  /** Istoric șterse / restore / purge: doar când admins.role = 'admin'. */
-  const isAdministrator = dbRole === "admin";
+  const role = mapAdminRole(admin?.role);
+  const isAdministrator = Boolean(admin) && role === "admin";
 
-  return {
+  return enrichSession({
     userId,
     email,
     isAdmin: Boolean(admin),
     role,
     isAdministrator,
-  };
+  });
 });
 
 /**
@@ -84,8 +114,9 @@ export async function requireAdmin(): Promise<AdminSession> {
 
 const RAPOARTE_ADMIN_PREFIX = "/admin/rapoarte";
 const PESTERI_CLUB_ADMIN_PREFIX = "/admin/pesteri-club";
+const MEMBRI_ADMIN_PREFIX = "/admin/membri";
 
-/** Rute din sidebar „Conținut site” — doar admins.role = admin. */
+/** Rute din sidebar „Conținut site” — moderator + administrator. */
 export function isSiteContentAdminPath(pathname: string) {
   if (pathname === "/admin" || pathname === "/admin/") {
     return false;
@@ -99,10 +130,27 @@ export function isSiteContentAdminPath(pathname: string) {
   ) {
     return false;
   }
+  if (pathname === MEMBRI_ADMIN_PREFIX || pathname.startsWith(`${MEMBRI_ADMIN_PREFIX}/`)) {
+    return false;
+  }
+  if (pathname === "/admin/profil" || pathname.startsWith("/admin/profil/")) {
+    return false;
+  }
   return true;
 }
 
-/** Ca requireAdmin, dar doar pentru rolul `admin` (nu editor). */
+/** Moderator sau administrator — conținut site, gestionare membri. */
+export async function requireModeratorPanel(): Promise<AdminSession> {
+  const session = await requireAdmin();
+
+  if (!session.canManageSiteContent) {
+    redirect(ADMIN_NO_ACCESS_PATH);
+  }
+
+  return session;
+}
+
+/** Ca requireAdmin, dar doar pentru rolul `admin`. */
 export async function requireAdministrator(): Promise<AdminSession> {
   const session = await requireAdmin();
 
@@ -113,7 +161,17 @@ export async function requireAdministrator(): Promise<AdminSession> {
   return session;
 }
 
-/** @deprecated Editorii au acces la conținut site; folosește requireAdmin(). */
+export async function requireCanDeleteClubEntries(): Promise<AdminSession> {
+  const session = await requireAdmin();
+
+  if (!session.canDeleteClubEntries) {
+    throw new Error("Nu ai drepturi de ștergere.");
+  }
+
+  return session;
+}
+
+/** @deprecated Folosește requireModeratorPanel(). */
 export async function requireSiteContentAdministrator(): Promise<AdminSession> {
-  return requireAdmin();
+  return requireModeratorPanel();
 }

@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireModeratorPanel } from "@/lib/admin/auth";
 import { createClient } from "@/lib/supabase/server";
 import { normalizeWhatsAppMessage } from "@/lib/whatsapp";
 
@@ -163,7 +163,7 @@ export async function saveContactSettings(
   _prev: ContactSettingsFormState,
   formData: FormData,
 ): Promise<ContactSettingsFormState> {
-  await requireAdmin();
+  await requireModeratorPanel();
 
   const input = readContactFields(formData);
   const fieldErrors = validateContactFields(input);
@@ -177,7 +177,7 @@ export async function saveContactSettings(
 
 /** Șterge o persoană și salvează imediat restul setărilor din formular. */
 export async function deleteContactPersonAction(formData: FormData): Promise<ContactSettingsFormState> {
-  await requireAdmin();
+  await requireModeratorPanel();
 
   const removeIndex = Number(formData.get("remove_index"));
   const rowCount = Math.max(

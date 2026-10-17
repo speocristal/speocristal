@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireModeratorPanel } from "@/lib/admin/auth";
 import { createClient } from "@/lib/supabase/server";
 import { isAllowedPublicImageUrl } from "@/lib/storage-images";
 
@@ -209,7 +209,7 @@ export async function saveHomeFaqAction(
   _prev: HomeFaqFormState,
   formData: FormData,
 ): Promise<HomeFaqFormState> {
-  await requireAdmin();
+  await requireModeratorPanel();
 
   const faq = parseFaq(formData);
   const fieldErrors = validateFaqRows(faq);
@@ -223,7 +223,7 @@ export async function saveHomeFaqAction(
 
 /** Șterge o întrebare și salvează imediat restul (valorile curente din formular). */
 export async function deleteHomeFaqRowAction(formData: FormData): Promise<HomeFaqFormState> {
-  await requireAdmin();
+  await requireModeratorPanel();
 
   const removeIndex = Number(formData.get("remove_index"));
   const intrebariCount = formData.getAll("faq_intrebare").length;
@@ -248,7 +248,7 @@ export async function saveHomeSponsorsAction(
   _prev: HomeSponsorsFormState,
   formData: FormData,
 ): Promise<HomeSponsorsFormState> {
-  await requireAdmin();
+  await requireModeratorPanel();
 
   const sponsori = parseSponsori(formData);
   const fieldErrors = validateSponsorRows(sponsori);
@@ -262,7 +262,7 @@ export async function saveHomeSponsorsAction(
 
 /** Șterge un sponsor și salvează imediat restul (valorile curente din formular). */
 export async function deleteHomeSponsorRowAction(formData: FormData): Promise<HomeSponsorsFormState> {
-  await requireAdmin();
+  await requireModeratorPanel();
 
   const removeIndex = Number(formData.get("remove_index"));
   const rowCount = Math.max(

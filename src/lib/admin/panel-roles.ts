@@ -1,18 +1,21 @@
 /**
- * Drepturi panou — editor = tot panoul, minus drepturile strict de administrator.
+ * Roluri panou (ordine în dropdown Membri):
+ * Administrator → Moderator → Editor → Membru → Suspendat
  *
- * Doar administrator (admins.role = admin):
- * - Invită / retrimite invitații membri
- * - Ștergere membru
- * - Setează rolul „Administrator” pentru alții
- * - Modifică rolul unui cont administrator existent
+ * Administrator (admins.role = admin):
+ * - Invitații / ștergere membru, istoric șterse, promovare administrator & moderator
  *
- * Editor + administrator (isAdmin):
- * - Conținut site, rapoarte, peșteri, lista membri, reset parolă
- * - Setare rol Membru / Editor / Suspendat (nu Administrator)
+ * Moderator (admins.role = moderator) — fost „Editor”:
+ * - Conținut site, rapoarte & registru (inclusiv ștergere), gestionare membri
+ * - Setare rol Editor / Membru / Suspendat (nu Administrator / Moderator)
  *
- * Nimeni (inclusiv admin):
- * - Nu își poate schimba propriul rol din listă
+ * Editor (admins.role = editor):
+ * - Rapoarte de tură & registru peșteri: adaugă, editează (fără ștergere)
+ * - Membri club: doar vizualizare
+ *
+ * Membru (membru_club): spațiul /admin/membru — citire rapoarte & director
+ *
+ * Nimeni nu își poate schimba propriul rol din listă.
  */
 
 export const ADMIN_ONLY_INVITE_MESSAGE =

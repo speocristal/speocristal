@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireModeratorPanel } from "@/lib/admin/auth";
 import {
   isNoutateCategorie,
   NOUTATI_ADMIN_PATH,
@@ -216,7 +216,7 @@ export async function createNoutateEntry(
   _previous: NoutateFormState,
   formData: FormData,
 ): Promise<NoutateFormState> {
-  await requireAdmin();
+  await requireModeratorPanel();
 
   const parsed = parseNoutateForm(formData);
   if (parsed.hasErrors) {
@@ -266,7 +266,7 @@ export async function updateNoutateEntry(
   _previous: NoutateFormState,
   formData: FormData,
 ): Promise<NoutateFormState> {
-  await requireAdmin();
+  await requireModeratorPanel();
 
   const parsed = parseNoutateForm(formData);
   if (parsed.hasErrors) {
@@ -332,7 +332,7 @@ export async function updateNoutateEntry(
 }
 
 export async function deleteNoutateEntry(formData: FormData) {
-  await requireAdmin();
+  await requireModeratorPanel();
 
   const id = Number(formData.get("id"));
   if (!Number.isInteger(id) || id <= 0) {

@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireModeratorPanel } from "@/lib/admin/auth";
 import type { Json } from "@/lib/supabase/database.types";
 import { createClient } from "@/lib/supabase/server";
 
@@ -46,7 +46,7 @@ function revalidateContinut(restored: { entitate: "noutate" | "pestera"; entitat
 }
 
 export async function restoreVersiuneContinut(formData: FormData) {
-  await requireAdmin();
+  await requireModeratorPanel();
 
   const versiuneId = Number(formData.get("versiuneId"));
   if (!Number.isInteger(versiuneId) || versiuneId <= 0) {

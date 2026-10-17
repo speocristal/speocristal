@@ -11,7 +11,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/admin-ui/table";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireAdministrator } from "@/lib/admin/auth";
 import { pesteraClubListTitle } from "@/lib/pesteri-club";
 import { getPesteriClubSterse } from "@/lib/pesteri-club-data";
 import { PesteriClubTabs } from "../PesteriClubTabs";
@@ -29,7 +29,7 @@ const stersFormatter = new Intl.DateTimeFormat("ro-RO", {
 });
 
 export default async function AdminPesteriClubStersePage() {
-  await requireAdmin();
+  await requireAdministrator();
   const entries = await getPesteriClubSterse();
 
   return (

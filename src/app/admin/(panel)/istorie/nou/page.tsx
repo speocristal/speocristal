@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { AdminFormPanel } from "@/app/admin/_components/AdminFormPanel";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireModeratorPanel } from "@/lib/admin/auth";
 import { createIstorieEntry } from "../actions";
 import { IstorieForm } from "../IstorieForm";
 
 export const metadata: Metadata = { title: "Adaugă an" };
 
 export default async function NewIstoriePage() {
-  await requireAdmin();
+  await requireModeratorPanel();
 
   return (
     <AdminShell section="istorie">

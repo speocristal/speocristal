@@ -23,7 +23,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/admin-ui/table";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireModeratorPanel } from "@/lib/admin/auth";
 import { pesteraExcerpt, pesteraPublicPath } from "@/lib/pesteri";
 import { getPesteriEntries } from "@/lib/pesteri-data";
 import { DeletePesteraButton } from "./DeletePesteraButton";
@@ -31,7 +31,7 @@ import { DeletePesteraButton } from "./DeletePesteraButton";
 export const metadata: Metadata = { title: "Peșteri (site)" };
 
 export default async function AdminPesteriPage() {
-  await requireAdmin();
+  await requireModeratorPanel();
   const entries = await getPesteriEntries();
 
   return (

@@ -5,7 +5,7 @@ import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { Button } from "@/components/admin-ui/button";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireModeratorPanel } from "@/lib/admin/auth";
 import { getContactAdminSettings } from "@/lib/contact-data";
 import { mergePaginaHero } from "@/lib/pagini-hero";
 import { getPaginaHeroRow } from "@/lib/pagini-hero-data";
@@ -14,7 +14,7 @@ import { ContactSettingsForm } from "./ContactSettingsForm";
 export const metadata: Metadata = { title: "Contact" };
 
 export default async function AdminContactPage() {
-  await requireAdmin();
+  await requireModeratorPanel();
   const [row, contactSettings] = await Promise.all([
     getPaginaHeroRow("contact"),
     getContactAdminSettings(),

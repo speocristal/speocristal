@@ -228,6 +228,10 @@ Deno.serve(async (req) => {
   const recoveryRedirect = recoveryCallbackUrl();
 
   if (action === "delete_member") {
+    if (email === adminEmail) {
+      return respond({ ok: false, error: "Nu îți poți șterge propriul cont." }, 403);
+    }
+
     const { data: membru } = await service
       .from("membri")
       .select("id, user_id")

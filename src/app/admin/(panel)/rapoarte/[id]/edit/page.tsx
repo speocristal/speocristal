@@ -42,7 +42,7 @@ export async function generateMetadata({
 export default async function EditRaportTuraPage({
   params,
 }: PageProps<"/admin/rapoarte/[id]/edit">) {
-  await requireAdmin();
+  const session = await requireAdmin();
 
   const { id } = await params;
   const parsed = parseId(id);
@@ -76,11 +76,13 @@ export default async function EditRaportTuraPage({
         title={`Editează: ${raportTuraListTitle(entry)}`}
         description={`Ultima modificare: ${dateFormatter.format(new Date(entry.updated_at))}`}
         actions={
-          <DeleteRaportTuraButton
-            id={entry.id}
-            label={raportTuraListTitle(entry)}
-            appearance="full"
-          />
+          session.canDeleteClubEntries ? (
+            <DeleteRaportTuraButton
+              id={entry.id}
+              label={raportTuraListTitle(entry)}
+              appearance="full"
+            />
+          ) : undefined
         }
       />
       <AdminFormPanel>

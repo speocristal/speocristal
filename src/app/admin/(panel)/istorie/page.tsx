@@ -14,7 +14,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/admin-ui/table";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireModeratorPanel } from "@/lib/admin/auth";
 import { formatAn, ISTORIE_PAGE_TITLE } from "@/lib/istorie";
 import { stripHtml } from "@/lib/noutati";
 import { getIstorieEntries } from "@/lib/istorie-data";
@@ -34,7 +34,7 @@ function excerpt(text: string, max = 140) {
 }
 
 export default async function AdminIstoriePage() {
-  await requireAdmin();
+  await requireModeratorPanel();
   const entries = await getIstorieEntries();
 
   return (

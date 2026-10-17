@@ -2,7 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 import { FunctionsHttpError } from "@supabase/supabase-js";
-import { requireAdmin, requireAdministrator } from "@/lib/admin/auth";
+import {
+  requireAdmin,
+  requireAdministrator,
+  requireModeratorPanel,
+} from "@/lib/admin/auth";
 import { createClient } from "@/lib/supabase/server";
 
 export type MembriActionState =
@@ -45,7 +49,7 @@ async function invokeMemberAuth(
   if (action === "invite" || action === "resend_invite" || action === "delete_member") {
     await requireAdministrator();
   } else {
-    await requireAdmin();
+    await requireModeratorPanel();
   }
 
   const supabase = await createClient();
@@ -125,10 +129,10 @@ const ROL_ERRORS: Record<string, string> = {
   "Membrul nu există în registru.": "Membrul nu există în registru.",
   "Nu poți retrage ultimul administrator al panoului.":
     "Nu poți retrage ultimul administrator al panoului.",
-  "Doar administratorii pot promova administratori.":
-    "Doar administratorii pot promova administratori.",
-  "Nu poți modifica rolul unui administrator.":
-    "Nu poți modifica rolul unui administrator.",
+  "Doar administratorii pot seta acest rol.":
+    "Doar administratorii pot seta acest rol.",
+  "Nu poți modifica rolul acestui cont.":
+    "Nu poți modifica rolul acestui cont.",
   "Nu îți poți modifica propriul rol.": "Nu îți poți modifica propriul rol.",
 };
 
@@ -136,7 +140,7 @@ export async function updateMembruRol(
   _prev: MembriActionState,
   formData: FormData,
 ): Promise<MembriActionState> {
-  const session = await requireAdmin();
+  const session = await requireModeratorPanel();
 
   const email = String(formData.get("email") ?? "")
     .trim()
@@ -147,13 +151,22 @@ export async function updateMembruRol(
     return { error: "Email lipsă." };
   }
 
-  const allowed = new Set(["membru_club", "editor", "administrator", "suspendat"]);
+  const allowed = new Set([
+    "membru_club",
+    "editor",
+    "moderator",
+    "administrator",
+    "suspendat",
+  ]);
   if (!allowed.has(rol)) {
     return { error: "Rol invalid." };
   }
 
-  if (rol === "administrator" && !session.isAdministrator) {
-    return { error: "Doar administratorii pot promova administratori." };
+  if (
+    (rol === "administrator" || rol === "moderator") &&
+    !session.isAdministrator
+  ) {
+    return { error: "Doar administratorii pot seta acest rol." };
   }
 
   if (email === session.email.toLowerCase()) {
@@ -184,11 +197,16 @@ export async function deleteMembruCerere(
   _prev: MembriActionState,
   formData: FormData,
 ): Promise<MembriActionState> {
+  const session = await requireAdministrator();
+
   const email = String(formData.get("email") ?? "")
     .trim()
     .toLowerCase();
   if (!email) {
     return { error: "Email lipsă." };
+  }
+  if (email === session.email.toLowerCase()) {
+    return { error: "Nu îți poți șterge propriul cont." };
   }
   return invokeMemberAuth("delete_member", email);
 }

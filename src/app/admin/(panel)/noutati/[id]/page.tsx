@@ -4,7 +4,7 @@ import { AdminFormPanel } from "@/app/admin/_components/AdminFormPanel";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { VersiuniAnterioare } from "@/app/admin/_components/versiuni/VersiuniAnterioare";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireModeratorPanel } from "@/lib/admin/auth";
 import { getPesteraIdsForNoutate } from "@/lib/noutati-pesteri-data";
 import { getNoutateEntryById } from "@/lib/noutati-data";
 import { getPesteriEntries } from "@/lib/pesteri-data";
@@ -41,7 +41,7 @@ export async function generateMetadata({
 export default async function EditNoutatePage({
   params,
 }: PageProps<"/admin/noutati/[id]">) {
-  await requireAdmin();
+  await requireModeratorPanel();
 
   const { id } = await params;
   const parsed = parseId(id);

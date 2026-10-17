@@ -35,9 +35,10 @@ export function statusMembruLabel(status: MembruRow["status"]) {
 }
 
 export const MEMBRU_ASSIGNABLE_ROLS = [
-  { value: "membru_club", label: "Membru" },
-  { value: "editor", label: "Editor" },
   { value: "administrator", label: "Administrator" },
+  { value: "moderator", label: "Moderator" },
+  { value: "editor", label: "Editor" },
+  { value: "membru_club", label: "Membru" },
   { value: "suspendat", label: "Suspendat" },
 ] as const;
 
@@ -45,7 +46,9 @@ export function membriAssignableRolOptions(canAssignAdministrator: boolean) {
   if (canAssignAdministrator) {
     return MEMBRU_ASSIGNABLE_ROLS;
   }
-  return MEMBRU_ASSIGNABLE_ROLS.filter((option) => option.value !== "administrator");
+  return MEMBRU_ASSIGNABLE_ROLS.filter(
+    (option) => option.value !== "administrator" && option.value !== "moderator",
+  );
 }
 
 export type MembruAssignableRol = (typeof MEMBRU_ASSIGNABLE_ROLS)[number]["value"];
@@ -57,6 +60,9 @@ export function membruAssignableRolFromRow(
   if (panelRole === "admin") {
     return "administrator";
   }
+  if (panelRole === "moderator") {
+    return "moderator";
+  }
   if (panelRole === "editor") {
     return "editor";
   }
@@ -66,13 +72,15 @@ export function membruAssignableRolFromRow(
   return "membru_club";
 }
 
-/** Rol în club / panou — prioritate: administrator panou, apoi editor, apoi status membru. */
 export function membruRolLabel(
   row: MembruRow,
   panelRole: AdminRole | null | undefined,
 ) {
   if (panelRole === "admin") {
     return "Administrator";
+  }
+  if (panelRole === "moderator") {
+    return "Moderator";
   }
   if (panelRole === "editor") {
     return "Editor";
@@ -89,4 +97,8 @@ export function membruRolLabel(
     default:
       return row.status;
   }
+}
+
+export function isProtectedPanelRole(panelRole: AdminRole | null | undefined) {
+  return panelRole === "admin" || panelRole === "moderator";
 }

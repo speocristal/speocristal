@@ -16,6 +16,7 @@ export const metadata: Metadata = { title: "Rapoarte de tură" };
 
 export default async function AdminRapoartePage() {
   const session = await requireAdmin();
+  const canDelete = session.canDeleteClubEntries;
   const entries = await getRapoarteTuraEntries();
   const [sters, pesteriByRaport] = await Promise.all([
     getRapoarteTuraSterse(),
@@ -27,7 +28,7 @@ export default async function AdminRapoartePage() {
       toolbar={
         <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <RapoarteTuraTabs
-            showSterseTab
+            showSterseTab={session.isAdministrator}
             stersCount={sters.length}
           />
           <Button nativeButton={false} render={<Link href={`${RAPOARTE_TURA_ADMIN_PATH}/nou`} />}>
@@ -52,6 +53,7 @@ export default async function AdminRapoartePage() {
         pesteriByRaport={pesteriByRaport}
         basePath={RAPOARTE_TURA_ADMIN_PATH}
         canEdit
+        canDelete={canDelete}
         pesteriLinkBasePath={PESTERI_CLUB_ADMIN_PATH}
       />
     </AdminShell>

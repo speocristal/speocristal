@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ExternalLinkIcon } from "lucide-react";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireModeratorPanel } from "@/lib/admin/auth";
 import { ISTORIE_PAGE_TITLE } from "@/lib/istorie";
 import { getIstorieIntroSection } from "@/lib/istorie-data";
 import { IstorieIntroForm } from "./IstorieIntroForm";
@@ -11,7 +11,7 @@ import { IstorieIntroForm } from "./IstorieIntroForm";
 export const metadata: Metadata = { title: `Descriere · ${ISTORIE_PAGE_TITLE}` };
 
 export default async function AdminIstorieDescrierePage() {
-  await requireAdmin();
+  await requireModeratorPanel();
   const intro = await getIstorieIntroSection();
 
   return (

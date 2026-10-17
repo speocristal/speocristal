@@ -33,6 +33,8 @@ import {
   SidebarSeparator,
   useSidebar,
 } from "@/components/admin-ui/sidebar";
+import { adminPanelRoleLabel } from "@/lib/account/profile-labels";
+import type { AdminRole } from "@/lib/admin/auth";
 import { logout } from "../actions";
 
 type AdminContentCounts = {
@@ -118,32 +120,27 @@ function sidebarLinkActive(pathname: string, href: string, exact: boolean) {
   return exact ? pathname === href : pathname.startsWith(href);
 }
 
-function panelRoleLabel(isAdministrator: boolean) {
-  return isAdministrator ? "Administrator" : "Editor";
-}
-
 export function AdminSidebar({
   email,
   counts,
   showSiteContent = true,
   showMembri = false,
   pendingMembriCount = 0,
-  isAdministrator = true,
+  panelRole = "admin",
 }: {
   email: string;
   counts: AdminContentCounts;
-  /** false pentru rol editor — ascunde „Conținut site”. */
+  /** false pentru editor club — ascunde „Conținut site”. */
   showSiteContent?: boolean;
-  /** Doar administrator — cereri membri. */
   showMembri?: boolean;
   pendingMembriCount?: number;
-  isAdministrator?: boolean;
+  panelRole?: AdminRole;
 }) {
   const pathname = usePathname();
   const { setOpenMobile } = useSidebar();
   const closeMobile = () => setOpenMobile(false);
   const initials = email.slice(0, 2).toUpperCase();
-  const roleLabel = panelRoleLabel(isAdministrator);
+  const roleLabel = adminPanelRoleLabel(panelRole);
 
   return (
     <Sidebar collapsible="icon" variant="inset">

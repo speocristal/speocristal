@@ -33,7 +33,7 @@ export default async function AdminMembriPage() {
       />
       <MembriListPanel
         rows={rows}
-        canManage
+        canManage={session.canManageMembri}
         canAssignAdministrator={session.isAdministrator}
         sessionEmail={session.email}
         panelRolesByEmail={panelRolesByEmail}

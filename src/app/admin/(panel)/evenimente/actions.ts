@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireModeratorPanel } from "@/lib/admin/auth";
 import {
   EVENIMENTE_ADMIN_PATH,
   EVENIMENTE_PUBLIC_PATH,
@@ -219,7 +219,7 @@ export async function createEvenimentEntry(
   _previous: EvenimentFormState,
   formData: FormData,
 ): Promise<EvenimentFormState> {
-  await requireAdmin();
+  await requireModeratorPanel();
 
   const parsed = parseEvenimentForm(formData);
   if (parsed.hasErrors) {
@@ -245,7 +245,7 @@ export async function updateEvenimentEntry(
   _previous: EvenimentFormState,
   formData: FormData,
 ): Promise<EvenimentFormState> {
-  await requireAdmin();
+  await requireModeratorPanel();
 
   const parsed = parseEvenimentForm(formData);
   if (parsed.hasErrors) {
@@ -279,7 +279,7 @@ export async function updateEvenimentEntry(
 }
 
 export async function deleteEvenimentEntry(formData: FormData) {
-  await requireAdmin();
+  await requireModeratorPanel();
 
   const id = Number(formData.get("id"));
   if (!Number.isInteger(id) || id <= 0) {

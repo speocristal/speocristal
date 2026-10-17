@@ -24,10 +24,12 @@ function MemberRowActions({
   row,
   canManage,
   canDeleteMember,
+  isSelf = false,
 }: {
   row: MembruRow;
   canManage: boolean;
   canDeleteMember: boolean;
+  isSelf?: boolean;
 }) {
   const wrapReset = useMembriAction(sendMembruPasswordReset);
   const wrapDelete = useMembriAction(deleteMembruCerere);
@@ -41,7 +43,7 @@ function MemberRowActions({
 
   const canResetPassword =
     row.status === "approved" || row.status === "suspended";
-  const canDelete = canDeleteMember && row.status === "approved";
+  const canDelete = canDeleteMember && row.status === "approved" && !isSelf;
 
   if (!canResetPassword && !canDelete) {
     return null;
@@ -157,6 +159,7 @@ export function MembriListPanel({
                       row={row}
                       canManage={canManage}
                       canDeleteMember={canAssignAdministrator}
+                      isSelf={row.email.toLowerCase() === sessionEmailLower}
                     />
                   </TableCell>
                 ) : null}

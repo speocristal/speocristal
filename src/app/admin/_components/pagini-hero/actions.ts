@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireModeratorPanel } from "@/lib/admin/auth";
 import {
   isPaginaHeroSectionSlug,
   isValidPaginaHeroCtaHref,
@@ -177,7 +177,7 @@ export async function savePaginaHeroAction(
   _previous: PaginaHeroFormState,
   formData: FormData,
 ): Promise<PaginaHeroFormState> {
-  await requireAdmin();
+  await requireModeratorPanel();
 
   const slugRaw = trimOrEmpty(formData.get("slug"));
   if (!isPaginaHeroSectionSlug(slugRaw)) {

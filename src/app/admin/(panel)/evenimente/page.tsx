@@ -20,7 +20,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/admin-ui/table";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireModeratorPanel } from "@/lib/admin/auth";
 import {
   evenimentExcerpt,
   evenimentPublicPath,
@@ -34,7 +34,7 @@ import { EvenimentePaginaVizibilitate } from "./EvenimentePaginaVizibilitate";
 export const metadata: Metadata = { title: "Evenimente" };
 
 export default async function AdminEvenimentePage() {
-  await requireAdmin();
+  await requireModeratorPanel();
   const [entries, paginaHero] = await Promise.all([
     getEvenimenteEntriesAdmin(),
     getPaginaHero("evenimente"),

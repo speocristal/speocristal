@@ -2,7 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireAdmin } from "@/lib/admin/auth";
+import {
+  requireAdmin,
+  requireAdministrator,
+  requireCanDeleteClubEntries,
+} from "@/lib/admin/auth";
 import { slugifyTitlu } from "@/lib/noutati";
 import {
   pesteraClubSlugForNume,
@@ -150,7 +154,7 @@ export async function updatePesteraClubEntry(
 }
 
 export async function deletePesteraClubEntry(formData: FormData) {
-  await requireAdmin();
+  await requireCanDeleteClubEntries();
 
   const id = Number(formData.get("id"));
   if (!Number.isInteger(id) || id <= 0) {
@@ -178,7 +182,7 @@ export async function deletePesteraClubEntry(formData: FormData) {
 }
 
 export async function restorePesteraClubEntry(formData: FormData) {
-  await requireAdmin();
+  await requireAdministrator();
 
   const id = Number(formData.get("id"));
   if (!Number.isInteger(id) || id <= 0) {
@@ -228,7 +232,7 @@ export async function restorePesteraClubEntry(formData: FormData) {
 }
 
 export async function purgePesteraClubEntry(formData: FormData) {
-  await requireAdmin();
+  await requireAdministrator();
 
   const id = Number(formData.get("id"));
   if (!Number.isInteger(id) || id <= 0) {

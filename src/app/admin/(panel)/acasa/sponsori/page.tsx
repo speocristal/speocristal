@@ -3,14 +3,14 @@ import Link from "next/link";
 import { ExternalLinkIcon } from "lucide-react";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireModeratorPanel } from "@/lib/admin/auth";
 import { getHomeAdminContent } from "@/lib/home-data";
 import { HomeSponsorsForm } from "../HomeSponsorsForm";
 
 export const metadata: Metadata = { title: "Sponsori · Acasă" };
 
 export default async function AdminAcasaSponsoriPage() {
-  await requireAdmin();
+  await requireModeratorPanel();
   const { sponsori } = await getHomeAdminContent();
 
   return (

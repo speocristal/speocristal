@@ -28,7 +28,8 @@ import { PesteriClubTabs } from "./PesteriClubTabs";
 export const metadata: Metadata = { title: "Registru peșteri" };
 
 export default async function AdminPesteriClubPage() {
-  await requireAdmin();
+  const session = await requireAdmin();
+  const canDelete = session.canDeleteClubEntries;
   const entries = await getPesteriClubEntries();
   const sters = await getPesteriClubSterse();
 
@@ -37,7 +38,7 @@ export default async function AdminPesteriClubPage() {
       toolbar={
         <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <PesteriClubTabs
-            showSterseTab
+            showSterseTab={session.isAdministrator}
             stersCount={sters.length}
           />
           <Button
@@ -107,7 +108,9 @@ export default async function AdminPesteriClubPage() {
                         >
                           <PencilIcon />
                         </Button>
-                        <DeletePesteraClubButton id={entry.id} label={title} />
+                        {canDelete ? (
+                          <DeletePesteraClubButton id={entry.id} label={title} />
+                        ) : null}
                       </div>
                     </TableCell>
                   </TableRow>

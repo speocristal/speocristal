@@ -1,13 +1,22 @@
 import type { AdminSession } from "@/lib/admin/auth";
 import type { MemberStatus } from "@/lib/member/auth";
 
-export function adminPanelRoleLabel(isAdministrator: boolean) {
-  return isAdministrator ? "Administrator" : "Editor";
+export function adminPanelRoleLabel(role: AdminSession["role"]) {
+  switch (role) {
+    case "admin":
+      return "Administrator";
+    case "moderator":
+      return "Moderator";
+    case "editor":
+      return "Editor";
+    default:
+      return "Administrator";
+  }
 }
 
 export function sessionRoleLabel(session: AdminSession) {
   if (session.isAdmin) {
-    return adminPanelRoleLabel(session.isAdministrator);
+    return adminPanelRoleLabel(session.role);
   }
   return "Membru club";
 }

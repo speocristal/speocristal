@@ -3,14 +3,14 @@ import Link from "next/link";
 import { ExternalLinkIcon } from "lucide-react";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireModeratorPanel } from "@/lib/admin/auth";
 import { getHomeAdminContent } from "@/lib/home-data";
 import { HomeFaqForm } from "../HomeFaqForm";
 
 export const metadata: Metadata = { title: "FAQ · Acasă" };
 
 export default async function AdminAcasaFaqPage() {
-  await requireAdmin();
+  await requireModeratorPanel();
   const { faq } = await getHomeAdminContent();
 
   return (

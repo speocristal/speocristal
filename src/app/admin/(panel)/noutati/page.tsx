@@ -22,7 +22,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/admin-ui/table";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireModeratorPanel } from "@/lib/admin/auth";
 import {
   noutateCategorieLabel,
   noutateDataAfisata,
@@ -42,7 +42,7 @@ const dateFormatter = new Intl.DateTimeFormat("ro-RO", {
 });
 
 export default async function AdminNoutatiPage() {
-  await requireAdmin();
+  await requireModeratorPanel();
   const entries = await getNoutatiEntries();
   const pesteraCounts = await getPesteraCountsForNoutati(entries.map((e) => e.id));
 

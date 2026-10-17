@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireModeratorPanel } from "@/lib/admin/auth";
 import {
   PESTERA_SLUG_RE,
   PESTERI_ADMIN_PATH,
@@ -228,7 +228,7 @@ export async function createPesteraEntry(
   _previous: PesteraFormState,
   formData: FormData,
 ): Promise<PesteraFormState> {
-  await requireAdmin();
+  await requireModeratorPanel();
 
   const parsed = parsePesteraForm(formData);
   if (parsed.hasErrors) {
@@ -254,7 +254,7 @@ export async function updatePesteraEntry(
   _previous: PesteraFormState,
   formData: FormData,
 ): Promise<PesteraFormState> {
-  await requireAdmin();
+  await requireModeratorPanel();
 
   const parsed = parsePesteraForm(formData);
   if (parsed.hasErrors) {
@@ -287,7 +287,7 @@ export async function updatePesteraEntry(
 }
 
 export async function deletePesteraEntry(formData: FormData) {
-  await requireAdmin();
+  await requireModeratorPanel();
 
   const id = Number(formData.get("id"));
   if (!Number.isInteger(id) || id <= 0) {

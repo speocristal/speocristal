@@ -2,7 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireAdmin } from "@/lib/admin/auth";
+import {
+  requireAdmin,
+  requireAdministrator,
+  requireCanDeleteClubEntries,
+} from "@/lib/admin/auth";
 import { isEmptyNoutateHtml, sanitizeNoutateHtml } from "@/lib/noutati-html";
 import {
   RAPOARTE_TURA_ADMIN_PATH,
@@ -406,7 +410,7 @@ export async function updateRaportTuraEntry(
 }
 
 export async function deleteRaportTuraEntry(formData: FormData) {
-  await requireAdmin();
+  await requireCanDeleteClubEntries();
 
   const id = Number(formData.get("id"));
   if (!Number.isInteger(id) || id <= 0) {
@@ -435,7 +439,7 @@ export async function deleteRaportTuraEntry(formData: FormData) {
 }
 
 export async function restoreRaportTuraEntry(formData: FormData) {
-  await requireAdmin();
+  await requireAdministrator();
 
   const id = Number(formData.get("id"));
   if (!Number.isInteger(id) || id <= 0) {
@@ -488,7 +492,7 @@ export async function restoreRaportTuraEntry(formData: FormData) {
 }
 
 export async function purgeRaportTuraEntry(formData: FormData) {
-  await requireAdmin();
+  await requireAdministrator();
 
   const id = Number(formData.get("id"));
   if (!Number.isInteger(id) || id <= 0) {

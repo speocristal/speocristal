@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { AdminFormPanel } from "@/app/admin/_components/AdminFormPanel";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireModeratorPanel } from "@/lib/admin/auth";
 import { formatEvenimentInterval } from "@/lib/evenimente";
 import { getEvenimentEntryById } from "@/lib/evenimente-data";
 import { updateEvenimentEntry } from "../actions";
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
 }
 
 export default async function EditEvenimentPage({ params }: PageParams) {
-  await requireAdmin();
+  await requireModeratorPanel();
 
   const { id } = await params;
   const parsed = parseId(id);

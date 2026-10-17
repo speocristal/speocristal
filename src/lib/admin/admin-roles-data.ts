@@ -20,7 +20,14 @@ export async function getAdminPanelRolesByEmail(): Promise<
     if (!email) {
       continue;
     }
-    map[email] = row.role === "editor" ? "editor" : "admin";
+    const role = row.role;
+    if (role === "moderator") {
+      map[email] = "moderator";
+    } else if (role === "editor") {
+      map[email] = "editor";
+    } else {
+      map[email] = "admin";
+    }
   }
   return map;
 }

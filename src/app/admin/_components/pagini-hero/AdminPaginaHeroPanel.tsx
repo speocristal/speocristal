@@ -4,7 +4,7 @@ import { ExternalLinkIcon } from "lucide-react";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { Button } from "@/components/admin-ui/button";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireModeratorPanel } from "@/lib/admin/auth";
 import {
   PAGINA_HERO_LABELS,
   PAGINA_HERO_PUBLIC_PATHS,
@@ -19,7 +19,7 @@ export function paginaHeroSectionMetadata(slug: PaginaHeroSectionSlug): Metadata
 }
 
 export async function AdminPaginaHeroPanel({ slug }: { slug: PaginaHeroSectionSlug }) {
-  await requireAdmin();
+  await requireModeratorPanel();
   const row = await getPaginaHeroRow(slug);
 
   return (

@@ -35,7 +35,7 @@ export async function generateMetadata({
 export default async function EditPesteraClubPage({
   params,
 }: PageProps<"/admin/pesteri-club/[id]/edit">) {
-  await requireAdmin();
+  const session = await requireAdmin();
   const { id: rawId } = await params;
   const id = parseId(rawId);
   if (!id) {
@@ -60,7 +60,9 @@ export default async function EditPesteraClubPage({
         </Button>
       }
       toolbar={
-        <DeletePesteraClubButton id={entry.id} label={title} appearance="full" />
+        session.canDeleteClubEntries ? (
+          <DeletePesteraClubButton id={entry.id} label={title} appearance="full" />
+        ) : undefined
       }
     >
       <AdminPageIntro title={`Editează: ${title}`} description="Modifică numele din registru." />

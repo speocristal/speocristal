@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireModeratorPanel } from "@/lib/admin/auth";
 import { ISTORIE_ADMIN_PATH, ISTORIE_LIMITS, ISTORIE_PUBLIC_PATH } from "@/lib/istorie";
 import { isAllowedPublicImageUrl } from "@/lib/storage-images";
 import { isEmptyNoutateHtml, sanitizeNoutateHtml } from "@/lib/noutati-html";
@@ -86,7 +86,7 @@ export async function createIstorieEntry(
   _previous: IstorieFormState,
   formData: FormData,
 ): Promise<IstorieFormState> {
-  await requireAdmin();
+  await requireModeratorPanel();
 
   const parsed = parseIstorieForm(formData);
   if (parsed.hasErrors) {
@@ -114,7 +114,7 @@ export async function updateIstorieEntry(
   _previous: IstorieFormState,
   formData: FormData,
 ): Promise<IstorieFormState> {
-  await requireAdmin();
+  await requireModeratorPanel();
 
   const parsed = parseIstorieForm(formData);
   if (parsed.hasErrors) {
@@ -149,7 +149,7 @@ export async function updateIstorieEntry(
 }
 
 export async function deleteIstorieEntry(formData: FormData) {
-  await requireAdmin();
+  await requireModeratorPanel();
 
   const id = Number(formData.get("id"));
   if (!Number.isInteger(id) || id <= 0) {

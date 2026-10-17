@@ -67,10 +67,10 @@ export default async function AdminPanelLayout({
             <AdminSidebar
               email={session.email}
               counts={counts}
-              showSiteContent
+              showSiteContent={session.canManageSiteContent}
               showMembri
               pendingMembriCount={pendingMembriCount}
-              isAdministrator={session.isAdministrator}
+              panelRole={session.role}
             />
             <SidebarInset className="admin-main-panel flex min-h-0 flex-1 flex-col overflow-hidden shadow-none! md:rounded-[1.75rem]! md:shadow-none!">
               <div className="admin-main-panel-scroll flex min-h-0 flex-1 flex-col overflow-y-auto">

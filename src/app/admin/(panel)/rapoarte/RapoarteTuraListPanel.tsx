@@ -25,6 +25,7 @@ type RapoarteTuraListPanelProps = {
   pesteriByRaport: Map<number, PesteraClubLinkSummary[]>;
   basePath: string;
   canEdit: boolean;
+  canDelete?: boolean;
   pesteriLinkBasePath?: string;
 };
 
@@ -33,6 +34,7 @@ export function RapoarteTuraListPanel({
   pesteriByRaport,
   basePath,
   canEdit,
+  canDelete = false,
   pesteriLinkBasePath,
 }: RapoarteTuraListPanelProps) {
   if (entries.length === 0) {
@@ -146,7 +148,9 @@ export function RapoarteTuraListPanel({
                       >
                         <PencilIcon />
                       </Button>
-                      <DeleteRaportTuraButton id={entry.id} label={title} />
+                      {canDelete ? (
+                        <DeleteRaportTuraButton id={entry.id} label={title} />
+                      ) : null}
                     </div>
                   </TableCell>
                 ) : null}

@@ -13,7 +13,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/admin-ui/table";
-import { requireAdmin } from "@/lib/admin/auth";
+import { requireModeratorPanel } from "@/lib/admin/auth";
 import { getContactMessages } from "@/lib/contact-messages-data";
 
 export const metadata: Metadata = { title: "Mesaje contact" };
@@ -27,7 +27,7 @@ const dateFormatter = new Intl.DateTimeFormat("ro-RO", {
 });
 
 export default async function AdminContactMesajePage() {
-  await requireAdmin();
+  await requireModeratorPanel();
 
   let messages: Awaited<ReturnType<typeof getContactMessages>> = [];
   let loadError: string | null = null;

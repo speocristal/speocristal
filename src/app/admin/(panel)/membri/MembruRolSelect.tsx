@@ -7,6 +7,7 @@ import { updateMembruRol } from "./actions";
 import { useMembriAction } from "./membri-shared";
 import {
   membriAssignableRolOptions,
+  isProtectedPanelRole,
   membruAssignableRolFromRow,
   membruRolLabel,
   type MembruAssignableRol,
@@ -68,8 +69,8 @@ export function MembruRolSelect({
   }
 
   const options = membriAssignableRolOptions(canAssignAdministrator);
-  const isPanelAdmin = panelRole === "admin";
-  const selectDisabled = pending || (!canAssignAdministrator && isPanelAdmin);
+  const selectDisabled =
+    pending || (!canAssignAdministrator && isProtectedPanelRole(panelRole));
 
   return (
     <form action={action}>
