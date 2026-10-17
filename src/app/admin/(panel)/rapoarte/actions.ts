@@ -39,6 +39,7 @@ type FieldName =
   | "echipamentLasatInPestera"
   | "fisaEchipare"
   | "galerie"
+  | "galerieSedinta"
   | "pesteriClubIds";
 
 export type RaportTuraFormValues = {
@@ -58,6 +59,7 @@ export type RaportTuraFormValues = {
   echipamentLasatInPestera: string;
   fisaEchipare: string;
   galerie: string[];
+  galerieSedinta: string[];
   pesteriClubIds: number[];
 };
 
@@ -107,6 +109,7 @@ function parseRaportTuraForm(formData: FormData) {
     ),
     fisaEchipare: String(formData.get("fisaEchipare") ?? "").trim(),
     galerie: formData.getAll("galerie").map(String).filter(Boolean),
+    galerieSedinta: formData.getAll("galerieSedinta").map(String).filter(Boolean),
     pesteriClubIds: formData
       .getAll("pesteriClubIds")
       .map((value) => Number(value))
@@ -207,6 +210,13 @@ function parseRaportTuraForm(formData: FormData) {
     fieldErrors.galerie = "Galeria conține o adresă de imagine nepermisă.";
   }
 
+  const galerieSedinta = [...new Set(values.galerieSedinta)];
+  if (galerieSedinta.length > RAPOARTE_TURA_LIMITS.galerieSedinta) {
+    fieldErrors.galerieSedinta = `Raportul de ședință poate avea cel mult ${RAPOARTE_TURA_LIMITS.galerieSedinta} imagini.`;
+  } else if (!galerieSedinta.every(isImageUrl)) {
+    fieldErrors.galerieSedinta = "Raportul de ședință conține o adresă de imagine nepermisă.";
+  }
+
   const uniquePesteriClubIds = [...new Set(values.pesteriClubIds)];
   if (uniquePesteriClubIds.length > RAPOARTE_TURA_LIMITS.pesteriClub) {
     fieldErrors.pesteriClubIds = `Poți selecta cel mult ${RAPOARTE_TURA_LIMITS.pesteriClub} peșteri.`;
@@ -235,6 +245,7 @@ function parseRaportTuraForm(formData: FormData) {
           fisa_echipare: values.fisaEchipare || null,
           imagine_coperta: null,
           galerie,
+          galerie_sedinta: galerieSedinta,
         }
       : null;
 

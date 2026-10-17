@@ -8,8 +8,10 @@ import { requireAdmin } from "@/lib/admin/auth";
 import { RAPOARTE_TURA_ADMIN_PATH } from "@/lib/rapoarte-tura";
 import { getPesteriClubMapForRapoarte } from "@/lib/rapoarte-tura-pesteri-club-data";
 import { PESTERI_CLUB_ADMIN_PATH } from "@/lib/pesteri-club";
+import { getMembriForRapoartePicker } from "@/lib/member/data";
+import { pesteriByRaportToRecord } from "@/lib/rapoarte-tura-list-filters";
 import { getRapoarteTuraEntries, getRapoarteTuraSterse } from "@/lib/rapoarte-tura-data";
-import { RapoarteTuraListPanel } from "./RapoarteTuraListPanel";
+import { RapoarteTuraListWithFilters } from "./RapoarteTuraListWithFilters";
 import { RapoarteTuraTabs } from "./RapoarteTuraTabs";
 
 export const metadata: Metadata = { title: "Rapoarte de tură" };
@@ -18,9 +20,10 @@ export default async function AdminRapoartePage() {
   const session = await requireAdmin();
   const canDelete = session.canDeleteClubEntries;
   const entries = await getRapoarteTuraEntries();
-  const [sters, pesteriByRaport] = await Promise.all([
+  const [sters, pesteriByRaport, membriForParticipant] = await Promise.all([
     getRapoarteTuraSterse(),
     getPesteriClubMapForRapoarte(entries.map((e) => e.id)),
+    getMembriForRapoartePicker(),
   ]);
 
   return (
@@ -48,9 +51,10 @@ export default async function AdminRapoartePage() {
         }
       />
 
-      <RapoarteTuraListPanel
+      <RapoarteTuraListWithFilters
         entries={entries}
-        pesteriByRaport={pesteriByRaport}
+        pesteriByRaportRecord={pesteriByRaportToRecord(pesteriByRaport)}
+        membriForParticipant={membriForParticipant}
         basePath={RAPOARTE_TURA_ADMIN_PATH}
         canEdit
         canDelete={canDelete}

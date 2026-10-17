@@ -618,6 +618,7 @@ export type Database = {
           completat_de: string | null;
           completat_la: string | null;
           galerie: string[];
+          galerie_sedinta: string[];
           sters_la: string | null;
           created_at: string;
           updated_at: string;
@@ -646,6 +647,7 @@ export type Database = {
           completat_de?: string | null;
           completat_la?: string | null;
           galerie?: string[];
+          galerie_sedinta?: string[];
           sters_la?: string | null;
           created_at?: string;
           updated_at?: string;
@@ -674,6 +676,7 @@ export type Database = {
           completat_de?: string | null;
           completat_la?: string | null;
           galerie?: string[];
+          galerie_sedinta?: string[];
           sters_la?: string | null;
           created_at?: string;
           updated_at?: string;

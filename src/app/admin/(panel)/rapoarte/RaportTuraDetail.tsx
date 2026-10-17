@@ -268,7 +268,23 @@ export function RaportTuraDetail({
 
         {galerieUrls.length > 0 ? (
           <section className="border-t border-border/60 pt-8">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+              Galerie foto
+            </h2>
             <NoutateGalerie urls={galerieUrls} titlu={title} layout="mosaic" />
+          </section>
+        ) : null}
+
+        {(entry.galerie_sedinta?.length ?? 0) > 0 ? (
+          <section className="border-t border-border/60 pt-8">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+              Raport ședință
+            </h2>
+            <NoutateGalerie
+              urls={entry.galerie_sedinta}
+              titlu={`${title} — ședință`}
+              layout="mosaic"
+            />
           </section>
         ) : null}
       </div>

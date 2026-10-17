@@ -118,6 +118,12 @@ export function buildRaportTuraExportPayload(
   for (const [index, url] of raportTuraGalerieUrls(entry).entries()) {
     attachments.push({ label: `Galerie foto ${index + 1}`, url });
   }
+  for (const [index, url] of (entry.galerie_sedinta ?? []).entries()) {
+    const trimmed = url?.trim();
+    if (trimmed) {
+      attachments.push({ label: `Raport ședință ${index + 1}`, url: trimmed });
+    }
+  }
 
   return {
     title: `Raport de tură nr. ${entry.nr}`,

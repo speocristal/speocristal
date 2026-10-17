@@ -40,6 +40,7 @@ export const RAPOARTE_TURA_LIMITS = {
   echipamentViitor: 2000,
   echipamentLasatInPestera: 2000,
   galerie: 15,
+  galerieSedinta: 5,
   pesteriClub: 20,
 } as const;
 

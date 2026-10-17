@@ -21,6 +21,7 @@ import {
   type RaportTuraEntry,
 } from "@/lib/rapoarte-tura";
 import { CoverUploader } from "./CoverUploader";
+import { GalerieSedintaUploader } from "./GalerieSedintaUploader";
 import { GalerieUploader } from "./GalerieUploader";
 import { RichTextEditor } from "./RichTextEditor";
 import type { RaportTuraFormState } from "./actions";
@@ -69,6 +70,7 @@ function valuesFromEntry(entry: RaportTuraEntry) {
     echipamentLasatInPestera: entry.echipament_lasat_in_pestera ?? "",
     fisaEchipare: entry.fisa_echipare ?? "",
     galerie: entry.galerie ?? [],
+    galerieSedinta: entry.galerie_sedinta ?? [],
     pesteriClubIds: [] as number[],
   };
 }
@@ -110,6 +112,7 @@ export function RaportTuraForm({
           echipamentLasatInPestera: "",
           fisaEchipare: "",
           galerie: [] as string[],
+          galerieSedinta: [] as string[],
           pesteriClubIds: defaultPesteriClubIds,
         });
 
@@ -398,6 +401,20 @@ export function RaportTuraForm({
             onError={setUploadError}
           />
           {errors?.galerie ? <FieldError>{errors.galerie}</FieldError> : null}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.galerieSedinta) || undefined}>
+          <FieldLabel>Raport ședință</FieldLabel>
+          <FieldDescription>
+            Opțional — fotografii de la ședința de raport (max.{" "}
+            {RAPOARTE_TURA_LIMITS.galerieSedinta}).
+          </FieldDescription>
+          <GalerieSedintaUploader
+            name="galerieSedinta"
+            defaultValue={values.galerieSedinta}
+            onError={setUploadError}
+          />
+          {errors?.galerieSedinta ? <FieldError>{errors.galerieSedinta}</FieldError> : null}
         </Field>
 
         {uploadError ? (
