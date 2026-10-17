@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MountainIcon, PencilIcon, PlusIcon } from "lucide-react";
+import { ExternalLinkIcon, MountainIcon, PencilIcon, PlusIcon } from "lucide-react";
 import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
@@ -93,6 +93,15 @@ export default async function AdminPesteriClubPage() {
                     </TableCell>
                     <TableCell className="px-5 text-right">
                       <div className="flex items-center justify-end gap-1">
+                        <Button
+                          variant="ghost"
+                          size="icon-sm"
+                          aria-label={`Deschide ${title}`}
+                          nativeButton={false}
+                          render={<Link href={`${PESTERI_CLUB_ADMIN_PATH}/${entry.id}`} />}
+                        >
+                          <ExternalLinkIcon />
+                        </Button>
                         <Button
                           variant="ghost"
                           size="icon-sm"

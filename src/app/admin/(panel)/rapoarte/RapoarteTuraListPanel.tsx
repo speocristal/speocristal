@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ImagesIcon, PencilIcon } from "lucide-react";
+import { ExternalLinkIcon, ImagesIcon, PencilIcon } from "lucide-react";
 import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
 import { Button } from "@/components/admin-ui/button";
 import {
@@ -59,11 +59,9 @@ export function RapoarteTuraListPanel({
             <TableHead className="hidden px-5 text-right lg:table-cell">
               <span className="sr-only">Imagini</span>
             </TableHead>
-            {canEdit ? (
-              <TableHead className="w-28 px-5 text-right">
-                <span className="sr-only">Acțiuni</span>
-              </TableHead>
-            ) : null}
+            <TableHead className="w-28 px-5 text-right">
+              <span className="sr-only">Acțiuni</span>
+            </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -123,9 +121,18 @@ export function RapoarteTuraListPanel({
                     </span>
                   ) : null}
                 </TableCell>
-                {canEdit ? (
-                  <TableCell className="px-5 text-right">
-                    <div className="flex items-center justify-end gap-1">
+                <TableCell className="px-5 text-right">
+                  <div className="flex items-center justify-end gap-1">
+                    <Button
+                      variant="ghost"
+                      size="icon-sm"
+                      aria-label={`Deschide ${title}`}
+                      nativeButton={false}
+                      render={<Link href={detailHref} />}
+                    >
+                      <ExternalLinkIcon />
+                    </Button>
+                    {canEdit ? (
                       <Button
                         variant="ghost"
                         size="icon-sm"
@@ -135,12 +142,12 @@ export function RapoarteTuraListPanel({
                       >
                         <PencilIcon />
                       </Button>
-                      {canDelete ? (
-                        <DeleteRaportTuraButton id={entry.id} label={title} />
-                      ) : null}
-                    </div>
-                  </TableCell>
-                ) : null}
+                    ) : null}
+                    {canEdit && canDelete ? (
+                      <DeleteRaportTuraButton id={entry.id} label={title} />
+                    ) : null}
+                  </div>
+                </TableCell>
               </TableRow>
             );
           })}

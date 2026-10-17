@@ -119,7 +119,11 @@ const CLUB_LINKS = [
 ] as const;
 
 function sidebarLinkActive(pathname: string, href: string, exact: boolean) {
-  return exact ? pathname === href : pathname.startsWith(href);
+  if (exact) {
+    return pathname === href;
+  }
+  // Segment complet: "/admin/pesteri" nu trebuie să se potrivească cu "/admin/pesteri-club".
+  return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export function AdminSidebar({
