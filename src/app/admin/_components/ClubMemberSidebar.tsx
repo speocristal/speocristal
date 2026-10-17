@@ -31,7 +31,7 @@ import {
 const LINKS = [
   { href: MEMBER_HOME_PATH, label: "Acasă", Icon: HomeIcon, exact: true },
   { href: MEMBER_RAPOARTE_PATH, label: "Rapoarte de tură", Icon: ClipboardListIcon, exact: false },
-  { href: MEMBER_DIRECTORY_PATH, label: "Membri club", Icon: UsersIcon, exact: true },
+  { href: MEMBER_DIRECTORY_PATH, label: "Membri club", Icon: UsersIcon, exact: false },
 ] as const;
 
 function isActive(pathname: string, href: string, exact: boolean) {

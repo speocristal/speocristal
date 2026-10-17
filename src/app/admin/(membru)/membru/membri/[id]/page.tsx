@@ -7,7 +7,7 @@ import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { MembruProfileView } from "@/app/admin/_components/MembruProfileView";
 import { Button } from "@/components/admin-ui/button";
 import { requireApprovedMember } from "@/lib/member/auth";
-import { getMembriDirectorClub, getMembruById } from "@/lib/member/data";
+import { getMembruProfileForClubMember } from "@/lib/member/club-profile";
 import { MEMBER_DIRECTORY_PATH, MEMBER_PROFILE_PATH } from "@/lib/member/paths";
 
 type PageParams = { params: Promise<{ id: string }> };
@@ -26,7 +26,7 @@ function displayName(prenume: string | null, nume: string | null, email: string)
 export async function generateMetadata({ params }: PageParams): Promise<Metadata> {
   const { id } = await params;
   const parsed = parseId(id);
-  const member = parsed ? await getMembruById(parsed) : null;
+  const member = parsed ? await getMembruProfileForClubMember(parsed) : null;
   if (!member) {
     return { title: "Profil membru" };
   }
@@ -47,13 +47,8 @@ export default async function MemberMembruProfilePage({ params }: PageParams) {
     redirect(MEMBER_PROFILE_PATH);
   }
 
-  const [member, directory] = await Promise.all([
-    getMembruById(parsed),
-    getMembriDirectorClub(),
-  ]);
-
-  const inDirectory = directory.some((row) => row.id === parsed);
-  if (!member || !inDirectory || !["approved", "suspended"].includes(member.status)) {
+  const member = await getMembruProfileForClubMember(parsed);
+  if (!member) {
     notFound();
   }
 
