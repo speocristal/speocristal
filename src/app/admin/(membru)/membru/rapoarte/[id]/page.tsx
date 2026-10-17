@@ -6,9 +6,16 @@ import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { Button } from "@/components/admin-ui/button";
 import { RaportTuraDetail } from "@/app/admin/(panel)/rapoarte/RaportTuraDetail";
+import { RaportTuraCompletareDialog } from "@/app/admin/(panel)/rapoarte/RaportTuraCompletareDialog";
 import { requireApprovedMember } from "@/lib/member/auth";
+import { raportIntocmitMatchesUser } from "@/lib/rapoarte-tura-intocmit";
+import { getRaportViewerLabel } from "@/lib/rapoarte-tura-viewer";
 import { MEMBER_RAPOARTE_PATH } from "@/lib/member/auth";
-import { raportTuraListTitle } from "@/lib/rapoarte-tura";
+import {
+  raportTuraGalerieUrls,
+  raportTuraHasCompletareSaved,
+  raportTuraListTitle,
+} from "@/lib/rapoarte-tura";
 import { getPesteriClubForRaport } from "@/lib/rapoarte-tura-pesteri-club-data";
 import { getRaportTuraEntryById } from "@/lib/rapoarte-tura-data";
 
@@ -38,7 +45,7 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
 }
 
 export default async function MemberRaportDetailPage({ params }: PageParams) {
-  await requireApprovedMember();
+  const { session } = await requireApprovedMember();
 
   const { id } = await params;
   const parsed = parseId(id);
@@ -53,6 +60,10 @@ export default async function MemberRaportDetailPage({ params }: PageParams) {
   if (!entry) {
     notFound();
   }
+
+  const detailPath = `${MEMBER_RAPOARTE_PATH}/${entry.id}`;
+  const viewerLabel = await getRaportViewerLabel(session.email);
+  const canComplete = !raportIntocmitMatchesUser(entry.intocmit, viewerLabel);
 
   return (
     <AdminShell
@@ -70,6 +81,18 @@ export default async function MemberRaportDetailPage({ params }: PageParams) {
       <AdminPageIntro
         title={raportTuraListTitle(entry)}
         description={`Ultima modificare: ${dateFormatter.format(new Date(entry.updated_at))}`}
+        actions={
+          canComplete ? (
+            <RaportTuraCompletareDialog
+              raportId={entry.id}
+              defaultValue={entry.completare ?? ""}
+              defaultGalerie={raportTuraGalerieUrls(entry)}
+              hasCompletareSaved={raportTuraHasCompletareSaved(entry)}
+              formKey={`${entry.id}:${entry.updated_at}:completare`}
+              revalidatePath={detailPath}
+            />
+          ) : undefined
+        }
       />
       <RaportTuraDetail entry={entry} pesteriClub={pesteriClub} />
     </AdminShell>

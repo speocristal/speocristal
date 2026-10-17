@@ -580,6 +580,10 @@ export type Database = {
           echipament_lasat_in_pestera: string | null;
           fisa_echipare: string | null;
           imagine_coperta: string | null;
+          completare: string | null;
+          completare_galerie: string[];
+          completat_de: string | null;
+          completat_la: string | null;
           galerie: string[];
           sters_la: string | null;
           created_at: string;
@@ -604,6 +608,10 @@ export type Database = {
           echipament_lasat_in_pestera?: string | null;
           fisa_echipare?: string | null;
           imagine_coperta?: string | null;
+          completare?: string | null;
+          completare_galerie?: string[];
+          completat_de?: string | null;
+          completat_la?: string | null;
           galerie?: string[];
           sters_la?: string | null;
           created_at?: string;
@@ -628,6 +636,10 @@ export type Database = {
           echipament_lasat_in_pestera?: string | null;
           fisa_echipare?: string | null;
           imagine_coperta?: string | null;
+          completare?: string | null;
+          completare_galerie?: string[];
+          completat_de?: string | null;
+          completat_la?: string | null;
           galerie?: string[];
           sters_la?: string | null;
           created_at?: string;
@@ -700,6 +712,10 @@ export type Database = {
       };
       membru_set_rol: {
         Args: { p_email: string; p_rol: string };
+        Returns: undefined;
+      };
+      raport_tura_salveaza_completare: {
+        Args: { p_raport_id: number; p_completare: string; p_galerie?: string[] };
         Returns: undefined;
       };
       membri_director_club: {

@@ -1,0 +1,73 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { getAdminSession } from "@/lib/admin/auth";
+import { requireApprovedMember } from "@/lib/member/auth";
+import { isEmptyNoutateHtml, sanitizeNoutateHtml } from "@/lib/noutati-html";
+import { RAPOARTE_TURA_LIMITS } from "@/lib/rapoarte-tura";
+import { isAllowedPublicImageUrl } from "@/lib/storage-images";
+import { createClient } from "@/lib/supabase/server";
+
+export type RaportCompletareState = { error?: string; success?: string } | undefined;
+
+async function assertCanContributeToRaport() {
+  const admin = await getAdminSession();
+  if (admin?.isAdmin) {
+    return;
+  }
+  await requireApprovedMember();
+}
+
+export async function saveRaportTuraCompletare(
+  raportId: number,
+  detailPath: string,
+  _prev: RaportCompletareState,
+  formData: FormData,
+): Promise<RaportCompletareState> {
+  await assertCanContributeToRaport();
+
+  const completare = sanitizeNoutateHtml(String(formData.get("completare") ?? ""));
+  const galerie = [...new Set(formData.getAll("galerie").map(String).filter(Boolean))];
+
+  if (galerie.length > RAPOARTE_TURA_LIMITS.galerie) {
+    return {
+      error: `Galeria poate avea cel mult ${RAPOARTE_TURA_LIMITS.galerie} imagini.`,
+    };
+  }
+
+  if (!galerie.every(isAllowedPublicImageUrl)) {
+    return { error: "Galeria conține o adresă de imagine nepermisă." };
+  }
+
+  if (isEmptyNoutateHtml(completare) && galerie.length === 0) {
+    return { error: "Adaugă text sau cel puțin o imagine în completare." };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("raport_tura_salveaza_completare", {
+    p_raport_id: raportId,
+    p_completare: completare,
+    p_galerie: galerie,
+  });
+
+  if (error) {
+    const msg = error.message ?? "";
+    if (msg.includes("Întocmitul poate edita")) {
+      return { error: "Ești întocmitul raportului — folosește Editează pentru modificări." };
+    }
+    if (msg.includes("Galeria poate avea")) {
+      return { error: msg };
+    }
+    if (msg.includes("Adaugă text")) {
+      return { error: "Adaugă text sau cel puțin o imagine în completare." };
+    }
+    if (msg.includes("Acces interzis")) {
+      return { error: "Nu ai drepturi să completezi acest raport." };
+    }
+    return { error: msg || "Nu s-a putut salva completarea." };
+  }
+
+  revalidatePath(detailPath);
+  revalidatePath("/admin/rapoarte");
+  return { success: "Completare salvată." };
+}

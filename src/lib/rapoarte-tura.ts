@@ -1,9 +1,31 @@
 import type { Tables } from "@/lib/supabase/database.types";
-import { NOUTATI_LIMITS, slugifyTitlu, stripHtml } from "@/lib/noutati";
+import { slugifyTitlu, stripHtml } from "@/lib/noutati";
 
 export type RaportTuraEntry = Tables<"rapoarte_tura">;
 
 export const RAPOARTE_TURA_ADMIN_PATH = "/admin/rapoarte";
+
+/** Galerie unică a raportului (include eventuale imagini vechi din completare_galerie). */
+export function raportTuraGalerieUrls(entry: Pick<RaportTuraEntry, "galerie" | "completare_galerie">) {
+  const seen = new Set<string>();
+  const urls: string[] = [];
+  for (const url of [...(entry.galerie ?? []), ...(entry.completare_galerie ?? [])]) {
+    const trimmed = url?.trim();
+    if (!trimmed || seen.has(trimmed)) {
+      continue;
+    }
+    seen.add(trimmed);
+    urls.push(trimmed);
+  }
+  return urls;
+}
+
+export function raportTuraHasCompletareSaved(
+  entry: Pick<RaportTuraEntry, "completare" | "completat_de">,
+) {
+  const text = stripHtml(entry.completare ?? "").trim();
+  return text.length > 0 || Boolean(entry.completat_de?.trim());
+}
 
 export const RAPOARTE_TURA_LIMITS = {
   nume: 200,
@@ -17,7 +39,7 @@ export const RAPOARTE_TURA_LIMITS = {
   echipamentUtilizat: 2000,
   echipamentViitor: 2000,
   echipamentLasatInPestera: 2000,
-  galerie: NOUTATI_LIMITS.galerie,
+  galerie: 15,
   pesteriClub: 20,
 } as const;
 

@@ -3,6 +3,7 @@ import "server-only";
 import { stripHtml } from "@/lib/noutati";
 import type { PesteraClubLinkSummary } from "@/lib/rapoarte-tura-pesteri-club-data";
 import {
+  raportTuraGalerieUrls,
   raportTuraListTitle,
   raportTuraPerioadaLabel,
   type RaportTuraEntry,
@@ -55,6 +56,9 @@ export function buildRaportTuraExportPayload(
     { label: "Nume raport", value: display(entry.nume) },
     { label: "Număr", value: String(entry.nr) },
     { label: "Întocmit", value: display(entry.intocmit) },
+    ...(entry.completat_de?.trim()
+      ? [{ label: "Completat", value: entry.completat_de.trim() }]
+      : []),
     { label: "Data / perioada", value: raportTuraPerioadaLabel(entry) },
     { label: "Peșteri (registru)", value: pesteriLabel },
     { label: "Locul", value: display(entry.locul) },
@@ -70,6 +74,12 @@ export function buildRaportTuraExportPayload(
     {
       heading: "Descriere tură",
       body: stripHtml(entry.activitati_derulate ?? ""),
+    },
+    {
+      heading: entry.completat_de?.trim()
+        ? `Completare (${entry.completat_de.trim()})`
+        : "Completare",
+      body: stripHtml(entry.completare ?? ""),
     },
     {
       heading: "Activități viitoare necesare",
@@ -93,10 +103,8 @@ export function buildRaportTuraExportPayload(
   if (entry.fisa_echipare?.trim()) {
     attachments.push({ label: "Fișă de echipare", url: entry.fisa_echipare.trim() });
   }
-  for (const [index, url] of entry.galerie.entries()) {
-    if (url?.trim()) {
-      attachments.push({ label: `Galerie foto ${index + 1}`, url: url.trim() });
-    }
+  for (const [index, url] of raportTuraGalerieUrls(entry).entries()) {
+    attachments.push({ label: `Galerie foto ${index + 1}`, url });
   }
 
   return {

@@ -6,7 +6,12 @@ import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { Button } from "@/components/admin-ui/button";
 import { requireAdmin } from "@/lib/admin/auth";
+import { raportIntocmitMatchesUser } from "@/lib/rapoarte-tura-intocmit";
+import { getRaportViewerLabel } from "@/lib/rapoarte-tura-viewer";
+import { RaportTuraCompletareDialog } from "../RaportTuraCompletareDialog";
 import {
+  raportTuraGalerieUrls,
+  raportTuraHasCompletareSaved,
   raportTuraListTitle,
   RAPOARTE_TURA_ADMIN_PATH,
 } from "@/lib/rapoarte-tura";
@@ -43,7 +48,7 @@ export async function generateMetadata({
 export default async function RaportTuraDetailPage({
   params,
 }: PageProps<"/admin/rapoarte/[id]">) {
-  await requireAdmin();
+  const session = await requireAdmin();
 
   const { id } = await params;
   const parsed = parseId(id);
@@ -61,6 +66,9 @@ export default async function RaportTuraDetailPage({
 
   const title = raportTuraListTitle(entry);
   const editHref = `${RAPOARTE_TURA_ADMIN_PATH}/${entry.id}/edit`;
+  const detailPath = `${RAPOARTE_TURA_ADMIN_PATH}/${entry.id}`;
+  const viewerLabel = await getRaportViewerLabel(session.email);
+  const canComplete = !raportIntocmitMatchesUser(entry.intocmit, viewerLabel);
 
   return (
     <AdminShell
@@ -81,6 +89,16 @@ export default async function RaportTuraDetailPage({
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <DownloadRaportTuraButton raportId={entry.id} />
+            {canComplete ? (
+              <RaportTuraCompletareDialog
+                raportId={entry.id}
+                defaultValue={entry.completare ?? ""}
+                defaultGalerie={raportTuraGalerieUrls(entry)}
+                hasCompletareSaved={raportTuraHasCompletareSaved(entry)}
+                formKey={`${entry.id}:${entry.updated_at}:completare`}
+                revalidatePath={detailPath}
+              />
+            ) : null}
             <Button nativeButton={false} render={<Link href={editHref} />}>
               <PencilIcon />
               Editează

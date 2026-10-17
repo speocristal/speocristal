@@ -1,47 +1,48 @@
-import type { ReactNode } from "react";
 import Link from "next/link";
 import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
 import { Badge } from "@/components/admin-ui/badge";
 import type { PesteraClubLinkSummary } from "@/lib/rapoarte-tura-pesteri-club-data";
 import { PESTERI_CLUB_ADMIN_PATH } from "@/lib/pesteri-club";
 import { NoutateGalerie } from "@/app/noutati/NoutateGalerie";
+import { isEmptyNoutateHtml } from "@/lib/noutati-html";
 import {
+  raportTuraGalerieUrls,
   raportTuraListTitle,
   raportTuraPerioadaLabel,
   type RaportTuraEntry,
 } from "@/lib/rapoarte-tura";
-
-function DetailSection({ label, children }: { label: string; children: ReactNode }) {
-  if (children == null || (typeof children === "string" && !children.trim())) {
-    return null;
-  }
-
-  return (
-    <section className="border-t border-border/60 pt-6 first:border-t-0 first:pt-0">
-      <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-        {label}
-      </h2>
-      <div className="mt-3 text-sm leading-7 text-foreground sm:text-base">{children}</div>
-    </section>
-  );
-}
-
-function MultilineText({ value }: { value: string }) {
-  const trimmed = value.trim();
-  if (!trimmed) {
-    return null;
-  }
-
-  return <p className="whitespace-pre-wrap">{trimmed}</p>;
-}
 
 type RaportTuraDetailProps = {
   entry: RaportTuraEntry;
   pesteriClub?: PesteraClubLinkSummary[];
 };
 
+function ReportTextSection({ label, value }: { label: string; value: string | null | undefined }) {
+  const trimmed = value?.trim() ?? "";
+  if (!trimmed) {
+    return null;
+  }
+
+  return (
+    <section className="border-t border-border/60 pt-6">
+      <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+        {label}
+      </h2>
+      <p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-foreground sm:text-base">
+        {trimmed}
+      </p>
+    </section>
+  );
+}
+
 export function RaportTuraDetail({ entry, pesteriClub = [] }: RaportTuraDetailProps) {
-  const galerieUrls = entry.galerie.filter((url) => url?.trim());
+  const galerieUrls = raportTuraGalerieUrls(entry);
+  const hasCompletareText =
+    Boolean(entry.completare?.trim()) && !isEmptyNoutateHtml(entry.completare ?? "");
+  const hasCompletare = hasCompletareText;
+  const hasDescriere =
+    Boolean(entry.activitati_derulate?.trim()) &&
+    !isEmptyNoutateHtml(entry.activitati_derulate ?? "");
   const title = raportTuraListTitle(entry);
 
   return (
@@ -56,6 +57,15 @@ export function RaportTuraDetail({ entry, pesteriClub = [] }: RaportTuraDetailPr
           Întocmit
         </dt>
         <dd className="mb-4 sm:mb-0">{entry.intocmit}</dd>
+
+        {entry.completat_de?.trim() ? (
+          <>
+            <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+              Completat
+            </dt>
+            <dd className="mb-4 sm:mb-0">{entry.completat_de.trim()}</dd>
+          </>
+        ) : null}
 
         <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
           Data / perioada
@@ -96,43 +106,56 @@ export function RaportTuraDetail({ entry, pesteriClub = [] }: RaportTuraDetailPr
         </dt>
         <dd className="mb-4 whitespace-pre-wrap sm:mb-0">{entry.scopul}</dd>
 
-        <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-          Loc de cazare / campare / parcare
-        </dt>
-        <dd className="mb-4 whitespace-pre-wrap text-muted-foreground sm:mb-0">
-          {entry.loc_cazare?.trim() ? entry.loc_cazare : "—"}
-        </dd>
+        {entry.loc_cazare?.trim() ? (
+          <>
+            <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+              Loc de cazare / campare / parcare
+            </dt>
+            <dd className="mb-4 whitespace-pre-wrap sm:mb-0">{entry.loc_cazare.trim()}</dd>
+          </>
+        ) : null}
       </dl>
 
-      <div className="mt-8 space-y-6">
-        <DetailSection label="Participanți">
-          <MultilineText value={entry.participanti} />
-        </DetailSection>
+      <div className="mt-8 space-y-6 [&>section:first-child]:border-t-0 [&>section:first-child]:pt-0">
+        <ReportTextSection label="Participanți" value={entry.participanti} />
 
-        <DetailSection label="Descriere tură">
-          {entry.activitati_derulate?.trim() ? (
+        {hasDescriere ? (
+          <section className="border-t border-border/60 pt-6">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+              Descriere tură
+            </h2>
             <div
-              className="articol-continut text-sm leading-7 sm:text-base"
-              dangerouslySetInnerHTML={{ __html: entry.activitati_derulate }}
+              className="articol-continut mt-3 text-sm leading-7 sm:text-base"
+              dangerouslySetInnerHTML={{ __html: entry.activitati_derulate ?? "" }}
             />
-          ) : null}
-        </DetailSection>
+          </section>
+        ) : null}
 
-        <DetailSection label="Activități viitoare necesare">
-          <MultilineText value={entry.activitati_viitoare ?? ""} />
-        </DetailSection>
+        {hasCompletare ? (
+          <section className="border-t border-border/60 pt-6">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+              Completare
+            </h2>
+            {entry.completat_de?.trim() ? (
+              <p className="mt-3 text-sm font-medium text-foreground">{entry.completat_de.trim()}</p>
+            ) : null}
+            <div
+              className="articol-continut mt-3 text-sm leading-7 sm:text-base"
+              dangerouslySetInnerHTML={{ __html: entry.completare ?? "" }}
+            />
+          </section>
+        ) : null}
 
-        <DetailSection label="Echipament utilizat">
-          <MultilineText value={entry.echipament_utilizat ?? ""} />
-        </DetailSection>
-
-        <DetailSection label="Echipament suplimentar pentru activități viitoare">
-          <MultilineText value={entry.echipament_viitor ?? ""} />
-        </DetailSection>
-
-        <DetailSection label="Echipament lăsat în peșteră">
-          <MultilineText value={entry.echipament_lasat_in_pestera ?? ""} />
-        </DetailSection>
+        <ReportTextSection label="Activități viitoare necesare" value={entry.activitati_viitoare} />
+        <ReportTextSection label="Echipament utilizat" value={entry.echipament_utilizat} />
+        <ReportTextSection
+          label="Echipament suplimentar pentru activități viitoare"
+          value={entry.echipament_viitor}
+        />
+        <ReportTextSection
+          label="Echipament lăsat în peșteră"
+          value={entry.echipament_lasat_in_pestera}
+        />
 
         {entry.fisa_echipare?.trim() ? (
           <section className="border-t border-border/60 pt-6">
