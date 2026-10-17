@@ -20,11 +20,11 @@ export function raportTuraGalerieUrls(entry: Pick<RaportTuraEntry, "galerie" | "
   return urls;
 }
 
-export function raportTuraHasCompletareSaved(
-  entry: Pick<RaportTuraEntry, "completare" | "completat_de">,
-) {
-  const text = stripHtml(entry.completare ?? "").trim();
-  return text.length > 0 || Boolean(entry.completat_de?.trim());
+/** Utilizatorul a salvat deja o completare (inclusiv doar galerie). */
+export function raportTuraUserHasCompletareRow(
+  row: { id: number } | null | undefined,
+): row is { id: number } {
+  return row != null;
 }
 
 export const RAPOARTE_TURA_LIMITS = {

@@ -560,6 +560,36 @@ export type Database = {
         };
         Relationships: [];
       };
+      rapoarte_tura_completari: {
+        Row: {
+          id: number;
+          raport_id: number;
+          user_id: string;
+          autor: string;
+          completare: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: never;
+          raport_id: number;
+          user_id: string;
+          autor: string;
+          completare?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: never;
+          raport_id?: number;
+          user_id?: string;
+          autor?: string;
+          completare?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       rapoarte_tura: {
         Row: {
           id: number;

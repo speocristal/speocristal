@@ -5,6 +5,7 @@ import type { PesteraClubLinkSummary } from "@/lib/rapoarte-tura-pesteri-club-da
 import { PESTERI_CLUB_ADMIN_PATH } from "@/lib/pesteri-club";
 import { NoutateGalerie } from "@/app/noutati/NoutateGalerie";
 import { isEmptyNoutateHtml } from "@/lib/noutati-html";
+import type { RaportTuraCompletareRow } from "@/lib/rapoarte-tura-completari-data";
 import {
   raportTuraGalerieUrls,
   raportTuraListTitle,
@@ -15,6 +16,7 @@ import {
 type RaportTuraDetailProps = {
   entry: RaportTuraEntry;
   pesteriClub?: PesteraClubLinkSummary[];
+  completari?: RaportTuraCompletareRow[];
 };
 
 function ReportTextSection({ label, value }: { label: string; value: string | null | undefined }) {
@@ -35,11 +37,14 @@ function ReportTextSection({ label, value }: { label: string; value: string | nu
   );
 }
 
-export function RaportTuraDetail({ entry, pesteriClub = [] }: RaportTuraDetailProps) {
+export function RaportTuraDetail({
+  entry,
+  pesteriClub = [],
+  completari = [],
+}: RaportTuraDetailProps) {
   const galerieUrls = raportTuraGalerieUrls(entry);
-  const hasCompletareText =
-    Boolean(entry.completare?.trim()) && !isEmptyNoutateHtml(entry.completare ?? "");
-  const hasCompletare = hasCompletareText;
+  const completariCuText = completari.filter((c) => !isEmptyNoutateHtml(c.completare));
+  const completariAutori = completari.map((c) => c.autor.trim()).filter(Boolean);
   const hasDescriere =
     Boolean(entry.activitati_derulate?.trim()) &&
     !isEmptyNoutateHtml(entry.activitati_derulate ?? "");
@@ -58,12 +63,12 @@ export function RaportTuraDetail({ entry, pesteriClub = [] }: RaportTuraDetailPr
         </dt>
         <dd className="mb-4 sm:mb-0">{entry.intocmit}</dd>
 
-        {entry.completat_de?.trim() ? (
+        {completariAutori.length > 0 ? (
           <>
             <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-              Completat
+              Completări
             </dt>
-            <dd className="mb-4 sm:mb-0">{entry.completat_de.trim()}</dd>
+            <dd className="mb-4 sm:mb-0">{completariAutori.join(", ")}</dd>
           </>
         ) : null}
 
@@ -131,20 +136,17 @@ export function RaportTuraDetail({ entry, pesteriClub = [] }: RaportTuraDetailPr
           </section>
         ) : null}
 
-        {hasCompletare ? (
-          <section className="border-t border-border/60 pt-6">
+        {completariCuText.map((c) => (
+          <section key={c.id} className="border-t border-border/60 pt-6">
             <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-              Completare
+              Completare — {c.autor.trim()}
             </h2>
-            {entry.completat_de?.trim() ? (
-              <p className="mt-3 text-sm font-medium text-foreground">{entry.completat_de.trim()}</p>
-            ) : null}
             <div
               className="articol-continut mt-3 text-sm leading-7 sm:text-base"
-              dangerouslySetInnerHTML={{ __html: entry.completare ?? "" }}
+              dangerouslySetInnerHTML={{ __html: c.completare }}
             />
           </section>
-        ) : null}
+        ))}
 
         <ReportTextSection label="Activități viitoare necesare" value={entry.activitati_viitoare} />
         <ReportTextSection label="Echipament utilizat" value={entry.echipament_utilizat} />

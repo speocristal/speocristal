@@ -10,9 +10,13 @@ import { raportIntocmitMatchesUser } from "@/lib/rapoarte-tura-intocmit";
 import { getRaportViewerLabel } from "@/lib/rapoarte-tura-viewer";
 import { RaportTuraCompletareDialog } from "../RaportTuraCompletareDialog";
 import {
+  findRaportTuraCompletareForUser,
+  getRaportTuraCompletari,
+} from "@/lib/rapoarte-tura-completari-data";
+import {
   raportTuraGalerieUrls,
-  raportTuraHasCompletareSaved,
   raportTuraListTitle,
+  raportTuraUserHasCompletareRow,
   RAPOARTE_TURA_ADMIN_PATH,
 } from "@/lib/rapoarte-tura";
 import { getPesteriClubForRaport } from "@/lib/rapoarte-tura-pesteri-club-data";
@@ -56,9 +60,10 @@ export default async function RaportTuraDetailPage({
     notFound();
   }
 
-  const [entry, pesteriClub] = await Promise.all([
+  const [entry, pesteriClub, completari] = await Promise.all([
     getRaportTuraEntryById(parsed),
     getPesteriClubForRaport(parsed),
+    getRaportTuraCompletari(parsed),
   ]);
   if (!entry) {
     notFound();
@@ -69,6 +74,7 @@ export default async function RaportTuraDetailPage({
   const detailPath = `${RAPOARTE_TURA_ADMIN_PATH}/${entry.id}`;
   const viewerLabel = await getRaportViewerLabel(session.email);
   const canComplete = !raportIntocmitMatchesUser(entry.intocmit, viewerLabel);
+  const myCompletare = findRaportTuraCompletareForUser(completari, session.userId);
 
   return (
     <AdminShell
@@ -92,10 +98,10 @@ export default async function RaportTuraDetailPage({
             {canComplete ? (
               <RaportTuraCompletareDialog
                 raportId={entry.id}
-                defaultValue={entry.completare ?? ""}
+                defaultValue={myCompletare?.completare ?? ""}
                 defaultGalerie={raportTuraGalerieUrls(entry)}
-                hasCompletareSaved={raportTuraHasCompletareSaved(entry)}
-                formKey={`${entry.id}:${entry.updated_at}:completare`}
+                hasUserCompletare={raportTuraUserHasCompletareRow(myCompletare)}
+                formKey={`${entry.id}:${myCompletare?.updated_at ?? "new"}:${session.userId}`}
                 revalidatePath={detailPath}
               />
             ) : null}
@@ -106,7 +112,7 @@ export default async function RaportTuraDetailPage({
           </div>
         }
       />
-      <RaportTuraDetail entry={entry} pesteriClub={pesteriClub} />
+      <RaportTuraDetail entry={entry} pesteriClub={pesteriClub} completari={completari} />
     </AdminShell>
   );
 }

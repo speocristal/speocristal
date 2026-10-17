@@ -19,7 +19,7 @@ type RaportTuraCompletareDialogProps = {
   defaultGalerie?: string[];
   formKey: string;
   revalidatePath: string;
-  hasCompletareSaved?: boolean;
+  hasUserCompletare?: boolean;
 };
 
 export function RaportTuraCompletareDialog({
@@ -28,11 +28,10 @@ export function RaportTuraCompletareDialog({
   defaultGalerie = [],
   formKey,
   revalidatePath,
-  hasCompletareSaved = false,
+  hasUserCompletare = false,
 }: RaportTuraCompletareDialogProps) {
   const [open, setOpen] = useState(false);
-  const hasExisting =
-    hasCompletareSaved || defaultValue.replace(/<[^>]+>/g, "").trim().length > 0;
+  const hasExisting = hasUserCompletare;
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -44,8 +43,8 @@ export function RaportTuraCompletareDialog({
           </Button>
         }
       />
-      <DialogContent className="max-h-[min(90vh,52rem)] max-w-3xl overflow-y-auto sm:max-w-4xl">
-        <DialogHeader>
+      <DialogContent className="fixed inset-0 z-50 flex h-[100dvh] w-full max-w-none translate-none flex-col gap-0 overflow-hidden rounded-none p-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:h-[min(90vh,52rem)] sm:max-w-4xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-xl">
+        <DialogHeader className="shrink-0 gap-2 border-b border-border/60 px-4 py-4 pr-12">
           <DialogTitle>{hasExisting ? "Actualizează completarea" : "Adaugă completare"}</DialogTitle>
           <DialogDescription>
             Nu ești întocmitul acestui raport — textul apare sub descriere (cu numele tău la
@@ -58,7 +57,7 @@ export function RaportTuraCompletareDialog({
           defaultGalerie={defaultGalerie}
           formKey={formKey}
           revalidatePath={revalidatePath}
-          hasCompletareSaved={hasCompletareSaved}
+          hasUserCompletare={hasUserCompletare}
           onSaved={() => setOpen(false)}
           layout="dialog"
         />

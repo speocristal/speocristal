@@ -4,6 +4,7 @@ import { buildRaportTuraDocx } from "@/lib/rapoarte-tura-export-docx";
 import { buildRaportTuraExportPayload } from "@/lib/rapoarte-tura-export-data";
 import { buildRaportTuraPdf } from "@/lib/rapoarte-tura-export-pdf";
 import { getPesteriClubForRaport } from "@/lib/rapoarte-tura-pesteri-club-data";
+import { getRaportTuraCompletari } from "@/lib/rapoarte-tura-completari-data";
 import { getRaportTuraEntryById } from "@/lib/rapoarte-tura-data";
 
 function parseId(raw: string) {
@@ -44,16 +45,17 @@ export async function GET(
     return NextResponse.json({ error: "Id invalid." }, { status: 400 });
   }
 
-  const [entry, pesteriClub] = await Promise.all([
+  const [entry, pesteriClub, completari] = await Promise.all([
     getRaportTuraEntryById(id),
     getPesteriClubForRaport(id),
+    getRaportTuraCompletari(id),
   ]);
 
   if (!entry) {
     return NextResponse.json({ error: "Raportul nu a fost găsit." }, { status: 404 });
   }
 
-  const payload = buildRaportTuraExportPayload(entry, pesteriClub);
+  const payload = buildRaportTuraExportPayload(entry, pesteriClub, completari);
 
   try {
     if (format === "docx") {
