@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import type { AdminRole } from "@/lib/admin/auth";
 import type { MembruRow } from "@/lib/member/data";
 import { updateMembruRol } from "./actions";
@@ -9,6 +9,7 @@ import {
   membriAssignableRolOptions,
   membruAssignableRolFromRow,
   membruRolLabel,
+  type MembruAssignableRol,
 } from "./membri-utils";
 
 const selectClassName =
@@ -30,6 +31,15 @@ export function MembruRolSelect({
   const wrap = useMembriAction(updateMembruRol);
   const [, action, pending] = useActionState(wrap, undefined);
 
+  const current = membruAssignableRolFromRow(row, panelRole);
+  const [rolValue, setRolValue] = useState(current);
+
+  useEffect(() => {
+    if (!pending) {
+      setRolValue(current);
+    }
+  }, [current, pending]);
+
   if (!canManage || isSelf) {
     return <span>{membruRolLabel(row, panelRole)}</span>;
   }
@@ -41,11 +51,12 @@ export function MembruRolSelect({
         <span className="text-sm text-muted-foreground">{membruRolLabel(row, panelRole)}</span>
         <select
           name="rol"
-          defaultValue="membru_club"
+          value={rolValue}
           disabled={pending}
           className={selectClassName}
           aria-label={`Schimbă rol pentru ${row.email}`}
           onChange={(event) => {
+            setRolValue(event.target.value as MembruAssignableRol);
             event.currentTarget.form?.requestSubmit();
           }}
         >
@@ -56,7 +67,6 @@ export function MembruRolSelect({
     );
   }
 
-  const current = membruAssignableRolFromRow(row, panelRole);
   const options = membriAssignableRolOptions(canAssignAdministrator);
   const isPanelAdmin = panelRole === "admin";
   const selectDisabled = pending || (!canAssignAdministrator && isPanelAdmin);
@@ -66,11 +76,12 @@ export function MembruRolSelect({
       <input type="hidden" name="email" value={row.email} />
       <select
         name="rol"
-        defaultValue={current}
+        value={rolValue}
         disabled={selectDisabled}
         className={selectClassName}
         aria-label={`Rol pentru ${row.email}`}
         onChange={(event) => {
+          setRolValue(event.target.value as MembruAssignableRol);
           event.currentTarget.form?.requestSubmit();
         }}
       >
