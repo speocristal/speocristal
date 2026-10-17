@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import { ClubSocialProvider } from "@/app/_components/ClubSocialProvider";
 import { SupabaseAuthHashRedirect } from "@/app/_components/SupabaseAuthHashRedirect";
@@ -29,7 +29,6 @@ export const metadata: Metadata = {
   },
   description:
     "Club de speologie din Oradea. Un spațiu mai atent pentru peșterile Munților Apuseni — expediții, cartografie și teren.",
-  themeColor: "#ffffff",
   keywords: [
     "speologie",
     "peșteri",
@@ -39,6 +38,10 @@ export const metadata: Metadata = {
     "expediții",
     "outdoor",
   ],
+};
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
