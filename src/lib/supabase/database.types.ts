@@ -709,6 +709,7 @@ export type Database = {
           nume: string | null;
           email: string;
           telefon: string | null;
+          activ: boolean;
         }[];
       };
       membri_update_profil: {

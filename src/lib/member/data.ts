@@ -40,9 +40,10 @@ export type MembruDirectorRow = {
   nume: string | null;
   email: string;
   telefon: string | null;
+  activ: boolean;
 };
 
-/** Director club — doar membri activi, nume / email / telefon. */
+/** Director club — activi + inactivi (suspendat), nume / email / telefon. */
 export async function getMembriDirectorClub(): Promise<MembruDirectorRow[]> {
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("membri_director_club");
@@ -56,6 +57,7 @@ export async function getMembriDirectorClub(): Promise<MembruDirectorRow[]> {
     nume: row.nume,
     email: row.email,
     telefon: row.telefon,
+    activ: row.activ ?? true,
   }));
 }
 

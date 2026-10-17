@@ -15,7 +15,7 @@ export default async function MemberDirectoryPage() {
     <AdminShell>
       <AdminPageIntro
         title="Membri club"
-        description="Contacte ale membrilor activi — nume, email și telefon."
+        description="Membri activi și inactivi — nume, email, telefon. Suspendat = inactiv."
       />
       <MembriDirectoryPanel rows={rows} />
     </AdminShell>
