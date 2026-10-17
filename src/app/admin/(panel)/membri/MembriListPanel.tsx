@@ -211,11 +211,11 @@ export function MembriListPanel({
                       </p>
                     </div>
                   </div>
-                  <div className="mt-2 space-y-1 text-sm">
+                  <div className="mt-3.5 space-y-3 text-sm">
                     <p>
                       <TelefonLink telefon={row.telefon} className="text-muted-foreground" />
                     </p>
-                    <div className="flex h-8 items-center justify-between gap-2 pt-0.5">
+                    <div className="flex h-8 items-center justify-between gap-2">
                       <div className="flex h-8 min-w-0 flex-1 items-center [&_form]:flex [&_form]:h-8 [&_form]:items-center [&_select]:h-8 [&_span]:inline-flex [&_span]:h-8 [&_span]:items-center [&_span]:text-sm">
                         <MembruRolSelect
                           row={row}
