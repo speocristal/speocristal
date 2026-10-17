@@ -6,7 +6,7 @@ import { getAdminPanelRolesByEmail } from "@/lib/admin/admin-roles-data";
 import { getMembriForAdmin } from "@/lib/member/data";
 import { MembriClubTabs } from "./MembriClubTabs";
 import { MembriListPanel } from "./MembriListPanel";
-import { isPendingInvite } from "./membri-utils";
+import { isMembruInClubList, isPendingInvite } from "./membri-utils";
 
 export const metadata: Metadata = { title: "Membri club" };
 
@@ -17,6 +17,7 @@ export default async function AdminMembriPage() {
     getAdminPanelRolesByEmail(),
   ]);
   const pendingInviteCount = rows.filter((r) => isPendingInvite(r.status)).length;
+  const listRows = rows.filter((r) => isMembruInClubList(r.status));
 
   return (
     <AdminShell
@@ -32,7 +33,7 @@ export default async function AdminMembriPage() {
         description="Lista membrilor clubului — nume, contact și status cont."
       />
       <MembriListPanel
-        rows={rows}
+        rows={listRows}
         canManage={session.canManageMembri}
         canAssignAdministrator={session.isAdministrator}
         sessionEmail={session.email}

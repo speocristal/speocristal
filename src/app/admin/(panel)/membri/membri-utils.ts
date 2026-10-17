@@ -19,6 +19,11 @@ export function isPendingInvite(status: MembruRow["status"]) {
   return status === "invited" || status === "rejected";
 }
 
+/** Lista principală Membri club — fără invitații / nefinalizate. */
+export function isMembruInClubList(status: MembruRow["status"]) {
+  return status === "approved" || status === "suspended";
+}
+
 export function statusMembruLabel(status: MembruRow["status"]) {
   switch (status) {
     case "invited":
