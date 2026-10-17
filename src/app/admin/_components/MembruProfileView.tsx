@@ -30,7 +30,7 @@ export function MembruProfileView({
   const name = displayName(member);
 
   return (
-    <div className="admin-form-panel max-w-2xl space-y-6 rounded-2xl border p-4 sm:p-6">
+    <div className="admin-form-panel w-full space-y-6 rounded-2xl border p-4 sm:p-6">
       <div className="flex flex-wrap items-center gap-4">
         <UserAvatar
           size="lg"

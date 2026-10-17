@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeftIcon } from "lucide-react";
-import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { MembruProfileRapoarteSection } from "@/app/admin/_components/MembruProfileRapoarteSection";
 import { MembruProfileView } from "@/app/admin/_components/MembruProfileView";
 import { getRapoarteTuraMentioningMembru } from "@/lib/rapoarte-tura-membru-mentions";
+import { getPesteriClubMapForRapoarte } from "@/lib/rapoarte-tura-pesteri-club-data";
 import { Button } from "@/components/admin-ui/button";
 import { requireApprovedMember } from "@/lib/member/auth";
 import { getMembruProfileForClubMember } from "@/lib/member/club-profile";
@@ -50,8 +50,8 @@ export default async function MemberMembruProfilePage({ params }: PageParams) {
     notFound();
   }
 
-  const title = displayName(member.prenume, member.nume, member.email);
   const rapoarte = await getRapoarteTuraMentioningMembru(member);
+  const pesteriByRaport = await getPesteriClubMapForRapoarte(rapoarte.map((r) => r.id));
 
   return (
     <AdminShell
@@ -66,11 +66,11 @@ export default async function MemberMembruProfilePage({ params }: PageParams) {
         </Button>
       }
     >
-      <AdminPageIntro title={title} description="Profil membru club." />
       <div className="space-y-6">
         <MembruProfileView member={member} />
         <MembruProfileRapoarteSection
           rapoarte={rapoarte}
+          pesteriByRaport={pesteriByRaport}
           detailHref={(raportId) => `${MEMBER_RAPOARTE_PATH}/${raportId}`}
         />
       </div>

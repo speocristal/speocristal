@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeftIcon } from "lucide-react";
-import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { MembruProfileRapoarteSection } from "@/app/admin/_components/MembruProfileRapoarteSection";
 import { MembruProfileView } from "@/app/admin/_components/MembruProfileView";
 import { getRapoarteTuraMentioningMembru } from "@/lib/rapoarte-tura-membru-mentions";
+import { getPesteriClubMapForRapoarte } from "@/lib/rapoarte-tura-pesteri-club-data";
 import { RAPOARTE_TURA_ADMIN_PATH } from "@/lib/rapoarte-tura";
+import { PESTERI_CLUB_ADMIN_PATH } from "@/lib/pesteri-club";
 import { Button } from "@/components/admin-ui/button";
 import { getAdminPanelRolesByEmail } from "@/lib/admin/admin-roles-data";
 import { adminPanelRoleLabel } from "@/lib/account/profile-labels";
@@ -47,10 +48,10 @@ export default async function AdminMembruProfilePage({ params }: PageParams) {
   }
 
   const rapoarte = await getRapoarteTuraMentioningMembru(member);
+  const pesteriByRaport = await getPesteriClubMapForRapoarte(rapoarte.map((r) => r.id));
 
   const panelRole = panelRolesByEmail[member.email.toLowerCase()];
   const panelRoleLabel = panelRole ? adminPanelRoleLabel(panelRole) : null;
-  const name = displayMembruName(member);
 
   return (
     <AdminShell
@@ -61,11 +62,12 @@ export default async function AdminMembruProfilePage({ params }: PageParams) {
         </Button>
       }
     >
-      <AdminPageIntro title={name === "—" ? member.email : name} description="Profil membru club." />
-      <div className="mt-2 space-y-6">
+      <div className="space-y-6">
         <MembruProfileView member={member} panelRoleLabel={panelRoleLabel} />
         <MembruProfileRapoarteSection
           rapoarte={rapoarte}
+          pesteriByRaport={pesteriByRaport}
+          pesteriLinkBasePath={PESTERI_CLUB_ADMIN_PATH}
           detailHref={(raportId) => `${RAPOARTE_TURA_ADMIN_PATH}/${raportId}`}
         />
       </div>
