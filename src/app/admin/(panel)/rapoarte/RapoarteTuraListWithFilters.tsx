@@ -16,10 +16,11 @@ import {
   rapoarteTuraListFiltersActive,
   type RapoarteTuraListFilters,
 } from "@/lib/rapoarte-tura-list-filters";
+import { RapoarteListFilterMultiSelect } from "./RapoarteListFilterMultiSelect";
 import { RapoarteTuraListPanel } from "./RapoarteTuraListPanel";
 
 const selectClassName =
-  "h-9 min-w-[9rem] max-w-full rounded-md border border-input bg-background px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
+  "h-9 w-full min-w-0 max-w-full rounded-md border border-input bg-background px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-w-[9rem] sm:w-auto";
 
 type RapoarteTuraListWithFiltersProps = {
   entries: RaportTuraEntry[];
@@ -51,7 +52,11 @@ export function RapoarteTuraListWithFilters({
 
   const years = useMemo(() => collectRaportTuraFilterYears(entries), [entries]);
   const pesteraOptions = useMemo(
-    () => collectPesteraFilterOptions(pesteriByRaport),
+    () =>
+      collectPesteraFilterOptions(pesteriByRaport).map((pestera) => ({
+        id: String(pestera.id),
+        label: pestera.nume,
+      })),
     [pesteriByRaport],
   );
 
@@ -89,9 +94,9 @@ export function RapoarteTuraListWithFilters({
 
   return (
     <div className="space-y-4">
-      <AdminBentoTile className="gap-4 p-4 sm:p-5">
-        <div className="flex flex-wrap items-end gap-3">
-          <div className="grid gap-1.5">
+      <AdminBentoTile className="relative z-20 gap-4 overflow-visible p-4 sm:p-5">
+        <div className="grid gap-3 sm:flex sm:flex-wrap sm:items-end">
+          <div className="grid min-w-0 gap-1.5 sm:w-auto">
             <label htmlFor="rapoarte-filter-year" className="text-xs font-medium text-muted-foreground">
               An
             </label>
@@ -110,56 +115,34 @@ export function RapoarteTuraListWithFilters({
             </select>
           </div>
 
-          <div className="grid gap-1.5">
-            <label
-              htmlFor="rapoarte-filter-pestera"
-              className="text-xs font-medium text-muted-foreground"
-            >
-              Peșteră
-            </label>
-            <select
-              id="rapoarte-filter-pestera"
-              className={selectClassName}
-              value={filters.pesteraId}
-              onChange={(e) => setFilters((f) => ({ ...f, pesteraId: e.target.value }))}
-            >
-              <option value="">Toate peșterile</option>
-              {pesteraOptions.map((pestera) => (
-                <option key={pestera.id} value={String(pestera.id)}>
-                  {pestera.nume}
-                </option>
-              ))}
-            </select>
-          </div>
+          <RapoarteListFilterMultiSelect
+            id="rapoarte-filter-pestera"
+            label="Peșteră"
+            emptyLabel="Toate peșterile"
+            searchPlaceholder="Nume peșteră…"
+            options={pesteraOptions}
+            value={filters.pesteraIds}
+            onChange={(pesteraIds) => setFilters((f) => ({ ...f, pesteraIds }))}
+            className="min-w-0 w-full sm:w-auto"
+          />
 
-          <div className="grid min-w-[10rem] flex-1 gap-1.5 sm:max-w-xs">
-            <label
-              htmlFor="rapoarte-filter-participant"
-              className="text-xs font-medium text-muted-foreground"
-            >
-              Participant
-            </label>
-            <select
-              id="rapoarte-filter-participant"
-              className={cnSelectWide()}
-              value={filters.participantId}
-              onChange={(e) => setFilters((f) => ({ ...f, participantId: e.target.value }))}
-            >
-              <option value="">Toți participanții</option>
-              {participantOptions.map((m) => (
-                <option key={m.id} value={m.id}>
-                  {m.label}
-                </option>
-              ))}
-            </select>
-          </div>
+          <RapoarteListFilterMultiSelect
+            id="rapoarte-filter-participant"
+            label="Participant"
+            emptyLabel="Toți participanții"
+            searchPlaceholder="Nume sau email…"
+            options={participantOptions}
+            value={filters.participantIds}
+            onChange={(participantIds) => setFilters((f) => ({ ...f, participantIds }))}
+            className="min-w-0 w-full sm:min-w-[10rem] sm:max-w-xs sm:flex-1"
+          />
 
           {filtersActive ? (
             <Button
               type="button"
               variant="ghost"
               size="sm"
-              className="mb-0.5"
+              className="justify-self-start sm:mb-0.5"
               onClick={() => setFilters(EMPTY_RAPOARTE_TURA_LIST_FILTERS)}
             >
               Resetează filtre
@@ -191,8 +174,4 @@ export function RapoarteTuraListWithFilters({
       )}
     </div>
   );
-}
-
-function cnSelectWide() {
-  return `${selectClassName} w-full min-w-0`;
 }

@@ -8,14 +8,14 @@ import type { PesteraClubLinkSummary } from "@/lib/rapoarte-tura-pesteri-club-da
 
 export type RapoarteTuraListFilters = {
   year: string;
-  pesteraId: string;
-  participantId: string;
+  pesteraIds: string[];
+  participantIds: string[];
 };
 
 export const EMPTY_RAPOARTE_TURA_LIST_FILTERS: RapoarteTuraListFilters = {
   year: "",
-  pesteraId: "",
-  participantId: "",
+  pesteraIds: [],
+  participantIds: [],
 };
 
 export function raportTuraEntryYear(entry: Pick<RaportTuraEntry, "data_inceput">): number {
@@ -55,30 +55,39 @@ export function filterRapoarteTuraEntries(
   membriForParticipant: Pick<MembruRow, "id" | "email" | "nume" | "prenume">[],
 ): RaportTuraEntry[] {
   const year = filters.year.trim();
-  const pesteraId = filters.pesteraId.trim();
-  const participantId = filters.participantId.trim();
 
-  const participant = participantId
-    ? membriForParticipant.find((m) => m.id === participantId)
-    : null;
-  const participantKeys = participant ? buildMembruRaportMatchKeys(participant) : null;
+  const pesteraIdSet = new Set(
+    filters.pesteraIds
+      .map((id) => Number(id.trim()))
+      .filter((id) => Number.isInteger(id) && id > 0),
+  );
 
-  const pesteraIdNum = pesteraId ? Number(pesteraId) : null;
+  const participantKeysList = filters.participantIds
+    .map((id) => id.trim())
+    .filter(Boolean)
+    .map((id) => membriForParticipant.find((m) => m.id === id))
+    .filter((m): m is Pick<MembruRow, "id" | "email" | "nume" | "prenume"> => m != null)
+    .map((m) => buildMembruRaportMatchKeys(m));
 
   return entries.filter((entry) => {
     if (year && String(raportTuraEntryYear(entry)) !== year) {
       return false;
     }
 
-    if (pesteraIdNum != null && Number.isInteger(pesteraIdNum)) {
+    if (pesteraIdSet.size > 0) {
       const linked = pesteriByRaport.get(entry.id) ?? [];
-      if (!linked.some((p) => p.id === pesteraIdNum)) {
+      if (!linked.some((p) => pesteraIdSet.has(p.id))) {
         return false;
       }
     }
 
-    if (participantKeys && !raportMembruIsParticipant(entry, participantKeys)) {
-      return false;
+    if (participantKeysList.length > 0) {
+      const matchesAny = participantKeysList.some((keys) =>
+        raportMembruIsParticipant(entry, keys),
+      );
+      if (!matchesAny) {
+        return false;
+      }
     }
 
     return true;
@@ -86,7 +95,9 @@ export function filterRapoarteTuraEntries(
 }
 
 export function rapoarteTuraListFiltersActive(filters: RapoarteTuraListFilters): boolean {
-  return Boolean(filters.year || filters.pesteraId || filters.participantId);
+  return Boolean(
+    filters.year || filters.pesteraIds.length > 0 || filters.participantIds.length > 0,
+  );
 }
 
 /** Map serializabil pentru client (Map nu trece prin RSC → client). */
