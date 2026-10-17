@@ -12,6 +12,7 @@ import { Input } from "@/components/admin-ui/input"
 import { Separator } from "@/components/admin-ui/separator"
 import {
   Sheet,
+  SheetClose,
   SheetContent,
   SheetDescription,
   SheetHeader,
@@ -23,7 +24,12 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/admin-ui/tooltip"
-import { ChevronLeftIcon, ChevronRightIcon, PanelLeftIcon } from "lucide-react"
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  PanelLeftIcon,
+  XIcon,
+} from "lucide-react"
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state"
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
@@ -187,20 +193,40 @@ function Sidebar({
           data-sidebar="sidebar"
           data-slot="sidebar"
           data-mobile="true"
-          className="w-full max-w-full border-0 bg-sidebar p-0 text-sidebar-foreground data-[side=left]:w-full data-[side=right]:w-full sm:max-w-none [&>button]:top-4 [&>button]:right-4 [&>button]:z-20 [&>button]:size-11 [&>button]:rounded-full [&>button]:bg-white/10 [&>button]:text-sidebar-foreground [&>button]:hover:bg-white/16"
+          className="w-full max-w-full border-0 bg-sidebar p-0 text-sidebar-foreground data-[side=left]:w-full data-[side=right]:w-full sm:max-w-none"
           style={
             {
               "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
             } as React.CSSProperties
           }
           side={side}
-          showCloseButton
+          showCloseButton={false}
         >
           <SheetHeader className="sr-only">
             <SheetTitle>Meniu navigare</SheetTitle>
             <SheetDescription>Navigare panou administrare</SheetDescription>
           </SheetHeader>
-          <div className="flex h-full w-full flex-col">{children}</div>
+          <div
+            data-sidebar="mobile-shell"
+            className="relative flex h-full min-h-0 w-full flex-col"
+          >
+            <SheetClose
+              render={
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon-sm"
+                  className="sidebar-mobile-close absolute top-3 right-4 z-20 size-10 shrink-0 rounded-full border border-white/28 bg-white/14 shadow-[inset_0_1px_0_rgb(255_255_255_/_0.12)] hover:bg-white/22"
+                />
+              }
+            >
+              <XIcon className="size-5" />
+              <span className="sr-only">Închide</span>
+            </SheetClose>
+            <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+              {children}
+            </div>
+          </div>
         </SheetContent>
       </Sheet>
     )

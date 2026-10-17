@@ -329,25 +329,19 @@ export function AdminSidebar({
           </>
         ) : null}
 
-        <SidebarGroup className="mt-auto">
-          <SidebarGroupContent>
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <form action={logout} className="w-full">
-                  <SidebarMenuButton type="submit" tooltip="Deconectare">
-                    <LogOutIcon />
-                    <span>Deconectare</span>
-                  </SidebarMenuButton>
-                </form>
-              </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
       </SidebarContent>
 
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
+            <form action={logout} className="w-full">
+              <SidebarMenuButton type="submit" tooltip="Deconectare">
+                <LogOutIcon />
+                <span>Deconectare</span>
+              </SidebarMenuButton>
+            </form>
+          </SidebarMenuItem>
+          <SidebarMenuItem className="max-md:hidden">
             <SidebarMenuButton
               size="lg"
               render={<Link href="/admin" onClick={closeMobile} />}
