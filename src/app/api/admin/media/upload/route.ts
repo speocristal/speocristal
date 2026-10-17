@@ -85,7 +85,11 @@ export async function POST(request: Request) {
     const optimized = await optimizeUploadImage(input, file.type);
     const objectKey = uploadObjectKeyWithExtension(rawKey, optimized.extension);
 
-    const url = await putPublicImageObject(objectKey, optimized.data, optimized.contentType);
+    const url = await putPublicImageObject(objectKey, optimized.data, optimized.contentType, {
+      cacheControl: avatarUpload
+        ? "public, max-age=86400"
+        : "public, max-age=31536000, immutable",
+    });
 
     return NextResponse.json({ url });
   } catch (error) {

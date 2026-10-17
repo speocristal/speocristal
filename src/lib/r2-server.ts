@@ -30,6 +30,7 @@ export async function putPublicImageObject(
   key: string,
   body: Uint8Array,
   contentType: string,
+  options?: { cacheControl?: string },
 ): Promise<string> {
   if (!isR2MediaConfigured()) {
     throw new Error("R2 nu este configurat (variabile R2_* lipsă).");
@@ -44,7 +45,7 @@ export async function putPublicImageObject(
       Key: objectKey,
       Body: body,
       ContentType: contentType,
-      CacheControl: "public, max-age=31536000, immutable",
+      CacheControl: options?.cacheControl ?? "public, max-age=31536000, immutable",
     }),
   );
 

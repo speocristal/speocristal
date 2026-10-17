@@ -25,7 +25,7 @@ export function UserAvatar({ className, size = "sm", ...source }: UserAvatarProp
     return (
       <span className={box}>
         {/* eslint-disable-next-line @next/next/no-img-element -- URL R2 extern, dimensiuni mici */}
-        <img src={url} alt="" className="size-full object-cover" />
+        <img key={url} src={url} alt="" className="size-full object-cover" />
       </span>
     );
   }
