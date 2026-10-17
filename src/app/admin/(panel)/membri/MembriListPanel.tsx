@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { SearchIcon } from "lucide-react";
+import { useActionState, useMemo, useState } from "react";
 import { TelefonLink } from "@/app/admin/_components/TelefonLink";
 import { UserAvatar } from "@/app/admin/_components/UserAvatar";
 import { Button } from "@/components/admin-ui/button";
+import { Input } from "@/components/admin-ui/input";
 import { adminMembruProfilePath } from "@/lib/member/paths";
 import {
   Table,
@@ -22,7 +24,7 @@ import {
 import { useMembriAction } from "./membri-shared";
 import type { AdminRole } from "@/lib/admin/auth";
 import { MembruRolSelect } from "./MembruRolSelect";
-import { displayMembruName, statusMembruLabel } from "./membri-utils";
+import { displayMembruName, membriRowMatchesNameSearch, statusMembruLabel } from "./membri-utils";
 
 function MemberRowActions({
   row,
@@ -114,17 +116,56 @@ export function MembriListPanel({
   panelRolesByEmail?: Record<string, AdminRole>;
 }) {
   const sessionEmailLower = sessionEmail.toLowerCase();
-  const sorted = [...rows].sort(sortMembriForList);
+  const [nameSearch, setNameSearch] = useState("");
+  const sorted = useMemo(() => [...rows].sort(sortMembriForList), [rows]);
+  const filtered = useMemo(
+    () => sorted.filter((row) => membriRowMatchesNameSearch(row, nameSearch)),
+    [sorted, nameSearch],
+  );
   const activeCount = rows.filter((r) => r.status === "approved").length;
+  const searchActive = nameSearch.trim().length > 0;
 
   return (
     <section>
       <p className="text-sm text-muted-foreground">
         {activeCount} {activeCount === 1 ? "membru activ" : "membri activi"} din{" "}
         {rows.length} înregistrări.
+        {searchActive ? (
+          <>
+            {" "}
+            · {filtered.length}{" "}
+            {filtered.length === 1 ? "rezultat" : "rezultate"} pentru „{nameSearch.trim()}”
+          </>
+        ) : null}
       </p>
+      {sorted.length > 0 ? (
+        <div className="mt-4 max-w-md">
+          <label htmlFor="membri-search-name" className="text-xs font-medium text-muted-foreground">
+            Caută după nume
+          </label>
+          <div className="relative mt-1.5">
+            <SearchIcon
+              aria-hidden
+              className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+            />
+            <Input
+              id="membri-search-name"
+              type="search"
+              placeholder="Nume sau email…"
+              value={nameSearch}
+              onChange={(event) => setNameSearch(event.target.value)}
+              className="pl-9"
+              autoComplete="off"
+            />
+          </div>
+        </div>
+      ) : null}
       {sorted.length === 0 ? (
         <p className="mt-4 text-sm text-muted-foreground">Niciun membru în club încă.</p>
+      ) : filtered.length === 0 ? (
+        <p className="mt-4 text-sm text-muted-foreground">
+          Niciun membru nu corespunde căutării.
+        </p>
       ) : (
         <Table className="admin-bento-table mt-4">
           <TableHeader>
@@ -139,7 +180,7 @@ export function MembriListPanel({
             </TableRow>
           </TableHeader>
           <TableBody>
-            {sorted.map((row) => {
+            {filtered.map((row) => {
               const panelRole = panelRolesByEmail[row.email.toLowerCase()];
               const rowKey = `${row.id}:${row.status}:${panelRole ?? "membru"}`;
               return (
