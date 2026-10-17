@@ -9,6 +9,7 @@ import { UserAvatar } from "@/app/admin/_components/UserAvatar";
 import { Button } from "@/components/admin-ui/button";
 import { Input } from "@/components/admin-ui/input";
 import { adminMembruProfilePath } from "@/lib/member/paths";
+import { cn } from "@/lib/utils";
 import {
   Table,
   TableBody,
@@ -25,18 +26,24 @@ import {
 import { useMembriAction } from "./membri-shared";
 import type { AdminRole } from "@/lib/admin/auth";
 import { MembruRolSelect } from "./MembruRolSelect";
-import { displayMembruName, membriRowMatchesNameSearch, statusMembruLabel } from "./membri-utils";
+import {
+  displayMembruName,
+  membriRowMatchesNameSearch,
+  statusMembruLabel,
+} from "./membri-utils";
 
 function MemberRowActions({
   row,
   canManage,
   canDeleteMember,
   isSelf = false,
+  className,
 }: {
   row: MembruRow;
   canManage: boolean;
   canDeleteMember: boolean;
   isSelf?: boolean;
+  className?: string;
 }) {
   const wrapReset = useMembriAction(sendMembruPasswordReset);
   const wrapDelete = useMembriAction(deleteMembruCerere);
@@ -59,11 +66,11 @@ function MemberRowActions({
   const busy = resetPending || deletePending;
 
   return (
-    <div className="flex flex-wrap justify-end gap-2">
+    <div className={cn("flex h-8 flex-wrap items-center justify-end gap-2", className)}>
       {canResetPassword ? (
         <form action={resetAction}>
           <input type="hidden" name="email" value={row.email} />
-          <Button type="submit" size="sm" variant="outline" disabled={busy}>
+          <Button type="submit" size="default" variant="outline" disabled={busy}>
             Reset parolă
           </Button>
         </form>
@@ -82,7 +89,7 @@ function MemberRowActions({
           }}
         >
           <input type="hidden" name="email" value={row.email} />
-          <Button type="submit" size="sm" variant="outline" disabled={busy}>
+          <Button type="submit" size="default" variant="outline" disabled={busy}>
             Șterge membru
           </Button>
         </form>
@@ -174,74 +181,134 @@ export function MembriListPanel({
         </p>
       ) : (
         <AdminBentoTile className="mt-4 gap-0 overflow-hidden p-0 sm:p-0">
-        <Table className="admin-bento-table">
-          <TableHeader>
-            <TableRow className="hover:bg-transparent">
-              <TableHead className="h-11 px-5">Nume</TableHead>
-              <TableHead className="px-5">Telefon</TableHead>
-              {tureYear != null ? (
-                <TableHead className="whitespace-nowrap px-5">Ture {tureYear}</TableHead>
-              ) : null}
-              <TableHead className="px-5">Status</TableHead>
-              <TableHead className="px-5">Rol</TableHead>
-              {canManage ? (
-                <TableHead className="px-5 text-right">Acțiuni</TableHead>
-              ) : null}
-            </TableRow>
-          </TableHeader>
-          <TableBody>
+          <ul className="divide-y divide-border/60 md:hidden">
             {filtered.map((row) => {
               const panelRole = panelRolesByEmail[row.email.toLowerCase()];
               const rowKey = `${row.id}:${row.status}:${panelRole ?? "membru"}`;
+              const isSelf = row.email.toLowerCase() === sessionEmailLower;
+
               return (
-              <TableRow key={rowKey}>
-                <TableCell className="px-5">
-                  <Link
-                    href={adminMembruProfilePath(row.id)}
-                    className="group flex items-center gap-3 font-medium text-foreground"
-                  >
-                    <UserAvatar
-                      email={row.email}
-                      prenume={row.prenume}
-                      nume={row.nume}
-                      avatarUrl={row.avatarUrl}
-                    />
-                    <span className="group-hover:underline">{displayMembruName(row)}</span>
-                  </Link>
-                </TableCell>
-                <TableCell className="px-5">
-                  <TelefonLink telefon={row.telefon} className="text-muted-foreground" />
-                </TableCell>
+                <li key={rowKey} className="px-4 py-4 sm:px-5">
+                  <div className="flex min-w-0 items-start gap-3">
+                    <Link href={adminMembruProfilePath(row.id)} className="shrink-0">
+                      <UserAvatar
+                        email={row.email}
+                        prenume={row.prenume}
+                        nume={row.nume}
+                        avatarUrl={row.avatarUrl}
+                        className="size-11 text-sm"
+                      />
+                    </Link>
+                    <div className="min-w-0 flex-1">
+                      <Link
+                        href={adminMembruProfilePath(row.id)}
+                        className="font-medium leading-snug text-foreground hover:underline"
+                      >
+                        {displayMembruName(row)}
+                      </Link>
+                      <p className="text-sm text-muted-foreground">
+                        {statusMembruLabel(row.status)}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="mt-2 space-y-1 text-sm">
+                    <p>
+                      <TelefonLink telefon={row.telefon} className="text-muted-foreground" />
+                    </p>
+                    <div className="flex h-8 items-center justify-between gap-2 pt-0.5">
+                      <div className="flex h-8 min-w-0 flex-1 items-center [&_form]:flex [&_form]:h-8 [&_form]:items-center [&_select]:h-8 [&_span]:inline-flex [&_span]:h-8 [&_span]:items-center [&_span]:text-sm">
+                        <MembruRolSelect
+                          row={row}
+                          panelRole={panelRole}
+                          canManage={canManage}
+                          canAssignAdministrator={canAssignAdministrator}
+                          isSelf={isSelf}
+                        />
+                      </div>
+                      {canManage ? (
+                        <MemberRowActions
+                          row={row}
+                          canManage={canManage}
+                          canDeleteMember={canAssignAdministrator}
+                          isSelf={isSelf}
+                          className="shrink-0"
+                        />
+                      ) : null}
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+
+          <Table className="admin-bento-table hidden md:table">
+            <TableHeader>
+              <TableRow className="hover:bg-transparent">
+                <TableHead className="h-11 px-5">Nume</TableHead>
+                <TableHead className="px-5">Telefon</TableHead>
                 {tureYear != null ? (
-                  <TableCell className="px-5 tabular-nums text-muted-foreground">
-                    {tureCurrentYearByMemberId[row.id] ?? 0}
-                  </TableCell>
+                  <TableHead className="whitespace-nowrap px-5">Ture {tureYear}</TableHead>
                 ) : null}
-                <TableCell className="px-5">{statusMembruLabel(row.status)}</TableCell>
-                <TableCell className="px-5">
-                  <MembruRolSelect
-                    row={row}
-                    panelRole={panelRole}
-                    canManage={canManage}
-                    canAssignAdministrator={canAssignAdministrator}
-                    isSelf={row.email.toLowerCase() === sessionEmailLower}
-                  />
-                </TableCell>
+                <TableHead className="px-5">Status</TableHead>
+                <TableHead className="px-5">Rol</TableHead>
                 {canManage ? (
-                  <TableCell className="px-5 text-right">
-                    <MemberRowActions
-                      row={row}
-                      canManage={canManage}
-                      canDeleteMember={canAssignAdministrator}
-                      isSelf={row.email.toLowerCase() === sessionEmailLower}
-                    />
-                  </TableCell>
+                  <TableHead className="px-5 text-right">Acțiuni</TableHead>
                 ) : null}
               </TableRow>
-            );
-            })}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+              {filtered.map((row) => {
+                const panelRole = panelRolesByEmail[row.email.toLowerCase()];
+                const rowKey = `${row.id}:${row.status}:${panelRole ?? "membru"}`;
+                return (
+                  <TableRow key={rowKey}>
+                    <TableCell className="px-5">
+                      <Link
+                        href={adminMembruProfilePath(row.id)}
+                        className="group flex items-center gap-3 font-medium text-foreground"
+                      >
+                        <UserAvatar
+                          email={row.email}
+                          prenume={row.prenume}
+                          nume={row.nume}
+                          avatarUrl={row.avatarUrl}
+                        />
+                        <span className="group-hover:underline">{displayMembruName(row)}</span>
+                      </Link>
+                    </TableCell>
+                    <TableCell className="px-5">
+                      <TelefonLink telefon={row.telefon} className="text-muted-foreground" />
+                    </TableCell>
+                    {tureYear != null ? (
+                      <TableCell className="px-5 tabular-nums text-muted-foreground">
+                        {tureCurrentYearByMemberId[row.id] ?? 0}
+                      </TableCell>
+                    ) : null}
+                    <TableCell className="px-5">{statusMembruLabel(row.status)}</TableCell>
+                    <TableCell className="px-5">
+                      <MembruRolSelect
+                        row={row}
+                        panelRole={panelRole}
+                        canManage={canManage}
+                        canAssignAdministrator={canAssignAdministrator}
+                        isSelf={row.email.toLowerCase() === sessionEmailLower}
+                      />
+                    </TableCell>
+                    {canManage ? (
+                      <TableCell className="px-5 text-right">
+                        <MemberRowActions
+                          row={row}
+                          canManage={canManage}
+                          canDeleteMember={canAssignAdministrator}
+                          isSelf={row.email.toLowerCase() === sessionEmailLower}
+                        />
+                      </TableCell>
+                    ) : null}
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
         </AdminBentoTile>
       )}
     </section>
