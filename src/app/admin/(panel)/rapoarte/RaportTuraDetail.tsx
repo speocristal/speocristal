@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
 import type { PesteraClubLinkSummary } from "@/lib/rapoarte-tura-pesteri-club-data";
@@ -20,6 +21,7 @@ import {
   raportTuraPerioadaLabel,
   type RaportTuraEntry,
 } from "@/lib/rapoarte-tura";
+import { cn } from "@/lib/utils";
 import { RaportMembruInline } from "./RaportMembruInline";
 
 type RaportTuraDetailProps = {
@@ -61,6 +63,29 @@ function ReportTextSection({ label, value }: { label: string; value: string | nu
   );
 }
 
+function DetailField({
+  label,
+  className,
+  children,
+}: {
+  label: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className={cn("min-w-0", className)}>
+      <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+        {label}
+      </dt>
+      <dd className="mt-1.5 whitespace-pre-wrap break-words">{children}</dd>
+    </div>
+  );
+}
+
+function EmptyValue() {
+  return <span className="text-muted-foreground">—</span>;
+}
+
 export function RaportTuraDetail({
   entry,
   pesteriClub = [],
@@ -88,34 +113,60 @@ export function RaportTuraDetail({
 
   return (
     <AdminBentoTile className="admin-form-panel gap-0 p-6 sm:p-8">
-      <dl className="grid gap-1 sm:grid-cols-[minmax(0,11rem)_1fr] sm:gap-x-8 sm:gap-y-2">
-        <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-          Nume
-        </dt>
-        <dd className="mb-4 font-medium sm:mb-0">{entry.nume}</dd>
+      <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2 xl:grid-cols-4">
+        <DetailField label="Data / perioada">
+          <span className="tabular-nums">{raportTuraPerioadaLabel(entry)}</span>
+        </DetailField>
 
-        <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-          Întocmit
-        </dt>
-        <dd className="mb-4 sm:mb-0">
+        <DetailField label="Locul">{entry.locul?.trim() || <EmptyValue />}</DetailField>
+
+        <DetailField label="Scopul">{entry.scopul?.trim() || <EmptyValue />}</DetailField>
+
+        <DetailField label="Peșteri (registru)">
+          {pesteriClub.length === 0 ? (
+            <EmptyValue />
+          ) : (
+            <ul className="flex flex-wrap gap-x-3 gap-y-1">
+              {pesteriClub.map((pestera) => (
+                <li key={pestera.id}>
+                  <Link
+                    href={`${PESTERI_CLUB_ADMIN_PATH}/${pestera.id}`}
+                    className="underline-offset-4 hover:underline"
+                  >
+                    {pestera.nume}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </DetailField>
+
+        {entry.loc_cazare?.trim() ? (
+          <DetailField
+            label="Loc de cazare / campare / parcare"
+            className="sm:col-span-2 xl:col-span-4"
+          >
+            {entry.loc_cazare.trim()}
+          </DetailField>
+        ) : null}
+      </dl>
+
+      <dl className="mt-6 grid gap-x-8 gap-y-5 border-t border-border/60 pt-6 sm:grid-cols-2 xl:grid-cols-4">
+        <DetailField label="Întocmit">
           <RaportMembruInline
             displayName={entry.intocmit}
             profile={intocmitProfile}
             profileHref={intocmitProfile ? membruProfileHref(intocmitProfile.id) : null}
           />
-        </dd>
+        </DetailField>
 
-        <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-          Data întocmirii
-        </dt>
-        <dd className="mb-4 tabular-nums sm:mb-0">{raportTuraIntocmitLaLabel(entry.created_at)}</dd>
+        <DetailField label="Data întocmirii">
+          <span className="tabular-nums">{raportTuraIntocmitLaLabel(entry.created_at)}</span>
+        </DetailField>
 
         {completariAltii.length > 0 ? (
-          <>
-            <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-              Completări
-            </dt>
-            <dd className="mb-4 flex flex-wrap gap-x-4 gap-y-2 sm:mb-0">
+          <DetailField label="Completări" className="sm:col-span-2">
+            <div className="flex flex-wrap gap-x-4 gap-y-2">
               {completariAltii.map((c) => {
                 const name = c.autor.trim();
                 const profile = resolveMembruProfile(membriLookups, {
@@ -131,54 +182,8 @@ export function RaportTuraDetail({
                   />
                 );
               })}
-            </dd>
-          </>
-        ) : null}
-
-        <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-          Data / perioada
-        </dt>
-        <dd className="mb-4 tabular-nums sm:mb-0">{raportTuraPerioadaLabel(entry)}</dd>
-
-        <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-          Peșteri (registru)
-        </dt>
-        <dd className="mb-4 sm:mb-0">
-          {pesteriClub.length === 0 ? (
-            <span className="text-muted-foreground">—</span>
-          ) : (
-            <ul className="flex flex-wrap gap-x-3 gap-y-1">
-              {pesteriClub.map((pestera) => (
-                <li key={pestera.id}>
-                  <Link
-                    href={`${PESTERI_CLUB_ADMIN_PATH}/${pestera.id}`}
-                    className="font-medium text-foreground underline-offset-4 hover:underline"
-                  >
-                    {pestera.nume}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </dd>
-
-        <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-          Locul
-        </dt>
-        <dd className="mb-4 whitespace-pre-wrap sm:mb-0">{entry.locul}</dd>
-
-        <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-          Scopul
-        </dt>
-        <dd className="mb-4 whitespace-pre-wrap sm:mb-0">{entry.scopul}</dd>
-
-        {entry.loc_cazare?.trim() ? (
-          <>
-            <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-              Loc de cazare / campare / parcare
-            </dt>
-            <dd className="mb-4 whitespace-pre-wrap sm:mb-0">{entry.loc_cazare.trim()}</dd>
-          </>
+            </div>
+          </DetailField>
         ) : null}
       </dl>
 
