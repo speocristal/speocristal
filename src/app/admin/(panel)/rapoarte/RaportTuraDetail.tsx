@@ -63,21 +63,37 @@ function ReportTextSection({ label, value }: { label: string; value: string | nu
   );
 }
 
+const detailLabelClassName =
+  "text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground";
+
 function DetailField({
   label,
   className,
   children,
+  hideMobileLabel = false,
+  hideOnMobile = false,
 }: {
   label: string;
   className?: string;
   children: ReactNode;
+  hideMobileLabel?: boolean;
+  /** Ascunde rândul pe mobil (ex. câmp afișat combinat în altă parte). */
+  hideOnMobile?: boolean;
 }) {
   return (
     <div className={cn("min-w-0", className)}>
-      <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-        {label}
-      </dt>
-      <dd className="mt-1.5 whitespace-pre-wrap break-words">{children}</dd>
+      {hideOnMobile ? null : hideMobileLabel ? (
+        <div className="w-full text-sm leading-snug sm:hidden">{children}</div>
+      ) : (
+        <p className="flex flex-wrap items-baseline gap-x-1.5 text-sm leading-snug sm:hidden">
+          <span className="shrink-0 font-medium text-muted-foreground">{label}:</span>
+          <span className="min-w-0 break-words">{children}</span>
+        </p>
+      )}
+      <div className="hidden sm:block">
+        <dt className={detailLabelClassName}>{label}</dt>
+        <dd className="mt-1.5 whitespace-pre-wrap break-words">{children}</dd>
+      </div>
     </div>
   );
 }
@@ -112,8 +128,8 @@ export function RaportTuraDetail({
   const title = raportTuraListTitle(entry);
 
   return (
-    <AdminBentoTile className="admin-form-panel gap-0 p-6 sm:p-8">
-      <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2 xl:grid-cols-4">
+    <AdminBentoTile className="admin-form-panel gap-0 p-4 sm:p-8">
+      <dl className="space-y-2 sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-5 sm:space-y-0 xl:grid-cols-4">
         <DetailField label="Data / perioada">
           <span className="tabular-nums">{raportTuraPerioadaLabel(entry)}</span>
         </DetailField>
@@ -140,32 +156,28 @@ export function RaportTuraDetail({
             </ul>
           )}
         </DetailField>
-
-        {entry.loc_cazare?.trim() ? (
-          <DetailField
-            label="Loc de cazare / campare / parcare"
-            className="sm:col-span-2 xl:col-span-4"
-          >
-            {entry.loc_cazare.trim()}
-          </DetailField>
-        ) : null}
       </dl>
 
-      <dl className="mt-6 grid gap-x-8 gap-y-5 border-t border-border/60 pt-6 sm:grid-cols-2 xl:grid-cols-4">
-        <DetailField label="Întocmit">
-          <RaportMembruInline
-            displayName={entry.intocmit}
-            profile={intocmitProfile}
-            profileHref={intocmitProfile ? membruProfileHref(intocmitProfile.id) : null}
-          />
+      <dl className="mt-4 space-y-2 border-t border-border/60 pt-4 sm:mt-6 sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-5 sm:space-y-0 sm:pt-6 xl:grid-cols-4">
+        <DetailField label="Întocmit" hideMobileLabel>
+          <div className="flex w-full flex-col gap-1.5 sm:block">
+            <RaportMembruInline
+              displayName={entry.intocmit}
+              profile={intocmitProfile}
+              profileHref={intocmitProfile ? membruProfileHref(intocmitProfile.id) : null}
+            />
+            <span className="tabular-nums text-xs text-muted-foreground sm:hidden">
+              {raportTuraIntocmitLaLabel(entry.created_at)}
+            </span>
+          </div>
         </DetailField>
 
-        <DetailField label="Data întocmirii">
+        <DetailField label="Data întocmirii" hideOnMobile>
           <span className="tabular-nums">{raportTuraIntocmitLaLabel(entry.created_at)}</span>
         </DetailField>
 
         {completariAltii.length > 0 ? (
-          <DetailField label="Completări" className="sm:col-span-2">
+          <DetailField label="Completări" className="sm:col-span-2" hideOnMobile>
             <div className="flex flex-wrap gap-x-4 gap-y-2">
               {completariAltii.map((c) => {
                 const name = c.autor.trim();
@@ -187,13 +199,14 @@ export function RaportTuraDetail({
         ) : null}
       </dl>
 
-      <div className="mt-8 space-y-6 [&>section:first-child]:border-t-0 [&>section:first-child]:pt-0">
+      <div className="mt-5 space-y-5 sm:mt-8 sm:space-y-6 [&>section:first-child]:border-t-0 [&>section:first-child]:pt-0">
         {participantNames.length > 0 ? (
-          <section className="border-t border-border/60 pt-6">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-              Participanți
-            </h2>
-            <ul className="mt-3 flex flex-wrap gap-10 text-sm sm:text-base">
+          <section className="border-t border-border/60 pt-4 sm:pt-6">
+            <h2 className={cn(detailLabelClassName, "hidden sm:block")}>Participanți</h2>
+            <p className="text-sm sm:hidden">
+              <span className="font-medium text-muted-foreground">Participanți: </span>
+            </p>
+            <ul className="mt-1.5 flex flex-wrap gap-3 text-sm sm:mt-3 sm:gap-10 sm:text-base">
               {participantNames.map((name, index) => {
                 const profile = findMembruProfileByName(name, membriLookups);
                 return (
@@ -255,6 +268,7 @@ export function RaportTuraDetail({
                     urls={completareGalerie}
                     titlu={`${title} — completare ${autor}`}
                     layout="mosaic"
+                    showTitle={false}
                   />
                 </div>
               ) : null}
@@ -263,6 +277,10 @@ export function RaportTuraDetail({
         })}
 
         <ReportTextSection label="Activități viitoare necesare" value={entry.activitati_viitoare} />
+        <ReportTextSection
+          label="Loc de cazare / campare / parcare"
+          value={entry.loc_cazare}
+        />
         <ReportTextSection label="Echipament utilizat" value={entry.echipament_utilizat} />
         <ReportTextSection
           label="Echipament suplimentar pentru activități viitoare"
@@ -294,7 +312,12 @@ export function RaportTuraDetail({
             <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
               Galerie foto
             </h2>
-            <NoutateGalerie urls={galerieUrls} titlu={title} layout="mosaic" />
+            <NoutateGalerie
+              urls={galerieUrls}
+              titlu={title}
+              layout="mosaic"
+              showTitle={false}
+            />
           </section>
         ) : null}
 
@@ -307,6 +330,7 @@ export function RaportTuraDetail({
               urls={entry.galerie_sedinta}
               titlu={`${title} — ședință`}
               layout="mosaic"
+              showTitle={false}
             />
           </section>
         ) : null}

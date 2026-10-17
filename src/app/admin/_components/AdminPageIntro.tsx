@@ -11,7 +11,7 @@ type AdminPageIntroProps = {
 export function AdminPageIntro({ title, description, actions, icon }: AdminPageIntroProps) {
   return (
     <AdminBentoTile className="admin-page-intro gap-4">
-      <div className="flex flex-wrap items-start justify-between gap-4">
+      <div className="flex flex-col-reverse gap-4 md:flex-row md:items-start md:justify-between">
         <div className="min-w-0">
           <h1 className="flex items-center gap-3 text-2xl font-semibold tracking-tight">
             {icon ? (
@@ -25,7 +25,11 @@ export function AdminPageIntro({ title, description, actions, icon }: AdminPageI
             <div className="mt-1 text-sm leading-6 text-muted-foreground">{description}</div>
           ) : null}
         </div>
-        {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+        {actions ? (
+          <div className="flex flex-wrap items-center gap-2 md:shrink-0 md:justify-end">
+            {actions}
+          </div>
+        ) : null}
       </div>
     </AdminBentoTile>
   );
