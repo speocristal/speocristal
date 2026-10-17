@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
 import { Button } from "@/components/admin-ui/button";
 import { Input } from "@/components/admin-ui/input";
 import {
@@ -20,6 +21,8 @@ import {
 } from "./actions";
 import { useMembriAction } from "./membri-shared";
 import { formatMembruDate, isPendingInvite } from "./membri-utils";
+
+const mobileInlineLabelClassName = "font-medium text-muted-foreground";
 
 function InviteForm() {
   const [state, action, pending] = useActionState(
@@ -50,7 +53,13 @@ function InviteForm() {
   );
 }
 
-function InviteRowActions({ row }: { row: MembruRow }) {
+function InviteRowActions({
+  row,
+  className,
+}: {
+  row: MembruRow;
+  className?: string;
+}) {
   const wrapResend = useMembriAction(resendMembruInvite);
   const wrapReset = useMembriAction(sendMembruPasswordReset);
   const wrapDelete = useMembriAction(deleteMembruCerere);
@@ -63,7 +72,7 @@ function InviteRowActions({ row }: { row: MembruRow }) {
   const pending = isPendingInvite(row.status);
 
   return (
-    <div className="flex flex-wrap justify-end gap-2">
+    <div className={className ?? "flex flex-wrap justify-end gap-2"}>
       {pending ? (
         <form action={resendAction}>
           <input type="hidden" name="email" value={row.email} />
@@ -106,49 +115,78 @@ export function MembriInvitePanel({ rows }: { rows: MembruRow[] }) {
   const invited = rows.filter((r) => isPendingInvite(r.status));
 
   return (
-    <div className="flex flex-col gap-8">
-      <section className="rounded-xl border border-border/60 bg-card/40 p-4 sm:p-6">
+    <div className="flex flex-col gap-4">
+      <AdminBentoTile className="gap-4 p-4 sm:p-6">
         <InviteForm />
-        <p className="mt-3 text-sm text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           Invitația pleacă prin email Supabase Auth (fără Resend). Panoul „Membri club” folosește
           registrul intern (tabelul membri), nu lista Authentication → Users — dacă emailul există
           doar în Auth, trimite invitația și de aici cu același adresă ca să apară pe site. Poți
           retrimite de câte ori vrei; dacă emailul nu merge, primești link de copiat. Ștergerea
           cererii elimină și contul Auth.
         </p>
-      </section>
+      </AdminBentoTile>
 
-      <section>
-        <h2 className="text-lg font-semibold tracking-tight">
-          Invitații în curs ({invited.length})
-        </h2>
-        {invited.length === 0 ? (
-          <p className="mt-2 text-sm text-muted-foreground">Nicio invitație activă.</p>
-        ) : (
-          <Table className="admin-bento-table mt-4">
+      {invited.length === 0 ? (
+        <AdminBentoTile className="gap-3 p-4 sm:p-6">
+          <h2 className="text-lg font-semibold tracking-tight">Invitații în curs ({invited.length})</h2>
+          <p className="text-sm text-muted-foreground">Nicio invitație activă.</p>
+        </AdminBentoTile>
+      ) : (
+        <AdminBentoTile className="gap-0 overflow-hidden p-0 sm:p-0">
+          <div className="border-b border-border/60 px-4 py-3.5 sm:px-5">
+            <h2 className="text-lg font-semibold tracking-tight">
+              Invitații în curs ({invited.length})
+            </h2>
+          </div>
+          <ul className="divide-y divide-border/60 md:hidden">
+            {invited.map((row) => (
+              <li key={row.id} className="px-4 py-4 sm:px-5">
+                <p className="min-w-0 break-all font-medium leading-snug text-foreground">
+                  {row.email}
+                </p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  <span className={mobileInlineLabelClassName}>Trimisă: </span>
+                  <span className="tabular-nums text-foreground">
+                    {formatMembruDate(row.cerutLa)}
+                  </span>
+                </p>
+                <div className="mt-3.5">
+                  <InviteRowActions
+                    row={row}
+                    className="flex flex-wrap gap-2 [&_button]:h-8"
+                  />
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <Table className="admin-bento-table hidden md:table">
             <TableHeader>
-              <TableRow>
-                <TableHead>Email</TableHead>
-                <TableHead>Trimisă</TableHead>
-                <TableHead className="text-right">Acțiuni</TableHead>
+              <TableRow className="hover:bg-transparent">
+                <TableHead className="h-11 px-5">Email</TableHead>
+                <TableHead className="px-5">Trimisă</TableHead>
+                <TableHead className="px-5 text-right">Acțiuni</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {invited.map((row) => (
-                <TableRow key={row.id}>
-                  <TableCell>{row.email}</TableCell>
-                  <TableCell className="text-muted-foreground">
+                <TableRow key={row.id} className="hover:bg-muted/30">
+                  <TableCell className="max-w-md px-5 break-all whitespace-normal">
+                    {row.email}
+                  </TableCell>
+                  <TableCell className="px-5 tabular-nums whitespace-normal text-muted-foreground">
                     {formatMembruDate(row.cerutLa)}
                   </TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="px-5 text-right">
                     <InviteRowActions row={row} />
                   </TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
-        )}
-      </section>
+        </AdminBentoTile>
+      )}
     </div>
   );
 }
