@@ -14,8 +14,20 @@ export type MembruRow = {
   telefon: string | null;
 };
 
+/** Toți membrii din registru — inclusiv suspendați (doar administrator, via RLS). */
 export async function getMembriForAdmin(): Promise<MembruRow[]> {
-  return fetchMembriRows();
+  const supabase = await createClient();
+
+  const { data, error } = await supabase
+    .from("membri")
+    .select("id, email, status, cerut_la, aprobat_la, nume, prenume, telefon")
+    .order("cerut_la", { ascending: false });
+
+  if (error) {
+    throw error;
+  }
+
+  return (data ?? []).map(mapMembruRow);
 }
 
 /** Toți membrii din registru — filtrarea pentru raport e în membriToPickerOptions. */

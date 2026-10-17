@@ -1,7 +1,13 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { ADMIN_LOGIN_PATH, getAdminSession } from "@/lib/admin/auth";
+import {
+  ADMIN_PROFILE_PATH,
+  MEMBER_DIRECTORY_PATH,
+  MEMBER_PROFILE_PATH,
+} from "@/lib/member/paths";
 import { getMemberByEmail } from "@/lib/member/auth";
 import { redirectAfterAuth } from "@/lib/member/post-auth-redirect";
 import { MIN_PASSWORD_LENGTH } from "@/lib/member/password";
@@ -160,4 +166,142 @@ export async function completeMemberAccount(
   }
 
   await redirectAfterAuth();
+}
+
+const PROFILE_RPC_ERRORS: Record<string, string> = {
+  "Prenume invalid.": "Introdu prenumele (minim 2 caractere).",
+  "Nume invalid.": "Introdu numele (minim 2 caractere).",
+  "Telefon invalid.": "Introdu un număr de telefon valid.",
+  "Profilul nu poate fi actualizat.": "Profilul nu poate fi actualizat acum.",
+};
+
+export type UpdateOwnProfileState =
+  | {
+      error?: string;
+      success?: boolean;
+      fieldErrors?: Partial<Record<"prenume" | "nume" | "telefon", string>>;
+    }
+  | undefined;
+
+function readProfileFields(formData: FormData) {
+  const prenume = String(formData.get("prenume") ?? "").trim();
+  const nume = String(formData.get("nume") ?? "").trim();
+  const telefon = String(formData.get("telefon") ?? "").trim();
+  return { prenume, nume, telefon };
+}
+
+function validateProfileFields(input: ReturnType<typeof readProfileFields>) {
+  const fieldErrors: NonNullable<UpdateOwnProfileState>["fieldErrors"] = {};
+
+  if (input.prenume.length < 2) {
+    fieldErrors.prenume = "Introdu prenumele (minim 2 caractere).";
+  } else if (input.prenume.length > 80) {
+    fieldErrors.prenume = "Prenumele este prea lung.";
+  }
+
+  if (input.nume.length < 2) {
+    fieldErrors.nume = "Introdu numele (minim 2 caractere).";
+  } else if (input.nume.length > 80) {
+    fieldErrors.nume = "Numele este prea lung.";
+  }
+
+  const phoneDigits = input.telefon.replace(/\s+/g, "");
+  if (phoneDigits.length < 8) {
+    fieldErrors.telefon = "Introdu un număr de telefon valid.";
+  } else if (phoneDigits.length > 20) {
+    fieldErrors.telefon = "Numărul de telefon este prea lung.";
+  }
+
+  return fieldErrors;
+}
+
+export async function updateOwnProfile(
+  _previous: UpdateOwnProfileState,
+  formData: FormData,
+): Promise<UpdateOwnProfileState> {
+  const session = await getAdminSession();
+  if (!session) {
+    return { error: "Sesiunea a expirat. Autentifică-te din nou." };
+  }
+
+  const input = readProfileFields(formData);
+  const fieldErrors = validateProfileFields(input);
+  if (Object.keys(fieldErrors).length > 0) {
+    return { fieldErrors };
+  }
+
+  const member = await getMemberByEmail(session.email);
+  if (!session.isAdmin && (!member || member.status !== "approved")) {
+    return { error: "Profilul nu poate fi editat." };
+  }
+
+  const supabase = await createClient();
+  const phoneDigits = input.telefon.replace(/\s+/g, "");
+  const { error } = await supabase.rpc("membri_salveaza_profil", {
+    p_prenume: input.prenume,
+    p_nume: input.nume,
+    p_telefon: phoneDigits,
+  });
+
+  if (error) {
+    const message = error.message?.includes("Prenume")
+      ? PROFILE_RPC_ERRORS["Prenume invalid."]
+      : error.message?.includes("Nume")
+        ? PROFILE_RPC_ERRORS["Nume invalid."]
+        : error.message?.includes("Telefon")
+          ? PROFILE_RPC_ERRORS["Telefon invalid."]
+          : PROFILE_RPC_ERRORS["Profilul nu poate fi actualizat."];
+    return { error: message ?? "Nu am putut salva datele." };
+  }
+
+  revalidatePath(ADMIN_PROFILE_PATH);
+  revalidatePath(MEMBER_PROFILE_PATH);
+  revalidatePath(MEMBER_DIRECTORY_PATH);
+  revalidatePath("/admin/membri");
+  return { success: true };
+}
+
+export type ChangeOwnPasswordState =
+  | {
+      error?: string;
+      success?: boolean;
+      fieldErrors?: Partial<Record<"password" | "passwordConfirm", string>>;
+    }
+  | undefined;
+
+export async function changeOwnPassword(
+  _previous: ChangeOwnPasswordState,
+  formData: FormData,
+): Promise<ChangeOwnPasswordState> {
+  const session = await getAdminSession();
+  if (!session) {
+    return { error: "Sesiunea a expirat. Autentifică-te din nou." };
+  }
+
+  const password = String(formData.get("password") ?? "");
+  const passwordConfirm = String(formData.get("passwordConfirm") ?? "");
+  const fieldErrors: NonNullable<ChangeOwnPasswordState>["fieldErrors"] = {};
+
+  if (password.length < MIN_PASSWORD_LENGTH) {
+    fieldErrors.password = `Parola trebuie să aibă cel puțin ${MIN_PASSWORD_LENGTH} caractere.`;
+  }
+
+  if (password !== passwordConfirm) {
+    fieldErrors.passwordConfirm = "Parolele nu coincid.";
+  }
+
+  if (Object.keys(fieldErrors).length > 0) {
+    return { fieldErrors };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.updateUser({ password });
+
+  if (error) {
+    return { error: "Nu am putut actualiza parola." };
+  }
+
+  revalidatePath(ADMIN_PROFILE_PATH);
+  revalidatePath(MEMBER_PROFILE_PATH);
+  return { success: true };
 }

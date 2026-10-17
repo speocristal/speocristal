@@ -16,7 +16,7 @@ export function displayMembruName(row: MembruRow) {
 }
 
 export function isPendingInvite(status: MembruRow["status"]) {
-  return status === "invited" || status === "rejected" || status === "suspended";
+  return status === "invited" || status === "rejected";
 }
 
 export function statusMembruLabel(status: MembruRow["status"]) {

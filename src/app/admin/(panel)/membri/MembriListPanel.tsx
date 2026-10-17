@@ -33,7 +33,15 @@ function MemberRowActions({
   const [, resetAction, resetPending] = useActionState(wrapReset, undefined);
   const [, deleteAction, deletePending] = useActionState(wrapDelete, undefined);
 
-  if (!canManage || row.status !== "approved") {
+  if (!canManage) {
+    return null;
+  }
+
+  const canResetPassword =
+    row.status === "approved" || row.status === "suspended";
+  const canDelete = row.status === "approved";
+
+  if (!canResetPassword && !canDelete) {
     return null;
   }
 
@@ -41,29 +49,33 @@ function MemberRowActions({
 
   return (
     <div className="flex flex-wrap justify-end gap-2">
-      <form action={resetAction}>
-        <input type="hidden" name="email" value={row.email} />
-        <Button type="submit" size="sm" variant="outline" disabled={busy}>
-          Reset parolă
-        </Button>
-      </form>
-      <form
-        action={deleteAction}
-        onSubmit={(event) => {
-          if (
-            !confirm(
-              `Ștergi membrul ${row.email}? Poți invita din nou acest email după ștergere.`,
-            )
-          ) {
-            event.preventDefault();
-          }
-        }}
-      >
-        <input type="hidden" name="email" value={row.email} />
-        <Button type="submit" size="sm" variant="outline" disabled={busy}>
-          Șterge membru
-        </Button>
-      </form>
+      {canResetPassword ? (
+        <form action={resetAction}>
+          <input type="hidden" name="email" value={row.email} />
+          <Button type="submit" size="sm" variant="outline" disabled={busy}>
+            Reset parolă
+          </Button>
+        </form>
+      ) : null}
+      {canDelete ? (
+        <form
+          action={deleteAction}
+          onSubmit={(event) => {
+            if (
+              !confirm(
+                `Ștergi membrul ${row.email}? Poți invita din nou acest email după ștergere.`,
+              )
+            ) {
+              event.preventDefault();
+            }
+          }}
+        >
+          <input type="hidden" name="email" value={row.email} />
+          <Button type="submit" size="sm" variant="outline" disabled={busy}>
+            Șterge membru
+          </Button>
+        </form>
+      ) : null}
     </div>
   );
 }

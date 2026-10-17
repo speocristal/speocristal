@@ -47,10 +47,7 @@ export default async function AdminPanelLayout({
     : [[], [], [], []];
 
   const pendingMembriCount = membriRows.filter(
-    (m) =>
-      m.status === "invited" ||
-      m.status === "rejected" ||
-      m.status === "suspended",
+    (m) => m.status === "invited" || m.status === "rejected",
   ).length;
 
   const sidebarOpen = cookieStore.get("sidebar_state")?.value !== "false";
@@ -77,6 +74,7 @@ export default async function AdminPanelLayout({
               showSiteContent={session.isAdministrator}
               showMembri={session.isAdministrator}
               pendingMembriCount={pendingMembriCount}
+              isAdministrator={session.isAdministrator}
             />
             <SidebarInset className="admin-main-panel flex min-h-0 flex-1 flex-col overflow-hidden shadow-none! md:rounded-[1.75rem]! md:shadow-none!">
               <div className="admin-main-panel-scroll flex min-h-0 flex-1 flex-col overflow-y-auto">

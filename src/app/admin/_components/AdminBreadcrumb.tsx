@@ -27,6 +27,8 @@ const LABELS: Record<string, string> = {
   contact: "Contact",
   mesaje: "Mesaje",
   header: "Header pagină",
+  profil: "Contul meu",
+  membru: "Club",
   nou: "Adaugă",
   edit: "Editează",
 };

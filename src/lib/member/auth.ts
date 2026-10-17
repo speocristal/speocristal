@@ -26,16 +26,58 @@ export type MemberRecord = {
   email: string;
   status: MemberStatus;
   cerutLa: string;
+  aprobatLa: string | null;
   nume: string | null;
   prenume: string | null;
   telefon: string | null;
 };
 
+function mapMemberRecord(row: {
+  id: string;
+  user_id: string | null;
+  email: string;
+  status: string;
+  cerut_la: string;
+  aprobat_la: string | null;
+  nume: string | null;
+  prenume: string | null;
+  telefon: string | null;
+}): MemberRecord {
+  return {
+    id: row.id,
+    userId: row.user_id,
+    email: row.email,
+    status: row.status as MemberStatus,
+    cerutLa: row.cerut_la,
+    aprobatLa: row.aprobat_la,
+    nume: row.nume,
+    prenume: row.prenume,
+    telefon: row.telefon,
+  };
+}
+
+/** Rândul din registru al userului autentificat (Contul meu). */
+export const getCurrentMemberProfile = cache(async (): Promise<MemberRecord | null> => {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("membri_profil_curent");
+
+  if (!error && data?.length) {
+    return mapMemberRecord(data[0]);
+  }
+
+  const session = await getAdminSession();
+  if (!session) {
+    return null;
+  }
+
+  return getMemberByEmail(session.email);
+});
+
 export const getMemberByEmail = cache(async (email: string): Promise<MemberRecord | null> => {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("membri")
-    .select("id, user_id, email, status, cerut_la, nume, prenume, telefon")
+    .select("id, user_id, email, status, cerut_la, aprobat_la, nume, prenume, telefon")
     .eq("email", email.toLowerCase())
     .maybeSingle();
 
@@ -43,16 +85,7 @@ export const getMemberByEmail = cache(async (email: string): Promise<MemberRecor
     return null;
   }
 
-  return {
-    id: data.id,
-    userId: data.user_id,
-    email: data.email,
-    status: data.status as MemberStatus,
-    cerutLa: data.cerut_la,
-    nume: data.nume,
-    prenume: data.prenume,
-    telefon: data.telefon,
-  };
+  return mapMemberRecord(data);
 });
 
 /** Unde trimitem userul după login / acces la rute auth. */

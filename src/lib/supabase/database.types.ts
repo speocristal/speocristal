@@ -711,6 +711,28 @@ export type Database = {
           telefon: string | null;
         }[];
       };
+      membri_update_profil: {
+        Args: { p_prenume: string; p_nume: string; p_telefon: string };
+        Returns: undefined;
+      };
+      membri_salveaza_profil: {
+        Args: { p_prenume: string; p_nume: string; p_telefon: string };
+        Returns: undefined;
+      };
+      membri_profil_curent: {
+        Args: never;
+        Returns: {
+          id: string;
+          user_id: string | null;
+          email: string;
+          status: string;
+          cerut_la: string;
+          aprobat_la: string | null;
+          nume: string | null;
+          prenume: string | null;
+          telefon: string | null;
+        }[];
+      };
       restaureaza_versiune_continut: {
         Args: { p_versiune_id: number };
         Returns: Json;

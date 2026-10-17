@@ -22,6 +22,7 @@ import {
 import {
   MEMBER_DIRECTORY_PATH,
   MEMBER_HOME_PATH,
+  MEMBER_PROFILE_PATH,
   MEMBER_RAPOARTE_PATH,
 } from "@/lib/member/paths";
 
@@ -48,13 +49,17 @@ export function ClubMemberSidebar({ email }: { email: string }) {
           <SidebarMenuItem>
             <SidebarMenuButton
               size="lg"
-              render={<Link href={MEMBER_HOME_PATH} onClick={closeMobile} />}
+              isActive={pathname.startsWith(MEMBER_PROFILE_PATH)}
+              tooltip="Contul meu"
+              render={<Link href={MEMBER_PROFILE_PATH} onClick={closeMobile} />}
             >
-              <Logo className="size-8 shrink-0 rounded-md" />
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-sidebar-primary text-xs font-medium text-sidebar-primary-foreground">
+                {initials}
+              </span>
               <div className="grid flex-1 text-left leading-tight">
-                <span className="truncate font-medium">Speo Cristal</span>
+                <span className="truncate text-sm font-medium">Membru club</span>
                 <span className="truncate text-xs text-sidebar-foreground/70">
-                  Membri club
+                  {email}
                 </span>
               </div>
             </SidebarMenuButton>
@@ -100,12 +105,22 @@ export function ClubMemberSidebar({ email }: { email: string }) {
       </SidebarContent>
 
       <SidebarFooter>
-        <div className="flex items-center gap-2 px-2 py-1 text-xs text-sidebar-foreground/80">
-          <span className="flex size-7 items-center justify-center rounded-md bg-sidebar-accent text-[10px] font-semibold">
-            {initials}
-          </span>
-          <span className="truncate">{email}</span>
-        </div>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              size="lg"
+              render={<Link href={MEMBER_HOME_PATH} onClick={closeMobile} />}
+            >
+              <Logo className="size-8 shrink-0 rounded-md" />
+              <div className="grid flex-1 text-left leading-tight">
+                <span className="truncate font-medium">Speo Cristal</span>
+                <span className="truncate text-xs text-sidebar-foreground/70">
+                  Membri club
+                </span>
+              </div>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>

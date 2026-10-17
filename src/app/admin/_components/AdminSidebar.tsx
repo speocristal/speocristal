@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import {
   BookOpenIcon,
   CalendarIcon,
-  ChevronsUpDownIcon,
   HomeIcon,
   ClipboardListIcon,
   LayoutDashboardIcon,
@@ -16,16 +15,8 @@ import {
   PlusIcon,
   UsersIcon,
 } from "lucide-react";
-import { Button } from "@/components/admin-ui/button";
 import { Logo } from "@/app/_homeComponents/Logo";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/admin-ui/dropdown-menu";
+import { ADMIN_PROFILE_PATH } from "@/lib/member/paths";
 import {
   Sidebar,
   SidebarContent,
@@ -127,12 +118,17 @@ function sidebarLinkActive(pathname: string, href: string, exact: boolean) {
   return exact ? pathname === href : pathname.startsWith(href);
 }
 
+function panelRoleLabel(isAdministrator: boolean) {
+  return isAdministrator ? "Administrator" : "Editor panou";
+}
+
 export function AdminSidebar({
   email,
   counts,
   showSiteContent = true,
   showMembri = false,
   pendingMembriCount = 0,
+  isAdministrator = true,
 }: {
   email: string;
   counts: AdminContentCounts;
@@ -141,11 +137,13 @@ export function AdminSidebar({
   /** Doar administrator — cereri membri. */
   showMembri?: boolean;
   pendingMembriCount?: number;
+  isAdministrator?: boolean;
 }) {
   const pathname = usePathname();
-  const { isMobile, setOpenMobile } = useSidebar();
+  const { setOpenMobile } = useSidebar();
   const closeMobile = () => setOpenMobile(false);
   const initials = email.slice(0, 2).toUpperCase();
+  const roleLabel = panelRoleLabel(isAdministrator);
 
   return (
     <Sidebar collapsible="icon" variant="inset">
@@ -154,13 +152,17 @@ export function AdminSidebar({
           <SidebarMenuItem>
             <SidebarMenuButton
               size="lg"
-              render={<Link href="/admin" onClick={closeMobile} />}
+              isActive={pathname.startsWith(ADMIN_PROFILE_PATH)}
+              tooltip="Contul meu"
+              render={<Link href={ADMIN_PROFILE_PATH} onClick={closeMobile} />}
             >
-              <Logo className="size-8 shrink-0 rounded-md" />
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-sidebar-primary text-xs font-medium text-sidebar-primary-foreground">
+                {initials}
+              </span>
               <div className="grid flex-1 text-left leading-tight">
-                <span className="truncate font-medium">Speo Cristal</span>
+                <span className="truncate text-sm font-medium">{roleLabel}</span>
                 <span className="truncate text-xs text-sidebar-foreground/70">
-                  Administrare
+                  {email}
                 </span>
               </div>
             </SidebarMenuButton>
@@ -343,71 +345,19 @@ export function AdminSidebar({
 
       <SidebarFooter>
         <SidebarMenu>
-          {showSiteContent ? (
-            <SidebarMenuItem className="px-1 pb-2">
-              <Button
-                className="admin-sidebar-cta h-10"
-                nativeButton={false}
-                render={<Link href="/admin/noutati/nou" onClick={closeMobile} />}
-              >
-                <PlusIcon />
-                Adaugă noutate
-              </Button>
-            </SidebarMenuItem>
-          ) : (
-            <SidebarMenuItem className="px-1 pb-2">
-              <Button
-                className="admin-sidebar-cta h-10"
-                nativeButton={false}
-                render={<Link href="/admin/rapoarte/nou" onClick={closeMobile} />}
-              >
-                <PlusIcon />
-                Adaugă raport
-              </Button>
-            </SidebarMenuItem>
-          )}
           <SidebarMenuItem>
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                render={
-                  <SidebarMenuButton
-                    size="lg"
-                    className="data-open:bg-sidebar-accent data-open:text-sidebar-accent-foreground"
-                  />
-                }
-              >
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-sidebar-primary text-xs font-medium text-sidebar-primary-foreground">
-                  {initials}
+            <SidebarMenuButton
+              size="lg"
+              render={<Link href="/admin" onClick={closeMobile} />}
+            >
+              <Logo className="size-8 shrink-0 rounded-md" />
+              <div className="grid flex-1 text-left leading-tight">
+                <span className="truncate font-medium">Speo Cristal</span>
+                <span className="truncate text-xs text-sidebar-foreground/70">
+                  Administrare
                 </span>
-                <div className="grid flex-1 text-left leading-tight">
-                  <span className="truncate text-sm font-medium">Administrator</span>
-                  <span className="truncate text-xs text-sidebar-foreground/70">
-                    {email}
-                  </span>
-                </div>
-                <ChevronsUpDownIcon className="ml-auto size-4" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                side={isMobile ? "bottom" : "right"}
-                align="end"
-                sideOffset={8}
-                className="w-56"
-              >
-                <DropdownMenuLabel className="truncate font-normal">
-                  {email}
-                </DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  variant="destructive"
-                  onClick={() => {
-                    void logout();
-                  }}
-                >
-                  <LogOutIcon />
-                  Deconectare
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+              </div>
+            </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>
