@@ -42,7 +42,7 @@ async function invokeMemberAuth(
   action: "invite" | "resend_invite" | "recovery" | "delete_member",
   email: string,
 ): Promise<MembriActionState> {
-  if (action === "invite" || action === "resend_invite") {
+  if (action === "invite" || action === "resend_invite" || action === "delete_member") {
     await requireAdministrator();
   } else {
     await requireAdmin();

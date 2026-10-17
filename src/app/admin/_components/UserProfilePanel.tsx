@@ -49,8 +49,6 @@ export function UserProfilePanel({
             member?.telefon ?? "",
           ].join("|")}
           statusLabel={member ? memberStatusLabel(member.status) : null}
-          cerutLa={member?.cerutLa ?? null}
-          aprobatLa={member?.aprobatLa ?? null}
           prenume={member?.prenume ?? ""}
           nume={member?.nume ?? ""}
           telefon={member?.telefon ?? ""}

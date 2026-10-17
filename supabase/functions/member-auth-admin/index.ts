@@ -211,10 +211,16 @@ Deno.serve(async (req) => {
   }
 
   if (
-    (action === "invite" || action === "resend_invite") &&
+    (action === "invite" ||
+      action === "resend_invite" ||
+      action === "delete_member") &&
     adminRow.role !== "admin"
   ) {
-    return respond({ ok: false, error: "Doar administratorii pot invita membri." }, 403);
+    const message =
+      action === "delete_member"
+        ? "Doar administratorii pot șterge membri."
+        : "Doar administratorii pot invita membri.";
+    return respond({ ok: false, error: message }, 403);
   }
 
   const adminUserId = userData.user.id;

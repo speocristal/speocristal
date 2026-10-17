@@ -23,9 +23,11 @@ import { displayMembruName, statusMembruLabel } from "./membri-utils";
 function MemberRowActions({
   row,
   canManage,
+  canDeleteMember,
 }: {
   row: MembruRow;
   canManage: boolean;
+  canDeleteMember: boolean;
 }) {
   const wrapReset = useMembriAction(sendMembruPasswordReset);
   const wrapDelete = useMembriAction(deleteMembruCerere);
@@ -39,7 +41,7 @@ function MemberRowActions({
 
   const canResetPassword =
     row.status === "approved" || row.status === "suspended";
-  const canDelete = row.status === "approved";
+  const canDelete = canDeleteMember && row.status === "approved";
 
   if (!canResetPassword && !canDelete) {
     return null;
@@ -151,7 +153,11 @@ export function MembriListPanel({
                 </TableCell>
                 {canManage ? (
                   <TableCell className="text-right">
-                    <MemberRowActions row={row} canManage={canManage} />
+                    <MemberRowActions
+                      row={row}
+                      canManage={canManage}
+                      canDeleteMember={canAssignAdministrator}
+                    />
                   </TableCell>
                 ) : null}
               </TableRow>

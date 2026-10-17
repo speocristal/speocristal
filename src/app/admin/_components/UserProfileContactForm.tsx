@@ -7,7 +7,6 @@ import {
   updateOwnProfile,
   type UpdateOwnProfileState,
 } from "@/app/admin/actions";
-import { formatMembruDate } from "@/app/admin/(panel)/membri/membri-utils";
 import { Button } from "@/components/admin-ui/button";
 import {
   AlertDialog,
@@ -32,8 +31,6 @@ const readOnlyFieldClass = "bg-muted/30 text-foreground read-only:cursor-default
 export function UserProfileContactForm({
   formKey,
   statusLabel,
-  cerutLa,
-  aprobatLa,
   prenume,
   nume,
   telefon,
@@ -41,8 +38,6 @@ export function UserProfileContactForm({
 }: {
   formKey: string;
   statusLabel: string | null;
-  cerutLa: string | null;
-  aprobatLa: string | null;
   prenume: string;
   nume: string;
   telefon: string;
@@ -92,26 +87,12 @@ export function UserProfileContactForm({
         className="admin-form-panel max-w-2xl rounded-2xl border p-4 sm:p-6"
       >
         <FieldGroup>
-          {(statusLabel || cerutLa || aprobatLa) && fieldsReadOnly ? (
+          {statusLabel && fieldsReadOnly ? (
             <dl className="mb-2 space-y-0 border-b border-border/60 pb-4">
-              {statusLabel ? (
-                <div className="grid gap-1 py-2 sm:grid-cols-[7rem_1fr] sm:gap-4">
-                  <dt className="text-sm font-medium text-muted-foreground">Status</dt>
-                  <dd className="text-sm">{statusLabel}</dd>
-                </div>
-              ) : null}
-              {cerutLa ? (
-                <div className="grid gap-1 py-2 sm:grid-cols-[7rem_1fr] sm:gap-4">
-                  <dt className="text-sm font-medium text-muted-foreground">Înregistrat</dt>
-                  <dd className="text-sm">{formatMembruDate(cerutLa)}</dd>
-                </div>
-              ) : null}
-              {aprobatLa ? (
-                <div className="grid gap-1 py-2 sm:grid-cols-[7rem_1fr] sm:gap-4">
-                  <dt className="text-sm font-medium text-muted-foreground">Activ din</dt>
-                  <dd className="text-sm">{formatMembruDate(aprobatLa)}</dd>
-                </div>
-              ) : null}
+              <div className="grid gap-1 py-2 sm:grid-cols-[7rem_1fr] sm:gap-4">
+                <dt className="text-sm font-medium text-muted-foreground">Status</dt>
+                <dd className="text-sm">{statusLabel}</dd>
+              </div>
             </dl>
           ) : null}
 
