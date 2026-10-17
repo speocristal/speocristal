@@ -38,7 +38,6 @@ type FieldName =
   | "echipamentViitor"
   | "echipamentLasatInPestera"
   | "fisaEchipare"
-  | "imagineCoperta"
   | "galerie"
   | "pesteriClubIds";
 
@@ -58,7 +57,6 @@ export type RaportTuraFormValues = {
   echipamentViitor: string;
   echipamentLasatInPestera: string;
   fisaEchipare: string;
-  imagineCoperta: string;
   galerie: string[];
   pesteriClubIds: number[];
 };
@@ -108,7 +106,6 @@ function parseRaportTuraForm(formData: FormData) {
       String(formData.get("echipamentLasatInPestera") ?? ""),
     ),
     fisaEchipare: String(formData.get("fisaEchipare") ?? "").trim(),
-    imagineCoperta: String(formData.get("imagineCoperta") ?? "").trim(),
     galerie: formData.getAll("galerie").map(String).filter(Boolean),
     pesteriClubIds: formData
       .getAll("pesteriClubIds")
@@ -203,10 +200,6 @@ function parseRaportTuraForm(formData: FormData) {
     fieldErrors.fisaEchipare = "Fișa de echipare nu este o adresă permisă.";
   }
 
-  if (values.imagineCoperta && !isImageUrl(values.imagineCoperta)) {
-    fieldErrors.imagineCoperta = "Imaginea de copertă nu este o adresă permisă.";
-  }
-
   const galerie = [...new Set(values.galerie)];
   if (galerie.length > RAPOARTE_TURA_LIMITS.galerie) {
     fieldErrors.galerie = `Galeria poate avea cel mult ${RAPOARTE_TURA_LIMITS.galerie} imagini.`;
@@ -240,7 +233,7 @@ function parseRaportTuraForm(formData: FormData) {
           echipament_viitor: values.echipamentViitor || null,
           echipament_lasat_in_pestera: values.echipamentLasatInPestera || null,
           fisa_echipare: values.fisaEchipare || null,
-          imagine_coperta: values.imagineCoperta || null,
+          imagine_coperta: null,
           galerie,
         }
       : null;

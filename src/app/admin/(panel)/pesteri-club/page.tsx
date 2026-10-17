@@ -57,11 +57,7 @@ export default async function AdminPesteriClubPage() {
         description={
           <>
             {entries.length}{" "}
-            {entries.length === 1 ? "intrare" : "intrări"} · listă internă a clubului, separată
-            de catalogul public{" "}
-            <Link href="/admin/pesteri" className="underline underline-offset-4 hover:text-foreground">
-              Peșteri (site)
-            </Link>
+            {entries.length === 1 ? "intrare" : "intrări"} · listă internă a clubului
           </>
         }
       />

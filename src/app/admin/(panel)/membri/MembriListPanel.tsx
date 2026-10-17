@@ -136,8 +136,11 @@ export function MembriListPanel({
             </TableRow>
           </TableHeader>
           <TableBody>
-            {sorted.map((row) => (
-              <TableRow key={row.id}>
+            {sorted.map((row) => {
+              const panelRole = panelRolesByEmail[row.email.toLowerCase()];
+              const rowKey = `${row.id}:${row.status}:${panelRole ?? "membru"}`;
+              return (
+              <TableRow key={rowKey}>
                 <TableCell>{displayMembruName(row)}</TableCell>
                 <TableCell>{row.email}</TableCell>
                 <TableCell className="text-muted-foreground">
@@ -147,7 +150,7 @@ export function MembriListPanel({
                 <TableCell>
                   <MembruRolSelect
                     row={row}
-                    panelRole={panelRolesByEmail[row.email.toLowerCase()]}
+                    panelRole={panelRole}
                     canManage={canManage}
                     canAssignAdministrator={canAssignAdministrator}
                     isSelf={row.email.toLowerCase() === sessionEmailLower}
@@ -164,7 +167,8 @@ export function MembriListPanel({
                   </TableCell>
                 ) : null}
               </TableRow>
-            ))}
+            );
+            })}
           </TableBody>
         </Table>
       )}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import type { AdminRole } from "@/lib/admin/auth";
 import type { MembruRow } from "@/lib/member/data";
 import { updateMembruRol } from "./actions";
@@ -30,16 +30,32 @@ export function MembruRolSelect({
   isSelf?: boolean;
 }) {
   const wrap = useMembriAction(updateMembruRol);
-  const [, action, pending] = useActionState(wrap, undefined);
+  const [actionState, action, pending] = useActionState(wrap, undefined);
 
   const current = membruAssignableRolFromRow(row, panelRole);
   const [rolValue, setRolValue] = useState(current);
+  const lastSyncedCurrent = useRef(current);
+
+  // Sincronizează doar când serverul trimite un `current` nou (după refresh), nu când pending trece la false.
+  useEffect(() => {
+    if (lastSyncedCurrent.current === current) {
+      return;
+    }
+    lastSyncedCurrent.current = current;
+    setRolValue(current);
+  }, [current]);
 
   useEffect(() => {
-    if (!pending) {
+    if (actionState?.success && actionState.appliedRol) {
+      setRolValue(actionState.appliedRol as MembruAssignableRol);
+    }
+  }, [actionState?.success, actionState?.appliedRol]);
+
+  useEffect(() => {
+    if (actionState?.error) {
       setRolValue(current);
     }
-  }, [current, pending]);
+  }, [actionState?.error, current]);
 
   if (!canManage || isSelf) {
     return <span>{membruRolLabel(row, panelRole)}</span>;

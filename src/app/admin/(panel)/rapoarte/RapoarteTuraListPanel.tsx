@@ -72,7 +72,7 @@ export function RapoarteTuraListPanel({
             const title = raportTuraListTitle(entry);
             const detailHref = `${basePath}/${entry.id}`;
             const editHref = `${detailHref}/edit`;
-            const imageCount = entry.galerie.length + (entry.imagine_coperta ? 1 : 0);
+            const imageCount = entry.galerie.length;
             const pesteri = pesteriByRaport.get(entry.id) ?? [];
 
             return (

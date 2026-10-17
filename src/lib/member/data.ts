@@ -97,6 +97,7 @@ async function fetchMembriRows(): Promise<MembruRow[]> {
   const { data, error } = await supabase
     .from("membri")
     .select("id, email, status, cerut_la, aprobat_la, nume, prenume, telefon")
+    .eq("status", "approved")
     .order("cerut_la", { ascending: false });
 
   if (error) {

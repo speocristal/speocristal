@@ -12,7 +12,21 @@ export function membriPickerLabel(row: Pick<MembruRow, "nume" | "prenume" | "ema
   return row.email;
 }
 
-const RAPORT_MEMBRU_STATUSES = new Set<MembruRow["status"]>(["approved", "invited"]);
+/** Doar membri activi (approved) — fără invitații / suspendați. */
+const RAPORT_MEMBRU_STATUSES = new Set<MembruRow["status"]>(["approved"]);
+
+/** Nume afișat pentru „Întocmit” la raport nou — contul curent din registru. */
+export function defaultIntocmitForEmail(
+  email: string,
+  membri: Pick<MembruRow, "email" | "nume" | "prenume">[],
+): string {
+  const normalized = email.trim().toLowerCase();
+  const row = membri.find((m) => m.email.toLowerCase() === normalized);
+  if (row) {
+    return membriPickerLabel(row);
+  }
+  return email.trim();
+}
 
 export function membriToPickerOptions(rows: MembruRow[]): MembruPickerOption[] {
   return rows

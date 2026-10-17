@@ -5,7 +5,6 @@ import { Badge } from "@/components/admin-ui/badge";
 import type { PesteraClubLinkSummary } from "@/lib/rapoarte-tura-pesteri-club-data";
 import { PESTERI_CLUB_ADMIN_PATH } from "@/lib/pesteri-club";
 import { NoutateGalerie } from "@/app/noutati/NoutateGalerie";
-import { noutateGalerieUrls } from "@/lib/noutati";
 import {
   raportTuraListTitle,
   raportTuraPerioadaLabel,
@@ -42,7 +41,7 @@ type RaportTuraDetailProps = {
 };
 
 export function RaportTuraDetail({ entry, pesteriClub = [] }: RaportTuraDetailProps) {
-  const galerieUrls = noutateGalerieUrls(entry);
+  const galerieUrls = entry.galerie.filter((url) => url?.trim());
   const title = raportTuraListTitle(entry);
 
   return (
@@ -52,11 +51,6 @@ export function RaportTuraDetail({ entry, pesteriClub = [] }: RaportTuraDetailPr
           Nume
         </dt>
         <dd className="mb-4 font-medium sm:mb-0">{entry.nume}</dd>
-
-        <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-          Număr
-        </dt>
-        <dd className="mb-4 font-medium tabular-nums sm:mb-0">{entry.nr}</dd>
 
         <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
           Întocmit

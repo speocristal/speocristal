@@ -41,6 +41,8 @@ type RaportTuraFormProps = {
   ) => Promise<RaportTuraFormState>;
   entry?: RaportTuraEntry;
   defaultNr?: number;
+  /** La raport nou — precompletează Întocmit (ex. userul logat). */
+  defaultIntocmit?: string;
   submitLabel: string;
   /** După „Renunță” — implicit lista de rapoarte. */
   cancelHref?: string;
@@ -66,7 +68,6 @@ function valuesFromEntry(entry: RaportTuraEntry) {
     echipamentViitor: entry.echipament_viitor ?? "",
     echipamentLasatInPestera: entry.echipament_lasat_in_pestera ?? "",
     fisaEchipare: entry.fisa_echipare ?? "",
-    imagineCoperta: entry.imagine_coperta ?? "",
     galerie: entry.galerie ?? [],
     pesteriClubIds: [] as number[],
   };
@@ -76,6 +77,7 @@ export function RaportTuraForm({
   action,
   entry,
   defaultNr,
+  defaultIntocmit = "",
   submitLabel,
   cancelHref = RAPOARTE_TURA_ADMIN_PATH,
   pesteriClubOptions,
@@ -94,7 +96,7 @@ export function RaportTuraForm({
       : {
           nume: "",
           nr: defaultNr != null ? String(defaultNr) : "",
-          intocmit: "",
+          intocmit: defaultIntocmit,
           dataInceput: "",
           dataSfarsit: "",
           locul: "",
@@ -107,7 +109,6 @@ export function RaportTuraForm({
           echipamentViitor: "",
           echipamentLasatInPestera: "",
           fisaEchipare: "",
-          imagineCoperta: "",
           galerie: [] as string[],
           pesteriClubIds: defaultPesteriClubIds,
         });
@@ -141,7 +142,13 @@ export function RaportTuraForm({
 
   return (
     <form action={formAction}>
+      {values.nr ? <input type="hidden" name="nr" value={values.nr} /> : null}
       <FieldGroup key={fieldsKey}>
+        {errors?.nr ? (
+          <p className="text-sm text-destructive" role="alert">
+            {errors.nr}
+          </p>
+        ) : null}
         <Field data-invalid={Boolean(errors?.nume) || undefined}>
           <FieldLabel htmlFor="nume">Nume raport</FieldLabel>
           <Input
@@ -161,26 +168,6 @@ export function RaportTuraForm({
             <FieldDescription>
               Denumire scurtă — apare în listă și ca titlu al paginii.
             </FieldDescription>
-          )}
-        </Field>
-
-        <Field data-invalid={Boolean(errors?.nr) || undefined}>
-          <FieldLabel htmlFor="nr">Raport de tură nr.</FieldLabel>
-          <Input
-            id="nr"
-            name="nr"
-            type="number"
-            min={1}
-            max={RAPOARTE_TURA_LIMITS.nr}
-            required
-            defaultValue={values.nr}
-            aria-invalid={Boolean(errors?.nr)}
-            className="w-32 tabular-nums"
-          />
-          {errors?.nr ? (
-            <FieldError>{errors.nr}</FieldError>
-          ) : (
-            <FieldDescription>Număr unic în registrul clubului.</FieldDescription>
           )}
         </Field>
 
@@ -400,19 +387,6 @@ export function RaportTuraForm({
             onError={setUploadError}
           />
           {errors?.fisaEchipare ? <FieldError>{errors.fisaEchipare}</FieldError> : null}
-        </Field>
-
-        <Field data-invalid={Boolean(errors?.imagineCoperta) || undefined}>
-          <FieldLabel>Imagine de copertă</FieldLabel>
-          <FieldDescription>Opțional — atașament foto de pe tură.</FieldDescription>
-          <CoverUploader
-            name="imagineCoperta"
-            defaultValue={values.imagineCoperta}
-            onError={setUploadError}
-          />
-          {errors?.imagineCoperta ? (
-            <FieldError>{errors.imagineCoperta}</FieldError>
-          ) : null}
         </Field>
 
         <Field data-invalid={Boolean(errors?.galerie) || undefined}>

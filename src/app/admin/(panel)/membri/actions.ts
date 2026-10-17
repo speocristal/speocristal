@@ -10,7 +10,13 @@ import {
 import { createClient } from "@/lib/supabase/server";
 
 export type MembriActionState =
-  | { error?: string; success?: string; inviteLink?: string }
+  | {
+      error?: string;
+      success?: string;
+      inviteLink?: string;
+      /** Rol confirmat de server — UI imediat, înainte de refresh. */
+      appliedRol?: string;
+    }
   | undefined;
 
 type MemberAuthPayload = {
@@ -190,7 +196,7 @@ export async function updateMembruRol(
   }
 
   revalidatePath("/admin/membri");
-  return { success: "Rol actualizat." };
+  return { success: "Rol actualizat.", appliedRol: rol };
 }
 
 export async function deleteMembruCerere(

@@ -93,9 +93,6 @@ export function buildRaportTuraExportPayload(
   if (entry.fisa_echipare?.trim()) {
     attachments.push({ label: "Fișă de echipare", url: entry.fisa_echipare.trim() });
   }
-  if (entry.imagine_coperta?.trim()) {
-    attachments.push({ label: "Imagine de copertă", url: entry.imagine_coperta.trim() });
-  }
   for (const [index, url] of entry.galerie.entries()) {
     if (url?.trim()) {
       attachments.push({ label: `Galerie foto ${index + 1}`, url: url.trim() });

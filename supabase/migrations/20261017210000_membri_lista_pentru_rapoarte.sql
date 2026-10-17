@@ -27,7 +27,7 @@ AS $$
     m.telefon
   FROM public.membri m
   WHERE public.is_admin()
-    AND m.status IN ('approved', 'invited')
+    AND m.status = 'approved'
   ORDER BY
     lower(coalesce(nullif(trim(m.nume), ''), m.email)),
     lower(coalesce(nullif(trim(m.prenume), ''), '')),

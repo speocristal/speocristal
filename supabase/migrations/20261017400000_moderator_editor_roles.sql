@@ -119,7 +119,7 @@ AS $$
   SELECT m.id, m.email, m.status, m.cerut_la, m.aprobat_la, m.nume, m.prenume, m.telefon
   FROM public.membri m
   WHERE public.is_club_panel()
-    AND m.status IN ('approved', 'invited')
+    AND m.status = 'approved'
   ORDER BY
     lower(coalesce(nullif(trim(m.nume), ''), m.email)),
     lower(coalesce(nullif(trim(m.prenume), ''), '')),
