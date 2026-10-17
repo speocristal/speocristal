@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import { ClubSocialProvider } from "@/app/_components/ClubSocialProvider";
+import { SupabaseAuthHashRedirect } from "@/app/_components/SupabaseAuthHashRedirect";
 import { SiteNavProvider } from "@/app/_components/SiteNavProvider";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { contactWhatsAppForProvider, getContactPublicInfo } from "@/lib/contact-data";
@@ -63,6 +64,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${fraunces.variable} ${manrope.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
+        <SupabaseAuthHashRedirect />
         <ClubSocialProvider whatsappTelefon={whatsappTelefon} whatsappMesaj={whatsappMesaj}>
           <SiteNavProvider evenimenteVisible={evenimenteVisible}>
             <SmoothScroll>{children}</SmoothScroll>
