@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 import { AdminBentoTile } from "./AdminBentoTile";
 
 type AdminPageIntroProps = {
@@ -6,14 +7,21 @@ type AdminPageIntroProps = {
   description?: ReactNode;
   actions?: ReactNode;
   icon?: ReactNode;
+  className?: string;
 };
 
-export function AdminPageIntro({ title, description, actions, icon }: AdminPageIntroProps) {
+export function AdminPageIntro({
+  title,
+  description,
+  actions,
+  icon,
+  className,
+}: AdminPageIntroProps) {
   return (
-    <AdminBentoTile className="admin-page-intro gap-4">
-      <div className="flex flex-col-reverse gap-4 md:flex-row md:items-start md:justify-between">
+    <AdminBentoTile className={cn("admin-page-intro gap-3 p-4 sm:gap-4 sm:p-5", className)}>
+      <div className="flex flex-col-reverse gap-3 sm:gap-4 md:flex-row md:items-start md:justify-between">
         <div className="min-w-0">
-          <h1 className="flex items-center gap-3 text-2xl font-semibold tracking-tight">
+          <h1 className="flex items-center gap-3 text-xl font-semibold tracking-tight sm:text-2xl">
             {icon ? (
               <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
                 {icon}
