@@ -7,7 +7,7 @@ import { getMembriDirectorClub } from "@/lib/member/data";
 export function membruProfileFromDirectorRow(row: MembruDirectorRow): MembruProfileRow {
   return {
     id: row.id,
-    userId: null,
+    userId: row.userId,
     email: row.email,
     status: row.activ ? "approved" : "suspended",
     cerutLa: "",

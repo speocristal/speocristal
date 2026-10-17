@@ -4,11 +4,17 @@ import { notFound, redirect } from "next/navigation";
 import { ArrowLeftIcon } from "lucide-react";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
+import { MembruProfileRapoarteSection } from "@/app/admin/_components/MembruProfileRapoarteSection";
 import { MembruProfileView } from "@/app/admin/_components/MembruProfileView";
+import { getRapoarteTuraMentioningMembru } from "@/lib/rapoarte-tura-membru-mentions";
 import { Button } from "@/components/admin-ui/button";
 import { requireApprovedMember } from "@/lib/member/auth";
 import { getMembruProfileForClubMember } from "@/lib/member/club-profile";
-import { MEMBER_DIRECTORY_PATH, MEMBER_PROFILE_PATH } from "@/lib/member/paths";
+import {
+  MEMBER_DIRECTORY_PATH,
+  MEMBER_PROFILE_PATH,
+  MEMBER_RAPOARTE_PATH,
+} from "@/lib/member/paths";
 
 type PageParams = { params: Promise<{ id: string }> };
 
@@ -53,6 +59,7 @@ export default async function MemberMembruProfilePage({ params }: PageParams) {
   }
 
   const title = displayName(member.prenume, member.nume, member.email);
+  const rapoarte = await getRapoarteTuraMentioningMembru(member);
 
   return (
     <AdminShell
@@ -68,7 +75,13 @@ export default async function MemberMembruProfilePage({ params }: PageParams) {
       }
     >
       <AdminPageIntro title={title} description="Profil membru club." />
-      <MembruProfileView member={member} />
+      <div className="space-y-6">
+        <MembruProfileView member={member} />
+        <MembruProfileRapoarteSection
+          rapoarte={rapoarte}
+          detailHref={(raportId) => `${MEMBER_RAPOARTE_PATH}/${raportId}`}
+        />
+      </div>
     </AdminShell>
   );
 }

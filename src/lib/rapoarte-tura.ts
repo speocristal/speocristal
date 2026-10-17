@@ -64,6 +64,25 @@ export function raportTuraIntocmitLaLabel(iso: string) {
   return raportTuraIntocmitLaFormatter.format(new Date(iso));
 }
 
+/** Număr de rapoarte (ture) grupate pe anul datei de început. */
+export function raportTuraCountByYear(
+  entries: Pick<RaportTuraEntry, "data_inceput">[],
+): { year: number; count: number }[] {
+  const counts = new Map<number, number>();
+
+  for (const entry of entries) {
+    const year = isoDateParts(entry.data_inceput).year;
+    if (!Number.isFinite(year) || year <= 0) {
+      continue;
+    }
+    counts.set(year, (counts.get(year) ?? 0) + 1);
+  }
+
+  return [...counts.entries()]
+    .map(([year, count]) => ({ year, count }))
+    .sort((a, b) => b.year - a.year);
+}
+
 /** Afișare „18-19.04.2026” sau „18.04.2026”. */
 export function raportTuraPerioadaLabel(
   entry: Pick<RaportTuraEntry, "data_inceput" | "data_sfarsit">,

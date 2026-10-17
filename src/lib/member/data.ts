@@ -41,6 +41,7 @@ export async function getMembriForRapoartePicker(): Promise<MembruRow[]> {
 
 export type MembruDirectorRow = {
   id: string;
+  userId: string | null;
   prenume: string | null;
   nume: string | null;
   email: string;
@@ -75,6 +76,7 @@ export async function getMembriDirectorClub(): Promise<MembruDirectorRow[]> {
 
   return (data ?? []).map((row) => ({
     id: row.id,
+    userId: row.user_id ?? null,
     prenume: row.prenume,
     nume: row.nume,
     email: row.email,

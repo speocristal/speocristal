@@ -68,6 +68,7 @@ export default async function MemberRaportDetailPage({ params }: PageParams) {
   const membriLookups = buildMembruProfileLookups(
     director.map((row) => ({
       id: row.id,
+      userId: row.userId,
       email: row.email,
       prenume: row.prenume,
       nume: row.nume,

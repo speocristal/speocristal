@@ -7,6 +7,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/admin-ui/table";
+import { TelefonLink } from "@/app/admin/_components/TelefonLink";
 import { UserAvatar } from "@/app/admin/_components/UserAvatar";
 import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
 import type { MembruDirectorRow } from "@/lib/member/data";
@@ -48,7 +49,6 @@ export function MembriDirectoryPanel({ rows }: { rows: MembruDirectorRow[] }) {
           <TableHeader>
             <TableRow>
               <TableHead>Nume</TableHead>
-              <TableHead>Email</TableHead>
               <TableHead>Telefon</TableHead>
               <TableHead>Stare</TableHead>
             </TableRow>
@@ -71,14 +71,8 @@ export function MembriDirectoryPanel({ rows }: { rows: MembruDirectorRow[] }) {
                   </Link>
                 </TableCell>
                 <TableCell>
-                  <Link
-                    href={memberMembruProfilePath(row.id)}
-                    className="text-muted-foreground hover:text-foreground hover:underline"
-                  >
-                    {row.email}
-                  </Link>
+                  <TelefonLink telefon={row.telefon} className="text-muted-foreground" />
                 </TableCell>
-                <TableCell className="text-muted-foreground">{row.telefon ?? "—"}</TableCell>
                 <TableCell>{stareLabel(row.activ)}</TableCell>
               </TableRow>
             ))}

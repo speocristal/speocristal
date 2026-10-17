@@ -4,7 +4,10 @@ import { notFound, redirect } from "next/navigation";
 import { ArrowLeftIcon } from "lucide-react";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
+import { MembruProfileRapoarteSection } from "@/app/admin/_components/MembruProfileRapoarteSection";
 import { MembruProfileView } from "@/app/admin/_components/MembruProfileView";
+import { getRapoarteTuraMentioningMembru } from "@/lib/rapoarte-tura-membru-mentions";
+import { RAPOARTE_TURA_ADMIN_PATH } from "@/lib/rapoarte-tura";
 import { Button } from "@/components/admin-ui/button";
 import { getAdminPanelRolesByEmail } from "@/lib/admin/admin-roles-data";
 import { adminPanelRoleLabel } from "@/lib/account/profile-labels";
@@ -44,6 +47,8 @@ export default async function AdminMembruProfilePage({ params }: PageParams) {
     notFound();
   }
 
+  const rapoarte = await getRapoarteTuraMentioningMembru(member);
+
   if (member.email.toLowerCase() === session.email.toLowerCase()) {
     redirect(ADMIN_PROFILE_PATH);
   }
@@ -62,8 +67,12 @@ export default async function AdminMembruProfilePage({ params }: PageParams) {
       }
     >
       <AdminPageIntro title={name === "—" ? member.email : name} description="Profil membru club." />
-      <div className="mt-2">
+      <div className="mt-2 space-y-6">
         <MembruProfileView member={member} panelRoleLabel={panelRoleLabel} />
+        <MembruProfileRapoarteSection
+          rapoarte={rapoarte}
+          detailHref={(raportId) => `${RAPOARTE_TURA_ADMIN_PATH}/${raportId}`}
+        />
       </div>
     </AdminShell>
   );

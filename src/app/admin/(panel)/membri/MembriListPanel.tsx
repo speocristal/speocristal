@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
+import { TelefonLink } from "@/app/admin/_components/TelefonLink";
 import { UserAvatar } from "@/app/admin/_components/UserAvatar";
 import { Button } from "@/components/admin-ui/button";
 import { adminMembruProfilePath } from "@/lib/member/paths";
@@ -129,7 +130,6 @@ export function MembriListPanel({
           <TableHeader>
             <TableRow>
               <TableHead>Nume</TableHead>
-              <TableHead>Email</TableHead>
               <TableHead>Telefon</TableHead>
               <TableHead>Status</TableHead>
               <TableHead>Rol</TableHead>
@@ -159,15 +159,7 @@ export function MembriListPanel({
                   </Link>
                 </TableCell>
                 <TableCell>
-                  <Link
-                    href={adminMembruProfilePath(row.id)}
-                    className="text-muted-foreground hover:text-foreground hover:underline"
-                  >
-                    {row.email}
-                  </Link>
-                </TableCell>
-                <TableCell className="text-muted-foreground">
-                  {row.telefon ?? "—"}
+                  <TelefonLink telefon={row.telefon} className="text-muted-foreground" />
                 </TableCell>
                 <TableCell>{statusMembruLabel(row.status)}</TableCell>
                 <TableCell>

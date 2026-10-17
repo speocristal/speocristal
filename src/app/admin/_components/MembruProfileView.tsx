@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+import { TelefonLink } from "@/app/admin/_components/TelefonLink";
 import { UserAvatar } from "@/app/admin/_components/UserAvatar";
 import { memberStatusLabel } from "@/lib/account/profile-labels";
 import type { MembruProfileRow } from "@/lib/member/data";
@@ -9,11 +11,11 @@ function displayName(row: Pick<MembruProfileRow, "prenume" | "nume" | "email">) 
   return row.email;
 }
 
-function ProfileRow({ label, value }: { label: string; value: string }) {
+function ProfileRow({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="grid gap-1 border-b border-border/60 py-3 last:border-0 sm:grid-cols-[7rem_1fr] sm:gap-4">
       <dt className="text-sm font-medium text-muted-foreground">{label}</dt>
-      <dd className="text-sm">{value}</dd>
+      <dd className="text-sm">{children}</dd>
     </div>
   );
 }
@@ -43,9 +45,11 @@ export function MembruProfileView({
         </div>
       </div>
       <dl>
-        <ProfileRow label="Email" value={member.email} />
-        <ProfileRow label="Telefon" value={member.telefon?.trim() || "—"} />
-        {panelRoleLabel ? <ProfileRow label="Rol panou" value={panelRoleLabel} /> : null}
+        <ProfileRow label="Email">{member.email}</ProfileRow>
+        <ProfileRow label="Telefon">
+          <TelefonLink telefon={member.telefon} />
+        </ProfileRow>
+        {panelRoleLabel ? <ProfileRow label="Rol panou">{panelRoleLabel}</ProfileRow> : null}
       </dl>
     </div>
   );

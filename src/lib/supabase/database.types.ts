@@ -755,6 +755,7 @@ export type Database = {
         Args: never;
         Returns: {
           id: string;
+          user_id: string | null;
           prenume: string | null;
           nume: string | null;
           email: string;

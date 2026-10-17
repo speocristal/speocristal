@@ -10,7 +10,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/admin-ui/table";
-import { Badge } from "@/components/admin-ui/badge";
 import type { RaportTuraEntry } from "@/lib/rapoarte-tura";
 import {
   raportTuraNumeList,
@@ -82,39 +81,28 @@ export function RapoarteTuraListPanel({
                     {raportTuraNumeList(entry)}
                   </Link>
                 </TableCell>
-                <TableCell className="px-5 whitespace-normal text-muted-foreground">
-                  <Link href={detailHref} className="hover:underline">
-                    {raportTuraPerioadaLabel(entry)}
-                  </Link>
+                <TableCell className="px-5 whitespace-normal tabular-nums text-muted-foreground">
+                  {raportTuraPerioadaLabel(entry)}
                 </TableCell>
-                <TableCell className="max-w-xl px-5 whitespace-normal">
-                  <Link href={detailHref} className="font-medium hover:underline">
-                    {entry.locul}
-                  </Link>
+                <TableCell className="max-w-xl px-5 whitespace-normal text-muted-foreground">
+                  {entry.locul}
                 </TableCell>
                 <TableCell className="hidden max-w-xs px-5 whitespace-normal lg:table-cell">
                   {pesteri.length === 0 ? (
                     <span className="text-muted-foreground">—</span>
                   ) : (
-                    <ul className="flex flex-wrap gap-1.5">
+                    <ul className="space-y-1">
                       {pesteri.map((pestera) => (
-                        <li key={pestera.id}>
+                        <li key={pestera.id} className="leading-snug">
                           {pesteriLinkBasePath ? (
-                            <Link href={`${pesteriLinkBasePath}/${pestera.id}`}>
-                              <Badge
-                                variant="secondary"
-                                className="max-w-[12rem] truncate rounded-full font-normal hover:bg-secondary/80"
-                              >
-                                {pestera.nume}
-                              </Badge>
-                            </Link>
-                          ) : (
-                            <Badge
-                              variant="secondary"
-                              className="max-w-[12rem] truncate rounded-full font-normal"
+                            <Link
+                              href={`${pesteriLinkBasePath}/${pestera.id}`}
+                              className="text-sm text-primary underline decoration-primary/35 underline-offset-[3px] transition-colors hover:decoration-primary"
                             >
                               {pestera.nume}
-                            </Badge>
+                            </Link>
+                          ) : (
+                            <span className="text-sm text-muted-foreground">{pestera.nume}</span>
                           )}
                         </li>
                       ))}
@@ -126,14 +114,13 @@ export function RapoarteTuraListPanel({
                 </TableCell>
                 <TableCell className="hidden px-5 text-right text-muted-foreground lg:table-cell">
                   {imageCount > 0 ? (
-                    <Link
-                      href={detailHref}
-                      className="inline-flex items-center gap-1 tabular-nums hover:text-foreground"
+                    <span
+                      className="inline-flex items-center gap-1 tabular-nums"
                       title="Imagini (copertă + galerie)"
                     >
                       <ImagesIcon className="size-3.5" aria-hidden />
                       {imageCount}
-                    </Link>
+                    </span>
                   ) : null}
                 </TableCell>
                 {canEdit ? (
