@@ -5,6 +5,8 @@ import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { requireAdmin } from "@/lib/admin/auth";
 import { raportTuraListTitle, RAPOARTE_TURA_ADMIN_PATH } from "@/lib/rapoarte-tura";
+import { getMembriForRapoartePicker } from "@/lib/member/data";
+import { membriToPickerOptions } from "@/lib/member/picker";
 import { getPesteriClubEntries } from "@/lib/pesteri-club-data";
 import { getPesteraClubIdsForRaport } from "@/lib/rapoarte-tura-pesteri-club-data";
 import { getRaportTuraEntryById } from "@/lib/rapoarte-tura-data";
@@ -48,11 +50,13 @@ export default async function EditRaportTuraPage({
     notFound();
   }
 
-  const [entry, pesteriClub, pesteriClubIds] = await Promise.all([
+  const [entry, pesteriClub, pesteriClubIds, membri] = await Promise.all([
     getRaportTuraEntryById(parsed),
     getPesteriClubEntries(),
     getPesteraClubIdsForRaport(parsed),
+    getMembriForRapoartePicker(),
   ]);
+  const membriOptions = membriToPickerOptions(membri);
   if (!entry) {
     notFound();
   }
@@ -85,6 +89,7 @@ export default async function EditRaportTuraPage({
           entry={entry}
           pesteriClubOptions={pesteriClubOptions}
           defaultPesteriClubIds={pesteriClubIds}
+          membriOptions={membriOptions}
           submitLabel="Salvează"
           cancelHref={detailHref}
         />

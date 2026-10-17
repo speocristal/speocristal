@@ -28,6 +28,11 @@ import {
   PesteriClubMultiSelect,
   type PesteraClubOption,
 } from "./PesteriClubMultiSelect";
+import {
+  MembruIntocmitPicker,
+  ParticipantiMembriPicker,
+} from "./MembriRaportPickers";
+import type { MembruPickerOption } from "@/lib/member/picker";
 
 type RaportTuraFormProps = {
   action: (
@@ -41,6 +46,7 @@ type RaportTuraFormProps = {
   cancelHref?: string;
   pesteriClubOptions: PesteraClubOption[];
   defaultPesteriClubIds?: number[];
+  membriOptions?: MembruPickerOption[];
 };
 
 function valuesFromEntry(entry: RaportTuraEntry) {
@@ -74,6 +80,7 @@ export function RaportTuraForm({
   cancelHref = RAPOARTE_TURA_ADMIN_PATH,
   pesteriClubOptions,
   defaultPesteriClubIds = [],
+  membriOptions = [],
 }: RaportTuraFormProps) {
   const { toast } = useAdminToast();
   const [state, formAction, pending] = useActionState(action, undefined);
@@ -179,16 +186,17 @@ export function RaportTuraForm({
 
         <Field data-invalid={Boolean(errors?.intocmit) || undefined}>
           <FieldLabel htmlFor="intocmit">Întocmit</FieldLabel>
-          <Input
+          <MembruIntocmitPicker
+            key={`intocmit-${fieldsKey}`}
+            options={membriOptions}
             id="intocmit"
             name="intocmit"
-            type="text"
             maxLength={RAPOARTE_TURA_LIMITS.intocmit}
             required
             defaultValue={values.intocmit}
-            aria-invalid={Boolean(errors?.intocmit)}
+            invalid={Boolean(errors?.intocmit)}
+            error={errors?.intocmit}
           />
-          {errors?.intocmit ? <FieldError>{errors.intocmit}</FieldError> : null}
         </Field>
 
         <Field
@@ -263,17 +271,17 @@ export function RaportTuraForm({
 
         <Field data-invalid={Boolean(errors?.participanti) || undefined}>
           <FieldLabel htmlFor="participanti">Participanți</FieldLabel>
-          <Textarea
+          <ParticipantiMembriPicker
+            key={`participanti-${fieldsKey}`}
+            options={membriOptions}
             id="participanti"
             name="participanti"
-            rows={4}
             maxLength={RAPOARTE_TURA_LIMITS.participanti}
             required
             defaultValue={values.participanti}
-            placeholder={"1. Nume Prenume\n2. …"}
-            aria-invalid={Boolean(errors?.participanti)}
+            invalid={Boolean(errors?.participanti)}
+            error={errors?.participanti}
           />
-          {errors?.participanti ? <FieldError>{errors.participanti}</FieldError> : null}
         </Field>
 
         <Field data-invalid={Boolean(errors?.scopul) || undefined}>

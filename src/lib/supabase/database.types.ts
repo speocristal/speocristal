@@ -681,6 +681,19 @@ export type Database = {
       };
       is_admin: { Args: never; Returns: boolean };
       is_administrator: { Args: never; Returns: boolean };
+      membri_lista_pentru_rapoarte: {
+        Args: never;
+        Returns: {
+          id: string;
+          email: string;
+          status: string;
+          cerut_la: string;
+          aprobat_la: string | null;
+          nume: string | null;
+          prenume: string | null;
+          telefon: string | null;
+        }[];
+      };
       restaureaza_versiune_continut: {
         Args: { p_versiune_id: number };
         Returns: Json;
