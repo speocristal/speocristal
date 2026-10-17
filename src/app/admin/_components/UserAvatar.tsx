@@ -16,7 +16,7 @@ export function UserAvatar({ className, size = "sm", ...source }: UserAvatarProp
   const url = profileAvatarUrl(source);
   const initials = profileAvatarInitials(source);
   const box = cn(
-    "flex shrink-0 items-center justify-center overflow-hidden rounded-md bg-sidebar-primary font-medium text-sidebar-primary-foreground",
+    "flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-sidebar-primary font-medium text-sidebar-primary-foreground",
     sizeClasses[size],
     className,
   );
