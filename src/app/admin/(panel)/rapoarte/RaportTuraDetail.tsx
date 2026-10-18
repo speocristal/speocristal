@@ -19,10 +19,12 @@ import {
   raportTuraIntocmitLaLabel,
   raportTuraListTitle,
   raportTuraPerioadaLabel,
+  raportTuraDriveUrl,
   type RaportTuraEntry,
 } from "@/lib/rapoarte-tura";
 import { cn } from "@/lib/utils";
 import { RaportMembruInline } from "./RaportMembruInline";
+import { RaportTuraDriveLinkButton } from "./RaportTuraDriveLinkButton";
 
 type RaportTuraDetailProps = {
   entry: RaportTuraEntry;
@@ -110,6 +112,7 @@ export function RaportTuraDetail({
   membruProfileHref,
 }: RaportTuraDetailProps) {
   const galerieUrls = raportTuraGalerieUrls(entry);
+  const driveUrl = raportTuraDriveUrl(entry);
   const completariAltii = filterCompletariNotFromIntocmit(
     entry.intocmit,
     completari,
@@ -307,17 +310,22 @@ export function RaportTuraDetail({
           </section>
         ) : null}
 
-        {galerieUrls.length > 0 ? (
+        {galerieUrls.length > 0 || driveUrl ? (
           <section className="border-t border-border/60 pt-8">
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-              Galerie foto
-            </h2>
-            <NoutateGalerie
-              urls={galerieUrls}
-              titlu={title}
-              layout="mosaic"
-              showTitle={false}
-            />
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                Galerie foto
+              </h2>
+              <RaportTuraDriveLinkButton entry={entry} />
+            </div>
+            {galerieUrls.length > 0 ? (
+              <NoutateGalerie
+                urls={galerieUrls}
+                titlu={title}
+                layout="mosaic"
+                showTitle={false}
+              />
+            ) : null}
           </section>
         ) : null}
 

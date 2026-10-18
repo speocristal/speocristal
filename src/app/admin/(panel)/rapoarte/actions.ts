@@ -10,6 +10,7 @@ import {
 import { isEmptyNoutateHtml, sanitizeNoutateHtml } from "@/lib/noutati-html";
 import {
   RAPOARTE_TURA_ADMIN_PATH,
+  normalizeRaportDriveUrl,
   RAPOARTE_TURA_LIMITS,
   raportTuraSlugForNr,
 } from "@/lib/rapoarte-tura";
@@ -40,7 +41,8 @@ type FieldName =
   | "fisaEchipare"
   | "galerie"
   | "galerieSedinta"
-  | "pesteriClubIds";
+  | "pesteriClubIds"
+  | "driveUrl";
 
 export type RaportTuraFormValues = {
   nume: string;
@@ -61,6 +63,7 @@ export type RaportTuraFormValues = {
   galerie: string[];
   galerieSedinta: string[];
   pesteriClubIds: number[];
+  driveUrl: string;
 };
 
 export type RaportTuraFormState =
@@ -114,6 +117,7 @@ function parseRaportTuraForm(formData: FormData) {
       .getAll("pesteriClubIds")
       .map((value) => Number(value))
       .filter((id) => Number.isInteger(id) && id > 0),
+    driveUrl: String(formData.get("driveUrl") ?? "").trim(),
   };
   const fieldErrors: NonNullable<RaportTuraFormState>["fieldErrors"] = {};
 
@@ -222,6 +226,15 @@ function parseRaportTuraForm(formData: FormData) {
     fieldErrors.pesteriClubIds = `Poți selecta cel mult ${RAPOARTE_TURA_LIMITS.pesteriClub} peșteri.`;
   }
 
+  let driveUrl: string | null = null;
+  if (values.driveUrl) {
+    driveUrl = normalizeRaportDriveUrl(values.driveUrl);
+    if (!driveUrl) {
+      fieldErrors.driveUrl =
+        "Link Drive invalid. Folosește un URL https://drive.google.com/… sau docs.google.com.";
+    }
+  }
+
   const slug = Number.isInteger(nr) && nr > 0 ? raportTuraSlugForNr(nr) : "";
 
   const data: TablesInsert<"rapoarte_tura"> | null =
@@ -246,6 +259,7 @@ function parseRaportTuraForm(formData: FormData) {
           imagine_coperta: null,
           galerie,
           galerie_sedinta: galerieSedinta,
+          drive_url: driveUrl,
         }
       : null;
 

@@ -71,6 +71,7 @@ function valuesFromEntry(entry: RaportTuraEntry) {
     fisaEchipare: entry.fisa_echipare ?? "",
     galerie: entry.galerie ?? [],
     galerieSedinta: entry.galerie_sedinta ?? [],
+    driveUrl: entry.drive_url ?? "",
     pesteriClubIds: [] as number[],
   };
 }
@@ -113,6 +114,7 @@ export function RaportTuraForm({
           fisaEchipare: "",
           galerie: [] as string[],
           galerieSedinta: [] as string[],
+          driveUrl: "",
           pesteriClubIds: defaultPesteriClubIds,
         });
 
@@ -415,6 +417,25 @@ export function RaportTuraForm({
             onError={setUploadError}
           />
           {errors?.galerieSedinta ? <FieldError>{errors.galerieSedinta}</FieldError> : null}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.driveUrl) || undefined}>
+          <FieldLabel htmlFor="driveUrl">Folder Google Drive</FieldLabel>
+          <FieldDescription>
+            Opțional — link către folderul cu poze. Buton „Poze Drive” lângă galeria de pe pagina
+            raportului.
+          </FieldDescription>
+          <Input
+            id="driveUrl"
+            name="driveUrl"
+            type="url"
+            inputMode="url"
+            placeholder="https://drive.google.com/drive/folders/…"
+            maxLength={RAPOARTE_TURA_LIMITS.driveUrl}
+            defaultValue={values.driveUrl}
+            aria-invalid={Boolean(errors?.driveUrl)}
+          />
+          {errors?.driveUrl ? <FieldError>{errors.driveUrl}</FieldError> : null}
         </Field>
 
         {uploadError ? (

@@ -60,7 +60,37 @@ export const RAPOARTE_TURA_LIMITS = {
   completareGalerie: 15,
   galerieSedinta: 5,
   pesteriClub: 20,
+  driveUrl: 500,
 } as const;
+
+/** Link folder Google Drive (https://drive.google.com/… sau docs.google.com). */
+export function normalizeRaportDriveUrl(raw: string): string | null {
+  const trimmed = raw.trim();
+  if (!trimmed) {
+    return null;
+  }
+  if (trimmed.length > RAPOARTE_TURA_LIMITS.driveUrl) {
+    return null;
+  }
+  let url: URL;
+  try {
+    url = new URL(trimmed);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== "https:" && url.protocol !== "http:") {
+    return null;
+  }
+  const host = url.hostname.toLowerCase();
+  if (host !== "drive.google.com" && host !== "docs.google.com") {
+    return null;
+  }
+  return url.toString();
+}
+
+export function raportTuraDriveUrl(entry: Pick<RaportTuraEntry, "drive_url">) {
+  return normalizeRaportDriveUrl(entry.drive_url ?? "");
+}
 
 /** Slug intern, generat din numărul raportului. */
 export function raportTuraSlugForNr(nr: number) {

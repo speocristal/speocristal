@@ -24,6 +24,7 @@ import { buildMembruProfileLookups } from "@/lib/member/profile-lookup";
 import { getPesteriClubForRaport } from "@/lib/rapoarte-tura-pesteri-club-data";
 import { getRaportTuraEntryById } from "@/lib/rapoarte-tura-data";
 import { DownloadRaportTuraButton } from "../DownloadRaportTuraButton";
+import { RaportTuraDriveLinkButton } from "../RaportTuraDriveLinkButton";
 import { RaportTuraDetail } from "../RaportTuraDetail";
 
 const dateFormatter = new Intl.DateTimeFormat("ro-RO", {
@@ -102,6 +103,7 @@ export default async function RaportTuraDetailPage({
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <DownloadRaportTuraButton raportId={entry.id} />
+            <RaportTuraDriveLinkButton entry={entry} />
             {canComplete ? (
               <RaportTuraCompletareDialog
                 raportId={entry.id}

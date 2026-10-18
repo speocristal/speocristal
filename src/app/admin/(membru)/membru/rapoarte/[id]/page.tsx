@@ -7,6 +7,7 @@ import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { Button } from "@/components/admin-ui/button";
 import { RaportTuraDetail } from "@/app/admin/(panel)/rapoarte/RaportTuraDetail";
 import { RaportTuraCompletareDialog } from "@/app/admin/(panel)/rapoarte/RaportTuraCompletareDialog";
+import { RaportTuraDriveLinkButton } from "@/app/admin/(panel)/rapoarte/RaportTuraDriveLinkButton";
 import { requireApprovedMember } from "@/lib/member/auth";
 import { canUserCompleteRaport } from "@/lib/rapoarte-tura-intocmit";
 import { MEMBER_RAPOARTE_PATH } from "@/lib/member/auth";
@@ -105,16 +106,19 @@ export default async function MemberRaportDetailPage({ params }: PageParams) {
         title={raportTuraListTitle(entry)}
         description={`Ultima modificare: ${dateFormatter.format(new Date(entry.updated_at))}`}
         actions={
-          canComplete ? (
-            <RaportTuraCompletareDialog
-              raportId={entry.id}
-              defaultValue={myCompletare?.completare ?? ""}
-              defaultGalerie={raportTuraCompletareGalerieUrls(myCompletare ?? { galerie: [] })}
-              hasUserCompletare={raportTuraUserHasCompletareRow(myCompletare)}
-              formKey={`${entry.id}:${myCompletare?.updated_at ?? "new"}:${viewerUserId}`}
-              revalidatePath={detailPath}
-            />
-          ) : undefined
+          <div className="flex flex-wrap items-center gap-2">
+            <RaportTuraDriveLinkButton entry={entry} />
+            {canComplete ? (
+              <RaportTuraCompletareDialog
+                raportId={entry.id}
+                defaultValue={myCompletare?.completare ?? ""}
+                defaultGalerie={raportTuraCompletareGalerieUrls(myCompletare ?? { galerie: [] })}
+                hasUserCompletare={raportTuraUserHasCompletareRow(myCompletare)}
+                formKey={`${entry.id}:${myCompletare?.updated_at ?? "new"}:${viewerUserId}`}
+                revalidatePath={detailPath}
+              />
+            ) : null}
+          </div>
         }
       />
       <RaportTuraDetail
