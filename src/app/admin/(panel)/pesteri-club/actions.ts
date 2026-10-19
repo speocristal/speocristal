@@ -13,22 +13,66 @@ import {
   PESTERI_CLUB_ADMIN_PATH,
   PESTERI_CLUB_LIMITS,
 } from "@/lib/pesteri-club";
+import { isAllowedPublicMediaFileUrl } from "@/lib/media-storage";
+import {
+  normalizePesteraClubGoogleMapsUrl,
+  parseLatLngFromGoogleMapsUrl,
+  PESTERI_CLUB_MAPS_LINK_MAX,
+} from "@/lib/pesteri-club-maps";
 import { createClient } from "@/lib/supabase/server";
 import type { TablesInsert } from "@/lib/supabase/database.types";
 
-export type PesteraClubFormValues = { nume: string };
+export type PesteraClubFormValues = {
+  nume: string;
+  fisaEchipare: string[];
+  latitudine: string;
+  longitudine: string;
+  googleMapsUrl: string;
+};
 
 export type PesteraClubFormState =
   | {
       error?: string;
-      fieldErrors?: Partial<Record<"nume", string>>;
+      fieldErrors?: Partial<
+        Record<
+          "nume" | "fisaEchipare" | "latitudine" | "longitudine" | "googleMapsUrl",
+          string
+        >
+      >;
       values?: PesteraClubFormValues;
     }
   | undefined;
 
-function parseForm(formData: FormData) {
+function parseCoord(raw: string): number | null {
+  const trimmed = raw.trim().replace(",", ".");
+  if (!trimmed) {
+    return null;
+  }
+  const n = Number(trimmed);
+  return Number.isFinite(n) ? n : NaN;
+}
+
+function parseForm(formData: FormData, opts?: { includeExtras?: boolean }) {
+  const includeExtras = opts?.includeExtras ?? false;
+  const fisaRaw = includeExtras
+    ? formData
+        .getAll("fisaEchipare")
+        .map((v) => String(v).trim())
+        .filter(Boolean)
+    : [];
+  const fisaEchipare: string[] = [];
+  for (const url of fisaRaw) {
+    if (!fisaEchipare.includes(url)) {
+      fisaEchipare.push(url);
+    }
+  }
+
   const values: PesteraClubFormValues = {
     nume: String(formData.get("nume") ?? "").trim(),
+    fisaEchipare,
+    latitudine: includeExtras ? String(formData.get("latitudine") ?? "").trim() : "",
+    longitudine: includeExtras ? String(formData.get("longitudine") ?? "").trim() : "",
+    googleMapsUrl: includeExtras ? String(formData.get("googleMapsUrl") ?? "").trim() : "",
   };
   const fieldErrors: NonNullable<PesteraClubFormState>["fieldErrors"] = {};
 
@@ -43,8 +87,80 @@ function parseForm(formData: FormData) {
     fieldErrors.nume = "Numele trebuie să conțină litere sau cifre.";
   }
 
+  let lat: number | null = null;
+  let lng: number | null = null;
+  let googleMapsUrl: string | null = null;
+
+  if (includeExtras) {
+    const latParsed = parseCoord(values.latitudine);
+    const lngParsed = parseCoord(values.longitudine);
+
+    if (Number.isNaN(latParsed)) {
+      fieldErrors.latitudine = "Latitudine invalidă.";
+    } else {
+      lat = latParsed;
+    }
+    if (Number.isNaN(lngParsed)) {
+      fieldErrors.longitudine = "Longitudine invalidă.";
+    } else {
+      lng = lngParsed;
+    }
+
+    if (lat != null && (lat < -90 || lat > 90)) {
+      fieldErrors.latitudine = "Latitudinea trebuie să fie între -90 și 90.";
+    }
+    if (lng != null && (lng < -180 || lng > 180)) {
+      fieldErrors.longitudine = "Longitudinea trebuie să fie între -180 și 180.";
+    }
+    if ((lat == null) !== (lng == null)) {
+      const bothMsg = "Completează ambele coordonate sau lasă-le goale.";
+      if (lat == null) {
+        fieldErrors.latitudine = bothMsg;
+      }
+      if (lng == null) {
+        fieldErrors.longitudine = bothMsg;
+      }
+    }
+
+    if (values.googleMapsUrl) {
+      if (values.googleMapsUrl.length > PESTERI_CLUB_MAPS_LINK_MAX) {
+        fieldErrors.googleMapsUrl = `Max. ${PESTERI_CLUB_MAPS_LINK_MAX} caractere.`;
+      } else {
+        googleMapsUrl = normalizePesteraClubGoogleMapsUrl(values.googleMapsUrl);
+        if (!googleMapsUrl) {
+          fieldErrors.googleMapsUrl = "Link Google Maps invalid (https, domeniu Google).";
+        }
+      }
+    }
+
+    if (lat == null && lng == null && googleMapsUrl) {
+      const parsed = parseLatLngFromGoogleMapsUrl(googleMapsUrl);
+      if (parsed) {
+        lat = parsed.lat;
+        lng = parsed.lng;
+      }
+    }
+
+    if (values.fisaEchipare.length > PESTERI_CLUB_LIMITS.fisaEchipare) {
+      fieldErrors.fisaEchipare = `Max. ${PESTERI_CLUB_LIMITS.fisaEchipare} fișiere.`;
+    } else if (!values.fisaEchipare.every(isAllowedPublicMediaFileUrl)) {
+      fieldErrors.fisaEchipare = "Una sau mai multe fișe nu sunt adrese permise.";
+    }
+  }
+
   const data: TablesInsert<"pesteri_club"> | null = values.nume
-    ? { nume: values.nume, slug }
+    ? {
+        nume: values.nume,
+        slug,
+        ...(includeExtras
+          ? {
+              fisa_echipare: values.fisaEchipare.length > 0 ? values.fisaEchipare : null,
+              latitudine: lat,
+              longitudine: lng,
+              google_maps_url: googleMapsUrl,
+            }
+          : {}),
+      }
     : null;
 
   return {
@@ -128,7 +244,7 @@ export async function updatePesteraClubEntry(
   formData: FormData,
 ): Promise<PesteraClubFormState> {
   await requireAdmin();
-  const parsed = parseForm(formData);
+  const parsed = parseForm(formData, { includeExtras: true });
   if (parsed.hasErrors || !parsed.data) {
     return { fieldErrors: parsed.fieldErrors, values: parsed.values };
   }
@@ -136,7 +252,14 @@ export async function updatePesteraClubEntry(
   const supabase = await createClient();
   const { error, data } = await supabase
     .from("pesteri_club")
-    .update({ nume: parsed.data.nume, slug: parsed.data.slug })
+    .update({
+      nume: parsed.data.nume,
+      slug: parsed.data.slug,
+      fisa_echipare: parsed.data.fisa_echipare ?? null,
+      latitudine: parsed.data.latitudine ?? null,
+      longitudine: parsed.data.longitudine ?? null,
+      google_maps_url: parsed.data.google_maps_url ?? null,
+    })
     .eq("id", id)
     .is("sters_la", null)
     .select("id");

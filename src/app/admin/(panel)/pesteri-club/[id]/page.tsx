@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeftIcon, PencilIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  DownloadIcon,
+  ExternalLinkIcon,
+  FileTextIcon,
+  PencilIcon,
+} from "lucide-react";
 import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
@@ -26,7 +32,20 @@ import {
   getRapoarteForPesteraClub,
   type PesteraClubLinkSummary,
 } from "@/lib/rapoarte-tura-pesteri-club-data";
-import { pesteraClubListTitle, PESTERI_CLUB_ADMIN_PATH } from "@/lib/pesteri-club";
+import {
+  pesteraClubFisaDownloadFilename,
+  pesteraClubFisaDownloadHref,
+} from "@/lib/pesteri-club-fisa-download";
+import { isPesteraClubFisaPdf, pesteraClubFisaEchipareUrls } from "@/lib/pesteri-club-fisa";
+import {
+  pesteraClubHasLocation,
+  pesteraClubLocationView,
+} from "@/lib/pesteri-club-maps";
+import {
+  pesteraClubListTitle,
+  PESTERI_CLUB_ADMIN_PATH,
+  type PesteraClubEntry,
+} from "@/lib/pesteri-club";
 import { getPesteraClubEntryById } from "@/lib/pesteri-club-data";
 
 const mobileInlineLabelClassName = "font-medium text-muted-foreground";
@@ -95,8 +114,132 @@ export default async function PesteraClubDetailPage({
         }
       />
 
-      <PesteraClubRapoarteSection rapoarte={rapoarte} pesteriByRaport={pesteriByRaport} />
+      <div className="flex flex-col gap-6">
+        <PesteraClubMetaSection entry={entry} />
+        <PesteraClubRapoarteSection rapoarte={rapoarte} pesteriByRaport={pesteriByRaport} />
+      </div>
     </AdminShell>
+  );
+}
+
+function PesteraClubMetaSection({ entry }: { entry: PesteraClubEntry }) {
+  const fisaUrls = pesteraClubFisaEchipareUrls(entry.fisa_echipare);
+  const hasFisa = fisaUrls.length > 0;
+  const hasLocation = pesteraClubHasLocation(entry);
+  const location = pesteraClubLocationView(entry);
+
+  if (!hasFisa && !hasLocation) {
+    return null;
+  }
+
+  return (
+    <AdminBentoTile className="mb-6 gap-0 p-4 sm:p-6">
+      <dl className="space-y-8">
+        {hasLocation ? (
+          <div>
+            <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+              Locație
+            </dt>
+            <dd className="mt-1.5 space-y-3 text-sm">
+              {location.lat != null && location.lng != null ? (
+                <p className="tabular-nums text-muted-foreground">
+                  {location.lat}, {location.lng}
+                </p>
+              ) : null}
+              {location.openUrl ? (
+                <a
+                  href={location.openUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-medium text-primary underline-offset-4 hover:underline"
+                >
+                  Deschide în Google Maps
+                  <ExternalLinkIcon className="size-3.5" />
+                </a>
+              ) : null}
+              {location.embedUrl ? (
+                <div className="w-full overflow-hidden rounded-md border bg-muted">
+                  <iframe
+                    title="Previzualizare Google Maps"
+                    src={location.embedUrl}
+                    className="aspect-[14/3] w-full border-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
+                  />
+                </div>
+              ) : null}
+            </dd>
+          </div>
+        ) : null}
+
+        {hasFisa ? (
+          <div>
+            <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+              Fișă de echipare
+            </dt>
+            <dd className="mt-1.5">
+              <ul
+                className={
+                  fisaUrls.length === 1
+                    ? "grid grid-cols-1 gap-3"
+                    : "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
+                }
+              >
+                {fisaUrls.map((fisaUrl, index) => {
+                  const downloadHref = pesteraClubFisaDownloadHref(fisaUrl);
+                  const downloadName = pesteraClubFisaDownloadFilename(fisaUrl, index);
+                  return (
+                    <li key={fisaUrl} className="overflow-hidden rounded-md border bg-muted">
+                      {isPesteraClubFisaPdf(fisaUrl) ? (
+                        <div className="flex aspect-[4/3] flex-col items-center justify-center gap-2 px-2 py-4">
+                          <FileTextIcon className="size-8 text-muted-foreground" />
+                          <span className="text-sm font-medium">PDF {index + 1}</span>
+                        </div>
+                      ) : (
+                        <a
+                          href={fisaUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="block"
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element -- previzualizare admin */}
+                          <img
+                            src={fisaUrl}
+                            alt={`Fișă de echipare ${index + 1}`}
+                            className={
+                              fisaUrls.length === 1
+                                ? "max-h-[min(32rem,70vh)] w-full object-contain"
+                                : "aspect-[4/3] w-full object-contain"
+                            }
+                          />
+                        </a>
+                      )}
+                      <div className="border-t border-border/60 bg-background/80 px-3 py-2">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          nativeButton={false}
+                          render={
+                            <a
+                              href={downloadHref}
+                              download={downloadName}
+                            />
+                          }
+                        >
+                          <DownloadIcon />
+                          Descarcă
+                        </Button>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </dd>
+          </div>
+        ) : null}
+      </dl>
+    </AdminBentoTile>
   );
 }
 

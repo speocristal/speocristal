@@ -62,6 +62,11 @@ export function isAllowedPublicImageUrl(value: string) {
   return isPublicMediaImageUrl(value) || isHttpsImageUrl(value);
 }
 
+/** Fișier pe domeniul media (imagine sau PDF). */
+export function isAllowedPublicMediaFileUrl(value: string) {
+  return isPublicMediaImageUrl(value);
+}
+
 /** Pentru Next/Image — URL pe domeniul media configurat. */
 export function isOptimizableMediaImageUrl(value: string) {
   return isPublicMediaImageUrl(value);

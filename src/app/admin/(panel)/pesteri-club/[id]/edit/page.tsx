@@ -11,7 +11,7 @@ import { pesteraClubListTitle, PESTERI_CLUB_ADMIN_PATH } from "@/lib/pesteri-clu
 import { getPesteraClubEntryById } from "@/lib/pesteri-club-data";
 import { updatePesteraClubEntry } from "../../actions";
 import { DeletePesteraClubButton } from "../../DeletePesteraClubButton";
-import { PesteraClubNumeForm } from "../../PesteraClubNumeForm";
+import { PesteraClubEditForm } from "../../PesteraClubEditForm";
 
 function parseId(raw: string) {
   const id = Number(raw);
@@ -65,11 +65,14 @@ export default async function EditPesteraClubPage({
         ) : undefined
       }
     >
-      <AdminPageIntro title={`Editează: ${title}`} description="Modifică numele din registru." />
+      <AdminPageIntro
+        title={`Editează: ${title}`}
+        description="Nume, fișă de echipare și coordonate GPS."
+      />
       <AdminFormPanel>
-        <PesteraClubNumeForm
+        <PesteraClubEditForm
           action={boundUpdate}
-          defaultNume={entry.nume}
+          entry={entry}
           submitLabel="Salvează"
           cancelHref={detailHref}
         />

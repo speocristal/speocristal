@@ -10,13 +10,15 @@ import {
 import { assertValidObjectKey, putPublicImageObject } from "@/lib/r2-server";
 
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
-const ALLOWED_TYPES = new Set([
+const MAX_PDF_BYTES = 15 * 1024 * 1024;
+const ALLOWED_IMAGE_TYPES = new Set([
   "image/jpeg",
   "image/png",
   "image/webp",
   "image/gif",
   "image/avif",
 ]);
+const ALLOWED_PDF_TYPES = new Set(["application/pdf"]);
 
 function isOwnAvatarKey(key: string, userId: string) {
   const prefix = `avatars/${userId}/`;
@@ -73,8 +75,26 @@ export async function POST(request: Request) {
     }
   }
 
-  if (!ALLOWED_TYPES.has(file.type)) {
+  const pesteraClubDoc =
+    session.isAdmin && rawKey.startsWith("pesteri-club/") && ALLOWED_PDF_TYPES.has(file.type);
+
+  if (!ALLOWED_IMAGE_TYPES.has(file.type) && !pesteraClubDoc) {
     return NextResponse.json({ error: "Tip de fișier nepermis." }, { status: 400 });
+  }
+
+  if (pesteraClubDoc) {
+    if (file.size > MAX_PDF_BYTES) {
+      return NextResponse.json({ error: "PDF-ul depășește 15 MB." }, { status: 400 });
+    }
+    try {
+      const input = new Uint8Array(await file.arrayBuffer());
+      const objectKey = rawKey.toLowerCase().endsWith(".pdf") ? rawKey : `${rawKey}.pdf`;
+      const url = await putPublicImageObject(objectKey, input, "application/pdf");
+      return NextResponse.json({ url });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Eroare la upload.";
+      return NextResponse.json({ error: message }, { status: 400 });
+    }
   }
 
   if (file.size > MAX_IMAGE_BYTES) {

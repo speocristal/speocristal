@@ -472,6 +472,10 @@ export type Database = {
           id: number;
           nume: string;
           slug: string;
+          fisa_echipare: string[] | null;
+          latitudine: number | null;
+          longitudine: number | null;
+          google_maps_url: string | null;
           sters_la: string | null;
           created_at: string;
           updated_at: string;
@@ -480,6 +484,10 @@ export type Database = {
           id?: never;
           nume: string;
           slug: string;
+          fisa_echipare?: string[] | null;
+          latitudine?: number | null;
+          longitudine?: number | null;
+          google_maps_url?: string | null;
           sters_la?: string | null;
           created_at?: string;
           updated_at?: string;
@@ -488,6 +496,10 @@ export type Database = {
           id?: never;
           nume?: string;
           slug?: string;
+          fisa_echipare?: string[] | null;
+          latitudine?: number | null;
+          longitudine?: number | null;
+          google_maps_url?: string | null;
           sters_la?: string | null;
           created_at?: string;
           updated_at?: string;
