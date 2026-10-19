@@ -12,7 +12,7 @@ export type RapoarteListFilterOption = { id: string; label: string };
 const VIEWPORT_MENU_MARGIN = 12;
 
 const triggerClassName =
-  "flex h-9 w-full min-w-0 items-center justify-between gap-2 rounded-md border border-input bg-background px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-w-[9rem]";
+  "flex h-9 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-md border border-input bg-background px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-w-[9rem]";
 
 function computeFilterMenuRect(trigger: HTMLElement) {
   const rect = trigger.getBoundingClientRect();

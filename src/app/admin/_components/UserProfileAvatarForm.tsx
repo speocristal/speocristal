@@ -71,36 +71,38 @@ export function UserProfileAvatarForm({
   };
 
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-      <UserAvatar {...source} avatarUrl={avatarUrl} size="lg" />
-      {canEdit ? (
-        <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
-          <input
-            ref={inputRef}
-            type="file"
-            accept={ACCEPTED_IMAGE_TYPES}
-            className="sr-only"
-            disabled={busy}
-            onChange={(e) => void onPick(e.target.files?.[0])}
-          />
-          <Button
-            type="button"
-            variant="outline"
-            disabled={busy}
-            onClick={() => inputRef.current?.click()}
-          >
-            {uploading ? <Loader2Icon className="animate-spin" /> : <ImagePlusIcon />}
-            {avatarUrl ? "Schimbă imaginea" : "Încarcă imagine"}
-          </Button>
-          {avatarUrl ? (
-            <Button type="button" variant="ghost" disabled={busy} onClick={() => saveUrl(null)}>
-              <Trash2Icon />
-              Elimină
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+        <UserAvatar {...source} avatarUrl={avatarUrl} size="lg" />
+        {canEdit ? (
+          <div className="flex flex-wrap items-center gap-2">
+            <input
+              ref={inputRef}
+              type="file"
+              accept={ACCEPTED_IMAGE_TYPES}
+              className="sr-only"
+              disabled={busy}
+              onChange={(e) => void onPick(e.target.files?.[0])}
+            />
+            <Button
+              type="button"
+              variant="outline"
+              disabled={busy}
+              onClick={() => inputRef.current?.click()}
+            >
+              {uploading ? <Loader2Icon className="animate-spin" /> : <ImagePlusIcon />}
+              {avatarUrl ? "Schimbă imaginea" : "Încarcă imagine"}
             </Button>
-          ) : null}
-        </div>
-      ) : null}
-      <p className="w-full text-sm leading-relaxed text-muted-foreground sm:basis-full">
+            {avatarUrl ? (
+              <Button type="button" variant="ghost" disabled={busy} onClick={() => saveUrl(null)}>
+                <Trash2Icon />
+                Elimină
+              </Button>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
+      <p className="max-w-prose text-sm leading-relaxed text-muted-foreground">
         JPG, PNG, WebP, GIF sau AVIF — max. 10 MB. La salvare, imaginea e redimensionată la{" "}
         {PROFILE_AVATAR_MAX_PX}×{PROFILE_AVATAR_MAX_PX} px (WebP). Fără imagine, avatarul afișează
         inițialele tale.
