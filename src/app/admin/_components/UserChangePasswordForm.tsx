@@ -15,14 +15,19 @@ import {
 } from "@/components/admin-ui/field";
 import { Input } from "@/components/admin-ui/input";
 
-export function UserChangePasswordForm() {
+export function UserChangePasswordForm({ embedded = false }: { embedded?: boolean }) {
   const [state, action, pending] = useActionState(
     changeOwnPassword,
     undefined as ChangeOwnPasswordState,
   );
 
   return (
-    <form action={action} className="admin-form-panel max-w-lg rounded-2xl border p-4 sm:p-6">
+    <form
+      action={action}
+      className={
+        embedded ? undefined : "admin-form-panel max-w-lg rounded-2xl border p-4 sm:p-6"
+      }
+    >
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="profile-password">Parolă nouă</FieldLabel>

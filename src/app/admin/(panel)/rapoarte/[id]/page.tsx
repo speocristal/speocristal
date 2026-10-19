@@ -15,6 +15,7 @@ import {
 import {
   raportTuraCompletareGalerieUrls,
   raportTuraListTitle,
+  raportTuraPerioadaLabel,
   raportTuraUserHasCompletareRow,
   RAPOARTE_TURA_ADMIN_PATH,
 } from "@/lib/rapoarte-tura";
@@ -26,14 +27,6 @@ import { getRaportTuraEntryById } from "@/lib/rapoarte-tura-data";
 import { DownloadRaportTuraButton } from "../DownloadRaportTuraButton";
 import { RaportTuraDriveLinkButton } from "../RaportTuraDriveLinkButton";
 import { RaportTuraDetail } from "../RaportTuraDetail";
-
-const dateFormatter = new Intl.DateTimeFormat("ro-RO", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-  hour: "2-digit",
-  minute: "2-digit",
-});
 
 function parseId(raw: string) {
   const id = Number(raw);
@@ -99,7 +92,7 @@ export default async function RaportTuraDetailPage({
     >
       <AdminPageIntro
         title={title}
-        description={`Ultima modificare: ${dateFormatter.format(new Date(entry.updated_at))}`}
+        subtitle={raportTuraPerioadaLabel(entry)}
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <DownloadRaportTuraButton raportId={entry.id} />

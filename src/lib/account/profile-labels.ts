@@ -21,6 +21,17 @@ export function sessionRoleLabel(session: AdminSession) {
   return "Membru club";
 }
 
+export function ownProfileDisplayName(
+  member: { prenume?: string | null; nume?: string | null } | null,
+  email: string,
+) {
+  const name = [member?.prenume, member?.nume]
+    .map((part) => part?.trim())
+    .filter(Boolean)
+    .join(" ");
+  return name || email;
+}
+
 export function memberStatusLabel(status: MemberStatus) {
   switch (status) {
     case "approved":

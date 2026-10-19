@@ -6,6 +6,41 @@ export type RaportTuraEntry = Tables<"rapoarte_tura">;
 export const RAPOARTE_TURA_ADMIN_PATH = "/admin/rapoarte";
 
 /** Galerie unică a raportului (include eventuale imagini vechi din completare_galerie). */
+function firstImageUrlInHtml(html: string): string | null {
+  const match = html.match(/<img[^>]+src=["']([^"']+)["']/i);
+  const url = match?.[1]?.trim();
+  return url || null;
+}
+
+/** Prima imagine pentru listă: copertă → galerie → ședință → fișă → completare veche → text. */
+export function raportTuraListThumbnailUrl(
+  entry: Pick<
+    RaportTuraEntry,
+    | "imagine_coperta"
+    | "galerie"
+    | "galerie_sedinta"
+    | "fisa_echipare"
+    | "completare_galerie"
+    | "activitati_derulate"
+  >,
+): string | null {
+  const candidates = [
+    entry.imagine_coperta,
+    entry.galerie?.[0],
+    entry.galerie_sedinta?.[0],
+    entry.fisa_echipare,
+    entry.completare_galerie?.[0],
+    firstImageUrlInHtml(entry.activitati_derulate ?? ""),
+  ];
+  for (const candidate of candidates) {
+    const trimmed = candidate?.trim();
+    if (trimmed) {
+      return trimmed;
+    }
+  }
+  return null;
+}
+
 export function raportTuraGalerieUrls(entry: Pick<RaportTuraEntry, "galerie" | "completare_galerie">) {
   const seen = new Set<string>();
   const urls: string[] = [];
@@ -111,6 +146,18 @@ const raportTuraIntocmitLaFormatter = new Intl.DateTimeFormat("ro-RO", {
 /** Data la care raportul a fost creat (întocmit) în sistem. */
 export function raportTuraIntocmitLaLabel(iso: string) {
   return raportTuraIntocmitLaFormatter.format(new Date(iso));
+}
+
+const raportTuraUltimaModificareFormatter = new Intl.DateTimeFormat("ro-RO", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+});
+
+export function raportTuraUltimaModificareLabel(iso: string) {
+  return raportTuraUltimaModificareFormatter.format(new Date(iso));
 }
 
 /** Număr de rapoarte (ture) grupate pe anul datei de început. */

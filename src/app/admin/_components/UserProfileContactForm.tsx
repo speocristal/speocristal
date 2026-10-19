@@ -35,6 +35,7 @@ export function UserProfileContactForm({
   nume,
   telefon,
   canEdit,
+  embedded = false,
 }: {
   formKey: string;
   statusLabel: string | null;
@@ -42,6 +43,8 @@ export function UserProfileContactForm({
   nume: string;
   telefon: string;
   canEdit: boolean;
+  /** Fără chenar propriu — secțiune într-un panel mai mare. */
+  embedded?: boolean;
 }) {
   const router = useRouter();
   const [isEditing, setIsEditing] = useState(false);
@@ -84,7 +87,7 @@ export function UserProfileContactForm({
       <form
         key={formKey}
         action={isEditing && canEdit ? action : undefined}
-        className="admin-form-panel max-w-2xl rounded-2xl border p-4 sm:p-6"
+        className={embedded ? undefined : "admin-form-panel max-w-2xl rounded-2xl border p-4 sm:p-6"}
       >
         <FieldGroup>
           {statusLabel && fieldsReadOnly ? (

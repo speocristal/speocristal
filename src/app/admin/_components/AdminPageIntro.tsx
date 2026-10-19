@@ -4,6 +4,8 @@ import { AdminBentoTile } from "./AdminBentoTile";
 
 type AdminPageIntroProps = {
   title: string;
+  /** Sub titlu — același stil bold ca titlul (ex. perioada turii). */
+  subtitle?: ReactNode;
   description?: ReactNode;
   actions?: ReactNode;
   icon?: ReactNode;
@@ -12,6 +14,7 @@ type AdminPageIntroProps = {
 
 export function AdminPageIntro({
   title,
+  subtitle,
   description,
   actions,
   icon,
@@ -29,8 +32,20 @@ export function AdminPageIntro({
             ) : null}
             <span>{title}</span>
           </h1>
+          {subtitle ? (
+            <p className="mt-1 text-lg font-semibold tracking-tight tabular-nums sm:text-xl">
+              {subtitle}
+            </p>
+          ) : null}
           {description ? (
-            <div className="mt-1 text-sm leading-6 text-muted-foreground">{description}</div>
+            <div
+              className={cn(
+                "text-sm leading-6 text-muted-foreground",
+                subtitle ? "mt-2" : "mt-1",
+              )}
+            >
+              {description}
+            </div>
           ) : null}
         </div>
         {actions ? (

@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
 import type { AdminSession } from "@/lib/admin/auth";
 import type { MemberRecord } from "@/lib/member/auth";
 import { memberStatusLabel, sessionRoleLabel } from "@/lib/account/profile-labels";
@@ -5,11 +7,31 @@ import { UserChangePasswordForm } from "./UserChangePasswordForm";
 import { UserProfileAvatarForm } from "./UserProfileAvatarForm";
 import { UserProfileContactForm } from "./UserProfileContactForm";
 
-function AccountInfoRow({ label, value }: { label: string; value: string }) {
+const detailLabelClassName =
+  "text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground";
+
+function ProfileSectionHeading({
+  title,
+  description,
+}: {
+  title: string;
+  description?: string;
+}) {
   return (
-    <div className="grid gap-1 border-b border-border/60 py-3 last:border-0 sm:grid-cols-[7rem_1fr] sm:gap-4">
-      <dt className="text-sm font-medium text-muted-foreground">{label}</dt>
-      <dd className="text-sm">{value}</dd>
+    <div>
+      <h2 className={detailLabelClassName}>{title}</h2>
+      {description ? (
+        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{description}</p>
+      ) : null}
+    </div>
+  );
+}
+
+function DetailField({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="min-w-0">
+      <dt className={detailLabelClassName}>{label}</dt>
+      <dd className="mt-1.5 break-words text-sm leading-snug">{children}</dd>
     </div>
   );
 }
@@ -26,14 +48,12 @@ export function UserProfilePanel({
   const email = member?.email ?? session.email;
 
   return (
-    <div className="space-y-8">
-      <section className="admin-form-panel max-w-2xl space-y-4 rounded-2xl border p-4 sm:p-6">
-        <div>
-          <h2 className="text-sm font-semibold">Imagine de profil</h2>
-          <p className="text-sm text-muted-foreground">
-            Apare în meniul din stânga și în lista membrilor.
-          </p>
-        </div>
+    <div className="space-y-4">
+      <AdminBentoTile className="admin-form-panel gap-4 p-4 sm:p-6">
+        <ProfileSectionHeading
+          title="Imagine de profil"
+          description="Apare în meniul din stânga și în lista membrilor."
+        />
         <UserProfileAvatarForm
           userId={session.userId}
           email={email}
@@ -42,47 +62,49 @@ export function UserProfilePanel({
           avatarUrl={member?.avatarUrl}
           canEdit={canEditContact}
         />
-      </section>
+      </AdminBentoTile>
 
-      <section className="admin-form-panel max-w-2xl rounded-2xl border p-4 sm:p-6">
-        <h2 className="text-sm font-semibold">Cont</h2>
-        <dl className="mt-3">
-          <AccountInfoRow label="Email" value={email} />
-          <AccountInfoRow label="Rol" value={roleLabel} />
+      <AdminBentoTile className="admin-form-panel gap-4 p-4 sm:p-6">
+        <ProfileSectionHeading title="Cont" />
+        <dl className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <DetailField label="Email">{email}</DetailField>
+          <DetailField label="Rol">{roleLabel}</DetailField>
+          {member ? (
+            <DetailField label="Status membru">{memberStatusLabel(member.status)}</DetailField>
+          ) : null}
         </dl>
-      </section>
+      </AdminBentoTile>
 
-      <section className="space-y-3">
-        <div>
-          <h2 className="text-sm font-semibold">Date de contact</h2>
-          <p className="text-sm text-muted-foreground">
-            Vizibile în lista membrilor clubului după salvare.
-          </p>
-        </div>
-        <UserProfileContactForm
-          formKey={[
-            member?.id ?? session.email,
-            member?.prenume ?? "",
-            member?.nume ?? "",
-            member?.telefon ?? "",
-          ].join("|")}
-          statusLabel={member ? memberStatusLabel(member.status) : null}
-          prenume={member?.prenume ?? ""}
-          nume={member?.nume ?? ""}
-          telefon={member?.telefon ?? ""}
-          canEdit={canEditContact}
-        />
-      </section>
+      <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
+        <AdminBentoTile className="admin-form-panel h-full gap-4 p-4 sm:p-6">
+          <ProfileSectionHeading
+            title="Date de contact"
+            description="Vizibile în lista membrilor clubului după salvare."
+          />
+          <UserProfileContactForm
+            embedded
+            formKey={[
+              member?.id ?? session.email,
+              member?.prenume ?? "",
+              member?.nume ?? "",
+              member?.telefon ?? "",
+            ].join("|")}
+            statusLabel={null}
+            prenume={member?.prenume ?? ""}
+            nume={member?.nume ?? ""}
+            telefon={member?.telefon ?? ""}
+            canEdit={canEditContact}
+          />
+        </AdminBentoTile>
 
-      <section className="space-y-3">
-        <div>
-          <h2 className="text-sm font-semibold">Parolă</h2>
-          <p className="text-sm text-muted-foreground">
-            Alege o parolă nouă pentru autentificare.
-          </p>
-        </div>
-        <UserChangePasswordForm />
-      </section>
+        <AdminBentoTile className="admin-form-panel h-full gap-4 p-4 sm:p-6">
+          <ProfileSectionHeading
+            title="Parolă"
+            description="Alege o parolă nouă pentru autentificare."
+          />
+          <UserChangePasswordForm embedded />
+        </AdminBentoTile>
+      </div>
     </div>
   );
 }

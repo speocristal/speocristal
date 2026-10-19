@@ -18,6 +18,7 @@ import {
 } from "@/lib/rapoarte-tura";
 import type { PesteraClubLinkSummary } from "@/lib/rapoarte-tura-pesteri-club-data";
 import { DeleteRaportTuraButton } from "./DeleteRaportTuraButton";
+import { RaportTuraListThumbnail } from "./RaportTuraListThumbnail";
 
 type RapoarteTuraListPanelProps = {
   entries: RaportTuraEntry[];
@@ -101,7 +102,13 @@ export function RapoarteTuraListPanel({
 
           return (
             <li key={entry.id} className="px-4 py-4 sm:px-5">
-              <div className="flex items-start gap-2">
+              <div className="flex items-start gap-3">
+                <Link
+                  href={detailHref}
+                  className="shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <RaportTuraListThumbnail entry={entry} />
+                </Link>
                 <Link
                   href={detailHref}
                   className="min-w-0 flex-1 font-medium leading-snug hover:underline"
@@ -154,18 +161,19 @@ export function RapoarteTuraListPanel({
         })}
       </ul>
 
-      <Table className="admin-bento-table hidden md:table">
+      <Table className="admin-bento-table hidden w-full table-fixed md:table">
         <TableHeader>
           <TableRow className="hover:bg-transparent">
-            <TableHead className="h-11 min-w-[8rem] px-5">Nume</TableHead>
-            <TableHead className="px-5">Data / perioada</TableHead>
-            <TableHead className="px-5">Locul</TableHead>
-            <TableHead className="hidden min-w-[10rem] px-5 lg:table-cell">Peșteri</TableHead>
-            <TableHead className="hidden px-5 md:table-cell">Întocmit</TableHead>
-            <TableHead className="hidden px-5 text-right lg:table-cell">
+            <TableHead className="h-11 w-[35%] min-w-[12rem] px-5">Nume</TableHead>
+            <TableHead className="w-[7.5rem] px-5">Data / perioada</TableHead>
+            <TableHead className="hidden w-[14rem] px-5 lg:table-cell">Peșteri</TableHead>
+            <TableHead className="hidden w-[8.5rem] max-w-[8.5rem] px-5 md:table-cell">
+              Întocmit
+            </TableHead>
+            <TableHead className="hidden w-14 px-5 text-right lg:table-cell">
               <span className="sr-only">Imagini</span>
             </TableHead>
-            <TableHead className="w-28 px-5 text-right">
+            <TableHead className="w-[6.5rem] px-5 text-right">
               <span className="sr-only">Acțiuni</span>
             </TableHead>
           </TableRow>
@@ -180,18 +188,26 @@ export function RapoarteTuraListPanel({
 
             return (
               <TableRow key={entry.id} className="hover:bg-muted/30">
-                <TableCell className="max-w-xs px-5 whitespace-normal">
-                  <Link href={detailHref} className="line-clamp-2 font-medium hover:underline">
-                    {raportTuraNumeList(entry)}
-                  </Link>
+                <TableCell className="px-5 whitespace-normal">
+                  <div className="flex items-start gap-3">
+                    <Link
+                      href={detailHref}
+                      className="shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <RaportTuraListThumbnail entry={entry} />
+                    </Link>
+                    <Link
+                      href={detailHref}
+                      className="line-clamp-3 min-w-0 flex-1 font-medium hover:underline"
+                    >
+                      {raportTuraNumeList(entry)}
+                    </Link>
+                  </div>
                 </TableCell>
-                <TableCell className="px-5 whitespace-normal tabular-nums text-muted-foreground">
+                <TableCell className="px-5 text-sm whitespace-normal tabular-nums text-muted-foreground">
                   {raportTuraPerioadaLabel(entry)}
                 </TableCell>
-                <TableCell className="max-w-xl px-5 whitespace-normal text-muted-foreground">
-                  {entry.locul}
-                </TableCell>
-                <TableCell className="hidden max-w-xs px-5 whitespace-normal lg:table-cell">
+                <TableCell className="hidden px-5 whitespace-normal lg:table-cell">
                   {pesteri.length === 0 ? (
                     <span className="text-muted-foreground">—</span>
                   ) : (
@@ -213,8 +229,11 @@ export function RapoarteTuraListPanel({
                     </ul>
                   )}
                 </TableCell>
-                <TableCell className="hidden px-5 text-muted-foreground md:table-cell">
-                  {entry.intocmit}
+                <TableCell
+                  className="hidden max-w-[8.5rem] px-5 text-sm text-muted-foreground md:table-cell"
+                  title={entry.intocmit}
+                >
+                  <span className="block truncate">{entry.intocmit}</span>
                 </TableCell>
                 <TableCell className="hidden px-5 text-right text-muted-foreground lg:table-cell">
                   {imageCount > 0 ? (

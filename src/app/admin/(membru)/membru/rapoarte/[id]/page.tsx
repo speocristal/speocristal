@@ -18,6 +18,7 @@ import {
 import {
   raportTuraCompletareGalerieUrls,
   raportTuraListTitle,
+  raportTuraPerioadaLabel,
   raportTuraUserHasCompletareRow,
 } from "@/lib/rapoarte-tura";
 import { getMembriDirectorClub } from "@/lib/member/data";
@@ -25,14 +26,6 @@ import { memberMembruProfilePath } from "@/lib/member/paths";
 import { buildMembruProfileLookups } from "@/lib/member/profile-lookup";
 import { getPesteriClubForRaport } from "@/lib/rapoarte-tura-pesteri-club-data";
 import { getRaportTuraEntryById } from "@/lib/rapoarte-tura-data";
-
-const dateFormatter = new Intl.DateTimeFormat("ro-RO", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-  hour: "2-digit",
-  minute: "2-digit",
-});
 
 function parseId(raw: string) {
   const id = Number(raw);
@@ -104,7 +97,7 @@ export default async function MemberRaportDetailPage({ params }: PageParams) {
     >
       <AdminPageIntro
         title={raportTuraListTitle(entry)}
-        description={`Ultima modificare: ${dateFormatter.format(new Date(entry.updated_at))}`}
+        subtitle={raportTuraPerioadaLabel(entry)}
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <RaportTuraDriveLinkButton entry={entry} />

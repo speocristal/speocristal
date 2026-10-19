@@ -71,10 +71,10 @@ export function UserProfileAvatarForm({
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-4">
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
       <UserAvatar {...source} avatarUrl={avatarUrl} size="lg" />
       {canEdit ? (
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
           <input
             ref={inputRef}
             type="file"
@@ -100,7 +100,7 @@ export function UserProfileAvatarForm({
           ) : null}
         </div>
       ) : null}
-      <p className="w-full text-sm text-muted-foreground">
+      <p className="w-full text-sm leading-relaxed text-muted-foreground sm:basis-full">
         JPG, PNG, WebP, GIF sau AVIF — max. 10 MB. La salvare, imaginea e redimensionată la{" "}
         {PROFILE_AVATAR_MAX_PX}×{PROFILE_AVATAR_MAX_PX} px (WebP). Fără imagine, avatarul afișează
         inițialele tale.

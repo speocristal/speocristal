@@ -16,9 +16,9 @@ import { parseParticipantNames } from "@/lib/member/picker";
 import {
   raportTuraCompletareGalerieUrls,
   raportTuraGalerieUrls,
-  raportTuraIntocmitLaLabel,
   raportTuraListTitle,
   raportTuraPerioadaLabel,
+  raportTuraUltimaModificareLabel,
   raportTuraDriveUrl,
   type RaportTuraEntry,
 } from "@/lib/rapoarte-tura";
@@ -163,20 +163,11 @@ export function RaportTuraDetail({
 
       <dl className="mt-4 space-y-2 border-t border-border/60 pt-4 sm:mt-6 sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-5 sm:space-y-0 sm:pt-6 xl:grid-cols-4">
         <DetailField label="Întocmit" hideMobileLabel>
-          <div className="flex w-full flex-col gap-1.5 sm:block">
-            <RaportMembruInline
-              displayName={entry.intocmit}
-              profile={intocmitProfile}
-              profileHref={intocmitProfile ? membruProfileHref(intocmitProfile.id) : null}
-            />
-            <span className="tabular-nums text-xs text-muted-foreground sm:hidden">
-              {raportTuraIntocmitLaLabel(entry.created_at)}
-            </span>
-          </div>
-        </DetailField>
-
-        <DetailField label="Data întocmirii" hideOnMobile>
-          <span className="tabular-nums">{raportTuraIntocmitLaLabel(entry.created_at)}</span>
+          <RaportMembruInline
+            displayName={entry.intocmit}
+            profile={intocmitProfile}
+            profileHref={intocmitProfile ? membruProfileHref(intocmitProfile.id) : null}
+          />
         </DetailField>
 
         {completariAltii.length > 0 ? (
@@ -343,6 +334,10 @@ export function RaportTuraDetail({
           </section>
         ) : null}
       </div>
+
+      <p className="mt-8 border-t border-border/60 pt-6 text-sm text-muted-foreground">
+        Ultima modificare: {raportTuraUltimaModificareLabel(entry.updated_at)}
+      </p>
     </AdminBentoTile>
   );
 }
