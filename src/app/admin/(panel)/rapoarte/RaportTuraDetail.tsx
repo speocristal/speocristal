@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { CalendarDaysIcon, MapPinIcon } from "lucide-react";
 import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
 import type { PesteraClubLinkSummary } from "@/lib/rapoarte-tura-pesteri-club-data";
 import { PESTERI_CLUB_ADMIN_PATH } from "@/lib/pesteri-club";
@@ -94,7 +95,7 @@ function DetailField({
       )}
       <div className="hidden sm:block">
         <dt className={detailLabelClassName}>{label}</dt>
-        <dd className="mt-1.5 whitespace-pre-wrap break-words">{children}</dd>
+        <dd className="mt-2 whitespace-pre-wrap break-words text-sm leading-7 sm:text-base">{children}</dd>
       </div>
     </div>
   );
@@ -131,22 +132,24 @@ export function RaportTuraDetail({
   const title = raportTuraListTitle(entry);
 
   return (
-    <AdminBentoTile className="admin-form-panel gap-0 p-4 sm:p-8">
+    <div className="raport-detail space-y-5">
+    <AdminBentoTile className="raport-detail-card gap-5 p-5 sm:p-7">
+      <h2 className="text-base font-semibold tracking-tight">Detaliile turei</h2>
       <dl className="space-y-2 sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-5 sm:space-y-0">
         <DetailField label="Perioada">
-          <span className="tabular-nums">{raportTuraPerioadaLabel(entry)}</span>
+          <span className="inline-flex items-center gap-2 font-medium tabular-nums"><CalendarDaysIcon className="size-4 text-primary" aria-hidden />{raportTuraPerioadaLabel(entry)}</span>
         </DetailField>
 
         <DetailField label="Peșteri">
           {pesteriClub.length === 0 ? (
             <EmptyValue />
           ) : (
-            <ul className="flex flex-wrap gap-x-3 gap-y-1">
+            <ul className="flex flex-wrap gap-2">
               {pesteriClub.map((pestera) => (
                 <li key={pestera.id}>
                   <Link
                     href={`${PESTERI_CLUB_ADMIN_PATH}/${pestera.id}`}
-                    className="underline-offset-4 hover:underline"
+                    className="inline-flex rounded-lg border border-primary/10 bg-primary/5 px-2.5 py-1 text-sm font-medium text-primary underline-offset-4 transition-colors hover:bg-primary/10 hover:underline"
                   >
                     {pestera.nume}
                   </Link>
@@ -158,11 +161,15 @@ export function RaportTuraDetail({
 
         <DetailField label="Scopul">{entry.scopul?.trim() || <EmptyValue />}</DetailField>
 
-        <DetailField label="Locul">{entry.locul?.trim() || <EmptyValue />}</DetailField>
+        <DetailField label="Locul"><span className="flex items-start gap-2"><MapPinIcon className="mt-1 size-4 shrink-0 text-muted-foreground" aria-hidden /><span>{entry.locul?.trim() || <EmptyValue />}</span></span></DetailField>
       </dl>
 
-      <dl className="mt-4 space-y-2 border-t border-border/60 pt-4 sm:mt-6 sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-5 sm:space-y-0 sm:pt-6 xl:grid-cols-4">
-        <DetailField label="Întocmit" hideMobileLabel>
+    </AdminBentoTile>
+
+    <AdminBentoTile className="raport-detail-card gap-0 p-5 sm:p-7">
+      <h2 className="mb-5 text-base font-semibold tracking-tight">Echipa turei</h2>
+      <dl className="grid gap-5 sm:grid-cols-2">
+        <DetailField label="Întocmit">
           <RaportMembruInline
             displayName={entry.intocmit}
             profile={intocmitProfile}
@@ -171,7 +178,7 @@ export function RaportTuraDetail({
         </DetailField>
 
         {completariAltii.length > 0 ? (
-          <DetailField label="Completări" className="sm:col-span-2" hideOnMobile>
+          <DetailField label="Completări" className="sm:col-span-1">
             <div className="flex flex-wrap gap-x-4 gap-y-2">
               {completariAltii.map((c) => {
                 const name = c.autor.trim();
@@ -193,18 +200,18 @@ export function RaportTuraDetail({
         ) : null}
       </dl>
 
-      <div className="mt-5 space-y-5 sm:mt-8 sm:space-y-6 [&>section:first-child]:border-t-0 [&>section:first-child]:pt-0">
+
         {participantNames.length > 0 ? (
-          <section className="border-t border-border/60 pt-4 sm:pt-6">
-            <h2 className={cn(detailLabelClassName, "hidden sm:block")}>Participanți</h2>
+          <section className="mt-5 border-t border-border/60 pt-5">
+            <h2 className={cn(detailLabelClassName, "hidden sm:block")}>Participanți <span className="ml-1 tabular-nums">({participantNames.length})</span></h2>
             <div className="text-sm sm:hidden">
               <span className="font-medium text-muted-foreground">Participanți: </span>
             </div>
-            <ul className="mt-1.5 flex flex-wrap gap-3 text-sm sm:mt-3 sm:gap-10 sm:text-base">
+            <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2 xl:grid-cols-3">
               {participantNames.map((name, index) => {
                 const profile = findMembruProfileByName(name, membriLookups);
                 return (
-                  <li key={`${index}-${name}`}>
+                  <li key={`${index}-${name}`} className="rounded-xl border border-border/50 bg-muted/25 px-3 py-2.5">
                     <RaportMembruInline
                       displayName={name}
                       profile={profile}
@@ -217,6 +224,10 @@ export function RaportTuraDetail({
           </section>
         ) : null}
 
+    </AdminBentoTile>
+
+    <AdminBentoTile className="raport-detail-card gap-0 p-5 sm:p-8">
+      <div className="raport-reading w-full space-y-7 [&>section:first-child]:border-t-0 [&>section:first-child]:pt-0">
         {hasDescriere ? (
           <section className="border-t border-border/60 pt-6">
             <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
@@ -335,9 +346,10 @@ export function RaportTuraDetail({
         ) : null}
       </div>
 
-      <p className="mt-8 border-t border-border/60 pt-6 text-sm text-muted-foreground">
+      <p className="mt-8 w-full border-t border-border/60 pt-5 text-xs text-muted-foreground">
         Ultima modificare: {raportTuraUltimaModificareLabel(entry.updated_at)}
       </p>
     </AdminBentoTile>
+    </div>
   );
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeftIcon, PencilIcon } from "lucide-react";
+import { ArrowLeftIcon, CalendarDaysIcon, PencilIcon } from "lucide-react";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { Button } from "@/components/admin-ui/button";
@@ -92,7 +92,8 @@ export default async function RaportTuraDetailPage({
     >
       <AdminPageIntro
         title={title}
-        subtitle={raportTuraPerioadaLabel(entry)}
+        className="raport-detail-header"
+        description={<span className="inline-flex items-center gap-2"><CalendarDaysIcon className="size-4" aria-hidden />{raportTuraPerioadaLabel(entry)}</span>}
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <DownloadRaportTuraButton raportId={entry.id} />
