@@ -132,16 +132,12 @@ export function RaportTuraDetail({
 
   return (
     <AdminBentoTile className="admin-form-panel gap-0 p-4 sm:p-8">
-      <dl className="space-y-2 sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-5 sm:space-y-0 xl:grid-cols-4">
-        <DetailField label="Data / perioada">
+      <dl className="space-y-2 sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-5 sm:space-y-0">
+        <DetailField label="Perioada">
           <span className="tabular-nums">{raportTuraPerioadaLabel(entry)}</span>
         </DetailField>
 
-        <DetailField label="Locul">{entry.locul?.trim() || <EmptyValue />}</DetailField>
-
-        <DetailField label="Scopul">{entry.scopul?.trim() || <EmptyValue />}</DetailField>
-
-        <DetailField label="Peșteri (registru)">
+        <DetailField label="Peșteri">
           {pesteriClub.length === 0 ? (
             <EmptyValue />
           ) : (
@@ -159,6 +155,10 @@ export function RaportTuraDetail({
             </ul>
           )}
         </DetailField>
+
+        <DetailField label="Scopul">{entry.scopul?.trim() || <EmptyValue />}</DetailField>
+
+        <DetailField label="Locul">{entry.locul?.trim() || <EmptyValue />}</DetailField>
       </dl>
 
       <dl className="mt-4 space-y-2 border-t border-border/60 pt-4 sm:mt-6 sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-5 sm:space-y-0 sm:pt-6 xl:grid-cols-4">
