@@ -11,7 +11,7 @@ import {
   collectIntocmitFilterOptions,
   collectPesteraFilterOptions,
   collectRaportTuraFilterYears,
-  EMPTY_RAPOARTE_TURA_LIST_FILTERS,
+  defaultRapoarteTuraListFilters,
   filterRapoarteTuraEntries,
   pesteriByRaportFromRecord,
   rapoarteTuraListFiltersActive,
@@ -19,9 +19,6 @@ import {
 } from "@/lib/rapoarte-tura-list-filters";
 import { RapoarteListFilterMultiSelect } from "./RapoarteListFilterMultiSelect";
 import { RapoarteTuraListPanel } from "./RapoarteTuraListPanel";
-
-const selectClassName =
-  "h-9 w-full min-w-0 max-w-full rounded-md border border-input bg-background px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-w-[9rem] sm:w-auto";
 
 type RapoarteTuraListWithFiltersProps = {
   entries: RaportTuraEntry[];
@@ -42,8 +39,8 @@ export function RapoarteTuraListWithFilters({
   canDelete,
   pesteriLinkBasePath,
 }: RapoarteTuraListWithFiltersProps) {
-  const [filters, setFilters] = useState<RapoarteTuraListFilters>(
-    EMPTY_RAPOARTE_TURA_LIST_FILTERS,
+  const [filters, setFilters] = useState<RapoarteTuraListFilters>(() =>
+    defaultRapoarteTuraListFilters(),
   );
 
   const pesteriByRaport = useMemo(
@@ -52,6 +49,13 @@ export function RapoarteTuraListWithFilters({
   );
 
   const years = useMemo(() => collectRaportTuraFilterYears(entries), [entries]);
+  const yearOptions = useMemo(() => {
+    const ids = new Set(years.map(String));
+    ids.add(String(new Date().getFullYear()));
+    return [...ids]
+      .sort((a, b) => Number(b) - Number(a))
+      .map((year) => ({ id: year, label: year }));
+  }, [years]);
   const pesteraOptions = useMemo(
     () =>
       collectPesteraFilterOptions(pesteriByRaport).map((pestera) => ({
@@ -102,24 +106,16 @@ export function RapoarteTuraListWithFilters({
     <div className="space-y-4">
       <AdminBentoTile className="relative z-20 gap-4 overflow-visible p-4 sm:p-5">
         <div className="grid gap-3 sm:flex sm:flex-wrap sm:items-end">
-          <div className="grid min-w-0 gap-1.5 sm:w-auto">
-            <label htmlFor="rapoarte-filter-year" className="text-xs font-medium text-muted-foreground">
-              An
-            </label>
-            <select
-              id="rapoarte-filter-year"
-              className={selectClassName}
-              value={filters.year}
-              onChange={(e) => setFilters((f) => ({ ...f, year: e.target.value }))}
-            >
-              <option value="">Toți anii</option>
-              {years.map((year) => (
-                <option key={year} value={String(year)}>
-                  {year}
-                </option>
-              ))}
-            </select>
-          </div>
+          <RapoarteListFilterMultiSelect
+            id="rapoarte-filter-year"
+            label="An"
+            emptyLabel="Toți anii"
+            allOptionLabel="Toți anii"
+            options={yearOptions}
+            value={filters.years}
+            onChange={(yearsSelected) => setFilters((f) => ({ ...f, years: yearsSelected }))}
+            className="min-w-0 w-full sm:min-w-[9rem] sm:w-auto sm:max-w-[10rem]"
+          />
 
           <RapoarteListFilterMultiSelect
             id="rapoarte-filter-pestera"
@@ -160,7 +156,7 @@ export function RapoarteTuraListWithFilters({
               variant="ghost"
               size="sm"
               className="justify-self-start sm:mb-0.5"
-              onClick={() => setFilters(EMPTY_RAPOARTE_TURA_LIST_FILTERS)}
+              onClick={() => setFilters(defaultRapoarteTuraListFilters())}
             >
               Resetează filtre
             </Button>

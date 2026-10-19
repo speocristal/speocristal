@@ -66,6 +66,8 @@ type RapoarteListFilterMultiSelectProps = {
   value: string[];
   onChange: (value: string[]) => void;
   className?: string;
+  /** Rând fix sus — value gol = bifat (ex. „Toți anii”). */
+  allOptionLabel?: string;
 };
 
 export function RapoarteListFilterMultiSelect({
@@ -77,6 +79,7 @@ export function RapoarteListFilterMultiSelect({
   value,
   onChange,
   className,
+  allOptionLabel,
 }: RapoarteListFilterMultiSelectProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -96,7 +99,10 @@ export function RapoarteListFilterMultiSelect({
     return options.filter((option) => normalizeSearch(option.label).includes(q));
   }, [options, search]);
 
-  const summary = selectionSummary(value, options, emptyLabel);
+  const summary =
+    allOptionLabel && value.length === 0
+      ? allOptionLabel
+      : selectionSummary(value, options, emptyLabel);
 
   const updateMenuRect = () => {
     const trigger = triggerRef.current;
@@ -213,6 +219,19 @@ export function RapoarteListFilterMultiSelect({
                   </div>
                 </div>
                 <ul className="max-h-[min(14rem,50dvh)] overflow-y-auto overscroll-contain py-1">
+                  {allOptionLabel ? (
+                    <li className="border-b border-black/10 dark:border-white/10">
+                      <label className="flex cursor-pointer items-center gap-2.5 px-3 py-2 hover:bg-black/5 dark:hover:bg-white/8">
+                        <Checkbox
+                          checked={value.length === 0}
+                          onCheckedChange={() => onChange([])}
+                        />
+                        <span className="min-w-0 flex-1 truncate text-sm font-medium">
+                          {allOptionLabel}
+                        </span>
+                      </label>
+                    </li>
+                  ) : null}
                   {options.length === 0 ? (
                     <li className="px-3 py-2 text-sm opacity-70">Nicio opțiune.</li>
                   ) : filteredOptions.length === 0 ? (

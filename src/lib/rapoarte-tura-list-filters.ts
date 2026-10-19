@@ -8,19 +8,25 @@ import type { RaportTuraEntry } from "@/lib/rapoarte-tura";
 import type { PesteraClubLinkSummary } from "@/lib/rapoarte-tura-pesteri-club-data";
 
 export type RapoarteTuraListFilters = {
-  year: string;
+  /** Gol = toți anii; altfel rapoarte din anii selectați. */
+  years: string[];
   pesteraIds: string[];
   participantIds: string[];
   /** Chei normalizate din câmpul întocmit (autor raport). */
   intocmitKeys: string[];
 };
 
-export const EMPTY_RAPOARTE_TURA_LIST_FILTERS: RapoarteTuraListFilters = {
-  year: "",
-  pesteraIds: [],
-  participantIds: [],
-  intocmitKeys: [],
-};
+/** La deschiderea listei: anul curent; reset revine aici. */
+export function defaultRapoarteTuraListFilters(
+  referenceDate: Date = new Date(),
+): RapoarteTuraListFilters {
+  return {
+    years: [String(referenceDate.getFullYear())],
+    pesteraIds: [],
+    participantIds: [],
+    intocmitKeys: [],
+  };
+}
 
 export function splitIntocmitLabels(intocmit: string): string[] {
   const raw = intocmit.trim();
@@ -115,7 +121,7 @@ export function filterRapoarteTuraEntries(
   pesteriByRaport: Map<number, PesteraClubLinkSummary[]>,
   membriForParticipant: Pick<MembruRow, "id" | "email" | "nume" | "prenume">[],
 ): RaportTuraEntry[] {
-  const year = filters.year.trim();
+  const yearSet = new Set(filters.years.map((y) => y.trim()).filter(Boolean));
 
   const pesteraIdSet = new Set(
     filters.pesteraIds
@@ -131,7 +137,7 @@ export function filterRapoarteTuraEntries(
     .map((m) => buildMembruRaportMatchKeys(m));
 
   return entries.filter((entry) => {
-    if (year && String(raportTuraEntryYear(entry)) !== year) {
+    if (yearSet.size > 0 && !yearSet.has(String(raportTuraEntryYear(entry)))) {
       return false;
     }
 
@@ -162,7 +168,7 @@ export function filterRapoarteTuraEntries(
 
 export function rapoarteTuraListFiltersActive(filters: RapoarteTuraListFilters): boolean {
   return Boolean(
-    filters.year ||
+    filters.years.length > 0 ||
       filters.pesteraIds.length > 0 ||
       filters.participantIds.length > 0 ||
       filters.intocmitKeys.length > 0,
