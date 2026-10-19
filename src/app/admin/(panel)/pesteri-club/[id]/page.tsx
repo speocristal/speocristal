@@ -1,13 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowLeftIcon,
-  DownloadIcon,
-  ExternalLinkIcon,
-  FileTextIcon,
-  PencilIcon,
-} from "lucide-react";
+import { ArrowLeftIcon, ExternalLinkIcon, PencilIcon } from "lucide-react";
+import { PesteraClubFileGallery } from "../PesteraClubFileGallery";
 import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
@@ -32,11 +27,7 @@ import {
   getRapoarteForPesteraClub,
   type PesteraClubLinkSummary,
 } from "@/lib/rapoarte-tura-pesteri-club-data";
-import {
-  pesteraClubFisaDownloadFilename,
-  pesteraClubFisaDownloadHref,
-} from "@/lib/pesteri-club-fisa-download";
-import { isPesteraClubFisaPdf, pesteraClubFisaEchipareUrls } from "@/lib/pesteri-club-fisa";
+import { pesteraClubFisaEchipareUrls, pesteraClubHartaUrls } from "@/lib/pesteri-club-fisa";
 import {
   pesteraClubHasLocation,
   pesteraClubLocationView,
@@ -124,11 +115,13 @@ export default async function PesteraClubDetailPage({
 
 function PesteraClubMetaSection({ entry }: { entry: PesteraClubEntry }) {
   const fisaUrls = pesteraClubFisaEchipareUrls(entry.fisa_echipare);
+  const hartaUrls = pesteraClubHartaUrls(entry.harta);
   const hasFisa = fisaUrls.length > 0;
+  const hasHarta = hartaUrls.length > 0;
   const hasLocation = pesteraClubHasLocation(entry);
   const location = pesteraClubLocationView(entry);
 
-  if (!hasFisa && !hasLocation) {
+  if (!hasFisa && !hasHarta && !hasLocation) {
     return null;
   }
 
@@ -173,68 +166,24 @@ function PesteraClubMetaSection({ entry }: { entry: PesteraClubEntry }) {
           </div>
         ) : null}
 
+        {hasHarta ? (
+          <div>
+            <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+              Hartă peșteră
+            </dt>
+            <dd className="mt-1.5">
+              <PesteraClubFileGallery urls={hartaUrls} downloadBasename="harta" />
+            </dd>
+          </div>
+        ) : null}
+
         {hasFisa ? (
           <div>
             <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
               Fișă de echipare
             </dt>
             <dd className="mt-1.5">
-              <ul
-                className={
-                  fisaUrls.length === 1
-                    ? "grid grid-cols-1 gap-3"
-                    : "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
-                }
-              >
-                {fisaUrls.map((fisaUrl, index) => {
-                  const downloadHref = pesteraClubFisaDownloadHref(fisaUrl);
-                  const downloadName = pesteraClubFisaDownloadFilename(fisaUrl, index);
-                  return (
-                    <li key={fisaUrl} className="overflow-hidden rounded-md border bg-muted">
-                      {isPesteraClubFisaPdf(fisaUrl) ? (
-                        <div className="flex aspect-[4/3] flex-col items-center justify-center gap-2 px-2 py-4">
-                          <FileTextIcon className="size-8 text-muted-foreground" />
-                          <span className="text-sm font-medium">PDF {index + 1}</span>
-                        </div>
-                      ) : (
-                        <a
-                          href={fisaUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="block"
-                        >
-                          {/* eslint-disable-next-line @next/next/no-img-element -- previzualizare admin */}
-                          <img
-                            src={fisaUrl}
-                            alt={`Fișă de echipare ${index + 1}`}
-                            className={
-                              fisaUrls.length === 1
-                                ? "max-h-[min(32rem,70vh)] w-full object-contain"
-                                : "aspect-[4/3] w-full object-contain"
-                            }
-                          />
-                        </a>
-                      )}
-                      <div className="border-t border-border/60 bg-background/80 px-3 py-2">
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          nativeButton={false}
-                          render={
-                            <a
-                              href={downloadHref}
-                              download={downloadName}
-                            />
-                          }
-                        >
-                          <DownloadIcon />
-                          Descarcă
-                        </Button>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
+              <PesteraClubFileGallery urls={fisaUrls} downloadBasename="fisa-echipare" />
             </dd>
           </div>
         ) : null}

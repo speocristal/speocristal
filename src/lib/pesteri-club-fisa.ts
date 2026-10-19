@@ -1,7 +1,7 @@
-/** URL-uri fișă de echipare (fără duplicate, fără goluri). */
-export function pesteraClubFisaEchipareUrls(fisa: string[] | null | undefined) {
+/** URL-uri media registru (fără duplicate, fără goluri). */
+export function pesteraClubMediaUrls(values: string[] | null | undefined) {
   const urls: string[] = [];
-  for (const raw of fisa ?? []) {
+  for (const raw of values ?? []) {
     const trimmed = raw?.trim();
     if (!trimmed || urls.includes(trimmed)) {
       continue;
@@ -11,11 +11,22 @@ export function pesteraClubFisaEchipareUrls(fisa: string[] | null | undefined) {
   return urls;
 }
 
-/** Fișă de echipare încărcată ca PDF (URL pe R2). */
-export function isPesteraClubFisaPdf(url: string) {
+export function pesteraClubFisaEchipareUrls(fisa: string[] | null | undefined) {
+  return pesteraClubMediaUrls(fisa);
+}
+
+export function pesteraClubHartaUrls(harta: string[] | null | undefined) {
+  return pesteraClubMediaUrls(harta);
+}
+
+/** PDF pe R2 (fișă, hartă, etc.). */
+export function isPesteraClubMediaPdf(url: string) {
   try {
     return new URL(url).pathname.toLowerCase().endsWith(".pdf");
   } catch {
     return url.toLowerCase().includes(".pdf");
   }
 }
+
+/** @deprecated Folosește isPesteraClubMediaPdf */
+export const isPesteraClubFisaPdf = isPesteraClubMediaPdf;

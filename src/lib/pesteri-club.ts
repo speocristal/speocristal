@@ -8,6 +8,7 @@ export const PESTERI_CLUB_ADMIN_PATH = "/admin/pesteri-club";
 export const PESTERI_CLUB_LIMITS = {
   nume: 200,
   fisaEchipare: 12,
+  harta: 12,
 } as const;
 
 /** Link Google Maps pentru coordonate WGS84. */

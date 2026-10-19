@@ -25,6 +25,7 @@ import type { TablesInsert } from "@/lib/supabase/database.types";
 export type PesteraClubFormValues = {
   nume: string;
   fisaEchipare: string[];
+  harta: string[];
   latitudine: string;
   longitudine: string;
   googleMapsUrl: string;
@@ -35,7 +36,7 @@ export type PesteraClubFormState =
       error?: string;
       fieldErrors?: Partial<
         Record<
-          "nume" | "fisaEchipare" | "latitudine" | "longitudine" | "googleMapsUrl",
+          "nume" | "fisaEchipare" | "harta" | "latitudine" | "longitudine" | "googleMapsUrl",
           string
         >
       >;
@@ -52,24 +53,26 @@ function parseCoord(raw: string): number | null {
   return Number.isFinite(n) ? n : NaN;
 }
 
-function parseForm(formData: FormData, opts?: { includeExtras?: boolean }) {
-  const includeExtras = opts?.includeExtras ?? false;
-  const fisaRaw = includeExtras
-    ? formData
-        .getAll("fisaEchipare")
-        .map((v) => String(v).trim())
-        .filter(Boolean)
-    : [];
-  const fisaEchipare: string[] = [];
-  for (const url of fisaRaw) {
-    if (!fisaEchipare.includes(url)) {
-      fisaEchipare.push(url);
+function parseMediaUrlList(formData: FormData, field: string) {
+  const urls: string[] = [];
+  for (const raw of formData.getAll(field)) {
+    const trimmed = String(raw).trim();
+    if (trimmed && !urls.includes(trimmed)) {
+      urls.push(trimmed);
     }
   }
+  return urls;
+}
+
+function parseForm(formData: FormData, opts?: { includeExtras?: boolean }) {
+  const includeExtras = opts?.includeExtras ?? false;
+  const fisaEchipare = includeExtras ? parseMediaUrlList(formData, "fisaEchipare") : [];
+  const harta = includeExtras ? parseMediaUrlList(formData, "harta") : [];
 
   const values: PesteraClubFormValues = {
     nume: String(formData.get("nume") ?? "").trim(),
     fisaEchipare,
+    harta,
     latitudine: includeExtras ? String(formData.get("latitudine") ?? "").trim() : "",
     longitudine: includeExtras ? String(formData.get("longitudine") ?? "").trim() : "",
     googleMapsUrl: includeExtras ? String(formData.get("googleMapsUrl") ?? "").trim() : "",
@@ -146,6 +149,12 @@ function parseForm(formData: FormData, opts?: { includeExtras?: boolean }) {
     } else if (!values.fisaEchipare.every(isAllowedPublicMediaFileUrl)) {
       fieldErrors.fisaEchipare = "Una sau mai multe fișe nu sunt adrese permise.";
     }
+
+    if (values.harta.length > PESTERI_CLUB_LIMITS.harta) {
+      fieldErrors.harta = `Max. ${PESTERI_CLUB_LIMITS.harta} fișiere.`;
+    } else if (!values.harta.every(isAllowedPublicMediaFileUrl)) {
+      fieldErrors.harta = "Una sau mai multe hărți nu sunt adrese permise.";
+    }
   }
 
   const data: TablesInsert<"pesteri_club"> | null = values.nume
@@ -155,6 +164,7 @@ function parseForm(formData: FormData, opts?: { includeExtras?: boolean }) {
         ...(includeExtras
           ? {
               fisa_echipare: values.fisaEchipare.length > 0 ? values.fisaEchipare : null,
+              harta: values.harta.length > 0 ? values.harta : null,
               latitudine: lat,
               longitudine: lng,
               google_maps_url: googleMapsUrl,
@@ -256,6 +266,7 @@ export async function updatePesteraClubEntry(
       nume: parsed.data.nume,
       slug: parsed.data.slug,
       fisa_echipare: parsed.data.fisa_echipare ?? null,
+      harta: parsed.data.harta ?? null,
       latitudine: parsed.data.latitudine ?? null,
       longitudine: parsed.data.longitudine ?? null,
       google_maps_url: parsed.data.google_maps_url ?? null,

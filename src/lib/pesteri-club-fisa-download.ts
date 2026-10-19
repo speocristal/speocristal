@@ -1,6 +1,10 @@
-import { isPesteraClubFisaPdf } from "@/lib/pesteri-club-fisa";
+import { isPesteraClubMediaPdf } from "@/lib/pesteri-club-fisa";
 
-export function pesteraClubFisaDownloadFilename(url: string, index: number) {
+export function pesteraClubMediaDownloadFilename(
+  url: string,
+  index: number,
+  basename: string,
+) {
   try {
     const segment = new URL(url).pathname.split("/").pop();
     if (segment) {
@@ -9,10 +13,18 @@ export function pesteraClubFisaDownloadFilename(url: string, index: number) {
   } catch {
     // ignore
   }
-  const ext = isPesteraClubFisaPdf(url) ? "pdf" : "jpg";
-  return `fisa-echipare-${index + 1}.${ext}`;
+  const ext = isPesteraClubMediaPdf(url) ? "pdf" : "jpg";
+  return `${basename}-${index + 1}.${ext}`;
 }
 
-export function pesteraClubFisaDownloadHref(url: string) {
+/** @deprecated */
+export function pesteraClubFisaDownloadFilename(url: string, index: number) {
+  return pesteraClubMediaDownloadFilename(url, index, "fisa-echipare");
+}
+
+export function pesteraClubMediaDownloadHref(url: string) {
   return `/api/admin/media/download?url=${encodeURIComponent(url)}`;
 }
+
+/** @deprecated */
+export const pesteraClubFisaDownloadHref = pesteraClubMediaDownloadHref;

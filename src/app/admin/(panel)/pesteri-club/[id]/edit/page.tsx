@@ -67,7 +67,7 @@ export default async function EditPesteraClubPage({
     >
       <AdminPageIntro
         title={`Editează: ${title}`}
-        description="Nume, fișă de echipare și coordonate GPS."
+        description="Nume, locație, hărți și fișe de echipare."
       />
       <AdminFormPanel>
         <PesteraClubEditForm

@@ -12,12 +12,13 @@ import {
   FieldLabel,
 } from "@/components/admin-ui/field";
 import { Input } from "@/components/admin-ui/input";
-import { pesteraClubFisaEchipareUrls } from "@/lib/pesteri-club-fisa";
+import { pesteraClubFisaEchipareUrls, pesteraClubHartaUrls } from "@/lib/pesteri-club-fisa";
 import type { PesteraClubEntry } from "@/lib/pesteri-club";
 import { PESTERI_CLUB_MAPS_LINK_MAX } from "@/lib/pesteri-club-maps";
 import { PESTERI_CLUB_ADMIN_PATH, PESTERI_CLUB_LIMITS } from "@/lib/pesteri-club";
 import type { PesteraClubFormState } from "./actions";
 import { PesteraClubFisaUploader } from "./PesteraClubFisaUploader";
+import { PesteraClubHartaUploader } from "./PesteraClubHartaUploader";
 
 type PesteraClubEditFormProps = {
   action: (
@@ -54,6 +55,7 @@ export function PesteraClubEditForm({
   const googleMapsUrl = values?.googleMapsUrl ?? entry.google_maps_url ?? "";
   const fisaEchipare =
     values?.fisaEchipare ?? pesteraClubFisaEchipareUrls(entry.fisa_echipare);
+  const harta = values?.harta ?? pesteraClubHartaUrls(entry.harta);
 
   useEffect(() => {
     if (state?.error) {
@@ -153,6 +155,22 @@ export function PesteraClubEditForm({
             {errors?.longitudine ? <FieldError>{errors.longitudine}</FieldError> : null}
           </Field>
         </div>
+      </FieldGroup>
+
+      <FieldGroup className="border-t border-border/60 pt-6">
+        <Field data-invalid={Boolean(errors?.harta) || undefined}>
+          <FieldLabel>Hartă peșteră</FieldLabel>
+          <FieldDescription>
+            Opțional — plan/topografic scanat, imagini sau PDF (max. {PESTERI_CLUB_LIMITS.harta}).
+          </FieldDescription>
+          <PesteraClubHartaUploader
+            key={harta.join("\0")}
+            name="harta"
+            defaultValue={harta}
+            onError={setUploadError}
+          />
+          {errors?.harta ? <FieldError>{errors.harta}</FieldError> : null}
+        </Field>
       </FieldGroup>
 
       <div className="flex flex-wrap items-center gap-2 border-t pt-6">
