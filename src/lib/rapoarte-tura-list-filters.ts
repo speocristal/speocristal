@@ -1,4 +1,5 @@
 import type { MembruRow } from "@/lib/member/data";
+import { normalizeParticipantKey } from "@/lib/member/picker";
 import {
   buildMembruRaportMatchKeys,
   raportMembruIsParticipant,
@@ -10,13 +11,73 @@ export type RapoarteTuraListFilters = {
   year: string;
   pesteraIds: string[];
   participantIds: string[];
+  /** Chei normalizate din câmpul întocmit (autor raport). */
+  intocmitKeys: string[];
 };
 
 export const EMPTY_RAPOARTE_TURA_LIST_FILTERS: RapoarteTuraListFilters = {
   year: "",
   pesteraIds: [],
   participantIds: [],
+  intocmitKeys: [],
 };
+
+export function splitIntocmitLabels(intocmit: string): string[] {
+  const raw = intocmit.trim();
+  if (!raw) {
+    return [];
+  }
+  if (raw.includes(",")) {
+    return raw
+      .split(",")
+      .map((part) => part.trim())
+      .filter(Boolean);
+  }
+  return [raw];
+}
+
+export function intocmitLabelKeys(intocmit: string): Set<string> {
+  const keys = new Set<string>();
+  for (const label of splitIntocmitLabels(intocmit)) {
+    const key = normalizeParticipantKey(label);
+    if (key) {
+      keys.add(key);
+    }
+  }
+  return keys;
+}
+
+export function collectIntocmitFilterOptions(
+  entries: Pick<RaportTuraEntry, "intocmit">[],
+): { id: string; label: string }[] {
+  const byKey = new Map<string, string>();
+  for (const entry of entries) {
+    for (const label of splitIntocmitLabels(entry.intocmit ?? "")) {
+      const key = normalizeParticipantKey(label);
+      if (!key) {
+        continue;
+      }
+      const prev = byKey.get(key);
+      if (!prev || label.length > prev.length) {
+        byKey.set(key, label);
+      }
+    }
+  }
+  return [...byKey.entries()]
+    .map(([id, label]) => ({ id, label }))
+    .sort((a, b) => a.label.localeCompare(b.label, "ro"));
+}
+
+function raportMatchesIntocmitFilter(
+  entry: Pick<RaportTuraEntry, "intocmit">,
+  selectedKeys: string[],
+): boolean {
+  if (selectedKeys.length === 0) {
+    return true;
+  }
+  const entryKeys = intocmitLabelKeys(entry.intocmit ?? "");
+  return selectedKeys.some((key) => entryKeys.has(key));
+}
 
 export function raportTuraEntryYear(entry: Pick<RaportTuraEntry, "data_inceput">): number {
   const [y] = entry.data_inceput.split("-").map(Number);
@@ -90,13 +151,21 @@ export function filterRapoarteTuraEntries(
       }
     }
 
+    const intocmitKeys = filters.intocmitKeys.map((k) => k.trim()).filter(Boolean);
+    if (!raportMatchesIntocmitFilter(entry, intocmitKeys)) {
+      return false;
+    }
+
     return true;
   });
 }
 
 export function rapoarteTuraListFiltersActive(filters: RapoarteTuraListFilters): boolean {
   return Boolean(
-    filters.year || filters.pesteraIds.length > 0 || filters.participantIds.length > 0,
+    filters.year ||
+      filters.pesteraIds.length > 0 ||
+      filters.participantIds.length > 0 ||
+      filters.intocmitKeys.length > 0,
   );
 }
 

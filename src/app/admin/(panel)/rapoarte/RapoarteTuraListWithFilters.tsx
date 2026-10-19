@@ -8,6 +8,7 @@ import type { MembruRow } from "@/lib/member/data";
 import type { RaportTuraEntry } from "@/lib/rapoarte-tura";
 import type { PesteraClubLinkSummary } from "@/lib/rapoarte-tura-pesteri-club-data";
 import {
+  collectIntocmitFilterOptions,
   collectPesteraFilterOptions,
   collectRaportTuraFilterYears,
   EMPTY_RAPOARTE_TURA_LIST_FILTERS,
@@ -72,6 +73,11 @@ export function RapoarteTuraListWithFilters({
     [membriForParticipant],
   );
 
+  const intocmitOptions = useMemo(
+    () => collectIntocmitFilterOptions(entries),
+    [entries],
+  );
+
   const filteredEntries = useMemo(
     () => filterRapoarteTuraEntries(entries, filters, pesteriByRaport, membriForParticipant),
     [entries, filters, pesteriByRaport, membriForParticipant],
@@ -123,7 +129,7 @@ export function RapoarteTuraListWithFilters({
             options={pesteraOptions}
             value={filters.pesteraIds}
             onChange={(pesteraIds) => setFilters((f) => ({ ...f, pesteraIds }))}
-            className="min-w-0 w-full sm:w-auto"
+            className="min-w-0 w-full sm:w-[300px] sm:max-w-[300px]"
           />
 
           <RapoarteListFilterMultiSelect
@@ -135,6 +141,17 @@ export function RapoarteTuraListWithFilters({
             value={filters.participantIds}
             onChange={(participantIds) => setFilters((f) => ({ ...f, participantIds }))}
             className="min-w-0 w-full sm:min-w-[10rem] sm:max-w-xs sm:flex-1"
+          />
+
+          <RapoarteListFilterMultiSelect
+            id="rapoarte-filter-intocmit"
+            label="Autor"
+            emptyLabel="Toți autorii"
+            searchPlaceholder="Nume întocmit…"
+            options={intocmitOptions}
+            value={filters.intocmitKeys}
+            onChange={(intocmitKeys) => setFilters((f) => ({ ...f, intocmitKeys }))}
+            className="min-w-0 w-full sm:w-[300px] sm:max-w-[300px]"
           />
 
           {filtersActive ? (

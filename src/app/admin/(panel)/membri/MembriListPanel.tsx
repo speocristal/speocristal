@@ -25,6 +25,7 @@ import {
 } from "./actions";
 import { useMembriAction } from "./membri-shared";
 import type { AdminRole } from "@/lib/admin/auth";
+import { isPrimaryAdminEmail } from "@/lib/admin/primary-admin-email";
 import { MembruRolSelect } from "./MembruRolSelect";
 import {
   displayMembruName,
@@ -57,7 +58,8 @@ function MemberRowActions({
 
   const canResetPassword =
     row.status === "approved" || row.status === "suspended";
-  const canDelete = canDeleteMember && row.status === "approved" && !isSelf;
+  const canDelete =
+    canDeleteMember && row.status === "approved" && !isSelf && !isPrimaryAdminEmail(row.email);
 
   if (!canResetPassword && !canDelete) {
     return null;
@@ -230,7 +232,7 @@ export function MembriListPanel({
                         <MembruRolSelect
                           row={row}
                           panelRole={panelRole}
-                          canManage={canManage}
+                          canManage={canManage && !isPrimaryAdminEmail(row.email)}
                           canAssignAdministrator={canAssignAdministrator}
                           isSelf={isSelf}
                         />
@@ -299,7 +301,7 @@ export function MembriListPanel({
                       <MembruRolSelect
                         row={row}
                         panelRole={panelRole}
-                        canManage={canManage}
+                        canManage={canManage && !isPrimaryAdminEmail(row.email)}
                         canAssignAdministrator={canAssignAdministrator}
                         isSelf={row.email.toLowerCase() === sessionEmailLower}
                       />

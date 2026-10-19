@@ -9,6 +9,12 @@ const corsHeaders = {
 
 type Action = "invite" | "resend_invite" | "recovery" | "delete_member";
 
+const PRIMARY_ADMIN_EMAIL = "speocristal@gmail.com";
+
+function isPrimaryAdminEmail(email: string) {
+  return email.trim().toLowerCase() === PRIMARY_ADMIN_EMAIL;
+}
+
 type ApiBody = {
   ok?: boolean;
   error?: string;
@@ -230,6 +236,9 @@ Deno.serve(async (req) => {
   if (action === "delete_member") {
     if (email === adminEmail) {
       return respond({ ok: false, error: "Nu îți poți șterge propriul cont." }, 403);
+    }
+    if (isPrimaryAdminEmail(email)) {
+      return respond({ ok: false, error: "Nu poți șterge acest cont." }, 403);
     }
 
     const { data: membru } = await service

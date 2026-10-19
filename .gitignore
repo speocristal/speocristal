@@ -37,6 +37,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# phpBB migration artifacts
+/migration-output/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

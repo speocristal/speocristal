@@ -5,6 +5,7 @@ import { requireAdmin } from "@/lib/admin/auth";
 import { getAdminPanelRolesByEmail } from "@/lib/admin/admin-roles-data";
 import { getMembriForAdmin } from "@/lib/member/data";
 import { countMembriTureByYear } from "@/lib/rapoarte-tura-membru-ture-count";
+import { listMembriInactiviDinRapoarte } from "@/lib/membri-inactivi-rapoarte";
 import { getRapoarteTuraEntries } from "@/lib/rapoarte-tura-data";
 import { MembriClubTabs } from "./MembriClubTabs";
 import { MembriListPanel } from "./MembriListPanel";
@@ -25,6 +26,7 @@ export default async function AdminMembriPage() {
   const tureCurrentYearByMemberId = Object.fromEntries(
     countMembriTureByYear(listRows, rapoarteTura, currentYear),
   );
+  const inactiviCount = listMembriInactiviDinRapoarte(rows, rapoarteTura).length;
 
   return (
     <AdminShell
@@ -32,6 +34,7 @@ export default async function AdminMembriPage() {
         <MembriClubTabs
           showInviteTab={session.isAdministrator}
           pendingInviteCount={pendingInviteCount}
+          inactiviCount={inactiviCount}
         />
       }
     >

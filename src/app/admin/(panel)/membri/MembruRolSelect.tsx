@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import type { AdminRole } from "@/lib/admin/auth";
+import { isPrimaryAdminEmail } from "@/lib/admin/primary-admin-email";
 import type { MembruRow } from "@/lib/member/data";
 import { updateMembruRol } from "./actions";
 import { useMembriAction } from "./membri-shared";
@@ -57,8 +58,18 @@ export function MembruRolSelect({
     }
   }, [actionState?.error, current]);
 
-  if (!canManage || isSelf) {
-    return <span>{membruRolLabel(row, panelRole)}</span>;
+  const roleLocked = isSelf || isPrimaryAdminEmail(row.email);
+
+  if (roleLocked) {
+    return (
+      <span className="text-sm" title={isPrimaryAdminEmail(row.email) ? "Cont principal — rol fix" : undefined}>
+        {membruRolLabel(row, panelRole)}
+      </span>
+    );
+  }
+
+  if (!canManage) {
+    return <span className="text-sm">{membruRolLabel(row, panelRole)}</span>;
   }
 
   if (row.status === "invited" || row.status === "rejected") {

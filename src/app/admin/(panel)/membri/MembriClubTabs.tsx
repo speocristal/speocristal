@@ -5,30 +5,42 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import {
   MEMBRI_ADMIN_PATH,
+  MEMBRI_INACTIVI_ADMIN_PATH,
   MEMBRI_INVITA_ADMIN_PATH,
 } from "@/lib/member/admin-paths";
 
 type MembriClubTabsProps = {
   showInviteTab?: boolean;
   pendingInviteCount?: number;
+  inactiviCount?: number;
   className?: string;
 };
 
 export function MembriClubTabs({
   showInviteTab = true,
   pendingInviteCount = 0,
+  inactiviCount,
   className,
 }: MembriClubTabsProps) {
   const pathname = usePathname();
   const onInvita =
     pathname === MEMBRI_INVITA_ADMIN_PATH ||
     pathname.startsWith(`${MEMBRI_INVITA_ADMIN_PATH}/`);
+  const onInactivi =
+    pathname === MEMBRI_INACTIVI_ADMIN_PATH ||
+    pathname.startsWith(`${MEMBRI_INACTIVI_ADMIN_PATH}/`);
 
   const tabs = [
     {
       href: MEMBRI_ADMIN_PATH,
       label: "Membri",
-      active: !onInvita,
+      active: !onInvita && !onInactivi,
+    },
+    {
+      href: MEMBRI_INACTIVI_ADMIN_PATH,
+      label: "Inactivi în rapoarte",
+      active: onInactivi,
+      badge: inactiviCount != null && inactiviCount > 0 ? inactiviCount : undefined,
     },
     ...(showInviteTab
       ? [

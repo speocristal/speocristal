@@ -7,6 +7,7 @@ import {
   requireAdministrator,
   requireModeratorPanel,
 } from "@/lib/admin/auth";
+import { isPrimaryAdminEmail } from "@/lib/admin/primary-admin-email";
 import { createClient } from "@/lib/supabase/server";
 
 export type MembriActionState =
@@ -179,6 +180,10 @@ export async function updateMembruRol(
     return { error: "Nu îți poți modifica propriul rol." };
   }
 
+  if (isPrimaryAdminEmail(email)) {
+    return { error: "Nu poți modifica rolul acestui cont." };
+  }
+
   const supabase = await createClient();
   const { error } = await supabase.rpc("membru_set_rol", {
     p_email: email,
@@ -213,6 +218,9 @@ export async function deleteMembruCerere(
   }
   if (email === session.email.toLowerCase()) {
     return { error: "Nu îți poți șterge propriul cont." };
+  }
+  if (isPrimaryAdminEmail(email)) {
+    return { error: "Nu poți șterge acest cont." };
   }
   return invokeMemberAuth("delete_member", email);
 }
