@@ -104,8 +104,8 @@ export function RapoarteTuraListWithFilters({
 
   return (
     <div className="space-y-4">
-      <AdminBentoTile className="relative z-20 gap-4 overflow-visible p-4 sm:p-5">
-        <div className="grid gap-3 sm:flex sm:flex-wrap sm:items-end">
+      <AdminBentoTile className="rapoarte-filters relative z-20 gap-4 overflow-visible p-4 sm:p-5">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[0.55fr_1fr_1fr_1fr]">
           <RapoarteListFilterMultiSelect
             id="rapoarte-filter-year"
             label="An"
@@ -114,7 +114,7 @@ export function RapoarteTuraListWithFilters({
             options={yearOptions}
             value={filters.years}
             onChange={(yearsSelected) => setFilters((f) => ({ ...f, years: yearsSelected }))}
-            className="min-w-0 w-full sm:min-w-[9rem] sm:w-auto sm:max-w-[10rem]"
+            className="min-w-0 w-full"
           />
 
           <RapoarteListFilterMultiSelect
@@ -125,7 +125,7 @@ export function RapoarteTuraListWithFilters({
             options={pesteraOptions}
             value={filters.pesteraIds}
             onChange={(pesteraIds) => setFilters((f) => ({ ...f, pesteraIds }))}
-            className="min-w-0 w-full sm:w-[300px] sm:max-w-[300px]"
+            className="min-w-0 w-full"
           />
 
           <RapoarteListFilterMultiSelect
@@ -136,7 +136,7 @@ export function RapoarteTuraListWithFilters({
             options={participantOptions}
             value={filters.participantIds}
             onChange={(participantIds) => setFilters((f) => ({ ...f, participantIds }))}
-            className="min-w-0 w-full sm:min-w-[10rem] sm:max-w-xs sm:flex-1"
+            className="min-w-0 w-full"
           />
 
           <RapoarteListFilterMultiSelect
@@ -147,28 +147,28 @@ export function RapoarteTuraListWithFilters({
             options={intocmitOptions}
             value={filters.intocmitKeys}
             onChange={(intocmitKeys) => setFilters((f) => ({ ...f, intocmitKeys }))}
-            className="min-w-0 w-full sm:w-[300px] sm:max-w-[300px]"
+            className="min-w-0 w-full"
           />
 
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/50 pt-3">
+          <p className="text-xs text-muted-foreground" aria-live="polite" aria-atomic="true">
+            <span className="font-semibold tabular-nums text-foreground">{filteredEntries.length}</span>
+            {" din "}{entries.length}{" "}
+            {entries.length === 1 ? "raport" : "rapoarte"}
+          </p>
           {filtersActive ? (
             <Button
               type="button"
               variant="ghost"
               size="sm"
-              className="justify-self-start sm:mb-0.5"
               onClick={() => setFilters(defaultRapoarteTuraListFilters())}
             >
               Resetează filtre
             </Button>
           ) : null}
         </div>
-
-        {filtersActive ? (
-          <p className="text-sm text-muted-foreground">
-            {filteredEntries.length} din {entries.length}{" "}
-            {entries.length === 1 ? "raport" : "rapoarte"}
-          </p>
-        ) : null}
       </AdminBentoTile>
 
       {filteredEntries.length === 0 ? (

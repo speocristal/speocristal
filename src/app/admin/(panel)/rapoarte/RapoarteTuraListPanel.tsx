@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ExternalLinkIcon, ImagesIcon, PencilIcon } from "lucide-react";
+import { ExternalLinkIcon, PencilIcon } from "lucide-react";
 import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
 import { Button } from "@/components/admin-ui/button";
 import {
@@ -47,7 +47,7 @@ function RaportTuraRowActions({
   canDelete: boolean;
 }) {
   return (
-    <div className="flex shrink-0 items-center justify-end gap-1">
+    <div className="rapoarte-row-actions flex shrink-0 items-center justify-end gap-1">
       <Button
         variant="ghost"
         size="icon-sm"
@@ -92,7 +92,7 @@ export function RapoarteTuraListPanel({
   }
 
   return (
-    <AdminBentoTile className="gap-0 overflow-hidden p-0 sm:p-0">
+    <AdminBentoTile className="rapoarte-list-surface gap-0 overflow-hidden p-0 sm:p-0">
       <ul className="divide-y divide-border/60 md:hidden">
         {entries.map((entry) => {
           const title = raportTuraListTitle(entry);
@@ -101,8 +101,8 @@ export function RapoarteTuraListPanel({
           const pesteri = pesteriByRaport.get(entry.id) ?? [];
 
           return (
-            <li key={entry.id} className="px-4 py-4 sm:px-5">
-              <div className="flex items-start gap-3">
+            <li key={entry.id} className="rapoarte-mobile-row px-4 py-4 sm:px-5">
+              <div className="flex items-center gap-3">
                 <Link
                   href={detailHref}
                   className="shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -161,19 +161,14 @@ export function RapoarteTuraListPanel({
         })}
       </ul>
 
-      <Table className="admin-bento-table hidden w-full table-fixed md:table">
+      <Table className="admin-bento-table rapoarte-table hidden w-full table-fixed md:table">
         <TableHeader>
           <TableRow className="hover:bg-transparent">
-            <TableHead className="h-11 w-[35%] min-w-[12rem] px-5">Nume</TableHead>
-            <TableHead className="w-[7.5rem] px-5">Data / perioada</TableHead>
-            <TableHead className="hidden w-[14rem] px-5 lg:table-cell">Peșteri</TableHead>
-            <TableHead className="hidden w-[8.5rem] max-w-[8.5rem] px-5 md:table-cell">
-              Întocmit
-            </TableHead>
-            <TableHead className="hidden w-14 px-5 text-right lg:table-cell">
-              <span className="sr-only">Imagini</span>
-            </TableHead>
-            <TableHead className="w-[6.5rem] px-5 text-right">
+            <TableHead className="w-auto px-5">Raport de tură</TableHead>
+            <TableHead className="w-[19%] px-4 lg:w-[15%]">Data / perioada</TableHead>
+            <TableHead className="hidden w-[22%] px-4 lg:table-cell">Peșteri</TableHead>
+            <TableHead className="w-[23%] px-4 lg:w-[18%]">Întocmit</TableHead>
+            <TableHead className="w-[7.5rem] px-4 text-right">
               <span className="sr-only">Acțiuni</span>
             </TableHead>
           </TableRow>
@@ -183,41 +178,43 @@ export function RapoarteTuraListPanel({
             const title = raportTuraListTitle(entry);
             const detailHref = `${basePath}/${entry.id}`;
             const editHref = `${detailHref}/edit`;
-            const imageCount = entry.galerie.length;
             const pesteri = pesteriByRaport.get(entry.id) ?? [];
 
             return (
-              <TableRow key={entry.id} className="hover:bg-muted/30">
-                <TableCell className="px-5 whitespace-normal">
-                  <div className="flex items-start gap-3">
+              <TableRow key={entry.id} className="group">
+                <TableCell className="px-5 py-4 whitespace-normal">
+                  <div className="flex items-center gap-3">
                     <Link
                       href={detailHref}
-                      className="shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      aria-label={`Deschide ${title}`}
+                      className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
-                      <RaportTuraListThumbnail entry={entry} />
+                      <RaportTuraListThumbnail entry={entry} className="rounded-lg" />
                     </Link>
-                    <Link
-                      href={detailHref}
-                      className="line-clamp-3 min-w-0 flex-1 font-medium hover:underline"
-                    >
-                      {raportTuraNumeList(entry)}
-                    </Link>
+                    <div className="min-w-0 flex-1">
+                      <Link
+                        href={detailHref}
+                        className="line-clamp-3 font-semibold leading-relaxed text-foreground hover:text-primary hover:underline underline-offset-4"
+                      >
+                        {raportTuraNumeList(entry)}
+                      </Link>
+                    </div>
                   </div>
                 </TableCell>
-                <TableCell className="px-5 text-sm whitespace-normal tabular-nums text-muted-foreground">
+                <TableCell className="px-4 text-sm whitespace-normal tabular-nums text-foreground/75">
                   {raportTuraPerioadaLabel(entry)}
                 </TableCell>
-                <TableCell className="hidden px-5 whitespace-normal lg:table-cell">
+                <TableCell className="hidden px-4 whitespace-normal lg:table-cell">
                   {pesteri.length === 0 ? (
                     <span className="text-muted-foreground">—</span>
                   ) : (
-                    <ul className="space-y-1">
+                    <ul className="flex flex-wrap gap-1.5">
                       {pesteri.map((pestera) => (
                         <li key={pestera.id} className="leading-snug">
                           {pesteriLinkBasePath ? (
                             <Link
                               href={`${pesteriLinkBasePath}/${pestera.id}`}
-                              className="text-sm text-primary underline decoration-primary/35 underline-offset-[3px] transition-colors hover:decoration-primary"
+                              className="inline-block rounded-md border border-primary/10 bg-primary/5 px-2 py-1 text-xs font-medium text-primary transition-colors hover:bg-primary/10 hover:underline underline-offset-2"
                             >
                               {pestera.nume}
                             </Link>
@@ -230,23 +227,12 @@ export function RapoarteTuraListPanel({
                   )}
                 </TableCell>
                 <TableCell
-                  className="hidden max-w-[8.5rem] px-5 text-sm text-muted-foreground md:table-cell"
+                  className="px-4 text-sm whitespace-normal text-foreground/70"
                   title={entry.intocmit}
                 >
-                  <span className="block truncate">{entry.intocmit}</span>
+                  <span className="block break-words leading-relaxed">{entry.intocmit}</span>
                 </TableCell>
-                <TableCell className="hidden px-5 text-right text-muted-foreground lg:table-cell">
-                  {imageCount > 0 ? (
-                    <span
-                      className="inline-flex items-center gap-1 tabular-nums"
-                      title="Imagini (copertă + galerie)"
-                    >
-                      <ImagesIcon className="size-3.5" aria-hidden />
-                      {imageCount}
-                    </span>
-                  ) : null}
-                </TableCell>
-                <TableCell className="px-5 text-right">
+                <TableCell className="px-4 text-right">
                   <RaportTuraRowActions
                     title={title}
                     detailHref={detailHref}

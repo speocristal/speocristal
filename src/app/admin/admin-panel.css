@@ -787,3 +787,42 @@
     inset 0 1px 2px rgb(0 0 0 / 0.35) !important;
 }
 
+
+/* Report lists use a calmer reading surface over the glass shell. */
+.admin-app .admin-bento-tile.rapoarte-list-surface {
+  background: color-mix(in oklch, var(--background) 94%, transparent);
+  border-color: color-mix(in oklch, var(--foreground) 10%, transparent);
+}
+
+.admin-app .rapoarte-table thead tr {
+  background: color-mix(in oklch, var(--muted) 75%, var(--background));
+}
+
+.admin-app .rapoarte-table [data-slot="table-head"] {
+  height: 3.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: normal;
+}
+
+.admin-app .rapoarte-table tbody tr {
+  border-color: color-mix(in oklch, var(--foreground) 8%, transparent);
+}
+
+.admin-app .rapoarte-table tbody tr:nth-child(even),
+.admin-app .rapoarte-mobile-row:nth-child(even) {
+  background: color-mix(in oklch, var(--muted) 20%, transparent);
+}
+
+.admin-app .rapoarte-row-actions [data-slot="button"] {
+  border-radius: 0.5rem;
+}
+
+@media (hover: hover) {
+  .admin-app .rapoarte-table tbody [data-slot="table-row"]:hover {
+    background: color-mix(in oklch, var(--primary) 6%, var(--background)) !important;
+  }
+}
