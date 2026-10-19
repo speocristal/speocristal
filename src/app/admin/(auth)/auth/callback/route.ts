@@ -1,32 +1,40 @@
-import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { type NextRequest, NextResponse } from "next/server";
+import { createRouteHandlerClient } from "@/lib/supabase/route-handler";
 
-/** Schimb codul din link (reset parolă, confirmare) în sesiune. */
-export async function GET(request: Request) {
+function resolvePostExchangePath(
+  origin: string,
+  type: string | null,
+  next: string | null,
+): URL {
+  if (type === "invite" || next?.includes("cont-nou")) {
+    return new URL("/admin/cont-nou", origin);
+  }
+  if (type === "recovery" || next?.includes("parola-noua")) {
+    return new URL("/admin/parola-noua", origin);
+  }
+  const safeNext =
+    next && next.startsWith("/admin") ? next : "/admin/auth/redirect";
+  return new URL(safeNext, origin);
+}
+
+/** Schimb codul din link (reset parolă, confirmare, invitație PKCE) în sesiune. */
+export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  const next = searchParams.get("next") ?? "/admin/auth/redirect";
+  const next = searchParams.get("next");
   const type = searchParams.get("type");
 
   if (!code) {
     return NextResponse.redirect(`${origin}/admin/login?error=auth`);
   }
 
-  const supabase = await createClient();
+  const redirectUrl = resolvePostExchangePath(origin, type, next);
+  const { supabase, getResponse } = createRouteHandlerClient(request, redirectUrl);
   const { error } = await supabase.auth.exchangeCodeForSession(code);
 
   if (error) {
-    return NextResponse.redirect(`${origin}/admin/login?error=auth`);
+    return NextResponse.redirect(`${origin}/admin/login?error=invite`);
   }
 
-  if (type === "invite" || next.includes("cont-nou")) {
-    return NextResponse.redirect(`${origin}/admin/cont-nou`);
-  }
-
-  if (type === "recovery" || next.includes("parola-noua")) {
-    return NextResponse.redirect(`${origin}/admin/parola-noua`);
-  }
-
-  const safeNext = next.startsWith("/admin") ? next : "/admin/auth/redirect";
-  return NextResponse.redirect(`${origin}${safeNext}`);
+  return getResponse();
 }

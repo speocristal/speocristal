@@ -8,15 +8,37 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/admin-ui/card";
-import { requireInvitedMember } from "@/lib/member/auth";
+import { getAdminSession } from "@/lib/admin/auth";
+import { getMemberByEmail } from "@/lib/member/auth";
+import { MEMBER_HOME_PATH } from "@/lib/member/paths";
+import { redirect } from "next/navigation";
 import { CompleteAccountForm } from "./CompleteAccountForm";
+import { InviteAccountHelp } from "./InviteAccountHelp";
 
 export const metadata: Metadata = {
   title: "Activează contul · Membri",
 };
 
 export default async function CompleteMemberAccountPage() {
-  const { session } = await requireInvitedMember();
+  const session = await getAdminSession();
+  if (!session) {
+    return <InviteAccountHelp />;
+  }
+
+  if (session.isAdmin) {
+    redirect("/admin");
+  }
+
+  const member = await getMemberByEmail(session.email);
+  if (!member) {
+    redirect("/admin/fara-acces");
+  }
+  if (member.status === "approved") {
+    redirect(MEMBER_HOME_PATH);
+  }
+  if (member.status !== "invited") {
+    redirect("/admin/fara-acces");
+  }
 
   return (
     <main className="flex min-h-svh items-center justify-center px-4 py-16">

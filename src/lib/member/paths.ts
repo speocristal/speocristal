@@ -12,3 +12,7 @@ export function memberMembruProfilePath(id: string) {
 }
 export const MEMBER_PROFILE_PATH = "/admin/membru/profil";
 export const MEMBER_SETUP_PATH = "/admin/cont-nou";
+export const MEMBER_PASSWORD_RESET_PATH = "/admin/parola-noua";
+
+/** Alias-uri pe care le trimit uneori invitații — redirecționăm spre activare cont. */
+export const MEMBER_SETUP_ALIAS_PATHS = ["/admin/register", "/admin/inregistrare"] as const;

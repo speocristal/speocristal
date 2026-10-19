@@ -1,5 +1,10 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import {
+  MEMBER_PASSWORD_RESET_PATH,
+  MEMBER_SETUP_ALIAS_PATHS,
+  MEMBER_SETUP_PATH,
+} from "@/lib/member/paths";
 import { getSupabaseEnv } from "./env";
 
 const LOGIN_PATH = "/admin/login";
@@ -7,7 +12,13 @@ const AUTH_REDIRECT_PATH = "/admin/auth/redirect";
 const AUTH_CALLBACK_PREFIX = "/admin/auth/callback";
 const AUTH_CONFIRM_PATH = "/admin/auth/confirm";
 
-const PUBLIC_PATHS = new Set([LOGIN_PATH, AUTH_CONFIRM_PATH]);
+const PUBLIC_PATHS = new Set([
+  LOGIN_PATH,
+  AUTH_CONFIRM_PATH,
+  MEMBER_SETUP_PATH,
+  MEMBER_PASSWORD_RESET_PATH,
+  ...MEMBER_SETUP_ALIAS_PATHS,
+]);
 
 function isPublicAdminPath(pathname: string) {
   if (PUBLIC_PATHS.has(pathname)) {

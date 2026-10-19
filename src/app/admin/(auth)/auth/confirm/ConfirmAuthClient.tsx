@@ -4,16 +4,16 @@ import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
-function redirectAfterAuth(type: string | null, next: string | null, router: ReturnType<typeof useRouter>) {
+function redirectAfterAuth(type: string | null, next: string | null) {
   if (type === "invite" || next?.includes("cont-nou")) {
-    router.replace("/admin/cont-nou");
+    window.location.assign("/admin/cont-nou");
     return;
   }
   if (type === "recovery" || next?.includes("parola-noua")) {
-    router.replace("/admin/parola-noua");
+    window.location.assign("/admin/parola-noua");
     return;
   }
-  router.replace("/admin/auth/redirect");
+  window.location.assign("/admin/auth/redirect");
 }
 
 /** Procesează ?code= sau #access_token din linkurile Supabase (invite / recovery). */
@@ -32,10 +32,10 @@ export function ConfirmAuthClient() {
       void supabase.auth.exchangeCodeForSession(code).then(({ error }) => {
         if (error) {
           setMessage("Nu am putut valida linkul.");
-          router.replace("/admin/login?error=auth");
+          router.replace("/admin/login?error=invite");
           return;
         }
-        redirectAfterAuth(type, next, router);
+        redirectAfterAuth(type, next);
       });
       return;
     }
@@ -50,7 +50,7 @@ export function ConfirmAuthClient() {
 
     if (!accessToken || !refreshToken) {
       setMessage("Link invalid sau expirat.");
-      router.replace("/admin/login?error=auth");
+      router.replace("/admin/login?error=invite");
       return;
     }
 
@@ -61,11 +61,11 @@ export function ConfirmAuthClient() {
 
         if (error) {
           setMessage("Nu am putut valida linkul.");
-          router.replace("/admin/login?error=auth");
+          router.replace("/admin/login?error=invite");
           return;
         }
 
-        redirectAfterAuth(hashType, next, router);
+        redirectAfterAuth(hashType, next);
       });
   }, [router, searchParams]);
 

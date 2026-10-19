@@ -12,7 +12,9 @@ export function useMembriAction(action: (prev: MembriActionState, fd: FormData) 
     if (result?.success) {
       toast({
         title: result.success,
-        description: result.inviteLink,
+        description: result.inviteLink
+          ? `Trimite invitatului acest link (copiat) — duce la crearea contului, nu la autentificare:\n${result.inviteLink}`
+          : undefined,
         variant: "success",
       });
       if (result.inviteLink && typeof navigator !== "undefined" && navigator.clipboard) {
