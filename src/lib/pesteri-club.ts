@@ -16,3 +16,25 @@ export function pesteraClubSlugForNume(nume: string) {
 export function pesteraClubListTitle(entry: Pick<PesteraClubEntry, "nume">) {
   return entry.nume.trim() || "Peșteră";
 }
+
+function normalizePesteraClubSearch(value: string) {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+export function pesteraClubEntryMatchesSearch(
+  entry: Pick<PesteraClubEntry, "nume" | "slug">,
+  query: string,
+) {
+  const q = normalizePesteraClubSearch(query);
+  if (!q) {
+    return true;
+  }
+  return (
+    normalizePesteraClubSearch(entry.nume).includes(q) ||
+    normalizePesteraClubSearch(entry.slug).includes(q)
+  );
+}
