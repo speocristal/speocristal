@@ -172,7 +172,7 @@ async function uploadGalerie(
     const keyBase = `rapoarte-tura/${year}/${month}/phpbb-${preview.source.phpbb_post_id}-${item.attach_id}-${safeName}`;
     const url = await uploadLocalImageFile(localPath, mime, keyBase);
     urls.push(url);
-    if (urls.length >= 15) {
+    if (urls.length >= 12) {
       break;
     }
   }

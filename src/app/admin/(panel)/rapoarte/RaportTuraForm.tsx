@@ -396,7 +396,9 @@ export function RaportTuraForm({
 
         <Field data-invalid={Boolean(errors?.galerie) || undefined}>
           <FieldLabel>Galerie foto</FieldLabel>
-          <FieldDescription>Imagini suplimentare de pe tură.</FieldDescription>
+          <FieldDescription>
+            Imagini suplimentare de pe tură (max. {RAPOARTE_TURA_LIMITS.galerie}).
+          </FieldDescription>
           <GalerieUploader
             name="galerie"
             defaultValue={values.galerie}

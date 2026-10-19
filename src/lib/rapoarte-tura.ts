@@ -55,9 +55,9 @@ export const RAPOARTE_TURA_LIMITS = {
   echipamentUtilizat: 2000,
   echipamentViitor: 2000,
   echipamentLasatInPestera: 2000,
-  galerie: 15,
+  galerie: 12,
   /** Imagini în completarea personală a unui membru. */
-  completareGalerie: 15,
+  completareGalerie: 5,
   galerieSedinta: 5,
   pesteriClub: 20,
   driveUrl: 500,
