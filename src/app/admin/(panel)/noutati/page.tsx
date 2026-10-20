@@ -122,7 +122,7 @@ export default async function AdminNoutatiPage() {
               const editHref = `/admin/noutati/${entry.id}`;
               const dataAfisata = noutateDataAfisata(entry);
               return (
-                <li key={entry.id} className="rapoarte-mobile-row px-4 py-4 sm:px-5">
+                <li key={entry.id} className="rapoarte-mobile-row px-4 py-3 sm:px-5 sm:py-4">
                   <div className="flex items-start gap-3">
                     <Link
                       href={editHref}
@@ -130,14 +130,19 @@ export default async function AdminNoutatiPage() {
                     >
                       <NoutateListThumbnail entry={entry} className="rounded-md" />
                     </Link>
-                    <Link
-                      href={editHref}
-                      className="min-w-0 flex-1 font-medium leading-snug hover:underline"
-                    >
-                      {entry.titlu}
-                    </Link>
+                    <div className="relative min-w-0 flex-1">
+                      <Link
+                        href={editHref}
+                        className="block pr-9 text-base font-medium leading-snug hover:underline"
+                      >
+                        {entry.titlu}
+                      </Link>
+                      <div className="absolute top-0 right-0">
+                        <NoutateRowActions entry={entry} editHref={editHref} />
+                      </div>
+                    </div>
                   </div>
-                  <div className="mt-2 space-y-1 text-sm">
+                  <div className="mt-1.5 space-y-0.5 text-sm">
                     <p className="text-muted-foreground">
                       <span className={mobileInlineLabelClassName}>Data: </span>
                       <time
@@ -147,13 +152,10 @@ export default async function AdminNoutatiPage() {
                         {dateFormatter.format(dataAfisata)}
                       </time>
                     </p>
-                    <div className="flex items-center justify-between gap-3">
-                      <p className="min-w-0 text-muted-foreground">
-                        <span className={mobileInlineLabelClassName}>Categorie: </span>
-                        <span className="text-foreground">{noutateCategorieLabel(entry)}</span>
-                      </p>
-                      <NoutateRowActions entry={entry} editHref={editHref} />
-                    </div>
+                    <p className="min-w-0 text-muted-foreground">
+                      <span className={mobileInlineLabelClassName}>Categorie: </span>
+                      <span className="text-foreground">{noutateCategorieLabel(entry)}</span>
+                    </p>
                   </div>
                 </li>
               );

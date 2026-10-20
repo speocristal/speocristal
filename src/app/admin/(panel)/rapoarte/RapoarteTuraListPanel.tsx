@@ -17,6 +17,7 @@ import {
   raportTuraPerioadaLabel,
 } from "@/lib/rapoarte-tura";
 import type { PesteraClubLinkSummary } from "@/lib/rapoarte-tura-pesteri-club-data";
+import { cn } from "@/lib/utils";
 import { DeleteRaportTuraButton } from "./DeleteRaportTuraButton";
 import { RaportTuraListThumbnail } from "./RaportTuraListThumbnail";
 
@@ -38,6 +39,7 @@ function RaportTuraRowActions({
   editHref,
   canEdit,
   canDelete,
+  vertical = false,
 }: {
   title: string;
   entryId: number;
@@ -45,9 +47,15 @@ function RaportTuraRowActions({
   editHref: string;
   canEdit: boolean;
   canDelete: boolean;
+  vertical?: boolean;
 }) {
   return (
-    <div className="rapoarte-row-actions flex shrink-0 items-center justify-end gap-1">
+    <div
+      className={cn(
+        "rapoarte-row-actions flex shrink-0 justify-end gap-0.5",
+        vertical ? "flex-col items-center self-start pt-0.5" : "flex-row items-center gap-1",
+      )}
+    >
       <Button
         variant="ghost"
         size="icon-sm"
@@ -101,30 +109,35 @@ export function RapoarteTuraListPanel({
           const pesteri = pesteriByRaport.get(entry.id) ?? [];
 
           return (
-            <li key={entry.id} className="rapoarte-mobile-row px-4 py-4 sm:px-5">
-              <div className="flex items-center gap-3">
+            <li key={entry.id} className="rapoarte-mobile-row px-4 py-3 sm:px-5 sm:py-4">
+              <div className="flex items-start gap-3">
                 <Link
                   href={detailHref}
                   className="shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <RaportTuraListThumbnail entry={entry} />
                 </Link>
-                <Link
-                  href={detailHref}
-                  className="min-w-0 flex-1 font-medium leading-snug hover:underline"
-                >
-                  {raportTuraNumeList(entry)}
-                </Link>
-                <RaportTuraRowActions
-                  title={title}
-                  detailHref={detailHref}
-                  editHref={editHref}
-                  canEdit={canEdit}
-                  canDelete={canDelete}
-                  entryId={entry.id}
-                />
+                <div className="relative min-w-0 flex-1">
+                  <Link
+                    href={detailHref}
+                    className="block pr-9 font-medium leading-snug hover:underline"
+                  >
+                    {raportTuraNumeList(entry)}
+                  </Link>
+                  <div className="absolute top-0 right-0">
+                    <RaportTuraRowActions
+                      title={title}
+                      detailHref={detailHref}
+                      editHref={editHref}
+                      canEdit={canEdit}
+                      canDelete={canDelete}
+                      entryId={entry.id}
+                      vertical
+                    />
+                  </div>
+                </div>
               </div>
-              <div className="mt-2 space-y-1 text-sm">
+              <div className="mt-1.5 space-y-0.5 text-sm">
                 <p className="text-muted-foreground">
                   <span className={mobileInlineLabelClassName}>Data: </span>
                   <span className="tabular-nums text-foreground">
