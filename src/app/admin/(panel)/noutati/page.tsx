@@ -24,6 +24,7 @@ import {
 } from "@/components/admin-ui/table";
 import { requireModeratorPanel } from "@/lib/admin/auth";
 import {
+  type NoutateEntry,
   noutateCategorieLabel,
   noutateDataAfisata,
   noutateExcerpt,
@@ -32,6 +33,7 @@ import {
 import { getPesteraCountsForNoutati } from "@/lib/noutati-pesteri-data";
 import { getNoutatiEntries } from "@/lib/noutati-data";
 import { DeleteNoutateButton } from "./DeleteNoutateButton";
+import { NoutateListThumbnail } from "./NoutateListThumbnail";
 
 export const metadata: Metadata = { title: "Noutăți" };
 
@@ -40,6 +42,42 @@ const dateFormatter = new Intl.DateTimeFormat("ro-RO", {
   month: "short",
   year: "numeric",
 });
+
+const mobileInlineLabelClassName = "font-medium text-muted-foreground";
+
+function NoutateRowActions({
+  entry,
+  editHref,
+}: {
+  entry: Pick<NoutateEntry, "id" | "titlu" | "slug">;
+  editHref: string;
+}) {
+  return (
+    <div className="flex shrink-0 items-center justify-end gap-1">
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        aria-label={`Vezi pe site: ${entry.titlu}`}
+        nativeButton={false}
+        render={
+          <a href={noutatePublicPath(entry)} target="_blank" rel="noreferrer" />
+        }
+      >
+        <ExternalLinkIcon />
+      </Button>
+      <Button
+        variant="ghost"
+        size="icon-sm"
+        aria-label={`Editează ${entry.titlu}`}
+        nativeButton={false}
+        render={<Link href={editHref} />}
+      >
+        <PencilIcon />
+      </Button>
+      <DeleteNoutateButton id={entry.id} label={entry.titlu} />
+    </div>
+  );
+}
 
 export default async function AdminNoutatiPage() {
   await requireModeratorPanel();
@@ -78,44 +116,109 @@ export default async function AdminNoutatiPage() {
           Nu există încă noutăți. Adaugă prima noutate.
         </AdminBentoTile>
       ) : (
-        <AdminBentoTile className="gap-0 overflow-hidden p-0 sm:p-0">
-          <Table className="admin-bento-table">
+        <AdminBentoTile className="rapoarte-list-surface gap-0 overflow-hidden p-0 sm:p-0">
+          <ul className="divide-y divide-border/60 md:hidden">
+            {entries.map((entry) => {
+              const editHref = `/admin/noutati/${entry.id}`;
+              const dataAfisata = noutateDataAfisata(entry);
+              return (
+                <li key={entry.id} className="rapoarte-mobile-row px-4 py-4 sm:px-5">
+                  <div className="flex items-start gap-3">
+                    <Link
+                      href={editHref}
+                      className="shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <NoutateListThumbnail entry={entry} className="rounded-md" />
+                    </Link>
+                    <Link
+                      href={editHref}
+                      className="min-w-0 flex-1 font-medium leading-snug hover:underline"
+                    >
+                      {entry.titlu}
+                    </Link>
+                  </div>
+                  <div className="mt-2 space-y-1 text-sm">
+                    <p className="text-muted-foreground">
+                      <span className={mobileInlineLabelClassName}>Data: </span>
+                      <time
+                        dateTime={dataAfisata.toISOString()}
+                        className="tabular-nums text-foreground"
+                      >
+                        {dateFormatter.format(dataAfisata)}
+                      </time>
+                    </p>
+                    <div className="flex items-center justify-between gap-3">
+                      <p className="min-w-0 text-muted-foreground">
+                        <span className={mobileInlineLabelClassName}>Categorie: </span>
+                        <span className="text-foreground">{noutateCategorieLabel(entry)}</span>
+                      </p>
+                      <NoutateRowActions entry={entry} editHref={editHref} />
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+
+          <Table className="admin-bento-table noutati-list-table rapoarte-table hidden w-full md:table">
+            <colgroup>
+              <col />
+              <col />
+              <col />
+              <col />
+              <col />
+            </colgroup>
             <TableHeader>
               <TableRow className="hover:bg-transparent">
-                <TableHead className="h-11 px-5">Data</TableHead>
-                <TableHead className="px-5">Titlu</TableHead>
-                <TableHead className="hidden px-5 md:table-cell">Categorie</TableHead>
-                <TableHead className="hidden px-5 text-right md:table-cell">
+                <TableHead className="h-11 px-5">Titlu</TableHead>
+                <TableHead className="px-2 text-[0.6875rem]">Data</TableHead>
+                <TableHead className="hidden px-3 md:table-cell">Categorie</TableHead>
+                <TableHead className="hidden px-2 text-right md:table-cell">
                   <span className="sr-only">Imagini, video și peșteri</span>
                 </TableHead>
-                <TableHead className="w-28 px-5 text-right">
+                <TableHead className="px-2 text-right">
                   <span className="sr-only">Acțiuni</span>
                 </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {entries.map((entry) => (
-                <TableRow key={entry.id} className="hover:bg-muted/30">
-                  <TableCell className="px-5 text-muted-foreground tabular-nums">
-                    {dateFormatter.format(noutateDataAfisata(entry))}
+              {entries.map((entry) => {
+                const editHref = `/admin/noutati/${entry.id}`;
+                return (
+                <TableRow key={entry.id} className="group">
+                  <TableCell className="px-5 py-4 whitespace-normal">
+                    <div className="flex items-start gap-3">
+                      <Link
+                        href={editHref}
+                        aria-label={`Deschide ${entry.titlu}`}
+                        className="shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        <NoutateListThumbnail entry={entry} className="rounded-lg" />
+                      </Link>
+                      <div className="min-w-0 flex-1">
+                        <Link
+                          href={editHref}
+                          className="line-clamp-2 font-semibold leading-relaxed text-foreground hover:text-primary hover:underline underline-offset-4"
+                        >
+                          {entry.titlu}
+                        </Link>
+                        <p className="mt-1 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+                          {noutateExcerpt(entry, 220)}
+                        </p>
+                      </div>
+                    </div>
                   </TableCell>
-                  <TableCell className="max-w-xl px-5 whitespace-normal">
-                    <Link
-                      href={`/admin/noutati/${entry.id}`}
-                      className="font-medium hover:underline"
-                    >
-                      {entry.titlu}
-                    </Link>
-                    <p className="mt-0.5 line-clamp-1 text-muted-foreground">
-                      {noutateExcerpt(entry, 100)}
-                    </p>
+                  <TableCell className="px-2 py-4 align-top text-[0.6875rem] leading-snug tabular-nums text-muted-foreground">
+                    <time dateTime={noutateDataAfisata(entry).toISOString()}>
+                      {dateFormatter.format(noutateDataAfisata(entry))}
+                    </time>
                   </TableCell>
-                  <TableCell className="hidden px-5 md:table-cell">
+                  <TableCell className="hidden px-3 py-4 md:table-cell">
                     <Badge variant="outline" className="rounded-full font-normal">
                       {noutateCategorieLabel(entry)}
                     </Badge>
                   </TableCell>
-                  <TableCell className="hidden px-5 text-right text-muted-foreground md:table-cell">
+                  <TableCell className="hidden px-2 py-4 text-right text-muted-foreground md:table-cell">
                     <div className="inline-flex items-center justify-end gap-3">
                       {entry.galerie.length > 0 || entry.imagine_coperta ? (
                         <span
@@ -146,37 +249,12 @@ export default async function AdminNoutatiPage() {
                       ) : null}
                     </div>
                   </TableCell>
-                  <TableCell className="px-5 text-right">
-                    <div className="flex items-center justify-end gap-1">
-                      <Button
-                        variant="ghost"
-                        size="icon-sm"
-                        aria-label={`Vezi pe site: ${entry.titlu}`}
-                        nativeButton={false}
-                        render={
-                          <a
-                            href={noutatePublicPath(entry)}
-                            target="_blank"
-                            rel="noreferrer"
-                          />
-                        }
-                      >
-                        <ExternalLinkIcon />
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon-sm"
-                        aria-label={`Editează ${entry.titlu}`}
-                        nativeButton={false}
-                        render={<Link href={`/admin/noutati/${entry.id}`} />}
-                      >
-                        <PencilIcon />
-                      </Button>
-                      <DeleteNoutateButton id={entry.id} label={entry.titlu} />
-                    </div>
+                  <TableCell className="px-2 py-4 text-right">
+                    <NoutateRowActions entry={entry} editHref={editHref} />
                   </TableCell>
                 </TableRow>
-              ))}
+              );
+              })}
             </TableBody>
           </Table>
         </AdminBentoTile>

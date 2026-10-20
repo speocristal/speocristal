@@ -829,6 +829,41 @@
   }
 }
 
+/* Noutăți: coloane strânse (dată, categorie, acțiuni) — fără gol mare înainte de badge. */
+.admin-app .noutati-list-table {
+  table-layout: fixed;
+}
+
+@media (min-width: 768px) {
+  .admin-app .noutati-list-table colgroup col:nth-child(1) {
+    width: 44%;
+  }
+  .admin-app .noutati-list-table colgroup col:nth-child(2) {
+    width: 11%;
+  }
+  .admin-app .noutati-list-table colgroup col:nth-child(3) {
+    width: 14%;
+  }
+  .admin-app .noutati-list-table colgroup col:nth-child(4) {
+    width: 13%;
+  }
+  .admin-app .noutati-list-table colgroup col:nth-child(5) {
+    width: 18%;
+  }
+}
+
+@media (max-width: 767px) {
+  .admin-app .noutati-list-table colgroup col:nth-child(1) {
+    width: auto;
+  }
+  .admin-app .noutati-list-table colgroup col:nth-child(2) {
+    width: 5.5rem;
+  }
+  .admin-app .noutati-list-table colgroup col:nth-child(5) {
+    width: 6.75rem;
+  }
+}
+
 .admin-app .admin-bento-tile.raport-detail-card {
   background: color-mix(in oklch, var(--background) 95%, transparent);
   border-color: color-mix(in oklch, var(--foreground) 10%, transparent);
