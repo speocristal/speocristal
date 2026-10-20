@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeftIcon } from "lucide-react";
+import { AdminToolbarBack } from "@/app/admin/_components/AdminToolbarBack";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { MembruProfileRapoarteSection } from "@/app/admin/_components/MembruProfileRapoarteSection";
 import { MembruProfileView } from "@/app/admin/_components/MembruProfileView";
@@ -56,14 +56,7 @@ export default async function MemberMembruProfilePage({ params }: PageParams) {
   return (
     <AdminShell
       toolbarStart={
-        <Button
-          variant="outline"
-          nativeButton={false}
-          render={<Link href={MEMBER_DIRECTORY_PATH} />}
-        >
-          <ArrowLeftIcon />
-          Membri club
-        </Button>
+        <AdminToolbarBack href={MEMBER_DIRECTORY_PATH}>Membri club</AdminToolbarBack>
       }
     >
       <div className="space-y-6">

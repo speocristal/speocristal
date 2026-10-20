@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeftIcon, ExternalLinkIcon, PencilIcon } from "lucide-react";
+import { ExternalLinkIcon, PencilIcon } from "lucide-react";
+import { AdminToolbarBack } from "@/app/admin/_components/AdminToolbarBack";
 import { PesteraClubFileGallery } from "../PesteraClubFileGallery";
 import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
@@ -83,16 +84,7 @@ export default async function PesteraClubDetailPage({
 
   return (
     <AdminShell
-      toolbarStart={
-        <Button
-          variant="outline"
-          nativeButton={false}
-          render={<Link href={PESTERI_CLUB_ADMIN_PATH} />}
-        >
-          <ArrowLeftIcon />
-          Înapoi
-        </Button>
-      }
+      toolbarStart={<AdminToolbarBack href={PESTERI_CLUB_ADMIN_PATH} />}
     >
       <AdminPageIntro
         title={title}

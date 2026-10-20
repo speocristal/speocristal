@@ -1,11 +1,6 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { Separator } from "@/components/admin-ui/separator";
-import {
-  SidebarInset,
-  SidebarProvider,
-  SidebarTrigger,
-} from "@/components/admin-ui/sidebar";
+import { SidebarInset, SidebarProvider } from "@/components/admin-ui/sidebar";
 import { requireAdmin } from "@/lib/admin/auth";
 import { getEvenimenteEntriesAdmin } from "@/lib/evenimente-data";
 import { getIstorieEntries } from "@/lib/istorie-data";
@@ -16,10 +11,9 @@ import { sidebarProfileFromMember } from "@/lib/account/sidebar-profile";
 import { getCurrentMemberProfile } from "@/lib/member/auth";
 import { getMembriForAdmin } from "@/lib/member/data";
 import { getRapoarteTuraEntries } from "@/lib/rapoarte-tura-data";
-import { AdminBreadcrumb } from "../_components/AdminBreadcrumb";
 import { AdminSidebar } from "../_components/AdminSidebar";
 import { AdminThemeProvider } from "../_components/AdminThemeProvider";
-import { ThemeToggle } from "../_components/ThemeToggle";
+import { AdminTopbar } from "../_components/AdminTopbar";
 import "../admin-panel.css";
 
 export const metadata: Metadata = {
@@ -77,17 +71,14 @@ export default async function AdminPanelLayout({
               panelRole={session.role}
             />
             <SidebarInset className="admin-main-panel flex min-h-0 flex-1 flex-col overflow-hidden shadow-none! md:rounded-[1.75rem]! md:shadow-none!">
-              <div className="admin-main-panel-scroll flex min-h-0 flex-1 flex-col overflow-y-auto">
-                <div className="flex flex-col p-4 pt-5 sm:p-6 sm:pt-6 lg:p-8">
+              <div className="admin-topbar-shell shrink-0 px-4 pt-4 pb-2 sm:px-6 sm:pt-6 lg:px-8 lg:pt-8">
+                <div className="mx-auto w-full max-w-7xl">
+                  <AdminTopbar />
+                </div>
+              </div>
+              <div className="admin-main-panel-scroll flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-y-contain">
+                <div className="flex flex-col px-4 pb-6 pt-2 sm:px-6 sm:pb-8 lg:px-8 lg:pb-8">
                   <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
-                    <header className="admin-topbar sticky top-3 z-10 flex shrink-0 items-center gap-2">
-                      <SidebarTrigger className="-ml-0.5" />
-                      <Separator orientation="vertical" className="mr-1 h-4!" />
-                      <AdminBreadcrumb />
-                      <div className="ml-auto flex items-center gap-1">
-                        <ThemeToggle />
-                      </div>
-                    </header>
                     {children}
                   </div>
                 </div>

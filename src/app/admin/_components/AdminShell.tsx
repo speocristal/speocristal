@@ -15,7 +15,7 @@ export function AdminShell({ children, toolbar, toolbarStart, section }: AdminSh
   return (
     <div className="admin-dashboard space-y-3 sm:space-y-4">
       {section || toolbar || toolbarStart ? (
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pb-2">
+        <div className="admin-shell-toolbar flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pb-2">
           {section ? (
             <AdminSectionTabs section={section} className="min-w-0 shrink-0" />
           ) : toolbarStart ? (

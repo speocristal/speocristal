@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeftIcon } from "lucide-react";
+import { AdminToolbarBack } from "@/app/admin/_components/AdminToolbarBack";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { Button } from "@/components/admin-ui/button";
@@ -84,16 +84,7 @@ export default async function MemberRaportDetailPage({ params }: PageParams) {
 
   return (
     <AdminShell
-      toolbarStart={
-        <Button
-          variant="outline"
-          nativeButton={false}
-          render={<Link href={MEMBER_RAPOARTE_PATH} />}
-        >
-          <ArrowLeftIcon />
-          Înapoi
-        </Button>
-      }
+      toolbarStart={<AdminToolbarBack href={MEMBER_RAPOARTE_PATH} />}
     >
       <AdminPageIntro
         title={raportTuraListTitle(entry)}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeftIcon } from "lucide-react";
+import { AdminToolbarBack } from "@/app/admin/_components/AdminToolbarBack";
 import { AdminFormPanel } from "@/app/admin/_components/AdminFormPanel";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
@@ -53,12 +53,7 @@ export default async function EditPesteraClubPage({
 
   return (
     <AdminShell
-      toolbarStart={
-        <Button variant="outline" nativeButton={false} render={<Link href={detailHref} />}>
-          <ArrowLeftIcon />
-          Înapoi
-        </Button>
-      }
+      toolbarStart={<AdminToolbarBack href={detailHref} />}
       toolbar={
         session.canDeleteClubEntries ? (
           <DeletePesteraClubButton id={entry.id} label={title} appearance="full" />

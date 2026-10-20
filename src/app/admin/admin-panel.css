@@ -469,6 +469,12 @@
   background: oklch(1 0 0 / 0.1);
 }
 
+@media (max-width: 767px) {
+  .admin-app .admin-shell-toolbar:has(> [data-admin-toolbar-back]:only-child) {
+    display: none;
+  }
+}
+
 .admin-app .admin-topbar {
   width: 100%;
   margin: 0;
