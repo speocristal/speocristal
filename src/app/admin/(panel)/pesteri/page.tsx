@@ -13,7 +13,6 @@ import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { VersiuniSterse } from "@/app/admin/_components/versiuni/VersiuniSterse";
-import { Badge } from "@/components/admin-ui/badge";
 import { Button } from "@/components/admin-ui/button";
 import {
   Table,
@@ -72,7 +71,6 @@ export default async function AdminPesteriPage() {
             <TableHeader>
               <TableRow className="hover:bg-transparent">
                 <TableHead className="h-11 px-5">Nume</TableHead>
-                <TableHead className="hidden px-5 lg:table-cell">Slug</TableHead>
                 <TableHead className="hidden px-5 md:table-cell">Locație</TableHead>
                 <TableHead className="hidden px-5 text-right sm:table-cell">
                   <span className="sr-only">Imagini</span>
@@ -95,11 +93,6 @@ export default async function AdminPesteriPage() {
                     <p className="mt-0.5 line-clamp-1 text-muted-foreground">
                       {pesteraExcerpt(entry, 100)}
                     </p>
-                  </TableCell>
-                  <TableCell className="hidden px-5 lg:table-cell">
-                    <Badge variant="secondary" className="rounded-full font-mono font-normal">
-                      {entry.slug}
-                    </Badge>
                   </TableCell>
                   <TableCell className="hidden px-5 text-muted-foreground md:table-cell">
                     {entry.locatie ? (
