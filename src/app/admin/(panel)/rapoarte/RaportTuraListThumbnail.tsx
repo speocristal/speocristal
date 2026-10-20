@@ -1,15 +1,10 @@
-import type { LucideIcon } from "lucide-react";
-import { CameraIcon, ClipboardListIcon, CompassIcon, MapPinIcon, MountainIcon } from "lucide-react";
+import { MountainIcon } from "lucide-react";
 import type { RaportTuraEntry } from "@/lib/rapoarte-tura";
 import { raportTuraListThumbnailUrl } from "@/lib/rapoarte-tura";
 import { cn } from "@/lib/utils";
 
-const FALLBACK_ICONS: LucideIcon[] = [
-  MountainIcon,
-];
-
 const thumbClassName =
-  "size-11 shrink-0 overflow-hidden rounded-md border border-border/60 bg-muted sm:size-12";
+  "size-[60px] shrink-0 overflow-hidden rounded-md border border-border/60 bg-muted";
 
 type RaportTuraListThumbnailProps = {
   entry: RaportTuraEntry;
@@ -40,7 +35,7 @@ export function RaportTuraListThumbnail({ entry, className }: RaportTuraListThum
       )}
       aria-hidden
     >
-      <MountainIcon className="size-5 opacity-70" strokeWidth={1.75} />
+      <MountainIcon className="size-6 opacity-70" strokeWidth={1.75} />
     </div>
   );
 }
