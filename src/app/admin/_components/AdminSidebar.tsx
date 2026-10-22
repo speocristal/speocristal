@@ -34,7 +34,6 @@ import {
   useSidebar,
 } from "@/components/admin-ui/sidebar";
 import type { ProfileAvatarSource } from "@/lib/account/avatar";
-import { adminPanelRoleLabel } from "@/lib/account/profile-labels";
 import { UserAvatar } from "@/app/admin/_components/UserAvatar";
 import type { AdminRole } from "@/lib/admin/auth";
 import { logout } from "../actions";
@@ -126,6 +125,21 @@ function sidebarLinkActive(pathname: string, href: string, exact: boolean) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+function profileDisplayName(profile: ProfileAvatarSource, email: string): string {
+  const prenume = profile.prenume?.trim();
+  const nume = profile.nume?.trim();
+  if (prenume && nume) {
+    return `${prenume} ${nume}`;
+  }
+  if (prenume) {
+    return prenume;
+  }
+  if (nume) {
+    return nume;
+  }
+  return email;
+}
+
 export function AdminSidebar({
   email,
   profile,
@@ -147,7 +161,7 @@ export function AdminSidebar({
   const pathname = usePathname();
   const { setOpenMobile } = useSidebar();
   const closeMobile = () => setOpenMobile(false);
-  const roleLabel = adminPanelRoleLabel(panelRole);
+  const displayName = profileDisplayName(profile, email);
 
   return (
     <Sidebar collapsible="icon" variant="inset">
@@ -162,7 +176,7 @@ export function AdminSidebar({
             >
               <UserAvatar {...profile} email={profile.email || email} />
               <div className="grid flex-1 text-left leading-tight">
-                <span className="truncate text-sm font-medium">{roleLabel}</span>
+                <span className="truncate text-sm font-medium">{displayName}</span>
                 <span className="truncate text-xs text-sidebar-foreground/70">
                   {email}
                 </span>
