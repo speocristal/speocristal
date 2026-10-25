@@ -1,0 +1,16 @@
+/*
+ * Utilitati Tailwind DOAR pentru /admin (incarcat din admin/layout.tsx).
+ * globals.css exclude sursele admin, deci CSS-ul public ramane mai mic.
+ * Daca adaugi cod admin in alt director, adauga-l si aici cu @source.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "../theme.css";
+
+@source "./";
+@source "../../components/admin-ui";
+@source "../../components/ui";
+@source "../../lib/admin";
