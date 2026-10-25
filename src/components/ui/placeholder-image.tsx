@@ -43,7 +43,14 @@ export function PlaceholderImage({
           alt={alt}
           fill
           sizes={sizes}
+          quality={75}
           priority={priority}
+          loading={priority ? undefined : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
+          placeholder={typeof src === "object" && "blurDataURL" in src ? "blur" : undefined}
+          blurDataURL={
+            typeof src === "object" && "blurDataURL" in src ? src.blurDataURL : undefined
+          }
           className={cn("object-cover", imageClassName)}
         />
       ) : null}

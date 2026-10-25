@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DeferredPlaceholderImage } from "@/components/ui/deferred-placeholder-image";
 import { PlaceholderImage } from "@/components/ui/placeholder-image";
 import { DesktopOnlyPhoto } from "./DesktopOnlyPhoto";
 import { photos } from "./photos";
@@ -69,7 +70,7 @@ export function Manifesto() {
             data-home-reveal="photo"
             className="relative min-h-[290px] overflow-hidden rounded-[1.75rem] sm:col-span-5 sm:min-h-[470px]"
           >
-            <PlaceholderImage
+            <DeferredPlaceholderImage
               src={photos.initiere}
               tone="forest"
               alt="Participanți la o ieșire de inițiere în speologie"

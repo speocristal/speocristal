@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -15,8 +16,8 @@ const CLEAR_PROPS = "opacity,transform";
 /** `[data-home-reveal]` match-uiește și `data-home-reveal="photo"` — fotografiile rămân afară. */
 const TEXT_REVEAL = "[data-home-reveal]:not([data-home-reveal='photo'])";
 
-/** Fără translate — evită overflow orizontal și „fleacărit” în grid-uri. */
-const SCROLL_FROM = { immediateRender: true, clearProps: CLEAR_PROPS } as const;
+/** Fără opacity inline înainte de trigger — altfel mismatch la hidratare (React vs GSAP). */
+const SCROLL_FROM = { immediateRender: false, clearProps: CLEAR_PROPS } as const;
 
 function fadeInOnScroll(
   targets: gsap.DOMTarget,
@@ -38,98 +39,114 @@ function fadeInOnScroll(
 }
 
 export function HomeMotion({ homePage = false }: HomeMotionProps) {
+  const [motionReady, setMotionReady] = useState(false);
+
+  useEffect(() => {
+    setMotionReady(true);
+  }, []);
+
   useGSAP(() => {
+    if (!motionReady) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    if (!homePage) {
-      gsap.from("[data-hero-reveal]", {
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.1,
-        ease: "power3.out",
-        clearProps: CLEAR_PROPS,
+    let cancelled = false;
+    let ctx: gsap.Context | undefined;
+
+    const frame = requestAnimationFrame(() => {
+      if (cancelled) return;
+
+      ctx = gsap.context(() => {
+        if (!homePage) {
+          gsap.from("[data-hero-reveal]", {
+            opacity: 0,
+            duration: 0.85,
+            stagger: 0.1,
+            ease: "power3.out",
+            clearProps: CLEAR_PROPS,
+          });
+
+          gsap.utils.toArray<HTMLElement>(TEXT_REVEAL).forEach((element) => {
+            fadeInOnScroll(element, { start: "top 90%" });
+          });
+          return;
+        }
+
+        gsap.from("header [data-hero-reveal]", {
+          opacity: 0,
+          duration: 0.75,
+          ease: "power3.out",
+          clearProps: CLEAR_PROPS,
+        });
+
+        const heroMedia = gsap.matchMedia();
+        heroMedia.add("(prefers-reduced-motion: no-preference)", () => {
+          const canScaleHeroMedia = !(
+            window.matchMedia("(hover: none) and (pointer: coarse)").matches
+          );
+          if (!canScaleHeroMedia) return;
+          gsap.from("#acasa [data-hero-media]", {
+            scale: 1.07,
+            duration: 1.8,
+            ease: "power2.out",
+            clearProps: "transform",
+          });
+        });
+        gsap.from("#acasa [data-hero-reveal]", {
+          opacity: 0,
+          duration: 0.95,
+          stagger: 0.14,
+          delay: 0.12,
+          ease: "power3.out",
+          clearProps: CLEAR_PROPS,
+        });
+
+        fadeInOnScroll(`#despre ${TEXT_REVEAL}`, {
+          trigger: "#despre",
+          start: "top 82%",
+          stagger: 0.09,
+          duration: 0.75,
+        });
+
+        fadeInOnScroll(`#galerie ${TEXT_REVEAL}`, {
+          trigger: "#galerie",
+          start: "top 80%",
+          stagger: 0.1,
+          duration: 0.85,
+        });
+
+        fadeInOnScroll("#sponsori > [data-home-reveal]", {
+          trigger: "#sponsori",
+          start: "top 76%",
+        });
+        fadeInOnScroll("#sponsori [data-sponsors-carousel]", {
+          trigger: "#sponsori",
+          start: "top 82%",
+        });
+
+        fadeInOnScroll(`#intrebari ${TEXT_REVEAL}`, {
+          trigger: "#intrebari",
+          start: "top 85%",
+          stagger: 0.08,
+        });
+
+        gsap.utils.toArray<HTMLElement>(`footer ${TEXT_REVEAL}`).forEach((element) => {
+          fadeInOnScroll(element, { start: "top 90%" });
+        });
+
+        requestAnimationFrame(() => ScrollTrigger.refresh());
+
+        return () => {
+          heroMedia.revert();
+        };
       });
-
-      gsap.utils.toArray<HTMLElement>(TEXT_REVEAL).forEach((element) => {
-        fadeInOnScroll(element, { start: "top 90%" });
-      });
-      return;
-    }
-
-    gsap.from("header [data-hero-reveal]", {
-      opacity: 0,
-      duration: 0.75,
-      ease: "power3.out",
-      clearProps: CLEAR_PROPS,
     });
-
-    const heroMedia = gsap.matchMedia();
-    heroMedia.add("(prefers-reduced-motion: no-preference)", () => {
-      const canScaleHeroMedia = !(
-        window.matchMedia("(hover: none) and (pointer: coarse)").matches
-      );
-      if (!canScaleHeroMedia) return;
-      gsap.from("#acasa [data-hero-media]", {
-        scale: 1.07,
-        duration: 1.8,
-        ease: "power2.out",
-        clearProps: "transform",
-      });
-    });
-    gsap.from("#acasa [data-hero-reveal]", {
-      opacity: 0,
-      duration: 0.95,
-      stagger: 0.14,
-      delay: 0.12,
-      ease: "power3.out",
-      clearProps: CLEAR_PROPS,
-    });
-
-    fadeInOnScroll(`#despre ${TEXT_REVEAL}`, {
-      trigger: "#despre",
-      start: "top 82%",
-      stagger: 0.09,
-      duration: 0.75,
-    });
-
-    fadeInOnScroll("#explorare [data-panel-content]", {
-      trigger: "#explorare",
-      start: "top 75%",
-      stagger: 0.12,
-    });
-
-    fadeInOnScroll(`#galerie ${TEXT_REVEAL}`, {
-      trigger: "#galerie",
-      start: "top 80%",
-      stagger: 0.1,
-      duration: 0.85,
-    });
-
-    fadeInOnScroll("#sponsori > [data-home-reveal]", {
-      trigger: "#sponsori",
-      start: "top 76%",
-    });
-    fadeInOnScroll("#sponsori [data-sponsors-carousel]", {
-      trigger: "#sponsori",
-      start: "top 82%",
-    });
-
-    fadeInOnScroll(`#intrebari ${TEXT_REVEAL}`, {
-      trigger: "#intrebari",
-      start: "top 85%",
-      stagger: 0.08,
-    });
-
-    gsap.utils.toArray<HTMLElement>(`footer ${TEXT_REVEAL}`).forEach((element) => {
-      fadeInOnScroll(element, { start: "top 90%" });
-    });
-
-    requestAnimationFrame(() => ScrollTrigger.refresh());
 
     return () => {
-      heroMedia.revert();
+      cancelled = true;
+      cancelAnimationFrame(frame);
+      ctx?.revert();
     };
-  }, { dependencies: [homePage] });
+  }, { dependencies: [homePage, motionReady] });
 
   return null;
 }

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Expand } from "lucide-react";
 import { Dialog } from "@/components/ui/dialog";
+import { InView } from "@/components/ui/in-view";
 import { PlaceholderImage } from "@/components/ui/placeholder-image";
 import { Container } from "./Container";
 import { GALLERY } from "./data";
@@ -129,7 +130,16 @@ export function Gallery() {
           </p>
         </div>
 
-        <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(310px,.7fr)] lg:gap-5">
+        <InView
+          rootMargin="400px 0px"
+          className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(310px,.7fr)] lg:gap-5"
+          placeholder={
+            <div
+              className="min-h-[440px] rounded-[1.75rem] bg-[#293328]/10 sm:min-h-[620px] lg:min-h-[700px]"
+              aria-hidden
+            />
+          }
+        >
           <button
             type="button"
             onClick={() => setActiveId(selectedImage.id)}
@@ -179,7 +189,7 @@ export function Gallery() {
               </div>
             </div>
           </div>
-        </div>
+        </InView>
 
         <Dialog.Root
           open={activeId !== null}

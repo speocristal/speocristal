@@ -29,8 +29,10 @@ export function PublicStorageImage({
         alt={alt}
         fill
         sizes={sizes}
+        quality={75}
         priority={priority}
         loading={priority ? undefined : (loading ?? "lazy")}
+        fetchPriority={priority ? "high" : "auto"}
         className={cn("object-cover", className)}
       />
     );

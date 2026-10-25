@@ -17,6 +17,7 @@ import {
 } from "@/lib/evenimente";
 import { getEvenimentByParam, getEvenimentePublic } from "@/lib/evenimente-data";
 import { getPaginaHero } from "@/lib/pagini-hero-data";
+import { optimizeArticolContinutHtml } from "@/lib/public-html-images";
 
 export const revalidate = 3600;
 
@@ -130,7 +131,9 @@ export default async function EvenimentDetailPage({ params }: PageParams) {
             <div
               data-home-reveal
               className="articol-continut mx-auto max-w-6xl text-base leading-8 text-[#3f4a3c] sm:text-lg"
-              dangerouslySetInnerHTML={{ __html: entry.descriere }}
+              dangerouslySetInnerHTML={{
+                __html: optimizeArticolContinutHtml(entry.descriere),
+              }}
             />
           </div>
         </article>

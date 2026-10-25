@@ -23,6 +23,8 @@ function SponsorCardContent({ sponsor }: { sponsor: HomeSponsorItem }) {
               alt=""
               fill
               sizes="140px"
+              quality={75}
+              loading="lazy"
               className="object-contain object-center transition-opacity duration-300 group-hover:opacity-90"
             />
           </div>

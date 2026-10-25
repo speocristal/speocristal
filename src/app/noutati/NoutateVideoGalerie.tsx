@@ -162,7 +162,7 @@ export function NoutateVideoGalerie({
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- thumbnail YouTube */}
               <img
-                src={youtubeThumbnailUrl(item.id)}
+                src={youtubeThumbnailUrl(item.id, "mqdefault")}
                 alt={item.descriere || `${titlu} – video ${index + 1}`}
                 loading="lazy"
                 className="aspect-video size-full cursor-pointer object-cover transition-transform duration-500 group-hover:scale-[1.02]"

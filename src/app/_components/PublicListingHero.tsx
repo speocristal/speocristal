@@ -104,7 +104,7 @@ export function PublicListingHero({ slug, hero, headingId }: PublicListingHeroPr
         alt={hero.imagine_alt}
         className="absolute inset-0 size-full"
         imageClassName={variant.imageClassName}
-        sizes="100vw"
+        sizes="(max-width: 1920px) 100vw, 1920px"
       />
       <div aria-hidden className={`absolute inset-0 ${variant.gradientClass}`} />
       <div className="relative mx-auto flex min-h-[620px] max-w-7xl flex-col justify-between px-6 pb-9 pt-32 sm:min-h-[680px] sm:px-10 sm:pb-12 sm:pt-40 lg:px-14">

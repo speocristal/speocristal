@@ -20,6 +20,7 @@ import {
 } from "@/lib/noutati";
 import { getPesteriForNoutate } from "@/lib/noutati-pesteri-data";
 import { galerieVideoFromDb } from "@/lib/galerie-video";
+import { optimizeArticolContinutHtml } from "@/lib/public-html-images";
 import { getNoutateByParam, getNoutatiEntries } from "@/lib/noutati-data";
 import { NoutateGalerie } from "../NoutateGalerie";
 import { NoutateVideoGalerie } from "../NoutateVideoGalerie";
@@ -90,7 +91,9 @@ export default async function NoutatePage({ params }: PageProps<"/noutati/[id]">
             <div
               data-home-reveal
               className="articol-continut mx-auto max-w-6xl text-base leading-8 text-[#3f4a3c] sm:text-lg"
-              dangerouslySetInnerHTML={{ __html: entry.continut }}
+              dangerouslySetInnerHTML={{
+                __html: optimizeArticolContinutHtml(entry.continut),
+              }}
             />
 
             {galerieUrls.length > 0 ? (

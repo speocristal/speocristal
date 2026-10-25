@@ -1,11 +1,6 @@
 import type { Metadata } from "next";
-import {
-  Faq,
-  Gallery,
-  HorizontalImage,
-  Manifesto,
-  Sponsors,
-} from "./_homeComponents";
+import { Faq, Manifesto, Sponsors } from "./_homeComponents";
+import { HomeDeferredSections } from "./_homeComponents/HomeDeferredSections";
 import { PublicHomeHero } from "./_components/PublicHomeHero";
 import { NewArticleNotice } from "./_components/NewArticleNotice";
 import { HomeFooter } from "./_homeComponents/HomeFooter";
@@ -43,8 +38,7 @@ export default async function Home() {
       <main id="continut" className="w-full min-w-0 overflow-x-clip">
         <PublicHomeHero hero={hero} />
         <Manifesto />
-        <HorizontalImage />
-        <Gallery />
+        <HomeDeferredSections />
         <Sponsors sponsors={sponsors} />
         <Faq items={faqItems} />
       </main>

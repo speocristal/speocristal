@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { PublicStorageImage } from "@/app/_components/PublicStorageImage";
 import { Dialog } from "@/components/ui/dialog";
+import { isOptimizableMediaImageUrl } from "@/lib/storage-images";
 
 type NoutateGalerieProps = {
   urls: string[];
@@ -43,13 +45,22 @@ function Lightbox({
           </Dialog.Close>
         </div>
         <Dialog.Description className="sr-only">{label}</Dialog.Description>
-        <div className="overflow-hidden rounded-xl bg-ink-900/5">
-          {/* eslint-disable-next-line @next/next/no-img-element -- dimensiuni necunoscute, storage */}
-          <img
-            src={url}
-            alt={label}
-            className="mx-auto max-h-[min(75vh,900px)] w-full object-contain"
-          />
+        <div className="relative mx-auto h-[min(75vh,900px)] w-full overflow-hidden rounded-xl bg-ink-900/5">
+          {isOptimizableMediaImageUrl(url) ? (
+            <PublicStorageImage
+              src={url}
+              alt={label}
+              sizes="(max-width: 1024px) 92vw, 900px"
+              className="object-contain"
+            />
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element -- URL extern
+            <img
+              src={url}
+              alt={label}
+              className="mx-auto size-full max-h-[min(75vh,900px)] object-contain"
+            />
+          )}
         </div>
         {urls.length > 1 ? (
           <div className="mt-3 flex items-center justify-between">
@@ -95,13 +106,23 @@ function MosaicTile({
       onClick={onClick}
       className={`group relative min-h-0 cursor-pointer overflow-hidden bg-ink-900/5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-900 focus-visible:ring-offset-2 focus-visible:ring-offset-paper-100 ${className ?? ""}`}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element -- dimensiuni necunoscute, storage */}
-      <img
-        src={url}
-        alt={alt}
-        loading="lazy"
-        className={`size-full cursor-pointer transition-transform duration-500 group-hover:scale-[1.03] ${containImage ? "bg-[#e7e9df] object-contain" : "object-cover"}`}
-      />
+      {isOptimizableMediaImageUrl(url) ? (
+        <PublicStorageImage
+          src={url}
+          alt={alt}
+          loading="lazy"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className={`cursor-pointer transition-transform duration-500 group-hover:scale-[1.03] ${containImage ? "bg-[#e7e9df] object-contain" : "object-cover"}`}
+        />
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element -- URL extern
+        <img
+          src={url}
+          alt={alt}
+          loading="lazy"
+          className={`size-full cursor-pointer transition-transform duration-500 group-hover:scale-[1.03] ${containImage ? "bg-[#e7e9df] object-contain" : "object-cover"}`}
+        />
+      )}
       {overlayLabel ? (
         <span
           aria-hidden

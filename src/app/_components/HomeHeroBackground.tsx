@@ -66,6 +66,7 @@ export function HomeHeroBackground({ posterAlt }: HomeHeroBackgroundProps) {
           fill
           priority
           sizes="100vw"
+          quality={75}
           className={mediaClass}
         />
       </div>
@@ -84,7 +85,7 @@ export function HomeHeroBackground({ posterAlt }: HomeHeroBackgroundProps) {
         muted
         loop
         playsInline
-        preload="auto"
+        preload="metadata"
         poster={HOME_HERO_POSTER_SRC}
         aria-hidden
         src={HOME_HERO_VIDEO_SRC}

@@ -2,21 +2,22 @@ import dorelBorodan from "@/assets/imgs/dorel-borodan.jpg";
 import gaborHalasi from "@/assets/imgs/gabor-halasi.jpg";
 import initiere from "@/assets/imgs/initiere1.jpg";
 import poza1 from "@/assets/imgs/poza1.jpg";
-import poza2 from "@/assets/imgs/poza2.png";
+import poza2 from "@/assets/imgs/poza2.webp";
 import stagiu from "@/assets/imgs/stagiu.jpg";
 
-function unsplash(id: string, width = 1600) {
-  return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${width}&q=80`;
+/** Lățime potrivită pentru next/image — evită descărcarea surselor Unsplash la 2400px+. */
+function unsplash(id: string, width = 1400) {
+  return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${width}&q=75`;
 }
 
 export const photos = {
   hero: poza1,
   heroEndPanel: poza2,
-  heroCaveMouth: unsplash("1659990506443-02edbe5eca8c", 2400),
-  caver: unsplash("1509812651439-b510159830c4", 2400),
-  caverSilhouette: unsplash("1516472151647-6900f65d8975", 2000),
-  caverFlare: unsplash("1507707161256-bbcd7fe3359e", 2000),
-  caveDiver: unsplash("1704771194257-8d722d28eae4", 2000),
+  heroCaveMouth: unsplash("1659990506443-02edbe5eca8c", 1600),
+  caver: unsplash("1509812651439-b510159830c4", 1600),
+  caverSilhouette: unsplash("1516472151647-6900f65d8975", 1400),
+  caverFlare: unsplash("1507707161256-bbcd7fe3359e", 1400),
+  caveDiver: unsplash("1704771194257-8d722d28eae4", 1400),
   caveEntrance: unsplash("1714829732325-e0a0992cc936"),
   caveForestRiver: unsplash("1667759866418-133ad05eb6ee"),
   stalactites: unsplash("1768189870334-14f3277f6187"),

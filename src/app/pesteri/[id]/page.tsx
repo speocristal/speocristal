@@ -19,6 +19,7 @@ import { PesteraHeroSpecs } from "@/app/_components/PesteraHeroSpecs";
 import { PublicArticleHero } from "@/app/_components/PublicArticleHero";
 import { getNoutatiForPestera } from "@/lib/noutati-pesteri-data";
 import { galerieVideoFromDb } from "@/lib/galerie-video";
+import { optimizeArticolContinutHtml } from "@/lib/public-html-images";
 import { getPesteraByParam } from "@/lib/pesteri-data";
 
 export const revalidate = 3600;
@@ -99,7 +100,9 @@ export default async function PesteraPage({ params }: PageProps<"/pesteri/[id]">
             <div
               data-home-reveal
               className="articol-continut text-base leading-8 text-[#3f4a3c] sm:text-lg"
-              dangerouslySetInnerHTML={{ __html: entry.descriere }}
+              dangerouslySetInnerHTML={{
+                __html: optimizeArticolContinutHtml(entry.descriere),
+              }}
             />
             {galerieUrls.length > 0 ? (
               <div data-home-reveal="photo" className="mt-16">

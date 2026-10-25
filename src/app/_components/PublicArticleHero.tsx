@@ -24,7 +24,7 @@ export function PublicArticleHero({ coverSrc, children, className }: PublicArtic
               src={coverSrc}
               alt=""
               priority
-              sizes="100vw"
+              sizes="(max-width: 1280px) 100vw, 1280px"
               className="object-center"
             />
           </div>

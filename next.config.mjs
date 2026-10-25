@@ -11,6 +11,9 @@ try {
 const nextConfig = {
   reactCompiler: true,
   images: {
+    /** Cache CDN / browser pentru variantele optimizate (Hostinger + R2). */
+    minimumCacheTTL: 60 * 60 * 24 * 31,
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
       {
         protocol: "https",

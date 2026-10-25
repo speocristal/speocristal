@@ -15,6 +15,7 @@ import {
 } from "@/lib/istorie";
 import { getIstorieEntries, getIstorieIntroSection } from "@/lib/istorie-data";
 import { isEmptyNoutateHtml } from "@/lib/noutati-html";
+import { optimizeArticolContinutHtml } from "@/lib/public-html-images";
 import { CaveBackdrop } from "@/components/ui/cave-backdrop";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -99,7 +100,9 @@ export default async function IstoriePage() {
                     <span aria-hidden className="mb-8 block h-1 w-12 rounded-full bg-[#789268]" />
                     <div
                       className="articol-continut text-[1.05rem] leading-[1.85] text-[#3f4a3c] sm:text-[1.12rem]"
-                      dangerouslySetInnerHTML={{ __html: introHtml }}
+                      dangerouslySetInnerHTML={{
+                        __html: optimizeArticolContinutHtml(introHtml),
+                      }}
                     />
                   </div>
                 </div>
@@ -143,7 +146,9 @@ export default async function IstoriePage() {
                         {html ? (
                           <div
                             className="articol-continut max-w-[72ch] text-[1.02rem] leading-[1.85] text-[#3f4a3c] sm:text-[1.08rem]"
-                            dangerouslySetInnerHTML={{ __html: html }}
+                            dangerouslySetInnerHTML={{
+                              __html: optimizeArticolContinutHtml(html),
+                            }}
                           />
                         ) : null}
                         {entry.galerie.length > 0 ? (
