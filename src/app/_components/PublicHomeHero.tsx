@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
+import { PrefetchOnIntentLink } from "@/app/_components/PrefetchOnIntentLink";
 import { HomeHeroVideoLayer } from "@/app/_components/HomeHeroVideoLayer";
 import {
   HOME_HERO_POSTER_PATH,
@@ -28,9 +28,9 @@ function CtaLink({
 
   if (href.startsWith("/")) {
     return (
-      <Link href={href} className={className}>
+      <PrefetchOnIntentLink href={href} className={className}>
         {children}
-      </Link>
+      </PrefetchOnIntentLink>
     );
   }
 
