@@ -1,6 +1,8 @@
 import dorelBorodan from "@/assets/imgs/dorel-borodan.jpg";
 import gaborHalasi from "@/assets/imgs/gabor-halasi.jpg";
 import initiere from "@/assets/imgs/initiere1.jpg";
+import poza1 from "@/assets/imgs/poza1.jpg";
+import poza2 from "@/assets/imgs/poza2.png";
 import stagiu from "@/assets/imgs/stagiu.jpg";
 
 function unsplash(id: string, width = 1600) {
@@ -8,7 +10,8 @@ function unsplash(id: string, width = 1600) {
 }
 
 export const photos = {
-  hero: unsplash("1510256506868-484d0db06ee2", 2400),
+  hero: poza1,
+  heroEndPanel: poza2,
   heroCaveMouth: unsplash("1659990506443-02edbe5eca8c", 2400),
   caver: unsplash("1509812651439-b510159830c4", 2400),
   caverSilhouette: unsplash("1516472151647-6900f65d8975", 2000),

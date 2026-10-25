@@ -72,7 +72,7 @@ function ValuesPanel() {
 
 function EndPanel() {
   return <article data-exploration-panel="end" className="relative isolate min-h-[520px] w-full shrink-0 overflow-hidden bg-[#423625] text-white sm:min-h-[620px]">
-    <PlaceholderImage src={photos.heroCaveMouth} tone="forest" alt="Priveliște spre pădure din gura unei peșteri" className="absolute inset-0 size-full" sizes="100vw" />
+    <PlaceholderImage src={photos.heroEndPanel} tone="forest" alt="Peisaj montan la apus — următoarea aventură" className="absolute inset-0 size-full" sizes="100vw" />
     <div className="absolute inset-0 bg-gradient-to-r from-[#241d17]/85 via-[#241d17]/35 to-[#241d17]/15" />
     <div data-panel-content className="relative flex h-full flex-col justify-between px-6 py-12 sm:px-12 lg:px-20"><p className="text-xs font-bold uppercase tracking-[.2em] text-[#ece4b5]">Mai departe, împreună</p><div><h2 className="max-w-[11ch] text-5xl font-semibold leading-[.94] tracking-[-.07em] sm:text-7xl">Următoarea aventură începe aici.</h2><Link href="/contact" className="mt-8 inline-flex min-h-12 items-center rounded-full bg-white px-6 text-sm font-bold text-[#292c23] transition hover:bg-[#e6e7d0]">Scrie-ne <span aria-hidden className="ml-5">↗</span></Link></div><p className="text-sm text-white/80">Clubul de Speologie Cristal Oradea</p></div>
   </article>;
