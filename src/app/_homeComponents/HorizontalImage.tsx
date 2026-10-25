@@ -2,16 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { DeferredPlaceholderImage } from "@/components/ui/deferred-placeholder-image";
 import { PlaceholderImage } from "@/components/ui/placeholder-image";
 import { PRACTICES } from "./data";
 import { photos } from "./photos";
 import { useDesktopImages } from "./useDesktopImages";
-
-if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
 
 function ImagePanel() {
   return <article id="explorare" data-exploration-panel="intro" className="relative isolate min-h-[540px] w-full shrink-0 overflow-hidden bg-[#24291e] text-white sm:min-h-[620px]">
@@ -130,67 +125,30 @@ export function HorizontalImage() {
     window.dispatchEvent(new CustomEvent("speocristal:home-deferred"));
   }, [motionReady]);
 
-  useGSAP(() => {
+  useEffect(() => {
     if (!motionReady) return;
     const wrapper = wrapperRef.current;
     const track = trackRef.current;
     if (!wrapper || !track) return;
 
+    const mq = window.matchMedia(
+      "(min-width: 1024px) and (min-height: 480px) and (prefers-reduced-motion: no-preference)",
+    );
+    if (!mq.matches) return;
+
+    let cleanup: (() => void) | undefined;
     let cancelled = false;
-    let ctx: gsap.Context | undefined;
-    let onWindowLoad: (() => void) | undefined;
 
-    const frame = requestAnimationFrame(() => {
+    void import("./horizontal-image-scroll").then(({ bindHorizontalExplorationScroll }) => {
       if (cancelled) return;
-      ctx = gsap.context(() => setup(), wrapper);
+      cleanup = bindHorizontalExplorationScroll(wrapper, track);
     });
-
-    function setup() {
-    const media = gsap.matchMedia();
-    const refreshScroll = () => {
-      requestAnimationFrame(() => ScrollTrigger.refresh());
-    };
-
-    media.add("(min-width: 1024px) and (min-height: 480px) and (prefers-reduced-motion: no-preference)", () => {
-      const distance = () => Math.max(0, track!.scrollWidth - track!.parentElement!.clientWidth);
-      const tween = gsap.to(track!, {
-        x: () => -distance(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: wrapper!,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: true,
-          invalidateOnRefresh: true,
-        },
-      });
-      refreshScroll();
-      return () => {
-        tween.scrollTrigger?.kill();
-        tween.kill();
-        gsap.set(track!, { clearProps: "transform,x" });
-      };
-    });
-    wrapper!.querySelectorAll("img").forEach((img) => {
-      if (img.complete) {
-        return;
-      }
-      img.addEventListener("load", refreshScroll, { once: true });
-    });
-    onWindowLoad = refreshScroll;
-    window.addEventListener("load", onWindowLoad);
-    refreshScroll();
-    }
 
     return () => {
       cancelled = true;
-      cancelAnimationFrame(frame);
-      ctx?.revert();
-      if (onWindowLoad) {
-        window.removeEventListener("load", onWindowLoad);
-      }
+      cleanup?.();
     };
-  }, { scope: wrapperRef, dependencies: [motionReady] });
+  }, [motionReady]);
 
   return <section ref={wrapperRef} className="home-exploration relative w-full overflow-x-clip bg-[#f5f3ed]" aria-label="Explorare, inițiere și viața clubului">
     <div className="home-exploration-viewport @container top-0 w-full overflow-x-clip">
