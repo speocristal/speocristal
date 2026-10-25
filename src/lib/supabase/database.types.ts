@@ -422,6 +422,7 @@ export type Database = {
           extensie_m: number | null;
           altitudine_absoluta_m: number | null;
           altitudine_relativa_m: number | null;
+          ordine: number;
           created_at: string;
           updated_at: string;
         };
@@ -442,6 +443,7 @@ export type Database = {
           extensie_m?: number | null;
           altitudine_absoluta_m?: number | null;
           altitudine_relativa_m?: number | null;
+          ordine?: number;
           created_at?: string;
           updated_at?: string;
         };
@@ -462,6 +464,7 @@ export type Database = {
           extensie_m?: number | null;
           altitudine_absoluta_m?: number | null;
           altitudine_relativa_m?: number | null;
+          ordine?: number;
           created_at?: string;
           updated_at?: string;
         };

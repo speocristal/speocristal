@@ -9,7 +9,8 @@ export async function getPesteriEntries(): Promise<PesteraEntry[]> {
   const { data, error } = await supabase
     .from("pesteri")
     .select("*")
-    .order("titlu", { ascending: true });
+    .order("ordine", { ascending: true })
+    .order("id", { ascending: true });
 
   if (error) {
     throw new Error(`Nu s-au putut încărca peșterile: ${error.message}`);
@@ -24,6 +25,22 @@ export async function getPesteriEntriesPage(
 ) {
   const all = await getPesteriEntries();
   return paginatePublicList(all, offset, limit);
+}
+
+export async function getNextPesteraOrdine(): Promise<number> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("pesteri")
+    .select("ordine")
+    .order("ordine", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(`Nu s-a putut determina ordinea: ${error.message}`);
+  }
+
+  return (data?.ordine ?? 0) + 1;
 }
 
 export async function getPesteraEntryById(id: number): Promise<PesteraEntry | null> {

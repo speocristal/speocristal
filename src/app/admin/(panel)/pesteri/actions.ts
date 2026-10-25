@@ -12,6 +12,7 @@ import {
 } from "@/lib/pesteri";
 import { isEmptyNoutateHtml, sanitizeNoutateHtml } from "@/lib/noutati-html";
 import { isAllowedPublicImageUrl } from "@/lib/storage-images";
+import { getNextPesteraOrdine } from "@/lib/pesteri-data";
 import { createClient } from "@/lib/supabase/server";
 import { PESTERI_METRI_MAX } from "@/lib/pesteri-specs";
 import { isYoutubeVideoId } from "@/lib/youtube";
@@ -236,7 +237,17 @@ export async function createPesteraEntry(
   }
 
   const supabase = await createClient();
-  const { error } = await supabase.from("pesteri").insert(parsed.data);
+  let ordine: number;
+  try {
+    ordine = await getNextPesteraOrdine();
+  } catch (err) {
+    return {
+      values: parsed.values,
+      error: err instanceof Error ? err.message : "Nu s-a putut determina ordinea.",
+    };
+  }
+
+  const { error } = await supabase.from("pesteri").insert({ ...parsed.data, ordine });
 
   if (error) {
     return {
@@ -247,6 +258,56 @@ export async function createPesteraEntry(
 
   revalidatePesteri();
   redirect(`${PESTERI_ADMIN_PATH}?adminToast=pestera-created`);
+}
+
+export type ReorderPesteriState = { error?: string } | undefined;
+
+export async function reorderPesteriAction(orderedIds: number[]): Promise<ReorderPesteriState> {
+  await requireModeratorPanel();
+
+  if (!orderedIds.length) {
+    return { error: "Lista de ordine este goală." };
+  }
+
+  if (!orderedIds.every((id) => Number.isInteger(id) && id > 0)) {
+    return { error: "Id-uri invalide în lista de ordine." };
+  }
+
+  if (new Set(orderedIds).size !== orderedIds.length) {
+    return { error: "Lista de ordine conține duplicate." };
+  }
+
+  const supabase = await createClient();
+  const { data: rows, error: fetchError } = await supabase.from("pesteri").select("id");
+
+  if (fetchError) {
+    return { error: `Nu s-au putut încărca peșterile: ${fetchError.message}` };
+  }
+
+  const existingIds = new Set((rows ?? []).map((row) => row.id));
+  if (existingIds.size !== orderedIds.length) {
+    return { error: "Lista de ordine nu corespunde peșterilor existente." };
+  }
+
+  for (const id of orderedIds) {
+    if (!existingIds.has(id)) {
+      return { error: "Lista de ordine conține id-uri necunoscute." };
+    }
+  }
+
+  const updates = await Promise.all(
+    orderedIds.map((id, index) =>
+      supabase.from("pesteri").update({ ordine: index + 1 }).eq("id", id),
+    ),
+  );
+
+  const failed = updates.find((result) => result.error);
+  if (failed?.error) {
+    return { error: `Nu s-a putut salva ordinea: ${failed.error.message}` };
+  }
+
+  revalidatePesteri();
+  return {};
 }
 
 export async function updatePesteraEntry(
