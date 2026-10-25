@@ -46,7 +46,8 @@ export function NewArticleNotice({ article }: { article: { id: number; slug: str
       data-news-notice
       role="status"
       aria-label="Noutate publicată recent"
-      className="site-header-glass fixed bottom-3 right-3 z-40 w-[min(20rem,calc(100vw-1.5rem))] rounded-[1.15rem] p-3 text-white motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-3 sm:bottom-5 sm:right-5 sm:w-[20rem] sm:p-3.5"
+      // `before:hidden` scoate SVG-ul noise: altfel cardul e numărat ca „imagine” LCP (apare târziu → LCP ~9s pe mobil).
+      className="site-header-glass fixed bottom-3 right-3 z-40 w-[min(20rem,calc(100vw-1.5rem))] rounded-[1.15rem] p-3 text-white before:hidden motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-3 sm:bottom-5 sm:right-5 sm:w-[20rem] sm:p-3.5"
     >
       <div className="flex items-stretch gap-3">
         <span className="flex w-11 shrink-0 items-center justify-center rounded-[0.8rem] border border-white/20 bg-white/15 text-white">
