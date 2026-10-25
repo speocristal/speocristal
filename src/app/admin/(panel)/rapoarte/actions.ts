@@ -21,6 +21,7 @@ import {
 } from "@/lib/rapoarte-tura-pesteri-club-data";
 import { PESTERI_CLUB_ADMIN_PATH } from "@/lib/pesteri-club";
 import { createClient } from "@/lib/supabase/server";
+import { isYoutubeVideoId } from "@/lib/youtube";
 import type { TablesInsert } from "@/lib/supabase/database.types";
 
 type FieldName =
@@ -41,6 +42,7 @@ type FieldName =
   | "fisaEchipare"
   | "galerie"
   | "galerieSedinta"
+  | "videouriYoutube"
   | "pesteriClubIds"
   | "driveUrl";
 
@@ -62,6 +64,7 @@ export type RaportTuraFormValues = {
   fisaEchipare: string;
   galerie: string[];
   galerieSedinta: string[];
+  videouriYoutube: string[];
   pesteriClubIds: number[];
   driveUrl: string;
 };
@@ -113,6 +116,7 @@ function parseRaportTuraForm(formData: FormData) {
     fisaEchipare: String(formData.get("fisaEchipare") ?? "").trim(),
     galerie: formData.getAll("galerie").map(String).filter(Boolean),
     galerieSedinta: formData.getAll("galerieSedinta").map(String).filter(Boolean),
+    videouriYoutube: formData.getAll("videouriYoutube").map(String).filter(Boolean),
     pesteriClubIds: formData
       .getAll("pesteriClubIds")
       .map((value) => Number(value))
@@ -221,6 +225,13 @@ function parseRaportTuraForm(formData: FormData) {
     fieldErrors.galerieSedinta = "Raportul de ședință conține o adresă de imagine nepermisă.";
   }
 
+  const videouriYoutube = [...new Set(values.videouriYoutube)];
+  if (videouriYoutube.length > RAPOARTE_TURA_LIMITS.videouriYoutube) {
+    fieldErrors.videouriYoutube = `Poți adăuga cel mult ${RAPOARTE_TURA_LIMITS.videouriYoutube} video-uri.`;
+  } else if (!videouriYoutube.every(isYoutubeVideoId)) {
+    fieldErrors.videouriYoutube = "Lista conține un link YouTube invalid.";
+  }
+
   const uniquePesteriClubIds = [...new Set(values.pesteriClubIds)];
   if (uniquePesteriClubIds.length > RAPOARTE_TURA_LIMITS.pesteriClub) {
     fieldErrors.pesteriClubIds = `Poți selecta cel mult ${RAPOARTE_TURA_LIMITS.pesteriClub} peșteri.`;
@@ -259,6 +270,7 @@ function parseRaportTuraForm(formData: FormData) {
           imagine_coperta: null,
           galerie,
           galerie_sedinta: galerieSedinta,
+          videouri_youtube: videouriYoutube,
           drive_url: driveUrl,
         }
       : null;

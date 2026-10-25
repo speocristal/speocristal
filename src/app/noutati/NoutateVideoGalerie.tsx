@@ -3,10 +3,13 @@
 import { useEffect, useState } from "react";
 import { Dialog } from "@/components/ui/dialog";
 import { youtubeEmbedUrl, youtubeThumbnailUrl } from "@/lib/youtube";
+import { cn } from "@/lib/utils";
 
 type NoutateVideoGalerieProps = {
   videoIds: string[];
   titlu: string;
+  showTitle?: boolean;
+  className?: string;
 };
 
 function VideoLightbox({
@@ -76,7 +79,12 @@ function VideoLightbox({
   );
 }
 
-export function NoutateVideoGalerie({ videoIds, titlu }: NoutateVideoGalerieProps) {
+export function NoutateVideoGalerie({
+  videoIds,
+  titlu,
+  showTitle = true,
+  className,
+}: NoutateVideoGalerieProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const goPrev = () => {
@@ -118,14 +126,19 @@ export function NoutateVideoGalerie({ videoIds, titlu }: NoutateVideoGalerieProp
   }
 
   return (
-    <section aria-labelledby="galerie-video" className="mt-14">
-      <h2
-        id="galerie-video"
-        className="text-sm tracking-[0.18em] text-ink-500 uppercase"
-      >
-        Galerie video
-      </h2>
-      <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+    <section
+      aria-labelledby={showTitle ? "galerie-video" : undefined}
+      className={cn(showTitle ? "mt-14" : undefined, className)}
+    >
+      {showTitle ? (
+        <h2
+          id="galerie-video"
+          className="text-sm tracking-[0.18em] text-ink-500 uppercase"
+        >
+          Galerie video
+        </h2>
+      ) : null}
+      <ul className={cn("grid grid-cols-1 gap-3 sm:grid-cols-2", showTitle ? "mt-5" : undefined)}>
         {videoIds.map((id, index) => (
           <li key={id} className="overflow-hidden rounded-xl bg-ink-900/5 shadow-card">
             <button

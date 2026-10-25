@@ -94,6 +94,7 @@ export const RAPOARTE_TURA_LIMITS = {
   /** Imagini în completarea personală a unui membru. */
   completareGalerie: 5,
   galerieSedinta: 5,
+  videouriYoutube: 10,
   pesteriClub: 20,
   driveUrl: 500,
 } as const;

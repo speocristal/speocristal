@@ -5,6 +5,7 @@ import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
 import type { PesteraClubLinkSummary } from "@/lib/rapoarte-tura-pesteri-club-data";
 import { PESTERI_CLUB_ADMIN_PATH } from "@/lib/pesteri-club";
 import { NoutateGalerie } from "@/app/noutati/NoutateGalerie";
+import { NoutateVideoGalerie } from "@/app/noutati/NoutateVideoGalerie";
 import { isEmptyNoutateHtml } from "@/lib/noutati-html";
 import type { RaportTuraCompletareRow } from "@/lib/rapoarte-tura-completari-data";
 import { filterCompletariNotFromIntocmit } from "@/lib/rapoarte-tura-completari-display";
@@ -341,6 +342,20 @@ export function RaportTuraDetail({
               titlu={`${title} — ședință`}
               layout="mosaic"
               showTitle={false}
+            />
+          </section>
+        ) : null}
+
+        {(entry.videouri_youtube?.length ?? 0) > 0 ? (
+          <section className="border-t border-border/60 pt-8">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+              Galerie video
+            </h2>
+            <NoutateVideoGalerie
+              videoIds={entry.videouri_youtube}
+              titlu={title}
+              showTitle={false}
+              className="mt-0"
             />
           </section>
         ) : null}

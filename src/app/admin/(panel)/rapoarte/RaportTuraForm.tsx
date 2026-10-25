@@ -34,6 +34,7 @@ import {
   ParticipantiMembriPicker,
 } from "./MembriRaportPickers";
 import type { MembruPickerOption } from "@/lib/member/picker";
+import { YoutubeVideosEditor } from "@/app/admin/_components/YoutubeVideosEditor";
 
 type RaportTuraFormProps = {
   action: (
@@ -71,6 +72,7 @@ function valuesFromEntry(entry: RaportTuraEntry) {
     fisaEchipare: entry.fisa_echipare ?? "",
     galerie: entry.galerie ?? [],
     galerieSedinta: entry.galerie_sedinta ?? [],
+    videouriYoutube: entry.videouri_youtube ?? [],
     driveUrl: entry.drive_url ?? "",
     pesteriClubIds: [] as number[],
   };
@@ -114,6 +116,7 @@ export function RaportTuraForm({
           fisaEchipare: "",
           galerie: [] as string[],
           galerieSedinta: [] as string[],
+          videouriYoutube: [] as string[],
           driveUrl: "",
           pesteriClubIds: defaultPesteriClubIds,
         });
@@ -419,6 +422,23 @@ export function RaportTuraForm({
             onError={setUploadError}
           />
           {errors?.galerieSedinta ? <FieldError>{errors.galerieSedinta}</FieldError> : null}
+        </Field>
+
+        <Field data-invalid={Boolean(errors?.videouriYoutube) || undefined}>
+          <FieldLabel>Galerie video</FieldLabel>
+          <FieldDescription>
+            Link-uri YouTube (max. {RAPOARTE_TURA_LIMITS.videouriYoutube}) — aceeași galerie ca
+            la noutăți și peșteri.
+          </FieldDescription>
+          <YoutubeVideosEditor
+            key={`videouri-${fieldsKey}`}
+            name="videouriYoutube"
+            defaultValue={values.videouriYoutube}
+            maxVideos={RAPOARTE_TURA_LIMITS.videouriYoutube}
+          />
+          {errors?.videouriYoutube ? (
+            <FieldError>{errors.videouriYoutube}</FieldError>
+          ) : null}
         </Field>
 
         <Field data-invalid={Boolean(errors?.driveUrl) || undefined}>
