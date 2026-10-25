@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { HomeFooter } from "@/app/_homeComponents/HomeFooter";
+import { PublicSiteFooter } from "@/app/_homeComponents/PublicSiteFooter";
 import { HomeHeader } from "@/app/_homeComponents/HomeHeader";
 import { HomeMotion } from "@/app/_homeComponents/HomeMotion";
 import { AlteNoutatiSection } from "@/app/_components/AlteNoutatiSection";
@@ -116,7 +116,7 @@ export default async function NoutatePage({ params }: PageProps<"/noutati/[id]">
           <AlteNoutatiSection noutati={altele} className="mt-20 border-t border-[#cbd2bd] pt-12" />
         </div>
       </main>
-      <HomeFooter />
+      <PublicSiteFooter />
     </div>
   );
 }

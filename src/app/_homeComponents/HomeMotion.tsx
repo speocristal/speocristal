@@ -19,6 +19,62 @@ const TEXT_REVEAL = "[data-home-reveal]:not([data-home-reveal='photo'])";
 /** Fără opacity inline înainte de trigger — altfel mismatch la hidratare (React vs GSAP). */
 const SCROLL_FROM = { immediateRender: false, clearProps: CLEAR_PROPS } as const;
 
+const boundHomeSections = new Set<string>();
+
+function bindHomePageScrollReveals() {
+  bindOnce("despre", () => document.querySelector("#despre"), () => {
+    fadeInOnScroll(`#despre ${TEXT_REVEAL}`, {
+      trigger: "#despre",
+      start: "top 82%",
+      stagger: 0.09,
+      duration: 0.75,
+    });
+  });
+
+  bindOnce("galerie", () => document.querySelector("#galerie"), () => {
+    fadeInOnScroll(`#galerie ${TEXT_REVEAL}`, {
+      trigger: "#galerie",
+      start: "top 80%",
+      stagger: 0.1,
+      duration: 0.85,
+    });
+  });
+
+  bindOnce("sponsori", () => document.querySelector("#sponsori"), () => {
+    fadeInOnScroll("#sponsori > [data-home-reveal]", {
+      trigger: "#sponsori",
+      start: "top 76%",
+    });
+    fadeInOnScroll("#sponsori [data-sponsors-carousel]", {
+      trigger: "#sponsori",
+      start: "top 82%",
+    });
+  });
+
+  bindOnce("intrebari", () => document.querySelector("#intrebari"), () => {
+    fadeInOnScroll(`#intrebari ${TEXT_REVEAL}`, {
+      trigger: "#intrebari",
+      start: "top 85%",
+      stagger: 0.08,
+    });
+  });
+
+  bindOnce("footer", () => document.querySelector("footer"), () => {
+    gsap.utils.toArray<HTMLElement>(`footer ${TEXT_REVEAL}`).forEach((element) => {
+      fadeInOnScroll(element, { start: "top 90%" });
+    });
+  });
+
+  requestAnimationFrame(() => ScrollTrigger.refresh());
+}
+
+function bindOnce(key: string, ready: () => Element | null, bind: () => void) {
+  if (boundHomeSections.has(key)) return;
+  if (!ready()) return;
+  boundHomeSections.add(key);
+  bind();
+}
+
 function fadeInOnScroll(
   targets: gsap.DOMTarget,
   options?: { start?: string; stagger?: number; duration?: number; trigger?: gsap.DOMTarget },
@@ -98,43 +154,14 @@ export function HomeMotion({ homePage = false }: HomeMotionProps) {
           },
         );
 
-        fadeInOnScroll(`#despre ${TEXT_REVEAL}`, {
-          trigger: "#despre",
-          start: "top 82%",
-          stagger: 0.09,
-          duration: 0.75,
-        });
+        bindHomePageScrollReveals();
 
-        fadeInOnScroll(`#galerie ${TEXT_REVEAL}`, {
-          trigger: "#galerie",
-          start: "top 80%",
-          stagger: 0.1,
-          duration: 0.85,
-        });
-
-        fadeInOnScroll("#sponsori > [data-home-reveal]", {
-          trigger: "#sponsori",
-          start: "top 76%",
-        });
-        fadeInOnScroll("#sponsori [data-sponsors-carousel]", {
-          trigger: "#sponsori",
-          start: "top 82%",
-        });
-
-        fadeInOnScroll(`#intrebari ${TEXT_REVEAL}`, {
-          trigger: "#intrebari",
-          start: "top 85%",
-          stagger: 0.08,
-        });
-
-        gsap.utils.toArray<HTMLElement>(`footer ${TEXT_REVEAL}`).forEach((element) => {
-          fadeInOnScroll(element, { start: "top 90%" });
-        });
-
-        requestAnimationFrame(() => ScrollTrigger.refresh());
+        const onDeferred = () => bindHomePageScrollReveals();
+        window.addEventListener("speocristal:home-deferred", onDeferred);
 
         return () => {
           heroEntrance.revert();
+          window.removeEventListener("speocristal:home-deferred", onDeferred);
         };
       });
     });
@@ -143,6 +170,7 @@ export function HomeMotion({ homePage = false }: HomeMotionProps) {
       cancelled = true;
       cancelAnimationFrame(frame);
       ctx?.revert();
+      boundHomeSections.clear();
     };
   }, { dependencies: [homePage, motionReady] });
 

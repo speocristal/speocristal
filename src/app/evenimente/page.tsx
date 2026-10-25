@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EvenimenteListingSection } from "@/app/_components/EvenimenteListingSection";
 import { PublicListingHero } from "@/app/_components/PublicListingHero";
-import { HomeFooter } from "@/app/_homeComponents/HomeFooter";
+import { PublicSiteFooter } from "@/app/_homeComponents/PublicSiteFooter";
 import { HomeHeader } from "@/app/_homeComponents/HomeHeader";
 import { HomeMotion } from "@/app/_homeComponents/HomeMotion";
 import { getEvenimentePublic } from "@/lib/evenimente-data";
@@ -88,7 +88,7 @@ export default async function EvenimentePage() {
           </Link>
         </div>
       </main>
-      <HomeFooter />
+      <PublicSiteFooter />
     </div>
   );
 }

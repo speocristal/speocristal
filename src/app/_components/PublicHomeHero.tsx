@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { preload } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import { HomeHeroVideoLayer } from "@/app/_components/HomeHeroVideoLayer";
@@ -40,12 +39,15 @@ function CtaLink({
 }
 
 export function PublicHomeHero({ hero }: PublicHomeHeroProps) {
-  preload(HOME_HERO_POSTER_PATH, {
-    as: "image",
-    fetchPriority: "high",
-  });
-
   return (
+    <>
+      <link
+        rel="preload"
+        href={HOME_HERO_POSTER_PATH}
+        as="image"
+        type="image/webp"
+        fetchPriority="high"
+      />
     <section
       id="acasa"
       className="relative isolate flex min-h-svh w-full flex-col overflow-hidden bg-[#172019] text-white"
@@ -58,7 +60,7 @@ export function PublicHomeHero({ hero }: PublicHomeHeroProps) {
           fill
           priority
           fetchPriority="high"
-          quality={68}
+          unoptimized
           sizes="100vw"
           className="object-cover object-[54%_center] lg:object-center"
         />
@@ -118,5 +120,6 @@ export function PublicHomeHero({ hero }: PublicHomeHeroProps) {
         </div>
       </div>
     </section>
+    </>
   );
 }

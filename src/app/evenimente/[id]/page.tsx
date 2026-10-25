@@ -4,7 +4,7 @@ import { MapPinIcon } from "lucide-react";
 import { notFound, redirect } from "next/navigation";
 import { AlteEvenimenteSection } from "@/app/_components/AlteEvenimenteSection";
 import { PublicArticleHero } from "@/app/_components/PublicArticleHero";
-import { HomeFooter } from "@/app/_homeComponents/HomeFooter";
+import { PublicSiteFooter } from "@/app/_homeComponents/PublicSiteFooter";
 import { HomeHeader } from "@/app/_homeComponents/HomeHeader";
 import { HomeMotion } from "@/app/_homeComponents/HomeMotion";
 import { CLUB_NAME } from "@/lib/club";
@@ -151,7 +151,7 @@ export default async function EvenimentDetailPage({ params }: PageParams) {
           </Link>
         </div>
       </main>
-      <HomeFooter />
+      <PublicSiteFooter />
     </div>
   );
 }

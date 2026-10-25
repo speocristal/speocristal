@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PesteraInfiniteListing } from "@/app/_components/PesteraInfiniteListing";
 import { PublicListingHero } from "@/app/_components/PublicListingHero";
-import { HomeFooter } from "@/app/_homeComponents/HomeFooter";
+import { PublicSiteFooter } from "@/app/_homeComponents/PublicSiteFooter";
 import { HomeHeader } from "@/app/_homeComponents/HomeHeader";
 import { HomeMotion } from "@/app/_homeComponents/HomeMotion";
 import { getPaginaHero } from "@/lib/pagini-hero-data";
@@ -59,7 +59,7 @@ export default async function PesteriPage() {
         </section>
         <div className="mx-auto max-w-7xl px-5 pb-20 sm:px-8"><Link href="/" className="inline-flex items-center gap-3 border-b border-[#899574] pb-2 text-sm font-bold text-[#303e2b] transition hover:gap-5">← Înapoi acasă</Link></div>
       </main>
-      <HomeFooter />
+      <PublicSiteFooter />
     </div>
   );
 }

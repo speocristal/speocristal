@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowDownRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { PublicListingHero } from "@/app/_components/PublicListingHero";
-import { HomeFooter } from "@/app/_homeComponents/HomeFooter";
+import { PublicSiteFooter } from "@/app/_homeComponents/PublicSiteFooter";
 import { HomeHeader } from "@/app/_homeComponents/HomeHeader";
 import { HomeMotion } from "@/app/_homeComponents/HomeMotion";
 import { getContactPublicInfo } from "@/lib/contact-data";
@@ -227,7 +227,7 @@ export default async function ContactPage() {
           </div>
         </section>
       </main>
-      <HomeFooter />
+      <PublicSiteFooter />
     </div>
   );
 }

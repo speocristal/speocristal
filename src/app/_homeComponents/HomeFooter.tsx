@@ -1,15 +1,22 @@
-"use client";
-
 import Link from "next/link";
-import { useClubSocial } from "@/app/_components/ClubSocialProvider";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "./icons";
 import { CLUB_NAME } from "@/lib/club";
-import { useSiteNav } from "@/app/_components/SiteNavProvider";
+import type { SiteNavLink } from "@/lib/site-nav";
 import { Logo } from "./Logo";
 
-export function HomeFooter() {
-  const { footerNav } = useSiteNav();
-  const { facebookHref, instagramHref, whatsappHref } = useClubSocial();
+export type HomeFooterProps = {
+  footerNav: readonly SiteNavLink[];
+  facebookHref: string;
+  instagramHref: string;
+  whatsappHref: string;
+};
+
+export function HomeFooter({
+  footerNav,
+  facebookHref,
+  instagramHref,
+  whatsappHref,
+}: HomeFooterProps) {
   const socialActions = [
     { href: facebookHref, label: "Facebook", Icon: FacebookIcon },
     { href: instagramHref, label: "Instagram", Icon: InstagramIcon },

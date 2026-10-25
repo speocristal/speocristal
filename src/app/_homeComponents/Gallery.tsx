@@ -67,6 +67,10 @@ function Lightbox({
 export function Gallery() {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [selectedIndex, setSelectedIndex] = useState(0);
+
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("speocristal:home-deferred"));
+  }, []);
   const activeIndex = GALLERY.findIndex((item) => item.id === activeId);
   const activeImage = activeIndex >= 0 ? GALLERY[activeIndex] : null;
   const selectedImage = GALLERY[selectedIndex];

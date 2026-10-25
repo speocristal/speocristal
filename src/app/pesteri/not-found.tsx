@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { HomeFooter } from "@/app/_homeComponents/HomeFooter";
+import { PublicSiteFooter } from "@/app/_homeComponents/PublicSiteFooter";
 import { HomeHeader } from "@/app/_homeComponents/HomeHeader";
 import { PESTERI_PUBLIC_PATH } from "@/lib/pesteri";
 
@@ -15,7 +15,7 @@ export default function PesteraNotFound() {
           <Link href={PESTERI_PUBLIC_PATH} className="mt-10 inline-flex min-h-12 items-center rounded-full bg-[#293328] px-6 text-sm font-bold text-white transition hover:bg-[#4d6047]">← Toate peșterile</Link>
         </div>
       </main>
-      <HomeFooter />
+      <PublicSiteFooter />
     </div>
   );
 }

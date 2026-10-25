@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MapPinIcon } from "lucide-react";
 import { notFound, redirect } from "next/navigation";
-import { HomeFooter } from "@/app/_homeComponents/HomeFooter";
+import { PublicSiteFooter } from "@/app/_homeComponents/PublicSiteFooter";
 import { HomeHeader } from "@/app/_homeComponents/HomeHeader";
 import { HomeMotion } from "@/app/_homeComponents/HomeMotion";
 import { NoutateGalerie } from "@/app/noutati/NoutateGalerie";
@@ -122,7 +122,7 @@ export default async function PesteraPage({ params }: PageProps<"/pesteri/[id]">
           <Link href={PESTERI_PUBLIC_PATH} className="mt-16 inline-flex items-center gap-3 border-b border-[#899574] pb-2 text-sm font-bold text-[#303e2b] transition hover:gap-5">← Înapoi la peșteri</Link>
         </div>
       </main>
-      <HomeFooter />
+      <PublicSiteFooter />
     </div>
   );
 }

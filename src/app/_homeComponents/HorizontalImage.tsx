@@ -125,6 +125,11 @@ export function HorizontalImage() {
     setMotionReady(true);
   }, []);
 
+  useEffect(() => {
+    if (!motionReady) return;
+    window.dispatchEvent(new CustomEvent("speocristal:home-deferred"));
+  }, [motionReady]);
+
   useGSAP(() => {
     if (!motionReady) return;
     const wrapper = wrapperRef.current;

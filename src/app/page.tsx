@@ -6,8 +6,8 @@ import {
 } from "./_homeComponents/HomePageClientDynamics";
 import { HomeDeferredSections } from "./_homeComponents/HomeDeferredSections";
 import { PublicHomeHero } from "./_components/PublicHomeHero";
-import { HomeFooter } from "./_homeComponents/HomeFooter";
 import { HomeHeader } from "./_homeComponents/HomeHeader";
+import { PublicSiteFooter } from "@/app/_homeComponents/PublicSiteFooter";
 import { getHomeFaqForPublic, getHomeSponsorsForPublic } from "@/lib/home-data";
 import { CLUB_NAME } from "@/lib/club";
 import { getPaginaHero } from "@/lib/pagini-hero-data";
@@ -44,7 +44,7 @@ export default async function Home() {
         <Sponsors sponsors={sponsors} />
         <Faq items={faqItems} />
       </main>
-      <HomeFooter />
+      <PublicSiteFooter />
       {latestArticle ? <LazyNewArticleNotice article={latestArticle} /> : null}
     </div>
   );
