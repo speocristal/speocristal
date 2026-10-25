@@ -10,9 +10,12 @@ import { CLUB_NAME } from "@/lib/club";
 import { DEFAULT_WHATSAPP_MESAJ } from "@/lib/whatsapp";
 import "./globals.css";
 
+/** Folosit doar pentru accente (italic 400 în hero/explorare, titlu lightbox) — nu încărcăm fontul variabil 100–900. */
 const fraunces = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin", "latin-ext"],
+  weight: "400",
+  style: ["normal", "italic"],
   display: "swap",
   preload: false,
 });

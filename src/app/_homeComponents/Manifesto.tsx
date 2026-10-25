@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { DeferredPlaceholderImage } from "@/components/ui/deferred-placeholder-image";
-import { PlaceholderImage } from "@/components/ui/placeholder-image";
 import { DesktopOnlyPhoto } from "./DesktopOnlyPhoto";
 import { photos } from "./photos";
 
@@ -89,7 +88,8 @@ export function Manifesto() {
                   data-home-reveal="photo"
                   className="relative min-h-[240px] overflow-hidden rounded-[1.75rem] bg-[#1a1a1a] sm:min-h-[290px]"
                 >
-                  <PlaceholderImage
+                  {/* Deferred: pe mobil grila e display:none, iar <img loading=lazy> s-ar descărca oricum. */}
+                  <DeferredPlaceholderImage
                     src={portrait.src}
                     alt={portrait.alt}
                     tone="forest"

@@ -1,5 +1,5 @@
 import type { StaticImageData } from "next/image";
-import { PlaceholderImage } from "@/components/ui/placeholder-image";
+import { DeferredPlaceholderImage } from "@/components/ui/deferred-placeholder-image";
 
 type DesktopOnlyPhotoProps = {
   src: string | StaticImageData;
@@ -10,7 +10,10 @@ type DesktopOnlyPhotoProps = {
   scrim?: boolean;
 };
 
-/** Imagini doar pe sm+ — randate în HTML (fără gate client) ca să nu „sare” grid-ul la hidratare. */
+/**
+ * Imagini doar pe sm+ — containerul e în HTML (fără gate client, grid-ul nu „sare” la hidratare),
+ * dar <img> se montează doar când intră în viewport: pe mobil (display:none) nu se descarcă deloc.
+ */
 export function DesktopOnlyPhoto({
   src,
   alt,
@@ -21,7 +24,7 @@ export function DesktopOnlyPhoto({
 }: DesktopOnlyPhotoProps) {
   return (
     <div data-home-reveal="photo" className={className}>
-      <PlaceholderImage
+      <DeferredPlaceholderImage
         src={src}
         alt={alt}
         tone="forest"
