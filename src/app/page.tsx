@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { Faq, Manifesto, Sponsors } from "./_homeComponents";
+import {
+  HomePageEffects,
+  LazyNewArticleNotice,
+} from "./_homeComponents/HomePageClientDynamics";
 import { HomeDeferredSections } from "./_homeComponents/HomeDeferredSections";
 import { PublicHomeHero } from "./_components/PublicHomeHero";
-import { NewArticleNotice } from "./_components/NewArticleNotice";
 import { HomeFooter } from "./_homeComponents/HomeFooter";
 import { HomeHeader } from "./_homeComponents/HomeHeader";
-import { HomeMotion } from "./_homeComponents/HomeMotion";
 import { getHomeFaqForPublic, getHomeSponsorsForPublic } from "@/lib/home-data";
 import { CLUB_NAME } from "@/lib/club";
 import { getPaginaHero } from "@/lib/pagini-hero-data";
@@ -33,7 +35,7 @@ export default async function Home() {
 
   return (
     <div className="w-full overflow-x-clip bg-[#f5f3ed] text-[#282d23]">
-      <HomeMotion homePage />
+      <HomePageEffects />
       <HomeHeader />
       <main id="continut" className="w-full min-w-0 overflow-x-clip">
         <PublicHomeHero hero={hero} />
@@ -43,7 +45,7 @@ export default async function Home() {
         <Faq items={faqItems} />
       </main>
       <HomeFooter />
-      {latestArticle ? <NewArticleNotice article={latestArticle} /> : null}
+      {latestArticle ? <LazyNewArticleNotice article={latestArticle} /> : null}
     </div>
   );
 }

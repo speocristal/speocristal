@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
+import { preload } from "react-dom";
+import Image from "next/image";
 import Link from "next/link";
-import { HomeHeroBackground } from "@/app/_components/HomeHeroBackground";
+import { HomeHeroVideoLayer } from "@/app/_components/HomeHeroVideoLayer";
+import { HOME_HERO_POSTER_PATH } from "@/lib/home-hero-media";
 import type { PaginaHeroContent } from "@/lib/pagini-hero";
 
 type PublicHomeHeroProps = {
@@ -37,14 +40,29 @@ function CtaLink({
 }
 
 export function PublicHomeHero({ hero }: PublicHomeHeroProps) {
+  preload(HOME_HERO_POSTER_PATH, {
+    as: "image",
+    fetchPriority: "high",
+  });
+
   return (
     <section
       id="acasa"
       className="relative isolate flex min-h-svh w-full flex-col overflow-hidden bg-[#172019] text-white"
       aria-labelledby="acasa-heading"
     >
-      <div className="absolute inset-0 z-0 size-full overflow-hidden">
-        <HomeHeroBackground posterAlt={hero.imagine_alt} />
+      <div className="absolute inset-0 z-0 size-full overflow-hidden bg-[#172019]">
+        <Image
+          src={HOME_HERO_POSTER_PATH}
+          alt={hero.imagine_alt}
+          fill
+          priority
+          fetchPriority="high"
+          quality={68}
+          sizes="100vw"
+          className="object-cover object-[54%_center] lg:object-center"
+        />
+        <HomeHeroVideoLayer />
       </div>
       <div
         aria-hidden

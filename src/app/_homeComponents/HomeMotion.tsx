@@ -71,34 +71,32 @@ export function HomeMotion({ homePage = false }: HomeMotionProps) {
           return;
         }
 
-        gsap.from("header [data-hero-reveal]", {
-          opacity: 0,
-          duration: 0.75,
-          ease: "power3.out",
-          clearProps: CLEAR_PROPS,
-        });
-
-        const heroMedia = gsap.matchMedia();
-        heroMedia.add("(prefers-reduced-motion: no-preference)", () => {
-          const canScaleHeroMedia = !(
-            window.matchMedia("(hover: none) and (pointer: coarse)").matches
-          );
-          if (!canScaleHeroMedia) return;
-          gsap.from("#acasa [data-hero-media]", {
-            scale: 1.07,
-            duration: 1.8,
-            ease: "power2.out",
-            clearProps: "transform",
-          });
-        });
-        gsap.from("#acasa [data-hero-reveal]", {
-          opacity: 0,
-          duration: 0.95,
-          stagger: 0.14,
-          delay: 0.12,
-          ease: "power3.out",
-          clearProps: CLEAR_PROPS,
-        });
+        const heroEntrance = gsap.matchMedia();
+        heroEntrance.add(
+          "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+          () => {
+            gsap.from("header [data-hero-reveal]", {
+              opacity: 0,
+              duration: 0.75,
+              ease: "power3.out",
+              clearProps: CLEAR_PROPS,
+            });
+            gsap.from("#acasa [data-hero-media]", {
+              scale: 1.07,
+              duration: 1.8,
+              ease: "power2.out",
+              clearProps: "transform",
+            });
+            gsap.from("#acasa [data-hero-reveal]", {
+              opacity: 0,
+              duration: 0.95,
+              stagger: 0.14,
+              delay: 0.12,
+              ease: "power3.out",
+              clearProps: CLEAR_PROPS,
+            });
+          },
+        );
 
         fadeInOnScroll(`#despre ${TEXT_REVEAL}`, {
           trigger: "#despre",
@@ -136,7 +134,7 @@ export function HomeMotion({ homePage = false }: HomeMotionProps) {
         requestAnimationFrame(() => ScrollTrigger.refresh());
 
         return () => {
-          heroMedia.revert();
+          heroEntrance.revert();
         };
       });
     });
