@@ -28,6 +28,11 @@ import { NoutateVideoGalerie } from "../NoutateVideoGalerie";
 
 export const revalidate = 3600;
 
+/** Gol: paginile se generează la prima vizită și apoi se servesc din cache (ISR, `revalidate`). */
+export function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({
   params,
 }: PageProps<"/noutati/[id]">): Promise<Metadata> {

@@ -2,6 +2,7 @@ import "server-only";
 
 import type { EvenimentEntry } from "@/lib/evenimente";
 import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 
 export async function getEvenimenteEntriesAdmin(): Promise<EvenimentEntry[]> {
   const supabase = await createClient();
@@ -19,7 +20,7 @@ export async function getEvenimenteEntriesAdmin(): Promise<EvenimentEntry[]> {
 }
 
 export async function getEvenimentePublic(): Promise<EvenimentEntry[]> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("evenimente")
     .select("*")
@@ -50,7 +51,7 @@ export async function getEvenimentEntryById(id: number): Promise<EvenimentEntry 
 }
 
 export async function getEvenimentEntryBySlug(slug: string): Promise<EvenimentEntry | null> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("evenimente")
     .select("*")
@@ -77,7 +78,7 @@ export async function getEvenimentByParam(param: string): Promise<EvenimentEntry
     return null;
   }
 
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("evenimente")
     .select("*")

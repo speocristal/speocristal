@@ -21,6 +21,11 @@ import { optimizeArticolContinutHtml } from "@/lib/public-html-images";
 
 export const revalidate = 3600;
 
+/** Gol: paginile se generează la prima vizită și apoi se servesc din cache (ISR, `revalidate`). */
+export function generateStaticParams() {
+  return [];
+}
+
 type PageParams = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: PageParams): Promise<Metadata> {

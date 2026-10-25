@@ -1,6 +1,7 @@
 import "server-only";
 
 import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import { noutateDataAfisata, type NoutateEntry } from "@/lib/noutati";
 import type { PesteraEntry } from "@/lib/pesteri";
 
@@ -13,7 +14,7 @@ export async function getPesteraCountsForNoutati(
     return counts;
   }
 
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("noutati_pesteri")
     .select("noutate_id")
@@ -31,7 +32,7 @@ export async function getPesteraCountsForNoutati(
 }
 
 export async function getPesteraIdsForNoutate(noutateId: number): Promise<number[]> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("noutati_pesteri")
     .select("pestera_id")
@@ -50,7 +51,7 @@ export async function getPesteriForNoutate(noutateId: number): Promise<PesteraEn
     return [];
   }
 
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data, error } = await supabase.from("pesteri").select("*").in("id", ids);
 
   if (error) {
@@ -61,7 +62,7 @@ export async function getPesteriForNoutate(noutateId: number): Promise<PesteraEn
 }
 
 export async function getNoutatiForPestera(pesteraId: number): Promise<NoutateEntry[]> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data: links, error: linkError } = await supabase
     .from("noutati_pesteri")
     .select("noutate_id")

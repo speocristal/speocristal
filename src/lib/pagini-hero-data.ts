@@ -9,11 +9,13 @@ import {
   PAGINI_HERO_SLUGS,
 } from "@/lib/pagini-hero";
 import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 
 export async function getPaginaHeroRow(
   slug: PaginaHeroSlug,
 ): Promise<PaginaHeroRow | null> {
-  const supabase = await createClient();
+  // `pagini_hero` e citibil public (RLS) — fără cookies, ca paginile să rămână statice.
+  const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("pagini_hero")
     .select("*")

@@ -28,6 +28,8 @@ function telHref(telefon: string) {
   return `tel:+${digits}`;
 }
 
+export const revalidate = 3600;
+
 export async function generateMetadata(): Promise<Metadata> {
   const hero = await getPaginaHero("contact");
   return {

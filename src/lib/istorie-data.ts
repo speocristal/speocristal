@@ -1,10 +1,10 @@
 import "server-only";
 
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import { mergeIstorieIntro, type IstorieEntry, type IstorieSectiuneIntroRow } from "@/lib/istorie";
 
 export async function getIstorieIntroSection(): Promise<IstorieSectiuneIntroRow> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("istorie_sectiune_intro")
     .select("*")
@@ -19,7 +19,7 @@ export async function getIstorieIntroSection(): Promise<IstorieSectiuneIntroRow>
 }
 
 export async function getIstorieEntries(): Promise<IstorieEntry[]> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("istorie_club")
     .select("*")
@@ -36,7 +36,7 @@ export async function getIstorieEntries(): Promise<IstorieEntry[]> {
 export async function getIstorieEntryById(
   id: number,
 ): Promise<IstorieEntry | null> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("istorie_club")
     .select("*")

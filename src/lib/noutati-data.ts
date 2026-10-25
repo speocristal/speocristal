@@ -1,6 +1,6 @@
 import "server-only";
 
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import {
   isNoutateCategorie,
   noutatiCategorieFacets,
@@ -12,7 +12,7 @@ import {
 import { paginatePublicList, PUBLIC_LIST_PAGE_SIZE } from "@/lib/public-list";
 
 export async function getNoutatiEntries(): Promise<NoutateEntry[]> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("noutati")
     .select("*")
@@ -28,7 +28,7 @@ export async function getNoutatiEntries(): Promise<NoutateEntry[]> {
 }
 
 export async function getLatestNoutateNotice() {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("noutati")
     .select("id, slug, titlu, created_at")
@@ -75,7 +75,7 @@ export function parseNoutatiCategorieFilter(
 export async function getNoutateEntryById(
   id: number,
 ): Promise<NoutateEntry | null> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("noutati")
     .select("*")
@@ -92,7 +92,7 @@ export async function getNoutateEntryById(
 export async function getNoutateEntryBySlug(
   slug: string,
 ): Promise<NoutateEntry | null> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("noutati")
     .select("*")

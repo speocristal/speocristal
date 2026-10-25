@@ -6,9 +6,10 @@
  * Telefon → variantă 540p (~0,45MB); desktop → 720p (~1MB).
  */
 import { useEffect, useRef, useState } from "react";
-
-const VIDEO_DESKTOP = "/media/home-hero.mp4";
-const VIDEO_MOBILE = "/media/home-hero-mobile.mp4";
+import {
+  HOME_HERO_VIDEO_DESKTOP_PATH as VIDEO_DESKTOP,
+  HOME_HERO_VIDEO_MOBILE_PATH as VIDEO_MOBILE,
+} from "@/lib/home-hero-media";
 
 type NetworkInformationLike = {
   saveData?: boolean;

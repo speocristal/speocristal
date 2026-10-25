@@ -1,4 +1,5 @@
 import { FAQ_ITEMS } from "@/app/_homeComponents/data";
+import { createPublicClient } from "@/lib/supabase/public";
 import { createClient } from "@/lib/supabase/server";
 import type { Tables } from "@/lib/supabase/database.types";
 
@@ -27,7 +28,7 @@ const DEFAULT_SPONSORS: HomeSponsorItem[] = [
 ];
 
 export async function getHomeFaqForPublic(): Promise<HomeFaqItem[]> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("home_faq")
     .select("intrebare, raspuns")
@@ -45,7 +46,7 @@ export async function getHomeFaqForPublic(): Promise<HomeFaqItem[]> {
 }
 
 export async function getHomeSponsorsForPublic(): Promise<HomeSponsorItem[]> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("home_sponsori")
     .select("id, nume, url, logo_url")

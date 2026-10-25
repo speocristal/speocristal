@@ -13,6 +13,9 @@ import { CLUB_NAME } from "@/lib/club";
 import { getPaginaHero } from "@/lib/pagini-hero-data";
 import { getLatestNoutateNotice } from "@/lib/noutati-data";
 
+// Pagină statică (ISR): regenerată o dată pe oră sau imediat la salvare din admin (revalidatePath).
+export const revalidate = 3600;
+
 export async function generateMetadata(): Promise<Metadata> {
   const hero = await getPaginaHero("acasa");
   return {

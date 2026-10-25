@@ -5,7 +5,7 @@ import {
   DEFAULT_WHATSAPP_MESAJ,
   normalizeWhatsAppMessage,
 } from "@/lib/whatsapp";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import type { Tables } from "@/lib/supabase/database.types";
 
 export type ContactPersoana = Tables<"contact_persoane">;
@@ -35,7 +35,7 @@ function resolveWhatsAppHref(
 }
 
 export async function getContactPublicInfo(): Promise<ContactPublicInfo> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
 
   const [{ data: setari }, { data: persoane, error: persoaneError }] = await Promise.all([
     supabase

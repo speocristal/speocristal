@@ -10,6 +10,7 @@ import {
   PESTERI_PUBLIC_PATH,
   slugifyTitlu,
 } from "@/lib/pesteri";
+import { NOUTATI_PUBLIC_PATH } from "@/lib/noutati";
 import { isEmptyNoutateHtml, sanitizeNoutateHtml } from "@/lib/noutati-html";
 import { isAllowedPublicImageUrl } from "@/lib/storage-images";
 import { getNextPesteraOrdine } from "@/lib/pesteri-data";
@@ -221,6 +222,8 @@ function parsePesteraForm(formData: FormData) {
 
 function revalidatePesteri() {
   revalidatePath(PESTERI_PUBLIC_PATH, "layout");
+  // Noutățile afișează peșterile legate (titlu/copertă) — le reîmprospătăm și pe ele.
+  revalidatePath(NOUTATI_PUBLIC_PATH, "layout");
   revalidatePath(PESTERI_ADMIN_PATH, "layout");
   revalidatePath("/admin");
 }

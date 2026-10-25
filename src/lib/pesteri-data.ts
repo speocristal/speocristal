@@ -1,6 +1,7 @@
 import "server-only";
 
 import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import type { PesteraEntry } from "@/lib/pesteri";
 import { paginatePublicList, PUBLIC_LIST_PAGE_SIZE } from "@/lib/public-list";
 
@@ -19,11 +20,27 @@ export async function getPesteriEntries(): Promise<PesteraEntry[]> {
   return data;
 }
 
+/** Listă publică (anon, fără cookies) — vezi `createPublicClient`. */
+async function getPesteriEntriesPublic(): Promise<PesteraEntry[]> {
+  const supabase = createPublicClient();
+  const { data, error } = await supabase
+    .from("pesteri")
+    .select("*")
+    .order("ordine", { ascending: true })
+    .order("id", { ascending: true });
+
+  if (error) {
+    throw new Error(`Nu s-au putut încărca peșterile: ${error.message}`);
+  }
+
+  return data;
+}
+
 export async function getPesteriEntriesPage(
   offset: number,
   limit = PUBLIC_LIST_PAGE_SIZE,
 ) {
-  const all = await getPesteriEntries();
+  const all = await getPesteriEntriesPublic();
   return paginatePublicList(all, offset, limit);
 }
 
@@ -73,16 +90,37 @@ export async function getPesteraEntryBySlug(slug: string): Promise<PesteraEntry 
   return data;
 }
 
+/** Pagina publică a peșterii: slug, iar dacă e numeric cade pe id (linkuri vechi). */
 export async function getPesteraByParam(param: string): Promise<PesteraEntry | null> {
-  const bySlug = await getPesteraEntryBySlug(param);
+  const supabase = createPublicClient();
+
+  const { data: bySlug, error: slugError } = await supabase
+    .from("pesteri")
+    .select("*")
+    .eq("slug", param)
+    .maybeSingle();
+
+  if (slugError) {
+    throw new Error(`Nu s-a putut încărca peștera: ${slugError.message}`);
+  }
   if (bySlug) {
     return bySlug;
   }
 
   const id = Number(param);
-  if (Number.isInteger(id) && id > 0) {
-    return getPesteraEntryById(id);
+  if (!Number.isInteger(id) || id <= 0) {
+    return null;
   }
 
-  return null;
+  const { data, error } = await supabase
+    .from("pesteri")
+    .select("*")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(`Nu s-a putut încărca peștera: ${error.message}`);
+  }
+
+  return data;
 }
