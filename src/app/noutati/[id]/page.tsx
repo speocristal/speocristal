@@ -7,6 +7,7 @@ import { HomeMotion } from "@/app/_homeComponents/HomeMotion";
 import { AlteNoutatiSection } from "@/app/_components/AlteNoutatiSection";
 import { LinkedPesteriSection } from "@/app/_components/LinkedPesteriSection";
 import { CLUB_NAME } from "@/lib/club";
+import { ArticleHeroGalleryLinks } from "@/app/_components/ArticleHeroGalleryLinks";
 import { PublicArticleHero } from "@/app/_components/PublicArticleHero";
 import {
   NOUTATI_PUBLIC_PATH,
@@ -83,6 +84,12 @@ export default async function NoutatePage({ params }: PageProps<"/noutati/[id]">
             </div>
             <h1 data-hero-reveal className="mt-6 max-w-5xl text-[clamp(3rem,7vw,7rem)] font-semibold leading-[.98] tracking-[-.075em]">{entry.titlu}</h1>
             {entry.subtitlu ? <p data-hero-reveal className="mt-8 max-w-2xl text-lg leading-8 text-white/75 sm:text-xl">{entry.subtitlu}</p> : null}
+            <ArticleHeroGalleryLinks
+              data-hero-reveal
+              hasPhotoGallery={galerieUrls.length > 0}
+              hasVideoGallery={galerieVideo.length > 0}
+              className="mt-10 sm:mt-12"
+            />
             <div data-hero-reveal className="mt-14 flex items-center justify-between border-t border-white/25 pt-5 text-xs font-semibold uppercase tracking-[.17em] text-white/65"><span>{CLUB_NAME}</span><span aria-hidden>↓</span></div>
           </PublicArticleHero>
 

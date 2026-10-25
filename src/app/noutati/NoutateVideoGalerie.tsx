@@ -141,12 +141,14 @@ export function NoutateVideoGalerie({
 
   return (
     <section
-      aria-labelledby={showTitle ? "galerie-video" : undefined}
-      className={cn(showTitle ? "mt-14" : undefined, className)}
+      id="galerie-video"
+      aria-labelledby={showTitle ? "galerie-video-heading" : undefined}
+      aria-label={showTitle ? undefined : "Galerie video"}
+      className={cn("scroll-mt-28", showTitle ? "mt-14" : undefined, className)}
     >
       {showTitle ? (
         <h2
-          id="galerie-video"
+          id="galerie-video-heading"
           className="text-sm tracking-[0.18em] text-ink-500 uppercase"
         >
           Galerie video

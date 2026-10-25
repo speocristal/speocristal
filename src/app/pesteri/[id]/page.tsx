@@ -16,6 +16,7 @@ import {
 } from "@/lib/pesteri";
 import { LinkedNoutatiSection } from "@/app/_components/LinkedNoutatiSection";
 import { PesteraHeroSpecs } from "@/app/_components/PesteraHeroSpecs";
+import { ArticleHeroGalleryLinks } from "@/app/_components/ArticleHeroGalleryLinks";
 import { PublicArticleHero } from "@/app/_components/PublicArticleHero";
 import { getNoutatiForPestera } from "@/lib/noutati-pesteri-data";
 import { galerieVideoFromDb } from "@/lib/galerie-video";
@@ -86,6 +87,12 @@ export default async function PesteraPage({ params }: PageProps<"/pesteri/[id]">
               </p>
             ) : null}
             <PesteraHeroSpecs entry={entry} data-hero-reveal />
+            <ArticleHeroGalleryLinks
+              data-hero-reveal
+              hasPhotoGallery={galerieUrls.length > 0}
+              hasVideoGallery={galerieVideo.length > 0}
+              className="mt-10 sm:mt-12"
+            />
             <div
               data-hero-reveal
               className="mt-14 flex items-center justify-between border-t border-white/25 pt-5 text-xs font-semibold uppercase tracking-[.17em] text-white/65"
