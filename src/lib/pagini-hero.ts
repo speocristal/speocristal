@@ -1,6 +1,10 @@
+import type { StaticImageData } from "next/image";
+
 import { photos } from "@/app/_homeComponents/photos";
 import { CLUB_NAME } from "@/lib/club";
 import type { Tables } from "@/lib/supabase/database.types";
+
+export type PaginaHeroImagineSrc = string | StaticImageData;
 
 export type PaginaHeroSlug =
   | "acasa"
@@ -99,7 +103,7 @@ export const PAGINI_HERO_LIMITS = {
 } as const;
 
 type PaginaHeroDefaults = Omit<PaginaHeroRow, "updated_at" | "imagine_url" | "publica"> & {
-  imagineDefault: string;
+  imagineDefault: PaginaHeroImagineSrc;
   publica: boolean;
 };
 
@@ -239,7 +243,7 @@ const DEFAULTS: Record<PaginaHeroSlug, PaginaHeroDefaults> = {
 
 /** Conținut hero gata de afișare (DB + fallback-uri locale). */
 export type PaginaHeroContent = PaginaHeroRow & {
-  imagineSrc: string;
+  imagineSrc: PaginaHeroImagineSrc;
 };
 
 export function isPaginaHeroSlug(value: string): value is PaginaHeroSlug {
