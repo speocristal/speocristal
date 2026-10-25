@@ -1,8 +1,11 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { HomeHeroVideoLayer } from "@/app/_components/HomeHeroVideoLayer";
-import { HOME_HERO_POSTER_PATH } from "@/lib/home-hero-media";
+import {
+  HOME_HERO_POSTER_PATH,
+  HOME_HERO_POSTER_SIZES,
+  HOME_HERO_POSTER_SRCSET,
+} from "@/lib/home-hero-media";
 import type { PaginaHeroContent } from "@/lib/pagini-hero";
 
 type PublicHomeHeroProps = {
@@ -43,9 +46,10 @@ export function PublicHomeHero({ hero }: PublicHomeHeroProps) {
     <>
       <link
         rel="preload"
-        href={HOME_HERO_POSTER_PATH}
         as="image"
         type="image/webp"
+        imageSrcSet={HOME_HERO_POSTER_SRCSET}
+        imageSizes={HOME_HERO_POSTER_SIZES}
         fetchPriority="high"
       />
     <section
@@ -54,15 +58,18 @@ export function PublicHomeHero({ hero }: PublicHomeHeroProps) {
       aria-labelledby="acasa-heading"
     >
       <div className="absolute inset-0 z-0 size-full overflow-hidden bg-[#172019]">
-        <Image
+        {/* <img> nativ cu srcset: WebP deja comprimat, fără /_next/image; telefonul primește 768w (~13KB). */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
           src={HOME_HERO_POSTER_PATH}
+          srcSet={HOME_HERO_POSTER_SRCSET}
+          sizes={HOME_HERO_POSTER_SIZES}
           alt={hero.imagine_alt}
-          fill
-          priority
+          width={1280}
+          height={720}
+          decoding="async"
           fetchPriority="high"
-          unoptimized
-          sizes="100vw"
-          className="object-cover object-[54%_center] lg:object-center"
+          className="absolute inset-0 size-full object-cover object-[54%_center] lg:object-center"
         />
         <HomeHeroVideoLayer />
       </div>
