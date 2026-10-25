@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { Faq, Manifesto, Sponsors } from "./_homeComponents";
+// Import direct (nu din barrel `_homeComponents/index.ts`): barrel-ul trage în graful paginii
+// și componente client nefolosite aici (Header/Footer/Gallery → Base UI) în JS-ul inițial.
+import { Faq } from "./_homeComponents/Letter";
+import { Manifesto } from "./_homeComponents/Manifesto";
+import { Sponsors } from "./_homeComponents/Sponsors";
 import {
   HomePageEffects,
   LazyNewArticleNotice,

@@ -10,14 +10,18 @@ import { CLUB_NAME } from "@/lib/club";
 import { DEFAULT_WHATSAPP_MESAJ } from "@/lib/whatsapp";
 import "./globals.css";
 
-/** Folosit doar pentru accente (italic 400 în hero/explorare, titlu lightbox) — nu încărcăm fontul variabil 100–900. */
+/**
+ * Folosit doar pentru accente italic 400 (hero, „Fii parte din ea”, „Protejăm”, titlu lightbox).
+ * Doar italic + preload: fișierele se cer din HTML, în paralel cu CSS-ul, nu după el
+ * (altfel formează lanțul HTML → CSS → font).
+ */
 const fraunces = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin", "latin-ext"],
   weight: "400",
-  style: ["normal", "italic"],
+  style: "italic",
   display: "swap",
-  preload: false,
+  preload: true,
 });
 
 const manrope = Manrope({

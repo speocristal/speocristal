@@ -1,13 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import {
-  AccordionHeader,
-  AccordionItem,
-  AccordionPanel,
-  AccordionRoot,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { Container } from "./Container";
+import { FaqAccordion } from "./FaqAccordion";
 import type { HomeFaqItem } from "@/lib/home-data";
 import { Reveal } from "./Reveal";
 
@@ -76,20 +70,7 @@ export function Faq({ items }: { items: HomeFaqItem[] }) {
         </div>
 
         <div data-home-reveal className="min-w-0 border-t border-[#cbd2bd]">
-          <AccordionRoot className="gap-0">
-            {items.map((item, index) => (
-              <AccordionItem key={`${item.title}-${index}`} value={`faq-${index}`} className="rounded-none border-0 border-b border-[#cbd2bd] bg-transparent shadow-none">
-                <AccordionHeader>
-                  <AccordionTrigger className="gap-5 bg-transparent px-0 py-7 text-left text-xl font-semibold leading-snug tracking-[-.035em] text-[#283025] hover:bg-transparent focus-visible:ring-[#293328] sm:py-9 sm:text-2xl [&_svg]:size-5 [&_svg]:text-[#6a795b]">
-                    <span className="flex min-w-0 items-start gap-4 sm:gap-6"><span className="shrink-0 pt-1 text-xs font-bold tracking-[.12em] text-[#84916d] sm:pt-1.5">{String(index + 1).padStart(2, "0")}</span><span className="min-w-0 break-words">{item.title}</span></span>
-                  </AccordionTrigger>
-                </AccordionHeader>
-                <AccordionPanel className="[&>div]:px-0 [&>div]:pb-8">
-                  <p className="max-w-2xl pl-9 text-base leading-8 text-[#5d695c] sm:pl-12 sm:text-lg">{item.content}</p>
-                </AccordionPanel>
-              </AccordionItem>
-            ))}
-          </AccordionRoot>
+          <FaqAccordion items={items} />
         </div>
       </div>
     </section>

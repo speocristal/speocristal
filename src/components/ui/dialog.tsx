@@ -78,7 +78,7 @@ export function DialogTitle({
   return (
     <BaseDialog.Title
       className={(state) =>
-        cn("font-display text-xl text-ink-900", resolveClassName(className, state))
+        cn("font-display text-xl italic text-ink-900", resolveClassName(className, state))
       }
       {...props}
     />
