@@ -23,6 +23,7 @@ import {
   TableRow,
 } from "@/components/admin-ui/table";
 import { requireModeratorPanel } from "@/lib/admin/auth";
+import { galerieVideoCount } from "@/lib/galerie-video";
 import {
   type NoutateEntry,
   noutateCategorieLabel,
@@ -231,13 +232,13 @@ export default async function AdminNoutatiPage() {
                           {entry.galerie.length + (entry.imagine_coperta ? 1 : 0)}
                         </span>
                       ) : null}
-                      {entry.videouri_youtube.length > 0 ? (
+                      {galerieVideoCount(entry.videouri_youtube) > 0 ? (
                         <span
                           className="inline-flex items-center gap-1 tabular-nums"
                           title="Video YouTube"
                         >
                           <VideoIcon className="size-3.5" aria-hidden />
-                          {entry.videouri_youtube.length}
+                          {galerieVideoCount(entry.videouri_youtube)}
                         </span>
                       ) : null}
                       {(pesteraCounts.get(entry.id) ?? 0) > 0 ? (

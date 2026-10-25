@@ -14,7 +14,12 @@ import {
 } from "@/lib/noutati";
 import { isAllowedPublicImageUrl } from "@/lib/storage-images";
 import { isEmptyNoutateHtml, sanitizeNoutateHtml } from "@/lib/noutati-html";
-import { isYoutubeVideoId } from "@/lib/youtube";
+import {
+  galerieVideoToDb,
+  parseGalerieVideoForm,
+  validateGalerieVideoItems,
+  type GalerieVideoItem,
+} from "@/lib/galerie-video";
 import { getPesteraIdsForNoutate, setNoutatePesteri } from "@/lib/noutati-pesteri-data";
 import { PESTERI_PUBLIC_PATH } from "@/lib/pesteri";
 import { createClient } from "@/lib/supabase/server";
@@ -41,7 +46,7 @@ export type NoutateFormValues = {
   imagineCoperta: string;
   categorie: string;
   galerie: string[];
-  videouriYoutube: string[];
+  videouriYoutube: GalerieVideoItem[];
   pesteraIds: number[];
 };
 
@@ -69,7 +74,7 @@ function parseNoutateForm(formData: FormData) {
     imagineCoperta: String(formData.get("imagineCoperta") ?? "").trim(),
     categorie: String(formData.get("categorie") ?? "").trim(),
     galerie: formData.getAll("galerie").map(String).filter(Boolean),
-    videouriYoutube: formData.getAll("videouriYoutube").map(String).filter(Boolean),
+    videouriYoutube: parseGalerieVideoForm(formData),
     pesteraIds: [
       ...new Set(
         formData
@@ -135,11 +140,13 @@ function parseNoutateForm(formData: FormData) {
     fieldErrors.galerie = "Galeria conține o adresă de imagine nepermisă.";
   }
 
-  const videouriYoutube = [...new Set(values.videouriYoutube)];
-  if (videouriYoutube.length > NOUTATI_LIMITS.videouriYoutube) {
-    fieldErrors.videouriYoutube = `Poți adăuga cel mult ${NOUTATI_LIMITS.videouriYoutube} video-uri.`;
-  } else if (!videouriYoutube.every(isYoutubeVideoId)) {
-    fieldErrors.videouriYoutube = "Lista conține un link YouTube invalid.";
+  const videouriYoutube = values.videouriYoutube;
+  const videouriError = validateGalerieVideoItems(
+    videouriYoutube,
+    NOUTATI_LIMITS.videouriYoutube,
+  );
+  if (videouriError) {
+    fieldErrors.videouriYoutube = videouriError;
   }
 
   if (values.pesteraIds.length > NOUTATI_LIMITS.pesteriLegate) {
@@ -155,7 +162,7 @@ function parseNoutateForm(formData: FormData) {
     imagine_coperta: values.imagineCoperta || null,
     etichete: [values.categorie],
     galerie,
-    videouri_youtube: videouriYoutube,
+    videouri_youtube: galerieVideoToDb(videouriYoutube),
   };
 
   return {

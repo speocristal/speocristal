@@ -18,6 +18,7 @@ import { LinkedNoutatiSection } from "@/app/_components/LinkedNoutatiSection";
 import { PesteraHeroSpecs } from "@/app/_components/PesteraHeroSpecs";
 import { PublicArticleHero } from "@/app/_components/PublicArticleHero";
 import { getNoutatiForPestera } from "@/lib/noutati-pesteri-data";
+import { galerieVideoFromDb } from "@/lib/galerie-video";
 import { getPesteraByParam } from "@/lib/pesteri-data";
 
 export const revalidate = 3600;
@@ -61,6 +62,7 @@ export default async function PesteraPage({ params }: PageProps<"/pesteri/[id]">
 
   const cover = pesteraCover(entry);
   const galerieUrls = pesteraGalerieUrls(entry);
+  const galerieVideo = galerieVideoFromDb(entry.videouri_youtube);
   const noutatiLegate = await getNoutatiForPestera(entry.id);
 
   return (
@@ -105,9 +107,9 @@ export default async function PesteraPage({ params }: PageProps<"/pesteri/[id]">
               </div>
             ) : null}
 
-            {entry.videouri_youtube.length > 0 ? (
+            {galerieVideo.length > 0 ? (
               <div data-home-reveal className="mt-16">
-                <NoutateVideoGalerie videoIds={entry.videouri_youtube} titlu={entry.titlu} />
+                <NoutateVideoGalerie videos={galerieVideo} titlu={entry.titlu} />
               </div>
             ) : null}
           </div>

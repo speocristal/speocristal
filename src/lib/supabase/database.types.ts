@@ -368,7 +368,7 @@ export type Database = {
           continut: string;
           imagine_coperta: string | null;
           galerie: string[];
-          videouri_youtube: string[];
+          videouri_youtube: Json;
           created_at: string;
           updated_at: string;
         };
@@ -383,7 +383,7 @@ export type Database = {
           continut?: string;
           imagine_coperta?: string | null;
           galerie?: string[];
-          videouri_youtube?: string[];
+          videouri_youtube?: Json;
           created_at?: string;
           updated_at?: string;
         };
@@ -398,7 +398,7 @@ export type Database = {
           continut?: string;
           imagine_coperta?: string | null;
           galerie?: string[];
-          videouri_youtube?: string[];
+          videouri_youtube?: Json;
           created_at?: string;
           updated_at?: string;
         };
@@ -414,7 +414,7 @@ export type Database = {
           descriere: string;
           imagine_coperta: string | null;
           galerie: string[];
-          videouri_youtube: string[];
+          videouri_youtube: Json;
           dezvoltare_m: number | null;
           denivelare_total_m: number | null;
           denivelare_pozitiva_m: number | null;
@@ -435,7 +435,7 @@ export type Database = {
           descriere?: string;
           imagine_coperta?: string | null;
           galerie?: string[];
-          videouri_youtube?: string[];
+          videouri_youtube?: Json;
           dezvoltare_m?: number | null;
           denivelare_total_m?: number | null;
           denivelare_pozitiva_m?: number | null;
@@ -456,7 +456,7 @@ export type Database = {
           descriere?: string;
           imagine_coperta?: string | null;
           galerie?: string[];
-          videouri_youtube?: string[];
+          videouri_youtube?: Json;
           dezvoltare_m?: number | null;
           denivelare_total_m?: number | null;
           denivelare_pozitiva_m?: number | null;
@@ -640,7 +640,7 @@ export type Database = {
           completat_la: string | null;
           galerie: string[];
           galerie_sedinta: string[];
-          videouri_youtube: string[];
+          videouri_youtube: Json;
           drive_url: string | null;
           sters_la: string | null;
           created_at: string;
@@ -671,7 +671,7 @@ export type Database = {
           completat_la?: string | null;
           galerie?: string[];
           galerie_sedinta?: string[];
-          videouri_youtube?: string[];
+          videouri_youtube?: Json;
           drive_url?: string | null;
           sters_la?: string | null;
           created_at?: string;
@@ -702,7 +702,7 @@ export type Database = {
           completat_la?: string | null;
           galerie?: string[];
           galerie_sedinta?: string[];
-          videouri_youtube?: string[];
+          videouri_youtube?: Json;
           drive_url?: string | null;
           sters_la?: string | null;
           created_at?: string;

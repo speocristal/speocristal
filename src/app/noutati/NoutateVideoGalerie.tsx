@@ -1,32 +1,35 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Dialog } from "@/components/ui/dialog";
-import { youtubeEmbedUrl, youtubeThumbnailUrl } from "@/lib/youtube";
+import { type GalerieVideoItem, galerieVideoFromDb } from "@/lib/galerie-video";
 import { cn } from "@/lib/utils";
+import { youtubeEmbedUrl, youtubeThumbnailUrl } from "@/lib/youtube";
 
 type NoutateVideoGalerieProps = {
-  videoIds: string[];
+  /** @deprecated Folosește `videos`. */
+  videoIds?: string[];
+  videos?: GalerieVideoItem[] | unknown;
   titlu: string;
   showTitle?: boolean;
   className?: string;
 };
 
 function VideoLightbox({
-  videoIds,
+  items,
   titlu,
   index,
   onPrev,
   onNext,
 }: {
-  videoIds: string[];
+  items: GalerieVideoItem[];
   titlu: string;
   index: number;
   onPrev: () => void;
   onNext: () => void;
 }) {
-  const id = videoIds[index];
-  const label = `${titlu} – video ${index + 1} din ${videoIds.length}`;
+  const item = items[index]!;
+  const label = `${titlu} – video ${index + 1} din ${items.length}`;
 
   return (
     <>
@@ -34,7 +37,7 @@ function VideoLightbox({
       <Dialog.Popup className="max-w-5xl p-3 sm:p-5">
         <div className="mb-3 flex items-center justify-between gap-3 px-1">
           <Dialog.Title className="text-base sm:text-lg">
-            {index + 1} / {videoIds.length}
+            {index + 1} / {items.length}
           </Dialog.Title>
           <Dialog.Close aria-label="Închide videoul">
             <span aria-hidden className="text-xl leading-none">
@@ -43,11 +46,14 @@ function VideoLightbox({
           </Dialog.Close>
         </div>
         <Dialog.Description className="sr-only">{label}</Dialog.Description>
+        {item.descriere ? (
+          <p className="mb-3 px-1 text-sm leading-relaxed text-ink-700">{item.descriere}</p>
+        ) : null}
         <div className="overflow-hidden rounded-xl bg-ink-900 shadow-card">
           <div className="relative aspect-video w-full">
             <iframe
-              key={id}
-              src={youtubeEmbedUrl(id, true)}
+              key={item.id}
+              src={youtubeEmbedUrl(item.id, true)}
               title={label}
               className="absolute inset-0 size-full border-0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -56,7 +62,7 @@ function VideoLightbox({
             />
           </div>
         </div>
-        {videoIds.length > 1 ? (
+        {items.length > 1 ? (
           <div className="mt-3 flex items-center justify-between">
             <button
               type="button"
@@ -81,21 +87,29 @@ function VideoLightbox({
 
 export function NoutateVideoGalerie({
   videoIds,
+  videos,
   titlu,
   showTitle = true,
   className,
 }: NoutateVideoGalerieProps) {
+  const items = useMemo(() => {
+    if (videos !== undefined) {
+      return galerieVideoFromDb(videos);
+    }
+    return (videoIds ?? []).map((id) => ({ id, descriere: "" }));
+  }, [videoIds, videos]);
+
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const goPrev = () => {
     setActiveIndex((current) =>
-      current === null ? null : (current - 1 + videoIds.length) % videoIds.length,
+      current === null ? null : (current - 1 + items.length) % items.length,
     );
   };
 
   const goNext = () => {
     setActiveIndex((current) =>
-      current === null ? null : (current + 1) % videoIds.length,
+      current === null ? null : (current + 1) % items.length,
     );
   };
 
@@ -107,21 +121,21 @@ export function NoutateVideoGalerie({
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "ArrowLeft") {
         setActiveIndex((current) =>
-          current === null ? null : (current - 1 + videoIds.length) % videoIds.length,
+          current === null ? null : (current - 1 + items.length) % items.length,
         );
       }
       if (event.key === "ArrowRight") {
         setActiveIndex((current) =>
-          current === null ? null : (current + 1) % videoIds.length,
+          current === null ? null : (current + 1) % items.length,
         );
       }
     };
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeIndex, videoIds.length]);
+  }, [activeIndex, items.length]);
 
-  if (videoIds.length === 0) {
+  if (items.length === 0) {
     return null;
   }
 
@@ -139,8 +153,8 @@ export function NoutateVideoGalerie({
         </h2>
       ) : null}
       <ul className={cn("grid grid-cols-1 gap-3 sm:grid-cols-2", showTitle ? "mt-5" : undefined)}>
-        {videoIds.map((id, index) => (
-          <li key={id} className="overflow-hidden rounded-xl bg-ink-900/5 shadow-card">
+        {items.map((item, index) => (
+          <li key={item.id} className="overflow-hidden rounded-xl bg-ink-900/5 shadow-card">
             <button
               type="button"
               onClick={() => setActiveIndex(index)}
@@ -148,8 +162,8 @@ export function NoutateVideoGalerie({
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- thumbnail YouTube */}
               <img
-                src={youtubeThumbnailUrl(id)}
-                alt={`${titlu} – video ${index + 1}`}
+                src={youtubeThumbnailUrl(item.id)}
+                alt={item.descriere || `${titlu} – video ${index + 1}`}
                 loading="lazy"
                 className="aspect-video size-full cursor-pointer object-cover transition-transform duration-500 group-hover:scale-[1.02]"
               />
@@ -164,6 +178,11 @@ export function NoutateVideoGalerie({
                 </span>
               </span>
             </button>
+            {item.descriere ? (
+              <p className="border-t border-ink-900/10 px-4 py-3 text-sm leading-relaxed text-ink-700">
+                {item.descriere}
+              </p>
+            ) : null}
           </li>
         ))}
       </ul>
@@ -179,7 +198,7 @@ export function NoutateVideoGalerie({
         {activeIndex !== null ? (
           <Dialog.Portal>
             <VideoLightbox
-              videoIds={videoIds}
+              items={items}
               titlu={titlu}
               index={activeIndex}
               onPrev={goPrev}

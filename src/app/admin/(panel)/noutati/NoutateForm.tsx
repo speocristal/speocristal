@@ -24,7 +24,8 @@ import {
 } from "@/lib/noutati";
 import { CoverUploader } from "./CoverUploader";
 import { GalerieUploader } from "./GalerieUploader";
-import { YoutubeVideosEditor } from "./YoutubeVideosEditor";
+import { YoutubeGalerieEditor } from "@/app/admin/_components/YoutubeGalerieEditor";
+import { galerieVideoFromDb } from "@/lib/galerie-video";
 import { PesteriMultiSelect, type PesteraOption } from "./PesteriMultiSelect";
 import { RichTextEditor } from "./RichTextEditor";
 import { entryFormSyncKey } from "@/app/admin/_lib/entry-form-sync-key";
@@ -64,7 +65,7 @@ export function NoutateForm({
     imagineCoperta: entry?.imagine_coperta ?? "",
     continut: entry?.continut ?? "",
     galerie: entry?.galerie ?? [],
-    videouriYoutube: entry?.videouri_youtube ?? [],
+    videouriYoutube: galerieVideoFromDb(entry?.videouri_youtube),
     pesteraIds: defaultPesteraIds,
   };
   const pesteraKey = [...defaultPesteraIds].sort((a, b) => a - b).join(",");
@@ -252,11 +253,12 @@ export function NoutateForm({
         <Field data-invalid={Boolean(errors?.videouriYoutube) || undefined}>
           <FieldLabel>Galerie video (YouTube)</FieldLabel>
           <FieldDescription>
-            Link-uri YouTube afișate la finalul articolului, cu redare în modal.
+            Link-uri YouTube la finalul articolului — descriere pe card, ordine prin tragere.
           </FieldDescription>
-          <YoutubeVideosEditor
-            name="videouriYoutube"
+          <YoutubeGalerieEditor
+            key={`videouri-${fieldsKey}`}
             defaultValue={values.videouriYoutube}
+            maxVideos={NOUTATI_LIMITS.videouriYoutube}
           />
           {errors?.videouriYoutube ? (
             <FieldError>{errors.videouriYoutube}</FieldError>

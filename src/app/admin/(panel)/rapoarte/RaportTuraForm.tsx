@@ -34,7 +34,8 @@ import {
   ParticipantiMembriPicker,
 } from "./MembriRaportPickers";
 import type { MembruPickerOption } from "@/lib/member/picker";
-import { YoutubeVideosEditor } from "@/app/admin/_components/YoutubeVideosEditor";
+import { YoutubeGalerieEditor } from "@/app/admin/_components/YoutubeGalerieEditor";
+import { galerieVideoFromDb } from "@/lib/galerie-video";
 
 type RaportTuraFormProps = {
   action: (
@@ -72,7 +73,7 @@ function valuesFromEntry(entry: RaportTuraEntry) {
     fisaEchipare: entry.fisa_echipare ?? "",
     galerie: entry.galerie ?? [],
     galerieSedinta: entry.galerie_sedinta ?? [],
-    videouriYoutube: entry.videouri_youtube ?? [],
+    videouriYoutube: galerieVideoFromDb(entry.videouri_youtube),
     driveUrl: entry.drive_url ?? "",
     pesteriClubIds: [] as number[],
   };
@@ -116,7 +117,7 @@ export function RaportTuraForm({
           fisaEchipare: "",
           galerie: [] as string[],
           galerieSedinta: [] as string[],
-          videouriYoutube: [] as string[],
+          videouriYoutube: [] as { id: string; descriere: string }[],
           driveUrl: "",
           pesteriClubIds: defaultPesteriClubIds,
         });
@@ -427,12 +428,11 @@ export function RaportTuraForm({
         <Field data-invalid={Boolean(errors?.videouriYoutube) || undefined}>
           <FieldLabel>Galerie video</FieldLabel>
           <FieldDescription>
-            Link-uri YouTube (max. {RAPOARTE_TURA_LIMITS.videouriYoutube}) — aceeași galerie ca
-            la noutăți și peșteri.
+            Link-uri YouTube (max. {RAPOARTE_TURA_LIMITS.videouriYoutube}). Descriere pe card și
+            ordine prin tragere.
           </FieldDescription>
-          <YoutubeVideosEditor
+          <YoutubeGalerieEditor
             key={`videouri-${fieldsKey}`}
-            name="videouriYoutube"
             defaultValue={values.videouriYoutube}
             maxVideos={RAPOARTE_TURA_LIMITS.videouriYoutube}
           />

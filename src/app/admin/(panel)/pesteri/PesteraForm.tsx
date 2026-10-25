@@ -21,7 +21,8 @@ import {
 } from "@/lib/pesteri";
 import { CoverUploader } from "./CoverUploader";
 import { GalerieUploader } from "./GalerieUploader";
-import { YoutubeVideosEditor } from "@/app/admin/_components/YoutubeVideosEditor";
+import { YoutubeGalerieEditor } from "@/app/admin/_components/YoutubeGalerieEditor";
+import { galerieVideoFromDb } from "@/lib/galerie-video";
 import { RichTextEditor } from "./RichTextEditor";
 import { entryFormSyncKey } from "@/app/admin/_lib/entry-form-sync-key";
 import type { PesteraFormState } from "./actions";
@@ -51,7 +52,7 @@ export function PesteraForm({ action, entry, submitLabel }: PesteraFormProps) {
     descriere: entry?.descriere ?? "",
     imagineCoperta: entry?.imagine_coperta ?? "",
     galerie: entry?.galerie ?? [],
-    videouriYoutube: entry?.videouri_youtube ?? [],
+    videouriYoutube: galerieVideoFromDb(entry?.videouri_youtube),
     dezvoltareM: entry?.dezvoltare_m ?? null,
     denivelareTotalM: entry?.denivelare_total_m ?? null,
     denivelarePozitivaM: entry?.denivelare_pozitiva_m ?? null,
@@ -356,10 +357,10 @@ export function PesteraForm({ action, entry, submitLabel }: PesteraFormProps) {
         <Field data-invalid={Boolean(errors?.videouriYoutube) || undefined}>
           <FieldLabel>Galerie video (YouTube)</FieldLabel>
           <FieldDescription>
-            Link-uri YouTube afișate pe pagina peșterii, cu redare în modal (ca la noutăți).
+            Link-uri YouTube pe pagina peșterii — descriere pe card, ordine prin tragere.
           </FieldDescription>
-          <YoutubeVideosEditor
-            name="videouriYoutube"
+          <YoutubeGalerieEditor
+            key={`videouri-${fieldsKey}`}
             defaultValue={values.videouriYoutube}
             maxVideos={PESTERI_LIMITS.videouriYoutube}
           />

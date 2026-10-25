@@ -19,6 +19,7 @@ import {
   noutatePublicPath,
 } from "@/lib/noutati";
 import { getPesteriForNoutate } from "@/lib/noutati-pesteri-data";
+import { galerieVideoFromDb } from "@/lib/galerie-video";
 import { getNoutateByParam, getNoutatiEntries } from "@/lib/noutati-data";
 import { NoutateGalerie } from "../NoutateGalerie";
 import { NoutateVideoGalerie } from "../NoutateVideoGalerie";
@@ -59,6 +60,7 @@ export default async function NoutatePage({ params }: PageProps<"/noutati/[id]">
   const date = noutateDataAfisata(entry);
   const cover = noutateCover(entry);
   const galerieUrls = noutateGalerieUrls(entry);
+  const galerieVideo = galerieVideoFromDb(entry.videouri_youtube);
   const [pesteriLegate, altele] = await Promise.all([
     getPesteriForNoutate(entry.id),
     getNoutatiEntries().then((all) => all.filter((n) => n.id !== entry.id).slice(0, 3)),
@@ -97,8 +99,10 @@ export default async function NoutatePage({ params }: PageProps<"/noutati/[id]">
               </div>
             ) : null}
 
-            {entry.videouri_youtube.length > 0 ? (
-              <div data-home-reveal className="mt-16"><NoutateVideoGalerie videoIds={entry.videouri_youtube} titlu={entry.titlu} /></div>
+            {galerieVideo.length > 0 ? (
+              <div data-home-reveal className="mt-16">
+                <NoutateVideoGalerie videos={galerieVideo} titlu={entry.titlu} />
+              </div>
             ) : null}
           </div>
         </article>

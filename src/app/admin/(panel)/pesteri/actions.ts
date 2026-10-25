@@ -15,7 +15,12 @@ import { isAllowedPublicImageUrl } from "@/lib/storage-images";
 import { getNextPesteraOrdine } from "@/lib/pesteri-data";
 import { createClient } from "@/lib/supabase/server";
 import { PESTERI_METRI_MAX } from "@/lib/pesteri-specs";
-import { isYoutubeVideoId } from "@/lib/youtube";
+import {
+  galerieVideoToDb,
+  parseGalerieVideoForm,
+  validateGalerieVideoItems,
+  type GalerieVideoItem,
+} from "@/lib/galerie-video";
 import type { TablesInsert } from "@/lib/supabase/database.types";
 
 type FieldName =
@@ -43,7 +48,7 @@ export type PesteraFormValues = {
   descriere: string;
   imagineCoperta: string;
   galerie: string[];
-  videouriYoutube: string[];
+  videouriYoutube: GalerieVideoItem[];
   dezvoltareM: number | null;
   denivelareTotalM: number | null;
   denivelarePozitivaM: number | null;
@@ -97,7 +102,7 @@ function parsePesteraForm(formData: FormData) {
     descriere: sanitizeNoutateHtml(String(formData.get("descriere") ?? "")),
     imagineCoperta: String(formData.get("imagineCoperta") ?? "").trim(),
     galerie: formData.getAll("galerie").map(String).filter(Boolean),
-    videouriYoutube: formData.getAll("videouriYoutube").map(String).filter(Boolean),
+    videouriYoutube: parseGalerieVideoForm(formData),
     dezvoltareM: parseMetriField(formData.get("dezvoltareM"), "dezvoltareM", fieldErrors),
     denivelareTotalM: parseMetriField(
       formData.get("denivelareTotalM"),
@@ -179,11 +184,13 @@ function parsePesteraForm(formData: FormData) {
     fieldErrors.galerie = "Galeria conține o adresă de imagine nepermisă.";
   }
 
-  const videouriYoutube = [...new Set(values.videouriYoutube)];
-  if (videouriYoutube.length > PESTERI_LIMITS.videouriYoutube) {
-    fieldErrors.videouriYoutube = `Poți adăuga cel mult ${PESTERI_LIMITS.videouriYoutube} video-uri.`;
-  } else if (!videouriYoutube.every(isYoutubeVideoId)) {
-    fieldErrors.videouriYoutube = "Lista conține un link YouTube invalid.";
+  const videouriYoutube = values.videouriYoutube;
+  const videouriError = validateGalerieVideoItems(
+    videouriYoutube,
+    PESTERI_LIMITS.videouriYoutube,
+  );
+  if (videouriError) {
+    fieldErrors.videouriYoutube = videouriError;
   }
 
   const data: TablesInsert<"pesteri"> = {
@@ -194,7 +201,7 @@ function parsePesteraForm(formData: FormData) {
     descriere: values.descriere,
     imagine_coperta: values.imagineCoperta || null,
     galerie,
-    videouri_youtube: videouriYoutube,
+    videouri_youtube: galerieVideoToDb(videouriYoutube),
     dezvoltare_m: values.dezvoltareM,
     denivelare_total_m: values.denivelareTotalM,
     denivelare_pozitiva_m: values.denivelarePozitivaM,

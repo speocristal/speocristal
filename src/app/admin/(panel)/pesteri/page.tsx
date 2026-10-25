@@ -8,6 +8,7 @@ import { VersiuniSterse } from "@/app/admin/_components/versiuni/VersiuniSterse"
 import { Button } from "@/components/admin-ui/button";
 import { requireModeratorPanel } from "@/lib/admin/auth";
 import { pesteraExcerpt, pesteraPublicPath } from "@/lib/pesteri";
+import { galerieVideoCount } from "@/lib/galerie-video";
 import { getPesteriEntries } from "@/lib/pesteri-data";
 import { AdminPesteriSortableTable } from "./AdminPesteriSortableTable";
 
@@ -23,7 +24,7 @@ export default async function AdminPesteriPage() {
     excerpt: pesteraExcerpt(entry, 100),
     locatie: entry.locatie,
     imageCount: entry.galerie.length + (entry.imagine_coperta ? 1 : 0),
-    videoCount: entry.videouri_youtube.length,
+    videoCount: galerieVideoCount(entry.videouri_youtube),
     publicHref: pesteraPublicPath(entry),
     adminEditHref: `/admin/pesteri/${entry.id}`,
   }));
