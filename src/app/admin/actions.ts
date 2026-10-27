@@ -338,6 +338,27 @@ export async function updateOwnDescriere(
   });
 
   if (error) {
+    const message = error.message ?? "";
+    if (message.includes("500 caractere")) {
+      return {
+        fieldErrors: {
+          descriere: `Descrierea poate avea cel mult ${DESCRIERE_MAX_LENGTH} caractere.`,
+        },
+      };
+    }
+    if (message.includes("Profilul")) {
+      return { error: PROFILE_RPC_ERRORS["Profilul nu poate fi actualizat."] };
+    }
+    if (
+      message.includes("membri_salveaza_descriere") ||
+      message.includes("Could not find the function") ||
+      error.code === "PGRST202"
+    ) {
+      return {
+        error:
+          "Salvarea descrierii nu este disponibilă încă pe server. Contactează un administrator.",
+      };
+    }
     return { error: "Nu am putut salva descrierea." };
   }
 
