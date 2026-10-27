@@ -6,6 +6,7 @@ import { memberStatusLabel, sessionRoleLabel } from "@/lib/account/profile-label
 import { UserChangePasswordForm } from "./UserChangePasswordForm";
 import { UserProfileAvatarForm } from "./UserProfileAvatarForm";
 import { UserProfileContactForm } from "./UserProfileContactForm";
+import { UserProfileDescriereForm } from "./UserProfileDescriereForm";
 
 const detailLabelClassName =
   "text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground";
@@ -105,6 +106,18 @@ export function UserProfilePanel({
           <UserChangePasswordForm embedded />
         </AdminBentoTile>
       </div>
+
+      <AdminBentoTile className="admin-form-panel gap-4 p-4 sm:p-6">
+        <ProfileSectionHeading
+          title="Descriere"
+          description="Câteva cuvinte despre tine. Vizibilă în lista membrilor clubului."
+        />
+        <UserProfileDescriereForm
+          formKey={[member?.id ?? session.email, member?.descriere ?? ""].join("|")}
+          descriere={member?.descriere ?? ""}
+          canEdit={canEditContact}
+        />
+      </AdminBentoTile>
     </div>
   );
 }

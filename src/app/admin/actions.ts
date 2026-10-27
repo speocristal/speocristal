@@ -297,6 +297,57 @@ export async function updateOwnAvatar(avatarUrl: string | null): Promise<{ error
   return {};
 }
 
+export type UpdateOwnDescriereState =
+  | {
+      error?: string;
+      success?: boolean;
+      fieldErrors?: Partial<Record<"descriere", string>>;
+    }
+  | undefined;
+
+const DESCRIERE_MAX_LENGTH = 500;
+
+export async function updateOwnDescriere(
+  _previous: UpdateOwnDescriereState,
+  formData: FormData,
+): Promise<UpdateOwnDescriereState> {
+  const session = await getAdminSession();
+  if (!session) {
+    return { error: "Sesiunea a expirat. Autentifică-te din nou." };
+  }
+
+  const descriere = String(formData.get("descriere") ?? "").trim();
+  const fieldErrors: NonNullable<UpdateOwnDescriereState>["fieldErrors"] = {};
+
+  if (descriere.length > DESCRIERE_MAX_LENGTH) {
+    fieldErrors.descriere = `Descrierea poate avea cel mult ${DESCRIERE_MAX_LENGTH} caractere.`;
+  }
+
+  if (Object.keys(fieldErrors).length > 0) {
+    return { fieldErrors };
+  }
+
+  const member = await getMemberByEmail(session.email);
+  if (!session.isAdmin && (!member || member.status !== "approved")) {
+    return { error: "Profilul nu poate fi editat." };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("membri_salveaza_descriere", {
+    p_descriere: descriere || null,
+  });
+
+  if (error) {
+    return { error: "Nu am putut salva descrierea." };
+  }
+
+  revalidatePath(ADMIN_PROFILE_PATH);
+  revalidatePath(MEMBER_PROFILE_PATH);
+  revalidatePath(MEMBER_DIRECTORY_PATH);
+  revalidatePath("/admin/membri");
+  return { success: true };
+}
+
 export type ChangeOwnPasswordState =
   | {
       error?: string;

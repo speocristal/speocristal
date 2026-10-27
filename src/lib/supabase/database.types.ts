@@ -185,6 +185,7 @@ export type Database = {
           prenume: string | null;
           telefon: string | null;
           avatar_url: string | null;
+          descriere: string | null;
         };
         Insert: {
           id?: string;
@@ -200,6 +201,7 @@ export type Database = {
           prenume?: string | null;
           telefon?: string | null;
           avatar_url?: string | null;
+          descriere?: string | null;
         };
         Update: {
           id?: string;
@@ -215,6 +217,7 @@ export type Database = {
           prenume?: string | null;
           telefon?: string | null;
           avatar_url?: string | null;
+          descriere?: string | null;
         };
         Relationships: [];
       };
@@ -792,6 +795,7 @@ export type Database = {
           telefon: string | null;
           activ: boolean;
           avatar_url: string | null;
+          descriere: string | null;
         }[];
       };
       membri_update_profil: {
@@ -815,7 +819,12 @@ export type Database = {
           prenume: string | null;
           telefon: string | null;
           avatar_url: string | null;
+          descriere: string | null;
         }[];
+      };
+      membri_salveaza_descriere: {
+        Args: { p_descriere: string | null };
+        Returns: undefined;
       };
       membri_salveaza_avatar: {
         Args: { p_avatar_url: string | null };
