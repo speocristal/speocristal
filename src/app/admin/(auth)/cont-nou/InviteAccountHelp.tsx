@@ -12,7 +12,7 @@ import { ADMIN_LOGIN_PATH } from "@/lib/admin/auth";
 /** Vizitator fără sesiune — de obicei au deschis /admin/cont-nou în loc de linkul din email. */
 export function InviteAccountHelp() {
   return (
-    <Card className="border-border/70 shadow-lg shadow-foreground/[0.04]">
+    <Card className="border-0 shadow-none ring-0">
       <CardHeader className="items-center pb-2 text-center">
         <Link href="/" className="mx-auto mb-3 transition-opacity hover:opacity-80">
           <Logo className="size-14" priority />

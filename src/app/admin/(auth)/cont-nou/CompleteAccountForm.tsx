@@ -6,6 +6,7 @@ import { completeMemberAccount, type CompleteMemberAccountState } from "../../ac
 import { Button } from "@/components/admin-ui/button";
 import {
   Field,
+  FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
@@ -38,6 +39,10 @@ export function CompleteAccountForm() {
             ) : null}
           </Field>
         </div>
+        <FieldDescription className="-mt-2 text-pretty leading-relaxed">
+          Important: completează cu prenumele și numele real, nu cu porecle — așa vei apărea în
+          rapoartele de tură ale clubului.
+        </FieldDescription>
         <Field>
           <FieldLabel htmlFor="telefon">Telefon</FieldLabel>
           <Input
