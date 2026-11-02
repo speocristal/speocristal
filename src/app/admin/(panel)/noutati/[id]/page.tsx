@@ -6,7 +6,7 @@ import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { VersiuniAnterioare } from "@/app/admin/_components/versiuni/VersiuniAnterioare";
 import { requireModeratorPanel } from "@/lib/admin/auth";
 import { getPesteraIdsForNoutate } from "@/lib/noutati-pesteri-data";
-import { getNoutateEntryById } from "@/lib/noutati-data";
+import { getNoutateEntryByIdAdmin } from "@/lib/noutati-data";
 import { getPesteriEntries } from "@/lib/pesteri-data";
 import { updateNoutateEntry } from "../actions";
 import { toPesteraOptions } from "../pestera-options";
@@ -31,7 +31,7 @@ export async function generateMetadata({
 }: PageProps<"/admin/noutati/[id]">): Promise<Metadata> {
   const { id } = await params;
   const parsed = parseId(id);
-  const entry = parsed ? await getNoutateEntryById(parsed) : null;
+  const entry = parsed ? await getNoutateEntryByIdAdmin(parsed) : null;
 
   return {
     title: entry ? `Editează: ${entry.titlu}` : "Editează noutate",
@@ -50,7 +50,7 @@ export default async function EditNoutatePage({
   }
 
   const [entry, pesteraOptions, defaultPesteraIds] = await Promise.all([
-    getNoutateEntryById(parsed),
+    getNoutateEntryByIdAdmin(parsed),
     getPesteriEntries().then(toPesteraOptions),
     getPesteraIdsForNoutate(parsed),
   ]);

@@ -1,5 +1,6 @@
 import "server-only";
 
+import { createClient } from "@/lib/supabase/server";
 import { createPublicClient } from "@/lib/supabase/public";
 import {
   isNoutateCategorie,
@@ -11,8 +12,15 @@ import {
 } from "@/lib/noutati";
 import { paginatePublicList, PUBLIC_LIST_PAGE_SIZE } from "@/lib/public-list";
 
-export async function getNoutatiEntries(): Promise<NoutateEntry[]> {
-  const supabase = createPublicClient();
+function sortNoutati(entries: NoutateEntry[]) {
+  return entries.sort(
+    (a, b) => noutateDataAfisata(b).getTime() - noutateDataAfisata(a).getTime(),
+  );
+}
+
+/** Toate noutățile (inclusiv draft) — panou admin, cu sesiune moderator+. */
+export async function getNoutatiEntriesAdmin(): Promise<NoutateEntry[]> {
+  const supabase = await createClient();
   const { data, error } = await supabase
     .from("noutati")
     .select("*")
@@ -22,9 +30,22 @@ export async function getNoutatiEntries(): Promise<NoutateEntry[]> {
     throw new Error(`Nu s-au putut încărca noutățile: ${error.message}`);
   }
 
-  return data.sort(
-    (a, b) => noutateDataAfisata(b).getTime() - noutateDataAfisata(a).getTime(),
-  );
+  return sortNoutati(data);
+}
+
+export async function getNoutatiEntries(): Promise<NoutateEntry[]> {
+  const supabase = createPublicClient();
+  const { data, error } = await supabase
+    .from("noutati")
+    .select("*")
+    .eq("publicat", true)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    throw new Error(`Nu s-au putut încărca noutățile: ${error.message}`);
+  }
+
+  return sortNoutati(data);
 }
 
 export async function getLatestNoutateNotice() {
@@ -32,6 +53,7 @@ export async function getLatestNoutateNotice() {
   const { data, error } = await supabase
     .from("noutati")
     .select("id, slug, titlu, created_at")
+    .eq("publicat", true)
     .order("created_at", { ascending: false })
     .limit(1)
     .maybeSingle();
@@ -72,6 +94,23 @@ export function parseNoutatiCategorieFilter(
   return isNoutateCategorie(raw) ? raw : null;
 }
 
+export async function getNoutateEntryByIdAdmin(
+  id: number,
+): Promise<NoutateEntry | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("noutati")
+    .select("*")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(`Nu s-a putut încărca noutatea: ${error.message}`);
+  }
+
+  return data;
+}
+
 export async function getNoutateEntryById(
   id: number,
 ): Promise<NoutateEntry | null> {
@@ -80,6 +119,7 @@ export async function getNoutateEntryById(
     .from("noutati")
     .select("*")
     .eq("id", id)
+    .eq("publicat", true)
     .maybeSingle();
 
   if (error) {
@@ -97,6 +137,7 @@ export async function getNoutateEntryBySlug(
     .from("noutati")
     .select("*")
     .eq("slug", slug)
+    .eq("publicat", true)
     .maybeSingle();
 
   if (error) {

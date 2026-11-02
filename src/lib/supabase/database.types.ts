@@ -372,6 +372,7 @@ export type Database = {
           imagine_coperta: string | null;
           galerie: string[];
           videouri_youtube: Json;
+          publicat: boolean;
           created_at: string;
           updated_at: string;
         };
@@ -387,6 +388,7 @@ export type Database = {
           imagine_coperta?: string | null;
           galerie?: string[];
           videouri_youtube?: Json;
+          publicat?: boolean;
           created_at?: string;
           updated_at?: string;
         };
@@ -402,6 +404,7 @@ export type Database = {
           imagine_coperta?: string | null;
           galerie?: string[];
           videouri_youtube?: Json;
+          publicat?: boolean;
           created_at?: string;
           updated_at?: string;
         };
@@ -426,6 +429,7 @@ export type Database = {
           altitudine_absoluta_m: number | null;
           altitudine_relativa_m: number | null;
           ordine: number;
+          publicat: boolean;
           created_at: string;
           updated_at: string;
         };
@@ -447,6 +451,7 @@ export type Database = {
           altitudine_absoluta_m?: number | null;
           altitudine_relativa_m?: number | null;
           ordine?: number;
+          publicat?: boolean;
           created_at?: string;
           updated_at?: string;
         };
@@ -468,6 +473,7 @@ export type Database = {
           altitudine_absoluta_m?: number | null;
           altitudine_relativa_m?: number | null;
           ordine?: number;
+          publicat?: boolean;
           created_at?: string;
           updated_at?: string;
         };

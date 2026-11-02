@@ -41,6 +41,7 @@ import {
 import { cn } from "cn";
 import { reorderPesteriAction } from "./actions";
 import { DeletePesteraButton } from "./DeletePesteraButton";
+import { PesteraPublicatToggle } from "./PesteraPublicatToggle";
 
 export type AdminPesteraListRow = {
   id: number;
@@ -49,6 +50,7 @@ export type AdminPesteraListRow = {
   locatie: string | null;
   imageCount: number;
   videoCount: number;
+  publicat: boolean;
   publicHref: string;
   adminEditHref: string;
 };
@@ -108,6 +110,9 @@ function SortablePesteraRow({
           </span>
         ) : null}
       </TableCell>
+      <TableCell className="hidden px-3 py-4 text-center lg:table-cell">
+        <PesteraPublicatToggle id={entry.id} titlu={entry.titlu} publicat={entry.publicat} />
+      </TableCell>
       <TableCell className="hidden px-5 text-right text-muted-foreground sm:table-cell">
         <div className="inline-flex items-center justify-end gap-3">
           {entry.imageCount > 0 ? (
@@ -129,17 +134,19 @@ function SortablePesteraRow({
       </TableCell>
       <TableCell className="px-5 text-right">
         <div className="flex items-center justify-end gap-1">
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            aria-label={`Vezi pe site: ${entry.titlu}`}
-            nativeButton={false}
-            render={
-              <a href={entry.publicHref} target="_blank" rel="noreferrer" />
-            }
-          >
-            <ExternalLinkIcon />
-          </Button>
+          {entry.publicat ? (
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label={`Vezi pe site: ${entry.titlu}`}
+              nativeButton={false}
+              render={
+                <a href={entry.publicHref} target="_blank" rel="noreferrer" />
+              }
+            >
+              <ExternalLinkIcon />
+            </Button>
+          ) : null}
           <Button
             variant="ghost"
             size="icon-sm"
@@ -222,6 +229,7 @@ export function AdminPesteriSortableTable({ entries: initialEntries }: AdminPest
             </TableHead>
             <TableHead className="h-11 px-5">Nume</TableHead>
             <TableHead className="hidden px-5 md:table-cell">Locație</TableHead>
+            <TableHead className="hidden px-3 text-center lg:table-cell">Publicat</TableHead>
             <TableHead className="hidden px-5 text-right sm:table-cell">
               <span className="sr-only">Imagini</span>
             </TableHead>

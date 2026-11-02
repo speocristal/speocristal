@@ -52,7 +52,11 @@ export async function getPesteriForNoutate(noutateId: number): Promise<PesteraEn
   }
 
   const supabase = createPublicClient();
-  const { data, error } = await supabase.from("pesteri").select("*").in("id", ids);
+  const { data, error } = await supabase
+    .from("pesteri")
+    .select("*")
+    .in("id", ids)
+    .eq("publicat", true);
 
   if (error) {
     throw new Error(`Nu s-au putut încărca peșterile legate: ${error.message}`);
@@ -77,7 +81,11 @@ export async function getNoutatiForPestera(pesteraId: number): Promise<NoutateEn
     return [];
   }
 
-  const { data, error } = await supabase.from("noutati").select("*").in("id", ids);
+  const { data, error } = await supabase
+    .from("noutati")
+    .select("*")
+    .in("id", ids)
+    .eq("publicat", true);
 
   if (error) {
     throw new Error(`Nu s-au putut încărca noutățile legate: ${error.message}`);

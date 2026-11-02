@@ -842,19 +842,22 @@
 
 @media (min-width: 768px) {
   .admin-app .noutati-list-table colgroup col:nth-child(1) {
-    width: 44%;
+    width: 40%;
   }
   .admin-app .noutati-list-table colgroup col:nth-child(2) {
-    width: 11%;
+    width: 10%;
   }
   .admin-app .noutati-list-table colgroup col:nth-child(3) {
-    width: 14%;
-  }
-  .admin-app .noutati-list-table colgroup col:nth-child(4) {
     width: 13%;
   }
+  .admin-app .noutati-list-table colgroup col:nth-child(4) {
+    width: 9%;
+  }
   .admin-app .noutati-list-table colgroup col:nth-child(5) {
-    width: 18%;
+    width: 12%;
+  }
+  .admin-app .noutati-list-table colgroup col:nth-child(6) {
+    width: 16%;
   }
 }
 
@@ -865,7 +868,7 @@
   .admin-app .noutati-list-table colgroup col:nth-child(2) {
     width: 5.5rem;
   }
-  .admin-app .noutati-list-table colgroup col:nth-child(5) {
+  .admin-app .noutati-list-table colgroup col:nth-child(6) {
     width: 6.75rem;
   }
 }

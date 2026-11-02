@@ -26,6 +26,7 @@ async function getPesteriEntriesPublic(): Promise<PesteraEntry[]> {
   const { data, error } = await supabase
     .from("pesteri")
     .select("*")
+    .eq("publicat", true)
     .order("ordine", { ascending: true })
     .order("id", { ascending: true });
 
@@ -98,6 +99,7 @@ export async function getPesteraByParam(param: string): Promise<PesteraEntry | n
     .from("pesteri")
     .select("*")
     .eq("slug", param)
+    .eq("publicat", true)
     .maybeSingle();
 
   if (slugError) {
@@ -116,6 +118,7 @@ export async function getPesteraByParam(param: string): Promise<PesteraEntry | n
     .from("pesteri")
     .select("*")
     .eq("id", id)
+    .eq("publicat", true)
     .maybeSingle();
 
   if (error) {

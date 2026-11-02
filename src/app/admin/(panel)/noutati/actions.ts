@@ -35,7 +35,8 @@ type FieldName =
   | "categorie"
   | "galerie"
   | "videouriYoutube"
-  | "pesteraIds";
+  | "pesteraIds"
+  | "publicat";
 
 export type NoutateFormValues = {
   titlu: string;
@@ -48,6 +49,7 @@ export type NoutateFormValues = {
   galerie: string[];
   videouriYoutube: GalerieVideoItem[];
   pesteraIds: number[];
+  publicat: boolean;
 };
 
 export type NoutateFormState =
@@ -83,6 +85,7 @@ function parseNoutateForm(formData: FormData) {
           .filter((id) => Number.isInteger(id) && id > 0),
       ),
     ],
+    publicat: formData.get("publicat") === "1",
   };
   const fieldErrors: NonNullable<NoutateFormState>["fieldErrors"] = {};
 
@@ -163,6 +166,7 @@ function parseNoutateForm(formData: FormData) {
     etichete: [values.categorie],
     galerie,
     videouri_youtube: galerieVideoToDb(videouriYoutube),
+    publicat: values.publicat,
   };
 
   return {
@@ -336,6 +340,35 @@ export async function updateNoutateEntry(
 
   revalidateNoutati();
   redirect(`${NOUTATI_ADMIN_PATH}?adminToast=noutati-saved`);
+}
+
+export async function setNoutatePublicat(
+  id: number,
+  publicat: boolean,
+): Promise<{ error?: string }> {
+  await requireModeratorPanel();
+
+  if (!Number.isInteger(id) || id <= 0) {
+    return { error: "Id invalid." };
+  }
+
+  const supabase = await createClient();
+  const { error, data } = await supabase
+    .from("noutati")
+    .update({ publicat })
+    .eq("id", id)
+    .select("id");
+
+  if (error) {
+    return { error: `Nu s-a putut actualiza: ${error.message}` };
+  }
+
+  if (!data || data.length === 0) {
+    return { error: "Noutatea nu a fost găsită sau nu ai drepturi să o modifici." };
+  }
+
+  revalidateNoutati();
+  return {};
 }
 
 export async function deleteNoutateEntry(formData: FormData) {

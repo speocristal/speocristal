@@ -18,11 +18,13 @@ export default async function AdminPesteriPage() {
   await requireModeratorPanel();
   const entries = await getPesteriEntries();
 
+  const publicateCount = entries.filter((e) => e.publicat).length;
   const rows = entries.map((entry) => ({
     id: entry.id,
     titlu: entry.titlu,
     excerpt: pesteraExcerpt(entry, 100),
     locatie: entry.locatie,
+    publicat: entry.publicat,
     imageCount: entry.galerie.length + (entry.imagine_coperta ? 1 : 0),
     videoCount: galerieVideoCount(entry.videouri_youtube),
     publicHref: pesteraPublicPath(entry),
@@ -44,8 +46,9 @@ export default async function AdminPesteriPage() {
         icon={<MountainIcon className="size-5" aria-hidden />}
         description={
           <>
-            {entries.length} {entries.length === 1 ? "peșteră" : "peșteri"} · trage de mânerul din
-            stânga pentru ordinea de pe{" "}
+            {entries.length} {entries.length === 1 ? "peșteră" : "peșteri"} · {publicateCount}{" "}
+            {publicateCount === 1 ? "publicată" : "publicate"} · trage de mânerul din stânga pentru
+            ordinea de pe{" "}
             <Link
               href="/pesteri"
               target="_blank"

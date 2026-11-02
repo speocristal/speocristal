@@ -18,7 +18,7 @@ export default async function NewNoutatePage() {
     <AdminShell section="noutati">
       <AdminPageIntro
         title="Noutate nouă"
-        description="Noutatea apare pe site imediat după salvare."
+        description="Poți salva ca draft sau publica direct pe site — bifează „Publicat pe site”."
       />
       <AdminFormPanel>
         <NoutateForm

@@ -60,6 +60,7 @@ export function PesteraForm({ action, entry, submitLabel }: PesteraFormProps) {
     extensieM: entry?.extensie_m ?? null,
     altitudineAbsolutaM: entry?.altitudine_absoluta_m ?? null,
     altitudineRelativaM: entry?.altitudine_relativa_m ?? null,
+    publicat: entry?.publicat ?? false,
   };
   const syncKey = entryFormSyncKey(entry);
   const fieldsKey = state?.values ? JSON.stringify(state.values) : syncKey;
@@ -374,6 +375,27 @@ export function PesteraForm({ action, entry, submitLabel }: PesteraFormProps) {
             {uploadError}
           </p>
         ) : null}
+
+        <Field>
+          <div className="flex items-start gap-3">
+            <input
+              id="publicat"
+              name="publicat"
+              type="checkbox"
+              value="1"
+              defaultChecked={values.publicat}
+              className="mt-1 size-4 rounded border-input"
+            />
+            <div>
+              <FieldLabel htmlFor="publicat" className="cursor-pointer">
+                Publicat pe site
+              </FieldLabel>
+              <FieldDescription>
+                Dacă debifezi, peștera rămâne ca draft în admin și nu apare pe /pesteri.
+              </FieldDescription>
+            </div>
+          </div>
+        </Field>
 
         <div className="flex flex-wrap items-center gap-3 pt-2">
           <Button type="submit" disabled={pending}>

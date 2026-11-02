@@ -67,6 +67,7 @@ export function NoutateForm({
     galerie: entry?.galerie ?? [],
     videouriYoutube: galerieVideoFromDb(entry?.videouri_youtube),
     pesteraIds: defaultPesteraIds,
+    publicat: entry?.publicat ?? false,
   };
   const pesteraKey = [...defaultPesteraIds].sort((a, b) => a - b).join(",");
   const syncKey = entryFormSyncKey(entry, pesteraKey);
@@ -301,6 +302,27 @@ export function NoutateForm({
             {state.error}
           </FieldError>
         ) : null}
+
+        <Field>
+          <div className="flex items-start gap-3">
+            <input
+              id="publicat"
+              name="publicat"
+              type="checkbox"
+              value="1"
+              defaultChecked={values.publicat}
+              className="mt-1 size-4 rounded border-input"
+            />
+            <div>
+              <FieldLabel htmlFor="publicat" className="cursor-pointer">
+                Publicat pe site
+              </FieldLabel>
+              <FieldDescription>
+                Dacă debifezi, noutatea rămâne ca draft în admin și nu apare pe /noutati.
+              </FieldDescription>
+            </div>
+          </div>
+        </Field>
 
         <div className="flex flex-wrap items-center gap-2 border-t pt-6">
           <Button type="submit" disabled={pending}>

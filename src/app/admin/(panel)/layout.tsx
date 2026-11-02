@@ -4,7 +4,7 @@ import { SidebarInset, SidebarProvider } from "@/components/admin-ui/sidebar";
 import { requireAdmin } from "@/lib/admin/auth";
 import { getEvenimenteEntriesAdmin } from "@/lib/evenimente-data";
 import { getIstorieEntries } from "@/lib/istorie-data";
-import { getNoutatiEntries } from "@/lib/noutati-data";
+import { getNoutatiEntriesAdmin } from "@/lib/noutati-data";
 import { getPesteriClubEntries } from "@/lib/pesteri-club-data";
 import { getPesteriEntries } from "@/lib/pesteri-data";
 import { sidebarProfileFromMember } from "@/lib/account/sidebar-profile";
@@ -32,7 +32,7 @@ export default async function AdminPanelLayout({
       getRapoarteTuraEntries(),
       getPesteriClubEntries(),
       getMembriForAdmin(),
-      getNoutatiEntries(),
+      getNoutatiEntriesAdmin(),
       getEvenimenteEntriesAdmin(),
       getIstorieEntries(),
       getPesteriEntries(),

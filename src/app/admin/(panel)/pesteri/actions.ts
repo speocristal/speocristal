@@ -39,7 +39,8 @@ type FieldName =
   | "denivelareNegativaM"
   | "extensieM"
   | "altitudineAbsolutaM"
-  | "altitudineRelativaM";
+  | "altitudineRelativaM"
+  | "publicat";
 
 export type PesteraFormValues = {
   titlu: string;
@@ -57,6 +58,7 @@ export type PesteraFormValues = {
   extensieM: number | null;
   altitudineAbsolutaM: number | null;
   altitudineRelativaM: number | null;
+  publicat: boolean;
 };
 
 export type PesteraFormState =
@@ -131,6 +133,7 @@ function parsePesteraForm(formData: FormData) {
       "altitudineRelativaM",
       fieldErrors,
     ),
+    publicat: formData.get("publicat") === "1",
   };
 
   if (!values.titlu) {
@@ -210,6 +213,7 @@ function parsePesteraForm(formData: FormData) {
     extensie_m: values.extensieM,
     altitudine_absoluta_m: values.altitudineAbsolutaM,
     altitudine_relativa_m: values.altitudineRelativaM,
+    publicat: values.publicat,
   };
 
   return {
@@ -355,6 +359,35 @@ export async function updatePesteraEntry(
 
   revalidatePesteri();
   redirect(`${PESTERI_ADMIN_PATH}?adminToast=pestera-saved`);
+}
+
+export async function setPesteraPublicat(
+  id: number,
+  publicat: boolean,
+): Promise<{ error?: string }> {
+  await requireModeratorPanel();
+
+  if (!Number.isInteger(id) || id <= 0) {
+    return { error: "Id invalid." };
+  }
+
+  const supabase = await createClient();
+  const { error, data } = await supabase
+    .from("pesteri")
+    .update({ publicat })
+    .eq("id", id)
+    .select("id");
+
+  if (error) {
+    return { error: `Nu s-a putut actualiza: ${error.message}` };
+  }
+
+  if (!data || data.length === 0) {
+    return { error: "Peștera nu a fost găsită sau nu ai drepturi să o modifici." };
+  }
+
+  revalidatePesteri();
+  return {};
 }
 
 export async function deletePesteraEntry(formData: FormData) {

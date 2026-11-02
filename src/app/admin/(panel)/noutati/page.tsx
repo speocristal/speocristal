@@ -32,9 +32,10 @@ import {
   noutatePublicPath,
 } from "@/lib/noutati";
 import { getPesteraCountsForNoutati } from "@/lib/noutati-pesteri-data";
-import { getNoutatiEntries } from "@/lib/noutati-data";
+import { getNoutatiEntriesAdmin } from "@/lib/noutati-data";
 import { DeleteNoutateButton } from "./DeleteNoutateButton";
 import { NoutateListThumbnail } from "./NoutateListThumbnail";
+import { NoutatePublicatToggle } from "./NoutatePublicatToggle";
 
 export const metadata: Metadata = { title: "Noutăți" };
 
@@ -50,22 +51,24 @@ function NoutateRowActions({
   entry,
   editHref,
 }: {
-  entry: Pick<NoutateEntry, "id" | "titlu" | "slug">;
+  entry: Pick<NoutateEntry, "id" | "titlu" | "slug" | "publicat">;
   editHref: string;
 }) {
   return (
     <div className="flex shrink-0 items-center justify-end gap-1">
-      <Button
-        variant="ghost"
-        size="icon-sm"
-        aria-label={`Vezi pe site: ${entry.titlu}`}
-        nativeButton={false}
-        render={
-          <a href={noutatePublicPath(entry)} target="_blank" rel="noreferrer" />
-        }
-      >
-        <ExternalLinkIcon />
-      </Button>
+      {entry.publicat ? (
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          aria-label={`Vezi pe site: ${entry.titlu}`}
+          nativeButton={false}
+          render={
+            <a href={noutatePublicPath(entry)} target="_blank" rel="noreferrer" />
+          }
+        >
+          <ExternalLinkIcon />
+        </Button>
+      ) : null}
       <Button
         variant="ghost"
         size="icon-sm"
@@ -82,8 +85,9 @@ function NoutateRowActions({
 
 export default async function AdminNoutatiPage() {
   await requireModeratorPanel();
-  const entries = await getNoutatiEntries();
+  const entries = await getNoutatiEntriesAdmin();
   const pesteraCounts = await getPesteraCountsForNoutati(entries.map((e) => e.id));
+  const publicateCount = entries.filter((e) => e.publicat).length;
 
   return (
     <AdminShell
@@ -99,7 +103,8 @@ export default async function AdminNoutatiPage() {
         title="Noutăți"
         description={
           <>
-            {entries.length} {entries.length === 1 ? "noutate" : "noutăți"} · afișate public pe{" "}
+            {entries.length} {entries.length === 1 ? "noutate" : "noutăți"} · {publicateCount}{" "}
+            {publicateCount === 1 ? "publicată" : "publicate"} pe{" "}
             <Link
               href="/noutati"
               target="_blank"
@@ -157,6 +162,14 @@ export default async function AdminNoutatiPage() {
                       <span className={mobileInlineLabelClassName}>Categorie: </span>
                       <span className="text-foreground">{noutateCategorieLabel(entry)}</span>
                     </p>
+                    <p className="pt-1">
+                      <NoutatePublicatToggle
+                        id={entry.id}
+                        titlu={entry.titlu}
+                        publicat={entry.publicat}
+                        compact
+                      />
+                    </p>
                   </div>
                 </li>
               );
@@ -170,12 +183,14 @@ export default async function AdminNoutatiPage() {
               <col />
               <col />
               <col />
+              <col />
             </colgroup>
             <TableHeader>
               <TableRow className="hover:bg-transparent">
                 <TableHead className="h-11 px-5">Titlu</TableHead>
                 <TableHead className="px-2 text-[0.6875rem]">Data</TableHead>
                 <TableHead className="hidden px-3 md:table-cell">Categorie</TableHead>
+                <TableHead className="hidden px-2 text-center lg:table-cell">Publicat</TableHead>
                 <TableHead className="hidden px-2 text-right md:table-cell">
                   <span className="sr-only">Imagini, video și peșteri</span>
                 </TableHead>
@@ -220,6 +235,15 @@ export default async function AdminNoutatiPage() {
                     <Badge variant="outline" className="rounded-full font-normal">
                       {noutateCategorieLabel(entry)}
                     </Badge>
+                  </TableCell>
+                  <TableCell className="hidden px-2 py-4 text-center lg:table-cell">
+                    <div className="flex justify-center">
+                      <NoutatePublicatToggle
+                        id={entry.id}
+                        titlu={entry.titlu}
+                        publicat={entry.publicat}
+                      />
+                    </div>
                   </TableCell>
                   <TableCell className="hidden px-2 py-4 text-right text-muted-foreground md:table-cell">
                     <div className="inline-flex items-center justify-end gap-3">
