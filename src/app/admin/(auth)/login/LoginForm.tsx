@@ -10,6 +10,7 @@ import {
   FieldLabel,
 } from "@/components/admin-ui/field";
 import { Input } from "@/components/admin-ui/input";
+import { PasswordInput } from "@/components/admin-ui/password-input";
 import { login } from "../../actions";
 
 export function LoginForm() {
@@ -31,10 +32,9 @@ export function LoginForm() {
         </Field>
         <Field>
           <FieldLabel htmlFor="password">Parolă</FieldLabel>
-          <Input
+          <PasswordInput
             id="password"
             name="password"
-            type="password"
             autoComplete="current-password"
             required
           />

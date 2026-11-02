@@ -13,7 +13,7 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/components/admin-ui/field";
-import { Input } from "@/components/admin-ui/input";
+import { PasswordInput } from "@/components/admin-ui/password-input";
 
 export function UserChangePasswordForm({ embedded = false }: { embedded?: boolean }) {
   const [state, action, pending] = useActionState(
@@ -31,10 +31,9 @@ export function UserChangePasswordForm({ embedded = false }: { embedded?: boolea
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="profile-password">Parolă nouă</FieldLabel>
-          <Input
+          <PasswordInput
             id="profile-password"
             name="password"
-            type="password"
             autoComplete="new-password"
             required
             minLength={8}
@@ -45,10 +44,9 @@ export function UserChangePasswordForm({ embedded = false }: { embedded?: boolea
         </Field>
         <Field>
           <FieldLabel htmlFor="profile-passwordConfirm">Confirmă parola</FieldLabel>
-          <Input
+          <PasswordInput
             id="profile-passwordConfirm"
             name="passwordConfirm"
-            type="password"
             autoComplete="new-password"
             required
             minLength={8}

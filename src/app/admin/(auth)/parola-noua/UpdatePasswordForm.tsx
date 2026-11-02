@@ -9,7 +9,7 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/components/admin-ui/field";
-import { Input } from "@/components/admin-ui/input";
+import { PasswordInput } from "@/components/admin-ui/password-input";
 import { updatePassword, type UpdatePasswordState } from "../../actions";
 
 export function UpdatePasswordForm() {
@@ -23,10 +23,9 @@ export function UpdatePasswordForm() {
       <FieldGroup>
         <Field>
           <FieldLabel htmlFor="password">Parolă nouă</FieldLabel>
-          <Input
+          <PasswordInput
             id="password"
             name="password"
-            type="password"
             autoComplete="new-password"
             required
             minLength={8}
@@ -35,10 +34,9 @@ export function UpdatePasswordForm() {
         </Field>
         <Field>
           <FieldLabel htmlFor="passwordConfirm">Confirmă parola</FieldLabel>
-          <Input
+          <PasswordInput
             id="passwordConfirm"
             name="passwordConfirm"
-            type="password"
             autoComplete="new-password"
             required
             minLength={8}

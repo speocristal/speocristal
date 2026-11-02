@@ -11,6 +11,7 @@ import {
   FieldLabel,
 } from "@/components/admin-ui/field";
 import { Input } from "@/components/admin-ui/input";
+import { PasswordInput } from "@/components/admin-ui/password-input";
 
 export function CompleteAccountForm() {
   const [state, action, pending] = useActionState(
@@ -53,10 +54,9 @@ export function CompleteAccountForm() {
         </Field>
         <Field>
           <FieldLabel htmlFor="password">Parolă</FieldLabel>
-          <Input
+          <PasswordInput
             id="password"
             name="password"
-            type="password"
             autoComplete="new-password"
             required
             minLength={8}
@@ -67,10 +67,9 @@ export function CompleteAccountForm() {
         </Field>
         <Field>
           <FieldLabel htmlFor="passwordConfirm">Confirmă parola</FieldLabel>
-          <Input
+          <PasswordInput
             id="passwordConfirm"
             name="passwordConfirm"
-            type="password"
             autoComplete="new-password"
             required
             minLength={8}
