@@ -4,6 +4,10 @@ import initiere from "@/assets/imgs/initiere1.jpg";
 import poza1 from "@/assets/imgs/poza1.jpg";
 import poza2 from "@/assets/imgs/poza2.webp";
 import stagiu from "@/assets/imgs/stagiu.jpg";
+import explorare from "@/assets/imgs/explorare.webp";
+import galerie1 from "@/assets/imgs/galerie-1.webp";
+import galerie2 from "@/assets/imgs/galerie-2.webp";
+import galerie3 from "@/assets/imgs/galerie-3.webp";
 
 /** Lățime potrivită pentru next/image — evită descărcarea surselor Unsplash la 2400px+. */
 function unsplash(id: string, width = 1400) {
@@ -30,4 +34,8 @@ export const photos = {
   dorelBorodan,
   initiere,
   stagiu,
+  explorare,
+  galerie1,
+  galerie2,
+  galerie3,
 } as const;

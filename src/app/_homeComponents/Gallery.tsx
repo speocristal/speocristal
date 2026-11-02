@@ -22,8 +22,8 @@ function Lightbox({
     <>
       <Dialog.Backdrop className="bg-[#10180f]/90" />
       <Dialog.Popup className="max-w-6xl border-white/10 bg-[#293328] p-3 text-white sm:p-4">
-        <div className="mb-3 flex items-center justify-between gap-3 px-1 sm:mb-4">
-          <Dialog.Title className="font-sans text-base font-semibold tracking-[-.025em] text-white sm:text-xl">{image.label}</Dialog.Title>
+        <div className="mb-3 flex items-center justify-end gap-3 px-1 sm:mb-4">
+          <Dialog.Title className="sr-only">Fotografie din galerie</Dialog.Title>
           <Dialog.Close aria-label="Închide galeria" className="shrink-0 border-white/20 bg-white/10 text-white hover:bg-white/20 focus-visible:ring-white">
             <span aria-hidden className="text-xl leading-none">
               ×
@@ -38,7 +38,6 @@ function Lightbox({
           src={image.src}
           tone={image.tone}
           alt={image.alt}
-          label={image.label}
           className="h-[55vh] w-full rounded-xl bg-[#10180f] sm:h-[65vh]"
           imageClassName="object-contain"
           sizes="90vw"
@@ -147,14 +146,12 @@ export function Gallery() {
           <button
             type="button"
             onClick={() => setActiveId(selectedImage.id)}
-            aria-label={`Mărește imaginea: ${selectedImage.label}`}
+            aria-label={`Mărește fotografia ${selectedIndex + 1}`}
             className="group relative block min-h-[440px] w-full overflow-hidden rounded-[1.75rem] bg-[#293328] text-left text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#596348] sm:min-h-[620px] lg:min-h-[700px]"
           >
             <PlaceholderImage src={selectedImage.src} tone={selectedImage.tone} alt={selectedImage.alt} className="absolute inset-0 size-full" imageClassName="transition-transform duration-700 group-hover:scale-[1.035] motion-reduce:transition-none" sizes="(min-width: 1024px) 65vw, 100vw" />
-            <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#111910]/75 via-transparent to-[#111910]/20" />
             <span className="absolute left-5 top-5 rounded-full border border-white/35 bg-[#273023]/40 px-4 py-2 text-xs font-semibold uppercase tracking-[.13em] backdrop-blur-md sm:left-8 sm:top-8">{String(selectedIndex + 1).padStart(2, "0")} / {String(GALLERY.length).padStart(2, "0")}</span>
             <span className="absolute right-5 top-5 flex size-10 items-center justify-center rounded-full border border-white/35 bg-[#273023]/40 backdrop-blur-md sm:right-8 sm:top-8" aria-hidden><Expand className="size-4" /></span>
-            <span className="absolute bottom-6 left-5 right-5 max-w-[16ch] text-3xl font-semibold leading-[1.04] tracking-[-.055em] sm:bottom-9 sm:left-9 sm:text-5xl">{selectedImage.label}</span>
           </button>
 
           <div data-home-reveal className="flex min-w-0 flex-col justify-between rounded-[1.75rem] bg-[#dce1c0] p-5 sm:p-8 lg:p-7">
@@ -173,7 +170,7 @@ export function Gallery() {
                   key={image.id}
                   type="button"
                   onClick={() => selectImage(index)}
-                  aria-label={`Afișează imaginea ${index + 1}: ${image.label}`}
+                  aria-label={`Afișează fotografia ${index + 1}`}
                   aria-pressed={selectedIndex === index}
                   className={`relative size-20 shrink-0 overflow-hidden rounded-xl border-2 transition-[opacity,border-color] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#293328] sm:size-24 lg:aspect-square lg:size-auto ${
                     selectedIndex === index
