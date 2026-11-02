@@ -3,7 +3,7 @@
  * (cache imutabil). Schimbă `HOME_HERO_ASSET_VERSION` când înlocuiești un fișier,
  * ca browserele să nu rămână cu varianta veche.
  */
-export const HOME_HERO_ASSET_VERSION = "1";
+export const HOME_HERO_ASSET_VERSION = "2";
 
 function mediaUrl(file: string) {
   return `/media/${file}?v=${HOME_HERO_ASSET_VERSION}`;

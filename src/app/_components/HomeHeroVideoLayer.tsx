@@ -3,7 +3,7 @@
 /**
  * Video hero pe toate ecranele. Posterul (LCP) e randat server-side în PublicHomeHero;
  * video-ul primește `src` abia după `load` + idle, ca să nu concureze cu LCP / TBT.
- * Telefon → variantă 540p (~0,45MB); desktop → 720p (~1MB).
+ * Telefon → variantă 720p (~2,6MB); desktop → 1080p (~5,5MB).
  */
 import { useEffect, useRef, useState } from "react";
 import {
