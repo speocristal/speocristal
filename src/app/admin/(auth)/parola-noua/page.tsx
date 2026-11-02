@@ -22,18 +22,14 @@ export default async function NewPasswordPage() {
   }
 
   return (
-    <main className="flex min-h-svh items-center justify-center px-4 py-16">
-      <div className="w-full max-w-sm">
-        <Card>
-          <CardHeader className="text-center">
-            <CardTitle className="text-xl">Parolă nouă</CardTitle>
-            <CardDescription>Alege o parolă nouă pentru contul tău.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <UpdatePasswordForm />
-          </CardContent>
-        </Card>
-      </div>
-    </main>
+    <Card className="border-border/70 shadow-lg shadow-foreground/[0.04]">
+      <CardHeader className="text-center">
+        <CardTitle className="text-2xl font-semibold tracking-[-.03em]">Parolă nouă</CardTitle>
+        <CardDescription className="leading-relaxed">Alege o parolă nouă pentru contul tău.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <UpdatePasswordForm />
+      </CardContent>
+    </Card>
   );
 }

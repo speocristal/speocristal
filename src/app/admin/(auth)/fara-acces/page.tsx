@@ -58,26 +58,24 @@ export default async function NoAccessPage() {
         : "Ești autentificat, dar nu ai un profil de membru activ. Conturile se creează doar prin invitație de la un administrator.";
 
   return (
-    <main className="flex min-h-svh items-center justify-center px-4 py-16">
-      <Card className="w-full max-w-md">
-        <CardHeader className="items-center text-center">
-          <span className="mb-2 inline-flex size-10 items-center justify-center rounded-md bg-muted">
-            <ShieldOffIcon className="size-5" />
-          </span>
-          <CardTitle>{title}</CardTitle>
-          <CardDescription>{description}</CardDescription>
-        </CardHeader>
-        <CardContent className="text-center text-sm">
-          <code className="rounded bg-muted px-1.5 py-0.5">{session.email}</code>
-        </CardContent>
-        <CardFooter className="justify-center">
-          <form action={logout}>
-            <Button type="submit" variant="outline">
-              Deconectare
-            </Button>
-          </form>
-        </CardFooter>
-      </Card>
-    </main>
+    <Card className="border-border/70 shadow-lg shadow-foreground/[0.04]">
+      <CardHeader className="items-center text-center">
+        <span className="mb-2 inline-flex size-10 items-center justify-center rounded-md bg-muted">
+          <ShieldOffIcon className="size-5" />
+        </span>
+        <CardTitle className="text-2xl font-semibold tracking-[-.03em]">{title}</CardTitle>
+        <CardDescription className="leading-relaxed">{description}</CardDescription>
+      </CardHeader>
+      <CardContent className="text-center text-sm">
+        <code className="rounded bg-muted px-1.5 py-0.5">{session.email}</code>
+      </CardContent>
+      <CardFooter className="justify-center">
+        <form action={logout}>
+          <Button type="submit" variant="outline">
+            Deconectare
+          </Button>
+        </form>
+      </CardFooter>
+    </Card>
   );
 }

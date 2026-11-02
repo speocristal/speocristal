@@ -48,7 +48,7 @@ export type StatItemProps = {
 export type GalleryImageProps = {
   id: string;
   alt: string;
-  src: string;
+  src: string | StaticImageData;
   tone: PlaceholderTone;
 };
 

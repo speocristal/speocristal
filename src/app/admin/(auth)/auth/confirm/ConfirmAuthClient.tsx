@@ -69,9 +69,5 @@ export function ConfirmAuthClient() {
       });
   }, [router, searchParams]);
 
-  return (
-    <main className="flex min-h-svh items-center justify-center px-4">
-      <p className="text-muted-foreground text-sm">{message}</p>
-    </main>
-  );
+  return <p className="text-center text-sm text-muted-foreground">{message}</p>;
 }
