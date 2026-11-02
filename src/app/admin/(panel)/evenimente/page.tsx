@@ -10,7 +10,6 @@ import {
 import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
-import { Badge } from "@/components/admin-ui/badge";
 import { Button } from "@/components/admin-ui/button";
 import {
   Table,
@@ -29,6 +28,7 @@ import {
 import { getEvenimenteEntriesAdmin } from "@/lib/evenimente-data";
 import { getPaginaHero } from "@/lib/pagini-hero-data";
 import { DeleteEvenimentButton } from "./DeleteEvenimentButton";
+import { EvenimentPublicatToggle } from "./EvenimentPublicatToggle";
 import { EvenimentePaginaVizibilitate } from "./EvenimentePaginaVizibilitate";
 
 export const metadata: Metadata = { title: "Evenimente" };
@@ -91,7 +91,7 @@ export default async function AdminEvenimentePage() {
                 <TableHead className="h-11 px-5">Când</TableHead>
                 <TableHead className="px-5">Titlu</TableHead>
                 <TableHead className="hidden px-5 md:table-cell">Locație</TableHead>
-                <TableHead className="hidden px-5 lg:table-cell">Status</TableHead>
+                <TableHead className="hidden px-3 text-center lg:table-cell">Publicat</TableHead>
                 <TableHead className="w-28 px-5 text-right">
                   <span className="sr-only">Acțiuni</span>
                 </TableHead>
@@ -122,13 +122,14 @@ export default async function AdminEvenimentePage() {
                       </span>
                     ) : null}
                   </TableCell>
-                  <TableCell className="hidden px-5 lg:table-cell">
-                    <Badge
-                      variant={entry.publicat ? "outline" : "secondary"}
-                      className="rounded-full font-normal"
-                    >
-                      {entry.publicat ? "Publicat" : "Ascuns"}
-                    </Badge>
+                  <TableCell className="hidden px-3 py-4 text-center lg:table-cell">
+                    <div className="flex justify-center">
+                      <EvenimentPublicatToggle
+                        id={entry.id}
+                        titlu={entry.titlu}
+                        publicat={entry.publicat}
+                      />
+                    </div>
                   </TableCell>
                   <TableCell className="px-5 text-right">
                     <div className="flex items-center justify-end gap-1">

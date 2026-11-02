@@ -278,6 +278,39 @@ export async function updateEvenimentEntry(
   redirect(`${EVENIMENTE_ADMIN_PATH}?adminToast=eveniment-saved`);
 }
 
+export async function setEvenimentPublicat(
+  id: number,
+  publicat: boolean,
+): Promise<{ error?: string }> {
+  await requireModeratorPanel();
+
+  if (!Number.isInteger(id) || id <= 0) {
+    return { error: "Id invalid." };
+  }
+
+  const supabase = await createClient();
+  const { error, data } = await supabase
+    .from("evenimente")
+    .update({ publicat })
+    .eq("id", id)
+    .select("id, slug");
+
+  if (error) {
+    return { error: `Nu s-a putut actualiza: ${error.message}` };
+  }
+
+  if (!data || data.length === 0) {
+    return { error: "Evenimentul nu a fost găsit sau nu ai drepturi să îl modifici." };
+  }
+
+  revalidateEvenimente();
+  if (publicat) {
+    revalidatePath(`${EVENIMENTE_PUBLIC_PATH}/${data[0].slug}`, "page");
+  }
+
+  return {};
+}
+
 export async function deleteEvenimentEntry(formData: FormData) {
   await requireModeratorPanel();
 

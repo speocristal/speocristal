@@ -11,13 +11,26 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/admin-ui/alert-dialog";
+import type { ReactNode } from "react";
 import { cn } from "cn";
+
+export type AdminPublicatConfirmDialogCopy = {
+  publishTitle: string;
+  hideTitle: string;
+  publishDescription: ReactNode;
+  hideDescription: ReactNode;
+  confirmPublish: string;
+  confirmHide: string;
+  statusOn?: string;
+  statusOff?: string;
+};
 
 type AdminPublicatConfirmSwitchProps = {
   checked: boolean;
   label: string;
-  entityLabel: string;
-  publicPathLabel: string;
+  entityLabel?: string;
+  publicPathLabel?: string;
+  dialog?: AdminPublicatConfirmDialogCopy;
   pending?: boolean;
   showStatusLabel?: boolean;
   compact?: boolean;
@@ -29,8 +42,9 @@ type AdminPublicatConfirmSwitchProps = {
 export function AdminPublicatConfirmSwitch({
   checked,
   label,
-  entityLabel,
-  publicPathLabel,
+  entityLabel = "",
+  publicPathLabel = "",
+  dialog,
   pending: pendingExternal = false,
   showStatusLabel = true,
   compact = false,
@@ -70,6 +84,8 @@ export function AdminPublicatConfirmSwitch({
   };
 
   const publishing = target;
+  const statusOn = dialog?.statusOn ?? "Publicat";
+  const statusOff = dialog?.statusOff ?? "Draft";
 
   return (
     <>
@@ -106,7 +122,7 @@ export function AdminPublicatConfirmSwitch({
         </button>
         {showStatusLabel ? (
           <span className="text-[0.6875rem] font-medium leading-tight text-muted-foreground">
-            {busy ? "…" : checked ? "Publicat" : "Draft"}
+            {busy ? "…" : checked ? statusOn : statusOff}
           </span>
         ) : null}
       </div>
@@ -115,27 +131,34 @@ export function AdminPublicatConfirmSwitch({
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {publishing ? "Publici pe site?" : "Ascunzi de pe site?"}
+              {publishing
+                ? (dialog?.publishTitle ?? "Publici pe site?")
+                : (dialog?.hideTitle ?? "Ascunzi de pe site?")}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              {publishing ? (
-                <>
-                  <span className="font-medium text-foreground">„{label}”</span> va apărea pe{" "}
-                  {publicPathLabel}.
-                </>
-              ) : (
-                <>
-                  <span className="font-medium text-foreground">„{label}”</span> rămâne în admin
-                  ca draft și dispare de pe {publicPathLabel}.
-                </>
-              )}{" "}
-              ({entityLabel})
+              {publishing
+                ? (dialog?.publishDescription ?? (
+                    <>
+                      <span className="font-medium text-foreground">„{label}”</span> va apărea pe{" "}
+                      {publicPathLabel}. ({entityLabel})
+                    </>
+                  ))
+                : (dialog?.hideDescription ?? (
+                    <>
+                      <span className="font-medium text-foreground">„{label}”</span> rămâne în
+                      admin ca draft și dispare de pe {publicPathLabel}. ({entityLabel})
+                    </>
+                  ))}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={busy}>Renunță</AlertDialogCancel>
             <AlertDialogAction type="button" disabled={busy} onClick={handleConfirm}>
-              {busy ? "Se salvează…" : publishing ? "Publică" : "Ascunde"}
+              {busy
+                ? "Se salvează…"
+                : publishing
+                  ? (dialog?.confirmPublish ?? "Publică")
+                  : (dialog?.confirmHide ?? "Ascunde")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

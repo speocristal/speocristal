@@ -10,15 +10,12 @@ export type EvenimentePaginaVizibilitateState =
   | { error?: string; success?: boolean; publica?: boolean }
   | undefined;
 
-export async function setEvenimentePaginaPublicaAction(
-  _previous: EvenimentePaginaVizibilitateState,
-  formData: FormData,
-): Promise<EvenimentePaginaVizibilitateState> {
+export async function setEvenimentePaginaPublica(
+  publica: boolean,
+): Promise<{ error?: string; publica?: boolean }> {
   await requireModeratorPanel();
 
-  const publica = formData.get("publica") === "1";
   const supabase = await createClient();
-
   const { error } = await supabase
     .from("pagini_hero")
     .update({ publica })
@@ -33,5 +30,17 @@ export async function setEvenimentePaginaPublicaAction(
   revalidatePath(PAGINA_HERO_PUBLIC_PATHS.evenimente);
   revalidatePath("/admin/evenimente");
 
-  return { success: true, publica };
+  return { publica };
+}
+
+export async function setEvenimentePaginaPublicaAction(
+  _previous: EvenimentePaginaVizibilitateState,
+  formData: FormData,
+): Promise<EvenimentePaginaVizibilitateState> {
+  const publica = formData.get("publica") === "1";
+  const result = await setEvenimentePaginaPublica(publica);
+  if (result.error) {
+    return { error: result.error };
+  }
+  return { success: true, publica: result.publica };
 }
