@@ -16,7 +16,11 @@ const nextConfig = {
   images: {
     /** Cache CDN / browser pentru variantele optimizate (Hostinger + R2). */
     minimumCacheTTL: 60 * 60 * 24 * 31,
-    formats: ["image/avif", "image/webp"],
+    /**
+     * Doar WebP: AVIF se codează mult mai lent pe serverul Hostinger (până la ~2s la
+     * prima cerere per variantă) și CDN-ul hcdn nu cache-uiește `/_next/image`.
+     */
+    formats: ["image/webp"],
     /** Hero poster LCP — quality 68; restul site-ului folosește 75. */
     qualities: [68, 75],
     remotePatterns: [

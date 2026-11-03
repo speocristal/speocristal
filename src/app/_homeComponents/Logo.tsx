@@ -12,8 +12,10 @@ export function Logo({ className, priority }: LogoProps) {
     <Image
       src="/logo.png"
       alt={CLUB_NAME}
-      width={64}
-      height={64}
+      width={120}
+      height={120}
+      /** PNG de 7 KB — nu merită trecut prin optimizer (și era cerut la 64px pentru afișări de 100px). */
+      unoptimized
       priority={priority}
       className={cn("size-16 object-contain", className)}
     />
