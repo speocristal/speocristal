@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef } from "react";
 import Lenis from "lenis";
 import { ReactLenis } from "lenis/react";
 import type { LenisRef } from "lenis/react";
@@ -12,11 +12,7 @@ if (typeof window !== "undefined") {
   gsap.config({ nullTargetWarn: false });
 }
 
-type LenisSmoothScrollProps = {
-  children: ReactNode;
-};
-
-export function LenisSmoothScroll({ children }: LenisSmoothScrollProps) {
+export function LenisSmoothScroll() {
   const lenisRef = useRef<LenisRef>(null);
 
   useEffect(() => {
@@ -106,8 +102,6 @@ export function LenisSmoothScroll({ children }: LenisSmoothScrollProps) {
         smoothWheel: true,
         anchors: true,
       }}
-    >
-      {children}
-    </ReactLenis>
+    />
   );
 }
