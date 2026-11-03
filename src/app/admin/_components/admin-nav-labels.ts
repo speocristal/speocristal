@@ -3,7 +3,6 @@ export const ADMIN_NAV_LABELS: Record<string, string> = {
   faq: "FAQ",
   sponsori: "Sponsori",
   istorie: "Despre noi",
-  descriere: "Descriere",
   noutati: "Noutăți",
   pesteri: "Peșteri (site)",
   "pesteri-club": "Registru peșteri",

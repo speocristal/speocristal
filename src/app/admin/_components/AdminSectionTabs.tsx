@@ -10,8 +10,6 @@ import {
   PAGINA_HERO_SECTION_LIST_PATHS,
   type PaginaHeroSectionSlug,
 } from "@/lib/pagini-hero";
-import { ISTORIE_ADMIN_DESCRIERE_PATH } from "@/lib/istorie";
-
 type AdminSectionTabsProps = {
   section: PaginaHeroSectionSlug;
   className?: string;
@@ -27,13 +25,8 @@ export function AdminSectionTabs({ section, className }: AdminSectionTabsProps) 
   const onContactMessages =
     section === "contact" && pathname === CONTACT_MESSAGES_HREF;
   const onContactPage = section === "contact" && pathname === listHref;
-  const onIstorieDescriere =
-    section === "istorie" && pathname === ISTORIE_ADMIN_DESCRIERE_PATH;
   const onIstorieCronologie =
-    section === "istorie" &&
-    !onHeader &&
-    !onIstorieDescriere &&
-    pathname.startsWith("/admin/istorie");
+    section === "istorie" && !onHeader && pathname.startsWith("/admin/istorie");
   const onListContent =
     section !== "contact" &&
     section !== "acasa" &&
@@ -69,11 +62,6 @@ export function AdminSectionTabs({ section, className }: AdminSectionTabsProps) 
         : section === "istorie"
           ? ([
               { href: headerHref, label: "Header pagină", active: onHeader },
-              {
-                href: ISTORIE_ADMIN_DESCRIERE_PATH,
-                label: "Descriere",
-                active: onIstorieDescriere,
-              },
               {
                 href: listHref,
                 label: "Cronologie",

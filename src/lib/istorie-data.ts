@@ -1,22 +1,7 @@
 import "server-only";
 
 import { createPublicClient } from "@/lib/supabase/public";
-import { mergeIstorieIntro, type IstorieEntry, type IstorieSectiuneIntroRow } from "@/lib/istorie";
-
-export async function getIstorieIntroSection(): Promise<IstorieSectiuneIntroRow> {
-  const supabase = createPublicClient();
-  const { data, error } = await supabase
-    .from("istorie_sectiune_intro")
-    .select("*")
-    .eq("id", 1)
-    .maybeSingle();
-
-  if (error) {
-    throw new Error(`Nu s-a putut încărca secțiunea de descriere: ${error.message}`);
-  }
-
-  return mergeIstorieIntro(data);
-}
+import type { IstorieEntry } from "@/lib/istorie";
 
 export async function getIstorieEntries(): Promise<IstorieEntry[]> {
   const supabase = createPublicClient();

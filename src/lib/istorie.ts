@@ -4,33 +4,9 @@ export type IstorieEntry = Tables<"istorie_club">;
 
 export const ISTORIE_PUBLIC_PATH = "/istorie";
 export const ISTORIE_ADMIN_PATH = "/admin/istorie";
-export const ISTORIE_ADMIN_DESCRIERE_PATH = "/admin/istorie/descriere";
 
 /** Denumire publică a paginii /istorie (slug-ul rămâne `istorie`). */
 export const ISTORIE_PAGE_TITLE = "Despre noi";
-
-export type IstorieSectiuneIntroRow = Tables<"istorie_sectiune_intro">;
-
-export const ISTORIE_INTRO_LIMITS = {
-  eticheta: 120,
-  titlu: 160,
-} as const;
-
-const ISTORIE_INTRO_DEFAULTS: Pick<IstorieSectiuneIntroRow, "eticheta" | "titlu" | "continut"> = {
-  eticheta: "Din istoria clubului",
-  titlu: "O poveste subterană",
-  continut:
-    "<p>De-a lungul anilor, am explorat și cartat peșteri, am documentat descoperiri și am transmis mai departe experiența noastră. Cronologia de mai jos adună o parte dintre activitățile și întâmplările din istoria clubului.</p>",
-};
-
-export function mergeIstorieIntro(
-  row: IstorieSectiuneIntroRow | null,
-): IstorieSectiuneIntroRow {
-  if (!row) {
-    return { id: 1, updated_at: "", ...ISTORIE_INTRO_DEFAULTS };
-  }
-  return row;
-}
 
 export const ISTORIE_LIMITS = {
   galerie: 30,
