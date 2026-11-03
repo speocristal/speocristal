@@ -19,9 +19,13 @@ type DeferredPlaceholderImageProps = PlaceholderImageProps & {
   rootMargin?: string;
 };
 
-/** PlaceholderImage încărcat doar când e aproape de viewport. */
+/**
+ * PlaceholderImage încărcat doar când e aproape de viewport.
+ * Marginea e generoasă (~1–2 ecrane) ca cererea să plece înainte de scroll — la 320px
+ * imaginea apărea după ce secțiunea era deja vizibilă.
+ */
 export function DeferredPlaceholderImage({
-  rootMargin = "320px 0px",
+  rootMargin = "1200px 0px",
   className,
   tone = "forest",
   ...props

@@ -134,7 +134,7 @@ export function Gallery() {
         </div>
 
         <InView
-          rootMargin="400px 0px"
+          rootMargin="1200px 0px"
           className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(310px,.7fr)] lg:gap-5"
           placeholder={
             <div

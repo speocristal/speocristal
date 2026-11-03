@@ -13,6 +13,8 @@ export type PlaceholderImageProps = {
   imageClassName?: string;
   sizes?: string;
   priority?: boolean;
+  /** Pornește descărcarea imediat (pentru imagini tăiate de un părinte cu overflow clip, unde lazy nu se declanșează la timp). */
+  eager?: boolean;
 };
 
 const toneStyles: Record<PlaceholderTone, string> = {
@@ -31,6 +33,7 @@ export function PlaceholderImage({
   imageClassName,
   sizes = "100vw",
   priority,
+  eager,
 }: PlaceholderImageProps) {
   const imageSrc =
     typeof src === "string" ? src.trim() || null : src?.src ? src : null;
@@ -45,7 +48,7 @@ export function PlaceholderImage({
           sizes={sizes}
           quality={75}
           priority={priority}
-          loading={priority ? undefined : "lazy"}
+          loading={priority ? undefined : eager ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : "auto"}
           placeholder={typeof src === "object" && "blurDataURL" in src ? "blur" : undefined}
           blurDataURL={

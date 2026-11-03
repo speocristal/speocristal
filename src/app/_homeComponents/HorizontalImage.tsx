@@ -32,7 +32,7 @@ function ImagePanel() {
   </article>;
 }
 
-function PracticesPanel({ showExtraImages }: { showExtraImages: boolean }) {
+function PracticesPanel({ showExtraImages, eager }: { showExtraImages: boolean; eager: boolean }) {
   return <article data-practices-panel data-exploration-panel="practices" data-panel-content className="flex w-full shrink-0 flex-col justify-center bg-[#f5f3ed] px-5 py-20 text-[#282d23] sm:px-8 lg:px-14">
     <div data-practices-heading className="mb-9 flex items-end justify-between gap-6"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#78805b]">Trei moduri de a fi împreună</p><h2 className="mt-4 max-w-[13ch] text-4xl font-semibold leading-[1] tracking-[-.06em] sm:text-6xl">De la primul pas la următoarea descoperire.</h2></div><span className="hidden text-5xl text-[#a8af81] sm:block" aria-hidden>↗</span></div>
     <div data-practices-grid className="grid gap-0 sm:gap-5 sm:grid-cols-3">
@@ -53,6 +53,7 @@ function PracticesPanel({ showExtraImages }: { showExtraImages: boolean }) {
                 alt={practice.alt}
                 className="absolute inset-0 size-full"
                 sizes="(min-width:640px) 33vw,100vw"
+                eager={eager}
               />
             ) : null}
           </div>
@@ -102,9 +103,9 @@ function ValuesPanel() {
   );
 }
 
-function EndPanel() {
+function EndPanel({ eager }: { eager: boolean }) {
   return <article data-exploration-panel="end" className="relative isolate min-h-[520px] w-full shrink-0 overflow-hidden bg-[#423625] text-white sm:min-h-[620px]">
-    <DeferredPlaceholderImage src={photos.heroEndPanel} tone="forest" alt="Peisaj montan la apus — următoarea aventură" className="absolute inset-0 size-full" sizes="100vw" rootMargin="480px 0px" />
+    <PlaceholderImage src={photos.heroEndPanel} tone="forest" alt="Peisaj montan la apus — următoarea aventură" className="absolute inset-0 size-full" sizes="100vw" eager={eager} />
     <div className="absolute inset-0 bg-gradient-to-r from-[#241d17]/85 via-[#241d17]/35 to-[#241d17]/15" />
     <div data-panel-content className="relative flex h-full flex-col justify-between px-6 py-12 sm:px-12 lg:px-20"><p className="text-xs font-bold uppercase tracking-[.2em] text-[#ece4b5]">Mai departe, împreună</p><div><h2 className="max-w-[11ch] text-5xl font-semibold leading-[.94] tracking-[-.07em] sm:text-7xl">Următoarea aventură începe aici.</h2><Link href="/contact" className="mt-8 inline-flex min-h-12 items-center rounded-full bg-white px-6 text-sm font-bold text-[#292c23] transition hover:bg-[#e6e7d0]">Scrie-ne <span aria-hidden className="ml-5">↗</span></Link></div><p className="text-sm text-white/80">Clubul de Speologie Cristal Oradea</p></div>
   </article>;
@@ -115,6 +116,28 @@ export function HorizontalImage() {
   const trackRef = useRef<HTMLDivElement>(null);
   const showExtraImages = useDesktopImages();
   const [motionReady, setMotionReady] = useState(false);
+  /**
+   * Track-ul are overflow-x-clip: imaginile din panourile din dreapta sunt „tăiate” și nici
+   * loading=lazy, nici un IntersectionObserver pe ele nu pornesc până nu alunecă în ecran.
+   * Observăm secțiunea (netăiată) și le trecem pe eager când se apropie.
+   */
+  const [nearViewport, setNearViewport] = useState(false);
+
+  useEffect(() => {
+    const wrapper = wrapperRef.current;
+    if (!wrapper || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setNearViewport(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "1200px 0px" },
+    );
+    observer.observe(wrapper);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     setMotionReady(true);
@@ -153,7 +176,7 @@ export function HorizontalImage() {
   return <section ref={wrapperRef} className="home-exploration relative w-full overflow-x-clip bg-[#f5f3ed]" aria-label="Explorare, inițiere și viața clubului">
     <div className="home-exploration-viewport @container top-0 w-full overflow-x-clip">
       <div ref={trackRef} className="home-exploration-track flex w-full flex-col">
-        <ImagePanel /><PracticesPanel showExtraImages={showExtraImages} /><ValuesPanel /><EndPanel />
+        <ImagePanel /><PracticesPanel showExtraImages={showExtraImages} eager={nearViewport} /><ValuesPanel /><EndPanel eager={nearViewport} />
       </div>
     </div>
   </section>;
