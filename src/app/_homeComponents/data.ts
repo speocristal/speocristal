@@ -61,9 +61,9 @@ export const PRACTICES: PracticeItemProps[] = [
     paragraphs: [
       "Taberele sunt sufletul comunității Cristal și cea mai productivă formă de activitate a clubului. Ne întâlnim în număr mare, legăm prietenii și transformăm planurile în rezultate. Alături de noi vin prieteni din alte cluburi și speologi de top, care contribuie prin experiența lor la reușita explorărilor.",
     ],
-    imageSrc: photos.caverFlare,
-    imageLabel: "Speolog cu lumină în galerie",
-    alt: "Persoană cu o flacără, stând în gura unei peșteri",
+    imageSrc: photos.tabere,
+    imageLabel: "Grup la tabără, în fața cabanei",
+    alt: "Grup de speologi adunați în fața unei cabane de munte, la o tabără",
   },
 ];
 
@@ -168,6 +168,12 @@ export const STATS: StatItemProps[] = [
 
 export const GALLERY: GalleryImageProps[] = [
   {
+    id: "g4",
+    src: photos.galerie4,
+    tone: "forest",
+    alt: "Vedere din fundul unui cep de peșteră spre cer, cu speologi pe frânghii",
+  },
+  {
     id: "g1",
     src: photos.galerie1,
     tone: "forest",
@@ -184,6 +190,24 @@ export const GALLERY: GalleryImageProps[] = [
     src: photos.galerie3,
     tone: "forest",
     alt: "Echipă de speologi cu frontale aprinse într-o sală subterană",
+  },
+  {
+    id: "g5",
+    src: photos.galerie5,
+    tone: "forest",
+    alt: "Perle de peșteră într-un bazin calcaros",
+  },
+  {
+    id: "g6",
+    src: photos.galerie6,
+    tone: "forest",
+    alt: "Speolog sub un bolovan blocat într-un canion subteran",
+  },
+  {
+    id: "g7",
+    src: photos.galerie7,
+    tone: "forest",
+    alt: "Cinci speologi într-un tunel îngust de peșteră",
   },
 ];
 

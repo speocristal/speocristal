@@ -4,10 +4,15 @@ import initiere from "@/assets/imgs/initiere1.jpg";
 import poza1 from "@/assets/imgs/poza1.jpg";
 import poza2 from "@/assets/imgs/poza2.webp";
 import stagiu from "@/assets/imgs/stagiu.jpg";
+import tabere from "@/assets/imgs/tabere.jpg";
 import explorare from "@/assets/imgs/explorare.webp";
 import galerie1 from "@/assets/imgs/galerie-1.webp";
 import galerie2 from "@/assets/imgs/galerie-2.webp";
 import galerie3 from "@/assets/imgs/galerie-3.webp";
+import galerie4 from "@/assets/imgs/galerie-4.webp";
+import galerie5 from "@/assets/imgs/galerie-5.webp";
+import galerie6 from "@/assets/imgs/galerie-6.webp";
+import galerie7 from "@/assets/imgs/galerie-7.webp";
 
 /** Lățime potrivită pentru next/image — evită descărcarea surselor Unsplash la 2400px+. */
 function unsplash(id: string, width = 1400) {
@@ -34,8 +39,13 @@ export const photos = {
   dorelBorodan,
   initiere,
   stagiu,
+  tabere,
   explorare,
   galerie1,
   galerie2,
   galerie3,
+  galerie4,
+  galerie5,
+  galerie6,
+  galerie7,
 } as const;

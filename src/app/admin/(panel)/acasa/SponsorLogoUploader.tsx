@@ -14,6 +14,7 @@ type SponsorLogoUploaderProps = {
   name: string;
   defaultUrl?: string;
   onError?: (message: string | null) => void;
+  onUrlChange?: (url: string) => void;
 };
 
 function normalizeStoredLogoUrl(value: string) {
@@ -27,7 +28,12 @@ function normalizeStoredLogoUrl(value: string) {
   return "";
 }
 
-export function SponsorLogoUploader({ name, defaultUrl = "", onError }: SponsorLogoUploaderProps) {
+export function SponsorLogoUploader({
+  name,
+  defaultUrl = "",
+  onError,
+  onUrlChange,
+}: SponsorLogoUploaderProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [url, setUrl] = useState(() => normalizeStoredLogoUrl(defaultUrl));
   const [uploading, setUploading] = useState(false);
@@ -50,7 +56,9 @@ export function SponsorLogoUploader({ name, defaultUrl = "", onError }: SponsorL
     setUploading(true);
     setError(null);
     try {
-      setUrl(await uploadPaginaHeroImage(file));
+      const next = await uploadPaginaHeroImage(file);
+      setUrl(next);
+      onUrlChange?.(next);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Încărcarea a eșuat.");
     } finally {
@@ -61,6 +69,7 @@ export function SponsorLogoUploader({ name, defaultUrl = "", onError }: SponsorL
   const clearLogo = () => {
     setUrl("");
     setError(null);
+    onUrlChange?.("");
   };
 
   return (

@@ -28,7 +28,8 @@ export default async function AdminAcasaSponsoriPage() {
               pagina principală
               <ExternalLinkIcon className="size-3" />
             </Link>
-            . Linkul și logo-ul sunt opționale; fără logo se afișează numele.
+            . Linkul și logo-ul sunt opționale; fără logo se afișează numele. Ordinea din admin
+            este ordinea din carusel — tragi de ⋮⋮ lângă fiecare rând.
           </>
         }
       />
