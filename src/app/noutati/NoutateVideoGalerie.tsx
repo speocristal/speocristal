@@ -179,12 +179,15 @@ export function NoutateVideoGalerie({
                   </svg>
                 </span>
               </span>
+              {item.descriere ? (
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-ink-900/85 via-ink-900/45 to-transparent px-4 pb-4 pt-12 text-sm font-medium leading-relaxed text-white sm:px-5 sm:pb-5"
+                >
+                  {item.descriere}
+                </span>
+              ) : null}
             </button>
-            {item.descriere ? (
-              <p className="border-t border-ink-900/10 px-4 py-3 text-sm leading-relaxed text-ink-700">
-                {item.descriere}
-              </p>
-            ) : null}
           </li>
         ))}
       </ul>
