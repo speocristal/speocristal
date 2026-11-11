@@ -8,6 +8,7 @@ import { contactWhatsAppForProvider, getContactPublicInfo } from "@/lib/contact-
 import { getEvenimentePaginaPublica } from "@/lib/pagini-hero-data";
 import { CLUB_NAME } from "@/lib/club";
 import { DEFAULT_WHATSAPP_MESAJ } from "@/lib/whatsapp";
+import { AdminThemeBlockingScript } from "@/lib/admin/theme-script";
 import "./globals.css";
 
 /**
@@ -72,10 +73,13 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="ro"
-      // Tema admin setează clasa pe <html> înainte de hidratare (script în /admin/layout).
+      // Tema admin: script în <head> (doar rute /admin), înainte de hidratare.
       suppressHydrationWarning
       className={`${fraunces.variable} ${manrope.variable} h-full antialiased`}
     >
+      <head>
+        <AdminThemeBlockingScript />
+      </head>
       <body className="min-h-full flex flex-col font-sans">
         <SupabaseAuthHashRedirect />
         <ClubSocialProvider whatsappTelefon={whatsappTelefon} whatsappMesaj={whatsappMesaj}>

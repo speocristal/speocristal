@@ -67,6 +67,7 @@ async function invokeMemberAuth(
   const payload = await readInvokePayload(data, error);
 
   if (payload?.ok && payload.message) {
+    revalidatePath("/admin/membri", "layout");
     revalidatePath("/admin/membri");
     return {
       success: payload.message,

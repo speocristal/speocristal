@@ -2,14 +2,12 @@
 
 import Link from "next/link";
 import { SearchIcon } from "lucide-react";
-import { useActionState, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
 import { TelefonLink } from "@/app/admin/_components/TelefonLink";
 import { UserAvatar } from "@/app/admin/_components/UserAvatar";
-import { Button } from "@/components/admin-ui/button";
 import { Input } from "@/components/admin-ui/input";
 import { adminMembruProfilePath } from "@/lib/member/paths";
-import { cn } from "@/lib/utils";
 import {
   Table,
   TableBody,
@@ -20,84 +18,13 @@ import {
 } from "@/components/admin-ui/table";
 import type { MembruRow } from "@/lib/member/data";
 import {
-  deleteMembruCerere,
-  sendMembruPasswordReset,
-} from "./actions";
-import { useMembriAction } from "./membri-shared";
-import type { AdminRole } from "@/lib/admin/auth";
-import { isPrimaryAdminEmail } from "@/lib/admin/primary-admin-email";
-import { MembruRolSelect } from "./MembruRolSelect";
-import {
   displayMembruName,
   membriRowMatchesNameSearch,
   statusMembruLabel,
 } from "./membri-utils";
 
-function MemberRowActions({
-  row,
-  canManage,
-  canDeleteMember,
-  isSelf = false,
-  className,
-}: {
-  row: MembruRow;
-  canManage: boolean;
-  canDeleteMember: boolean;
-  isSelf?: boolean;
-  className?: string;
-}) {
-  const wrapReset = useMembriAction(sendMembruPasswordReset);
-  const wrapDelete = useMembriAction(deleteMembruCerere);
-
-  const [, resetAction, resetPending] = useActionState(wrapReset, undefined);
-  const [, deleteAction, deletePending] = useActionState(wrapDelete, undefined);
-
-  if (!canManage) {
-    return null;
-  }
-
-  const canResetPassword =
-    row.status === "approved" || row.status === "suspended";
-  const canDelete =
-    canDeleteMember && row.status === "approved" && !isSelf && !isPrimaryAdminEmail(row.email);
-
-  if (!canResetPassword && !canDelete) {
-    return null;
-  }
-
-  const busy = resetPending || deletePending;
-
-  return (
-    <div className={cn("flex h-8 flex-wrap items-center justify-end gap-2", className)}>
-      {canResetPassword ? (
-        <form action={resetAction}>
-          <input type="hidden" name="email" value={row.email} />
-          <Button type="submit" size="default" variant="outline" disabled={busy}>
-            Reset parolă
-          </Button>
-        </form>
-      ) : null}
-      {canDelete ? (
-        <form
-          action={deleteAction}
-          onSubmit={(event) => {
-            if (
-              !confirm(
-                `Ștergi membrul ${row.email}? Poți invita din nou acest email după ștergere.`,
-              )
-            ) {
-              event.preventDefault();
-            }
-          }}
-        >
-          <input type="hidden" name="email" value={row.email} />
-          <Button type="submit" size="default" variant="outline" disabled={busy}>
-            Șterge membru
-          </Button>
-        </form>
-      ) : null}
-    </div>
-  );
+function rapoarteLabel(count: number) {
+  return count === 1 ? "1 raport" : `${count} rapoarte`;
 }
 
 function sortMembriForList(a: MembruRow, b: MembruRow) {
@@ -112,25 +39,15 @@ function sortMembriForList(a: MembruRow, b: MembruRow) {
 
 export function MembriListPanel({
   rows,
-  canManage,
-  canAssignAdministrator = false,
-  sessionEmail = "",
-  panelRolesByEmail = {},
   tureYear,
   tureCurrentYearByMemberId = {},
+  raportCountByMemberId = {},
 }: {
   rows: MembruRow[];
-  canManage: boolean;
-  /** Doar administratorii pot promova administratori. */
-  canAssignAdministrator?: boolean;
-  /** Contul curent — nu își poate schimba propriul rol. */
-  sessionEmail?: string;
-  panelRolesByEmail?: Record<string, AdminRole>;
-  /** An pentru coloana „Ture …”. */
   tureYear?: number;
   tureCurrentYearByMemberId?: Record<string, number>;
+  raportCountByMemberId?: Record<string, number>;
 }) {
-  const sessionEmailLower = sessionEmail.toLowerCase();
   const [nameSearch, setNameSearch] = useState("");
   const sorted = useMemo(() => [...rows].sort(sortMembriForList), [rows]);
   const filtered = useMemo(
@@ -195,14 +112,16 @@ export function MembriListPanel({
         <AdminBentoTile className="gap-0 overflow-hidden p-0 sm:p-0">
           <ul className="divide-y divide-border/60 md:hidden">
             {filtered.map((row) => {
-              const panelRole = panelRolesByEmail[row.email.toLowerCase()];
-              const rowKey = `${row.id}:${row.status}:${panelRole ?? "membru"}`;
-              const isSelf = row.email.toLowerCase() === sessionEmailLower;
+              const raportCount = raportCountByMemberId[row.id] ?? 0;
+              const tureAn = tureYear != null ? (tureCurrentYearByMemberId[row.id] ?? 0) : null;
 
               return (
-                <li key={rowKey} className="px-4 py-4 sm:px-5">
-                  <div className="flex min-w-0 items-start gap-3">
-                    <Link href={adminMembruProfilePath(row.id)} className="shrink-0">
+                <li key={row.id}>
+                  <Link
+                    href={adminMembruProfilePath(row.id)}
+                    className="block px-4 py-4 sm:px-5"
+                  >
+                    <div className="flex min-w-0 items-start gap-3">
                       <UserAvatar
                         email={row.email}
                         prenume={row.prenume}
@@ -210,44 +129,29 @@ export function MembriListPanel({
                         avatarUrl={row.avatarUrl}
                         className="size-11 text-sm"
                       />
-                    </Link>
-                    <div className="min-w-0 flex-1">
-                      <Link
-                        href={adminMembruProfilePath(row.id)}
-                        className="font-medium leading-snug text-foreground hover:underline"
-                      >
-                        {displayMembruName(row)}
-                      </Link>
-                      <p className="text-sm text-muted-foreground">
-                        {statusMembruLabel(row.status)}
+                      <div className="min-w-0 flex-1">
+                        <p className="font-medium leading-snug text-foreground">
+                          {displayMembruName(row)}
+                        </p>
+                        <p className="text-sm text-muted-foreground">
+                          {statusMembruLabel(row.status)}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="mt-3 space-y-1.5 pl-14 text-sm">
+                      <p>
+                        <TelefonLink telefon={row.telefon} className="text-muted-foreground" />
+                      </p>
+                      <p className="text-muted-foreground">
+                        <span className="font-medium text-foreground">
+                          {rapoarteLabel(raportCount)}
+                        </span>
+                        {tureYear != null ? (
+                          <span>{` · ${tureAn} ${tureAn === 1 ? "tură" : "ture"} în ${tureYear}`}</span>
+                        ) : null}
                       </p>
                     </div>
-                  </div>
-                  <div className="mt-3.5 space-y-3 text-sm">
-                    <p>
-                      <TelefonLink telefon={row.telefon} className="text-muted-foreground" />
-                    </p>
-                    <div className="flex h-8 items-center justify-between gap-2">
-                      <div className="flex h-8 min-w-0 flex-1 items-center [&_form]:flex [&_form]:h-8 [&_form]:items-center [&_select]:h-8 [&_span]:inline-flex [&_span]:h-8 [&_span]:items-center [&_span]:text-sm">
-                        <MembruRolSelect
-                          row={row}
-                          panelRole={panelRole}
-                          canManage={canManage && !isPrimaryAdminEmail(row.email)}
-                          canAssignAdministrator={canAssignAdministrator}
-                          isSelf={isSelf}
-                        />
-                      </div>
-                      {canManage ? (
-                        <MemberRowActions
-                          row={row}
-                          canManage={canManage}
-                          canDeleteMember={canAssignAdministrator}
-                          isSelf={isSelf}
-                          className="shrink-0"
-                        />
-                      ) : null}
-                    </div>
-                  </div>
+                  </Link>
                 </li>
               );
             })}
@@ -258,22 +162,18 @@ export function MembriListPanel({
               <TableRow className="hover:bg-transparent">
                 <TableHead className="h-11 px-5">Nume</TableHead>
                 <TableHead className="px-5">Telefon</TableHead>
+                <TableHead className="px-5">Rapoarte</TableHead>
                 {tureYear != null ? (
                   <TableHead className="whitespace-nowrap px-5">Ture {tureYear}</TableHead>
                 ) : null}
                 <TableHead className="px-5">Status</TableHead>
-                <TableHead className="px-5">Rol</TableHead>
-                {canManage ? (
-                  <TableHead className="px-5 text-right">Acțiuni</TableHead>
-                ) : null}
               </TableRow>
             </TableHeader>
             <TableBody>
               {filtered.map((row) => {
-                const panelRole = panelRolesByEmail[row.email.toLowerCase()];
-                const rowKey = `${row.id}:${row.status}:${panelRole ?? "membru"}`;
+                const raportCount = raportCountByMemberId[row.id] ?? 0;
                 return (
-                  <TableRow key={rowKey}>
+                  <TableRow key={row.id} className="hover:bg-muted/30">
                     <TableCell className="px-5">
                       <Link
                         href={adminMembruProfilePath(row.id)}
@@ -291,31 +191,20 @@ export function MembriListPanel({
                     <TableCell className="px-5">
                       <TelefonLink telefon={row.telefon} className="text-muted-foreground" />
                     </TableCell>
+                    <TableCell className="px-5 tabular-nums">
+                      <Link
+                        href={adminMembruProfilePath(row.id)}
+                        className="font-medium text-foreground hover:underline"
+                      >
+                        {raportCount}
+                      </Link>
+                    </TableCell>
                     {tureYear != null ? (
                       <TableCell className="px-5 tabular-nums text-muted-foreground">
                         {tureCurrentYearByMemberId[row.id] ?? 0}
                       </TableCell>
                     ) : null}
                     <TableCell className="px-5">{statusMembruLabel(row.status)}</TableCell>
-                    <TableCell className="px-5">
-                      <MembruRolSelect
-                        row={row}
-                        panelRole={panelRole}
-                        canManage={canManage && !isPrimaryAdminEmail(row.email)}
-                        canAssignAdministrator={canAssignAdministrator}
-                        isSelf={row.email.toLowerCase() === sessionEmailLower}
-                      />
-                    </TableCell>
-                    {canManage ? (
-                      <TableCell className="px-5 text-right">
-                        <MemberRowActions
-                          row={row}
-                          canManage={canManage}
-                          canDeleteMember={canAssignAdministrator}
-                          isSelf={row.email.toLowerCase() === sessionEmailLower}
-                        />
-                      </TableCell>
-                    ) : null}
                   </TableRow>
                 );
               })}

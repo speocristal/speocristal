@@ -12,6 +12,7 @@ import { getAdminPanelRolesByEmail } from "@/lib/admin/admin-roles-data";
 import { adminPanelRoleLabel } from "@/lib/account/profile-labels";
 import { requireAdmin } from "@/lib/admin/auth";
 import { getMembruById } from "@/lib/member/data";
+import { MembruProfileAdminPanel } from "../MembruProfileAdminPanel";
 import { displayMembruName, isMembruInClubList } from "../membri-utils";
 
 type PageParams = { params: Promise<{ id: string }> };
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
 }
 
 export default async function AdminMembruProfilePage({ params }: PageParams) {
-  await requireAdmin();
+  const session = await requireAdmin();
   const { id } = await params;
   const parsed = parseId(id);
   if (!parsed) {
@@ -58,7 +59,19 @@ export default async function AdminMembruProfilePage({ params }: PageParams) {
       }
     >
       <div className="space-y-6">
-        <MembruProfileView member={member} panelRoleLabel={panelRoleLabel} />
+        <MembruProfileView
+          member={member}
+          panelRoleLabel={session.canManageMembri ? null : panelRoleLabel}
+        />
+        {session.canManageMembri ? (
+          <MembruProfileAdminPanel
+            member={member}
+            panelRole={panelRole ?? undefined}
+            canManage={session.canManageMembri}
+            canAssignAdministrator={session.isAdministrator}
+            sessionEmail={session.email}
+          />
+        ) : null}
         <MembruProfileRapoarteSection
           rapoarte={rapoarte}
           pesteriByRaport={Object.fromEntries(pesteriByRaport)}
