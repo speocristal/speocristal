@@ -366,6 +366,10 @@ export async function updateOwnDescriere(
   revalidatePath(MEMBER_PROFILE_PATH);
   revalidatePath(MEMBER_DIRECTORY_PATH);
   revalidatePath("/admin/membri");
+  if (member) {
+    revalidatePath(`/admin/membri/${member.id}`);
+    revalidatePath(`/admin/membru/membri/${member.id}`);
+  }
   return { success: true };
 }
 

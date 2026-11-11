@@ -1,6 +1,10 @@
+"use client";
+
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ExternalLinkIcon } from "lucide-react";
 import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
+import { RapoarteListFilterMultiSelect } from "@/app/admin/(panel)/rapoarte/RapoarteListFilterMultiSelect";
 import { Button } from "@/components/admin-ui/button";
 import {
   Table,
@@ -18,6 +22,8 @@ import {
   raportTuraPerioadaLabel,
   type RaportTuraEntry,
 } from "@/lib/rapoarte-tura";
+import { raportTuraEntryYear } from "@/lib/rapoarte-tura-list-filters";
+import { cn } from "@/lib/utils";
 
 const mobileInlineLabelClassName = "font-medium text-muted-foreground";
 
@@ -73,18 +79,32 @@ function PesteriCell({
 
 type MembruProfileRapoarteSectionProps = {
   rapoarte: RaportTuraEntry[];
-  pesteriByRaport: Map<number, PesteraClubLinkSummary[]>;
-  detailHref: (raportId: number) => string;
+  pesteriByRaport: Record<string, PesteraClubLinkSummary[]>;
+  detailBasePath: string;
   pesteriLinkBasePath?: string;
 };
 
 export function MembruProfileRapoarteSection({
   rapoarte,
   pesteriByRaport,
-  detailHref,
+  detailBasePath,
   pesteriLinkBasePath,
 }: MembruProfileRapoarteSectionProps) {
+  const [selectedYears, setSelectedYears] = useState<number[]>([]);
   const byYear = raportTuraCountByYear(rapoarte);
+  const filteredRapoarte = useMemo(
+    () =>
+      selectedYears.length === 0
+        ? rapoarte
+        : rapoarte.filter((raport) => selectedYears.includes(raportTuraEntryYear(raport))),
+    [rapoarte, selectedYears],
+  );
+
+  const toggleYear = (year: number) => {
+    setSelectedYears((current) =>
+      current.includes(year) ? current.filter((selected) => selected !== year) : [...current, year],
+    );
+  };
 
   return (
     <AdminBentoTile className="w-full gap-4 p-4 sm:p-6">
@@ -101,30 +121,84 @@ export function MembruProfileRapoarteSection({
 
       {byYear.length > 0 ? (
         <div>
-          <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-            Ture pe ani
-          </h3>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {byYear.map(({ year, count }) => (
-              <li
-                key={year}
-                className="flex items-baseline gap-2 rounded-lg border border-border/55 bg-muted/20 px-3 py-2 text-sm"
-              >
-                <span className="font-semibold tabular-nums text-foreground">{year}</span>
-                <span className="text-muted-foreground">{tureLabel(count)}</span>
+          <RapoarteListFilterMultiSelect
+            id="membru-rapoarte-filter-year"
+            label="Ture pe ani"
+            emptyLabel="Toate"
+            allOptionLabel="Toate"
+            searchable={false}
+            options={byYear.map(({ year, count }) => ({
+              id: String(year),
+              label: `${year} · ${tureLabel(count)}`,
+            }))}
+            value={selectedYears.map(String)}
+            onChange={(years) => setSelectedYears(years.map(Number))}
+            className="sm:hidden"
+          />
+
+          <div className="hidden sm:block">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              Ture pe ani
+            </h3>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              <li>
+                <button
+                  type="button"
+                  aria-pressed={selectedYears.length === 0}
+                  onClick={() => setSelectedYears([])}
+                  className={cn(
+                    "flex items-baseline gap-2 rounded-lg border px-3 py-2 text-sm transition-colors",
+                    selectedYears.length === 0
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border/55 bg-muted/20 hover:bg-muted/50",
+                  )}
+                >
+                  <span className="font-semibold">Toate</span>
+                  <span
+                    className={
+                      selectedYears.length === 0 ? "opacity-75" : "text-muted-foreground"
+                    }
+                  >
+                    {tureLabel(rapoarte.length)}
+                  </span>
+                </button>
               </li>
-            ))}
-          </ul>
+              {byYear.map(({ year, count }) => (
+                <li key={year}>
+                  <button
+                    type="button"
+                    aria-pressed={selectedYears.includes(year)}
+                    onClick={() => toggleYear(year)}
+                    className={cn(
+                      "flex items-baseline gap-2 rounded-lg border px-3 py-2 text-sm transition-colors",
+                      selectedYears.includes(year)
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-border/55 bg-muted/20 hover:bg-muted/50",
+                    )}
+                  >
+                    <span className="font-semibold tabular-nums">{year}</span>
+                    <span
+                      className={
+                        selectedYears.includes(year) ? "opacity-75" : "text-muted-foreground"
+                      }
+                    >
+                      {tureLabel(count)}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       ) : null}
 
-      {rapoarte.length > 0 ? (
+      {filteredRapoarte.length > 0 ? (
         <div className="overflow-hidden rounded-lg border border-border/60">
           <ul className="divide-y divide-border/60 md:hidden">
-            {rapoarte.map((raport) => {
+            {filteredRapoarte.map((raport) => {
               const title = raportTuraListTitle(raport);
-              const href = detailHref(raport.id);
-              const pesteri = pesteriByRaport.get(raport.id) ?? [];
+              const href = `${detailBasePath}/${raport.id}`;
+              const pesteri = pesteriByRaport[raport.id] ?? [];
 
               return (
                 <li key={raport.id} className="px-4 py-4 sm:px-5">
@@ -166,10 +240,10 @@ export function MembruProfileRapoarteSection({
               </TableRow>
             </TableHeader>
             <TableBody>
-              {rapoarte.map((raport) => {
+              {filteredRapoarte.map((raport) => {
                 const title = raportTuraListTitle(raport);
-                const href = detailHref(raport.id);
-                const pesteri = pesteriByRaport.get(raport.id) ?? [];
+                const href = `${detailBasePath}/${raport.id}`;
+                const pesteri = pesteriByRaport[raport.id] ?? [];
 
                 return (
                   <TableRow key={raport.id} className="hover:bg-muted/30">
@@ -192,6 +266,10 @@ export function MembruProfileRapoarteSection({
               })}
             </TableBody>
           </Table>
+        </div>
+      ) : rapoarte.length > 0 ? (
+        <div className="rounded-lg border border-border/60 px-4 py-10 text-center text-sm text-muted-foreground">
+          Niciun raport pentru anii selectați.
         </div>
       ) : null}
     </AdminBentoTile>

@@ -49,6 +49,13 @@ export function MembruProfileView({
         <ProfileRow label="Telefon">
           <TelefonLink telefon={member.telefon} />
         </ProfileRow>
+        <ProfileRow label="Descriere">
+          {member.descriere ? (
+            <span className="whitespace-pre-wrap break-words">{member.descriere}</span>
+          ) : (
+            <span className="text-muted-foreground">—</span>
+          )}
+        </ProfileRow>
         {panelRoleLabel ? <ProfileRow label="Rol panou">{panelRoleLabel}</ProfileRow> : null}
       </dl>
     </div>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdminToolbarBack } from "@/app/admin/_components/AdminToolbarBack";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
@@ -9,7 +8,6 @@ import { getRapoarteTuraMentioningMembru } from "@/lib/rapoarte-tura-membru-ment
 import { getPesteriClubMapForRapoarte } from "@/lib/rapoarte-tura-pesteri-club-data";
 import { RAPOARTE_TURA_ADMIN_PATH } from "@/lib/rapoarte-tura";
 import { PESTERI_CLUB_ADMIN_PATH } from "@/lib/pesteri-club";
-import { Button } from "@/components/admin-ui/button";
 import { getAdminPanelRolesByEmail } from "@/lib/admin/admin-roles-data";
 import { adminPanelRoleLabel } from "@/lib/account/profile-labels";
 import { requireAdmin } from "@/lib/admin/auth";
@@ -63,9 +61,9 @@ export default async function AdminMembruProfilePage({ params }: PageParams) {
         <MembruProfileView member={member} panelRoleLabel={panelRoleLabel} />
         <MembruProfileRapoarteSection
           rapoarte={rapoarte}
-          pesteriByRaport={pesteriByRaport}
+          pesteriByRaport={Object.fromEntries(pesteriByRaport)}
           pesteriLinkBasePath={PESTERI_CLUB_ADMIN_PATH}
-          detailHref={(raportId) => `${RAPOARTE_TURA_ADMIN_PATH}/${raportId}`}
+          detailBasePath={RAPOARTE_TURA_ADMIN_PATH}
         />
       </div>
     </AdminShell>

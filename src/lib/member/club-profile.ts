@@ -16,6 +16,7 @@ export function membruProfileFromDirectorRow(row: MembruDirectorRow): MembruProf
     prenume: row.prenume,
     telefon: row.telefon,
     avatarUrl: row.avatarUrl,
+    descriere: row.descriere,
   };
 }
 

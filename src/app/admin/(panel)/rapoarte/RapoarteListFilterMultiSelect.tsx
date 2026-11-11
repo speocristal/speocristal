@@ -68,6 +68,7 @@ type RapoarteListFilterMultiSelectProps = {
   className?: string;
   /** Rând fix sus — value gol = bifat (ex. „Toți anii”). */
   allOptionLabel?: string;
+  searchable?: boolean;
 };
 
 export function RapoarteListFilterMultiSelect({
@@ -80,6 +81,7 @@ export function RapoarteListFilterMultiSelect({
   onChange,
   className,
   allOptionLabel,
+  searchable = true,
 }: RapoarteListFilterMultiSelectProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -115,7 +117,6 @@ export function RapoarteListFilterMultiSelect({
 
   useLayoutEffect(() => {
     if (!open) {
-      setMenuRect(null);
       return;
     }
     updateMenuRect();
@@ -141,18 +142,17 @@ export function RapoarteListFilterMultiSelect({
         return;
       }
       setOpen(false);
+      setSearch("");
     };
     document.addEventListener("pointerdown", onPointerDown);
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, []);
 
   useEffect(() => {
-    if (open) {
+    if (open && searchable) {
       searchRef.current?.focus();
-    } else {
-      setSearch("");
     }
-  }, [open]);
+  }, [open, searchable]);
 
   const toggle = (optionId: string) => {
     onChange(
@@ -174,7 +174,12 @@ export function RapoarteListFilterMultiSelect({
           aria-haspopup="listbox"
           aria-expanded={open}
           className={triggerClassName}
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => {
+            if (open) {
+              setSearch("");
+            }
+            setOpen((v) => !v);
+          }}
         >
           <span className="min-w-0 truncate text-left">{summary}</span>
           <ChevronDownIcon
@@ -196,28 +201,31 @@ export function RapoarteListFilterMultiSelect({
                   width: menuRect.width,
                 }}
               >
-                <div className="border-b border-black/10 p-2 dark:border-white/10">
-                  <div className="relative">
-                    <SearchIcon
-                      aria-hidden
-                      className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 opacity-60"
-                    />
-                    <Input
-                      ref={searchRef}
-                      type="search"
-                      placeholder={searchPlaceholder}
-                      value={search}
-                      onChange={(event) => setSearch(event.target.value)}
-                      className="h-8 border-black/12 bg-[#fafafa] pl-8 text-[#1d1d1f] dark:border-white/20 dark:bg-[rgb(44_44_46/0.98)] dark:text-[#f5f5f7]"
-                      autoComplete="off"
-                      onKeyDown={(event) => {
-                        if (event.key === "Escape") {
-                          setOpen(false);
-                        }
-                      }}
-                    />
+                {searchable ? (
+                  <div className="border-b border-black/10 p-2 dark:border-white/10">
+                    <div className="relative">
+                      <SearchIcon
+                        aria-hidden
+                        className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 opacity-60"
+                      />
+                      <Input
+                        ref={searchRef}
+                        type="search"
+                        placeholder={searchPlaceholder}
+                        value={search}
+                        onChange={(event) => setSearch(event.target.value)}
+                        className="h-8 border-black/12 bg-[#fafafa] pl-8 text-[#1d1d1f] dark:border-white/20 dark:bg-[rgb(44_44_46/0.98)] dark:text-[#f5f5f7]"
+                        autoComplete="off"
+                        onKeyDown={(event) => {
+                          if (event.key === "Escape") {
+                            setOpen(false);
+                            setSearch("");
+                          }
+                        }}
+                      />
+                    </div>
                   </div>
-                </div>
+                ) : null}
                 <ul className="max-h-[min(14rem,50dvh)] overflow-y-auto overscroll-contain py-1">
                   {allOptionLabel ? (
                     <li className="border-b border-black/10 dark:border-white/10">

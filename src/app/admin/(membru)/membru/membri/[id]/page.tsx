@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdminToolbarBack } from "@/app/admin/_components/AdminToolbarBack";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
@@ -7,7 +6,6 @@ import { MembruProfileRapoarteSection } from "@/app/admin/_components/MembruProf
 import { MembruProfileView } from "@/app/admin/_components/MembruProfileView";
 import { getRapoarteTuraMentioningMembru } from "@/lib/rapoarte-tura-membru-mentions";
 import { getPesteriClubMapForRapoarte } from "@/lib/rapoarte-tura-pesteri-club-data";
-import { Button } from "@/components/admin-ui/button";
 import { requireApprovedMember } from "@/lib/member/auth";
 import { getMembruProfileForClubMember } from "@/lib/member/club-profile";
 import { MEMBER_DIRECTORY_PATH, MEMBER_RAPOARTE_PATH } from "@/lib/member/paths";
@@ -63,8 +61,8 @@ export default async function MemberMembruProfilePage({ params }: PageParams) {
         <MembruProfileView member={member} />
         <MembruProfileRapoarteSection
           rapoarte={rapoarte}
-          pesteriByRaport={pesteriByRaport}
-          detailHref={(raportId) => `${MEMBER_RAPOARTE_PATH}/${raportId}`}
+          pesteriByRaport={Object.fromEntries(pesteriByRaport)}
+          detailBasePath={MEMBER_RAPOARTE_PATH}
         />
       </div>
     </AdminShell>
