@@ -34,8 +34,8 @@ function VideoLightbox({
   return (
     <>
       <Dialog.Backdrop />
-      <Dialog.Popup className="max-w-5xl p-3 sm:p-5">
-        <div className="mb-3 flex items-center justify-between gap-3 px-1">
+      <Dialog.Popup className="inset-0 flex h-dvh w-full max-w-none translate-x-0 translate-y-0 flex-col rounded-none border-0 p-3 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:h-auto sm:w-[calc(100%-1.5rem)] sm:max-w-5xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:border sm:p-5">
+        <div className="mb-3 flex shrink-0 items-center justify-between gap-3 px-1">
           <Dialog.Title className="text-base sm:text-lg">
             {index + 1} / {items.length}
           </Dialog.Title>
@@ -49,7 +49,7 @@ function VideoLightbox({
         {item.descriere ? (
           <p className="mb-3 px-1 text-sm leading-relaxed text-ink-700">{item.descriere}</p>
         ) : null}
-        <div className="overflow-hidden rounded-xl bg-ink-900 shadow-card">
+        <div className="my-auto w-full overflow-hidden rounded-xl bg-ink-900 shadow-card sm:my-0">
           <div className="relative aspect-video w-full">
             <iframe
               key={item.id}
@@ -63,7 +63,7 @@ function VideoLightbox({
           </div>
         </div>
         {items.length > 1 ? (
-          <div className="mt-3 flex items-center justify-between">
+          <div className="mt-3 flex shrink-0 items-center justify-between">
             <button
               type="button"
               onClick={onPrev}

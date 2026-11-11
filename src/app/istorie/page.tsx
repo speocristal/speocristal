@@ -84,8 +84,6 @@ export default async function IstoriePage() {
                           <NoutateGalerie
                             urls={entry.galerie}
                             titlu={periodLabel}
-                            showTitle={false}
-                            layout="timeline"
                             className={html ? "mt-8 max-w-[52rem]" : "max-w-[52rem]"}
                           />
                         ) : null}

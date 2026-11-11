@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { PublicStorageImage } from "@/app/_components/PublicStorageImage";
 import { Dialog } from "@/components/ui/dialog";
+import { useHorizontalSwipe } from "@/hooks/useHorizontalSwipe";
 import { isOptimizableMediaImageUrl } from "@/lib/storage-images";
 
 type NoutateGalerieProps = {
@@ -29,52 +30,113 @@ function Lightbox({
 }) {
   const url = urls[index];
   const label = `${titlu} – imagine ${index + 1} din ${urls.length}`;
+  const swipeHandlers = useHorizontalSwipe({
+    onSwipeLeft: onNext,
+    onSwipeRight: onPrev,
+  });
 
   return (
     <>
-      <Dialog.Backdrop />
-      <Dialog.Popup className="max-w-6xl p-3 sm:p-5">
-        <div className="mb-3 flex items-center justify-between gap-3 px-1">
-          <Dialog.Title className="text-base sm:text-lg">
+      <Dialog.Backdrop className="bg-[#101812]/90" />
+      <Dialog.Popup className="inset-0 flex h-dvh w-full max-w-none translate-x-0 translate-y-0 flex-col rounded-none border-0 bg-[#dfe3d8] p-0 text-[#283025] sm:inset-auto sm:top-1/2 sm:left-1/2 sm:h-auto sm:w-[calc(100%-1.5rem)] sm:max-w-6xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:border sm:bg-paper-50 sm:p-5 sm:text-ink-900">
+        <div className="mb-3 hidden shrink-0 items-center justify-between gap-3 px-1 sm:flex">
+          <Dialog.Title className="text-base text-[#283025] sm:text-lg sm:text-ink-900">
             {index + 1} / {urls.length}
           </Dialog.Title>
-          <Dialog.Close aria-label="Închide galeria">
+          <Dialog.Close
+            aria-label="Închide galeria"
+            className="border-[#283025]/15 bg-white/45 text-[#283025] hover:bg-white/70 sm:border-ink-900/10 sm:bg-paper-100 sm:text-ink-900 sm:hover:bg-paper-200"
+          >
             <span aria-hidden className="text-xl leading-none">
               ×
             </span>
           </Dialog.Close>
         </div>
         <Dialog.Description className="sr-only">{label}</Dialog.Description>
-        <div className="relative mx-auto h-[min(75vh,900px)] w-full overflow-hidden rounded-xl bg-ink-900/5">
+        <div
+          {...swipeHandlers}
+          className="relative mx-auto min-h-0 w-full flex-1 touch-pan-y overflow-hidden bg-[#cfd5c9] sm:h-[min(75vh,900px)] sm:flex-none sm:rounded-xl sm:bg-ink-900/5"
+        >
+          {isOptimizableMediaImageUrl(url) ? (
+            <PublicStorageImage
+              src={url}
+              alt=""
+              sizes="100vw"
+              className="scale-110 object-cover opacity-70 blur-xl saturate-125 sm:hidden"
+            />
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element -- fundal blurat pentru URL extern
+            <img
+              src={url}
+              alt=""
+              aria-hidden
+              className="absolute inset-0 size-full scale-110 object-cover opacity-70 blur-xl saturate-125 sm:hidden"
+            />
+          )}
           {isOptimizableMediaImageUrl(url) ? (
             <PublicStorageImage
               src={url}
               alt={label}
               sizes="(max-width: 1024px) 92vw, 900px"
-              className="object-contain"
+              className="z-[1] object-contain"
             />
           ) : (
             // eslint-disable-next-line @next/next/no-img-element -- URL extern
             <img
               src={url}
               alt={label}
-              className="mx-auto size-full max-h-[min(75vh,900px)] object-contain"
+              className="relative z-[1] mx-auto size-full object-contain sm:max-h-[min(75vh,900px)]"
             />
           )}
+          {urls.length > 1 ? (
+            <>
+              <button
+                type="button"
+                onClick={onPrev}
+                onPointerDown={(event) => event.stopPropagation()}
+                aria-label="Imaginea anterioară"
+                className="absolute left-3 top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/35 bg-ink-900/55 text-2xl text-white shadow-card backdrop-blur-md sm:hidden"
+              >
+                <span aria-hidden>‹</span>
+              </button>
+              <button
+                type="button"
+                onClick={onNext}
+                onPointerDown={(event) => event.stopPropagation()}
+                aria-label="Imaginea următoare"
+                className="absolute right-3 top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/35 bg-ink-900/55 text-2xl text-white shadow-card backdrop-blur-md sm:hidden"
+              >
+                <span aria-hidden>›</span>
+              </button>
+            </>
+          ) : null}
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between bg-gradient-to-b from-black/45 to-transparent p-4 sm:hidden">
+            <span className="text-sm font-semibold text-white drop-shadow">
+              {index + 1} / {urls.length}
+            </span>
+            <Dialog.Close
+              aria-label="Închide galeria"
+              className="pointer-events-auto border-white/30 bg-black/25 text-white backdrop-blur-md hover:bg-black/40"
+            >
+              <span aria-hidden className="text-xl leading-none">
+                ×
+              </span>
+            </Dialog.Close>
+          </div>
         </div>
         {urls.length > 1 ? (
-          <div className="mt-3 flex items-center justify-between">
+          <div className="mt-3 hidden shrink-0 items-center justify-between sm:flex">
             <button
               type="button"
               onClick={onPrev}
-              className="rounded-full border border-ink-900/15 px-4 py-2 text-sm text-ink-900 transition-colors hover:bg-paper-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-900"
+              className="rounded-full border border-[#283025]/20 bg-white/25 px-4 py-2 text-sm text-[#283025] transition-colors hover:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#283025] sm:border-ink-900/15 sm:bg-transparent sm:text-ink-900 sm:hover:bg-paper-100 sm:focus-visible:ring-ink-900"
             >
               Anterior
             </button>
             <button
               type="button"
               onClick={onNext}
-              className="rounded-full border border-ink-900/15 px-4 py-2 text-sm text-ink-900 transition-colors hover:bg-paper-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-900"
+              className="rounded-full border border-[#283025]/20 bg-white/25 px-4 py-2 text-sm text-[#283025] transition-colors hover:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#283025] sm:border-ink-900/15 sm:bg-transparent sm:text-ink-900 sm:hover:bg-paper-100 sm:focus-visible:ring-ink-900"
             >
               Următor
             </button>
@@ -153,6 +215,7 @@ function GalleryMosaic({
   onOpen: (index: number) => void;
 }) {
   const count = urls.length;
+  const [mobileIndex, setMobileIndex] = useState(0);
   const alt = (index: number) => `${titlu} – imagine ${index + 1}`;
   const moreThanPreview = count > 4;
   const overlayOnLastPreview = moreThanPreview ? seeAllLabel(count) : undefined;
@@ -212,12 +275,28 @@ function GalleryMosaic({
         ) : (
           <div className="relative">
             <MosaicTile
-              url={urls[0]}
-              alt={alt(0)}
+              url={urls[mobileIndex]}
+              alt={alt(mobileIndex)}
               className="aspect-[4/3] w-full rounded-xl"
               overlayLabel={seeAllLabel(count)}
-              onClick={() => onOpen(0)}
+              onClick={() => onOpen(mobileIndex)}
             />
+            <button
+              type="button"
+              onClick={() => setMobileIndex((current) => (current - 1 + count) % count)}
+              aria-label="Fotografia anterioară"
+              className="absolute left-3 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/35 bg-ink-900/55 text-2xl text-white shadow-card backdrop-blur-md"
+            >
+              <span aria-hidden>‹</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileIndex((current) => (current + 1) % count)}
+              aria-label="Fotografia următoare"
+              className="absolute right-3 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/35 bg-ink-900/55 text-2xl text-white shadow-card backdrop-blur-md"
+            >
+              <span aria-hidden>›</span>
+            </button>
           </div>
         )}
       </div>

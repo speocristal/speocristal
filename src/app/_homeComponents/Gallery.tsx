@@ -21,8 +21,8 @@ function Lightbox({
   return (
     <>
       <Dialog.Backdrop className="bg-[#10180f]/90" />
-      <Dialog.Popup className="max-w-6xl border-white/10 bg-[#293328] p-3 text-white sm:p-4">
-        <div className="mb-3 flex items-center justify-end gap-3 px-1 sm:mb-4">
+      <Dialog.Popup className="inset-0 flex h-dvh w-full max-w-none translate-x-0 translate-y-0 flex-col rounded-none border-0 border-white/10 bg-[#293328] p-3 text-white sm:inset-auto sm:top-1/2 sm:left-1/2 sm:h-auto sm:w-[calc(100%-1.5rem)] sm:max-w-6xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:border sm:p-4">
+        <div className="mb-3 flex shrink-0 items-center justify-end gap-3 px-1 sm:mb-4">
           <Dialog.Title className="sr-only">Fotografie din galerie</Dialog.Title>
           <Dialog.Close aria-label="Închide galeria" className="shrink-0 border-white/20 bg-white/10 text-white hover:bg-white/20 focus-visible:ring-white">
             <span aria-hidden className="text-xl leading-none">
@@ -38,11 +38,11 @@ function Lightbox({
           src={image.src}
           tone={image.tone}
           alt={image.alt}
-          className="h-[55vh] w-full rounded-xl bg-[#10180f] sm:h-[65vh]"
+          className="min-h-0 w-full flex-1 bg-[#10180f] sm:h-[65vh] sm:flex-none sm:rounded-xl"
           imageClassName="object-contain"
           sizes="90vw"
         />
-        <div className="mt-3 flex items-center justify-between sm:mt-4">
+        <div className="mt-3 flex shrink-0 items-center justify-between sm:mt-4">
           <button
             type="button"
             onClick={onPrev}
