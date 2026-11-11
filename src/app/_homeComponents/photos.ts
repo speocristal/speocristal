@@ -13,6 +13,8 @@ import galerie4 from "@/assets/imgs/galerie-4.webp";
 import galerie5 from "@/assets/imgs/galerie-5.webp";
 import galerie6 from "@/assets/imgs/galerie-6.webp";
 import galerie7 from "@/assets/imgs/galerie-7.webp";
+import contactHero from "@/assets/imgs/contact-hero.webp";
+import pesteriHero from "@/assets/imgs/pesteri-hero.webp";
 
 /** Lățime potrivită pentru next/image — evită descărcarea surselor Unsplash la 2400px+. */
 function unsplash(id: string, width = 1400) {
@@ -48,4 +50,6 @@ export const photos = {
   galerie5,
   galerie6,
   galerie7,
+  contactHero,
+  pesteriHero,
 } as const;

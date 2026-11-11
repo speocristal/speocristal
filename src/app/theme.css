@@ -229,6 +229,21 @@ body {
   * {
     @apply border-border outline-ring/50;
   }
+
+  button:not(:disabled):not([aria-disabled="true"]),
+  input[type="button"]:not(:disabled),
+  input[type="submit"]:not(:disabled),
+  input[type="reset"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  button[aria-disabled="true"],
+  input[type="button"]:disabled,
+  input[type="submit"]:disabled,
+  input[type="reset"]:disabled {
+    cursor: not-allowed;
+  }
 }
 
 /* Conținut de articol (noutăți): folosit de editorul Tiptap din admin și de
@@ -350,6 +365,20 @@ body {
     height: 0;
     pointer-events: none;
     color: var(--muted-foreground);
+  }
+
+  .istorie-descriere-restransa {
+    max-height: calc(1.85em * 5);
+    overflow: hidden;
+  }
+
+  .istorie-descriere-ceata {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: calc(1.85em * 2);
+    pointer-events: none;
+    background: linear-gradient(to bottom, transparent, #f5f3ed 88%);
   }
 
   /* Frosted glass shared by the public header and news notice. */

@@ -22,6 +22,7 @@ const VARIANTS: Record<
     sectionClass: "bg-[#252d25]",
     gradientClass:
       "bg-[linear-gradient(90deg,rgba(18,25,21,.84)_0%,rgba(18,25,21,.42)_65%,rgba(18,25,21,.22)_100%)]",
+    imageClassName: "object-[center_40%]",
   },
   istorie: {
     sectionClass: "bg-[#253026]",
@@ -35,6 +36,7 @@ const VARIANTS: Record<
     gradientClass:
       "bg-[linear-gradient(90deg,rgba(18,25,21,.83)_0%,rgba(18,25,21,.46)_65%,rgba(18,25,21,.27)_100%)]",
     headingMaxCh: "max-w-[11ch]",
+    imageClassName: "object-[center_42%]",
   },
   evenimente: {
     sectionClass: "bg-[#2a3228]",

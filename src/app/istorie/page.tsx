@@ -9,6 +9,7 @@ import { getPaginaHero } from "@/lib/pagini-hero-data";
 import { formatAn, ISTORIE_PAGE_TITLE, istorieDescriereAsHtml, type IstorieEntry } from "@/lib/istorie";
 import { getIstorieEntries } from "@/lib/istorie-data";
 import { optimizeArticolContinutHtml } from "@/lib/public-html-images";
+import { IstorieDescriere } from "./IstorieDescriere";
 
 export async function generateMetadata(): Promise<Metadata> {
   const hero = await getPaginaHero("istorie");
@@ -75,11 +76,8 @@ export default async function IstoriePage() {
                       <article className="min-w-0">
                         {/* HTML curățat la salvare (sanitizeNoutateHtml), scris doar de admini. */}
                         {html ? (
-                          <div
-                            className="articol-continut max-w-[72ch] text-[1.02rem] leading-[1.85] text-[#3f4a3c] sm:text-[1.08rem]"
-                            dangerouslySetInnerHTML={{
-                              __html: optimizeArticolContinutHtml(html),
-                            }}
+                          <IstorieDescriere
+                            html={optimizeArticolContinutHtml(html)}
                           />
                         ) : null}
                         {entry.galerie.length > 0 ? (
