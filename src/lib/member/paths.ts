@@ -7,6 +7,10 @@ export function adminMembruProfilePath(id: string) {
   return `/admin/membri/${id}`;
 }
 
+export function adminMembruInactivProfilePath(key: string) {
+  return `/admin/membri/inactivi/${encodeURIComponent(key)}`;
+}
+
 export function memberMembruProfilePath(id: string) {
   return `/admin/membru/membri/${id}`;
 }

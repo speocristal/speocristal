@@ -57,5 +57,8 @@ export function adminSectionTitle(pathname: string) {
   if (segments.length === 0) {
     return "Panou";
   }
+  if (segments[0] === "membri" && segments[1] === "inactivi" && segments.length >= 3) {
+    return "Profil inactiv";
+  }
   return adminNavLabelFor(segments[segments.length - 1]!);
 }

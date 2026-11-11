@@ -1,8 +1,10 @@
 "use client";
 
-import { SearchIcon } from "lucide-react";
+import Link from "next/link";
+import { ChevronRightIcon, SearchIcon } from "lucide-react";
 import { useMemo, useState } from "react";
 import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
+import { adminMembruInactivProfilePath } from "@/lib/member/paths";
 import { Input } from "@/components/admin-ui/input";
 import {
   Table,
@@ -72,12 +74,20 @@ export function MembriInactiviPanel({ rows }: { rows: MembruInactivDinRaport[] }
         <AdminBentoTile className="gap-0 overflow-hidden p-0 sm:p-0">
           <ul className="divide-y divide-border/60 md:hidden">
             {filtered.map((row) => (
-              <li key={row.displayName} className="px-4 py-3.5 sm:px-5">
-                <p className="font-medium text-foreground">{row.displayName}</p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {row.raportCount} {row.raportCount === 1 ? "raport" : "rapoarte"}
-                  {row.ultimaTura ? ` · ultima tură ${formatTuraDate(row.ultimaTura)}` : null}
-                </p>
+              <li key={row.key}>
+                <Link
+                  href={adminMembruInactivProfilePath(row.key)}
+                  className="flex items-center gap-3 px-4 py-3.5 sm:px-5"
+                >
+                  <span className="min-w-0 flex-1">
+                    <p className="font-medium text-foreground">{row.displayName}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      {row.raportCount} {row.raportCount === 1 ? "raport" : "rapoarte"}
+                      {row.ultimaTura ? ` · ultima tură ${formatTuraDate(row.ultimaTura)}` : null}
+                    </p>
+                  </span>
+                  <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+                </Link>
               </li>
             ))}
           </ul>
@@ -91,8 +101,15 @@ export function MembriInactiviPanel({ rows }: { rows: MembruInactivDinRaport[] }
             </TableHeader>
             <TableBody>
               {filtered.map((row) => (
-                <TableRow key={row.displayName}>
-                  <TableCell className="px-5 font-medium">{row.displayName}</TableCell>
+                <TableRow key={row.key} className="hover:bg-muted/30">
+                  <TableCell className="px-5 font-medium">
+                    <Link
+                      href={adminMembruInactivProfilePath(row.key)}
+                      className="hover:underline"
+                    >
+                      {row.displayName}
+                    </Link>
+                  </TableCell>
                   <TableCell className="px-5 tabular-nums text-muted-foreground">
                     {row.raportCount}
                   </TableCell>

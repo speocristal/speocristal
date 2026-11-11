@@ -4,6 +4,8 @@ import type { RaportTuraEntry } from "@/lib/rapoarte-tura";
 import { normalizeParticipantKey, parseParticipantNames } from "@/lib/member/picker";
 
 export type MembruInactivDinRaport = {
+  /** Cheie stabilă (normalizeParticipantKey) — folosită în URL. */
+  key: string;
   displayName: string;
   raportCount: number;
   /** Cea mai recentă tură (data_inceput) în care apare numele. */
@@ -139,11 +141,57 @@ export function listMembriInactiviDinRapoarte(
     }
   }
 
-  return [...byKey.values()]
-    .map((row) => ({
+  return [...byKey.entries()]
+    .map(([key, row]) => ({
+      key,
       displayName: row.displayName,
       raportCount: row.count,
       ultimaTura: row.ultimaTura,
     }))
     .sort((a, b) => a.displayName.localeCompare(b.displayName, "ro"));
+}
+
+/** Raportul menționează numele inactiv (participanți sau întocmit), după aceeași regulă ca lista. */
+export function raportMentionsInactiveKey(
+  entry: Pick<RaportTuraEntry, "participanti" | "intocmit">,
+  key: string,
+): boolean {
+  for (const label of extractParticipantLabelsFromText(entry.participanti ?? "")) {
+    const name = cleanSegment(label);
+    if (!name) {
+      continue;
+    }
+    if (normalizeParticipantKey(name) === key) {
+      return true;
+    }
+  }
+  const intocmit = entry.intocmit?.trim();
+  if (intocmit && !intocmit.includes("@")) {
+    for (const part of intocmit.includes(",") ? intocmit.split(",") : [intocmit]) {
+      const name = cleanSegment(part);
+      if (name && normalizeParticipantKey(name) === key) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+export function filterRapoarteMentioningInactiveKey<T extends Pick<RaportTuraEntry, "participanti" | "intocmit">>(
+  entries: T[],
+  key: string,
+): T[] {
+  return entries.filter((entry) => raportMentionsInactiveKey(entry, key));
+}
+
+export function getMembruInactivDinRaportByKey(
+  key: string,
+  membri: Pick<MembruRow, "email" | "nume" | "prenume" | "status">[],
+  entries: Pick<RaportTuraEntry, "participanti" | "data_inceput" | "intocmit">[],
+): MembruInactivDinRaport | null {
+  const normalized = normalizeParticipantKey(key);
+  if (normalized.length < 2) {
+    return null;
+  }
+  return listMembriInactiviDinRapoarte(membri, entries).find((row) => row.key === normalized) ?? null;
 }
