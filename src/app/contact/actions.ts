@@ -104,32 +104,51 @@ export async function submitContactForm(
     };
   }
 
-  const { data: fnData, error: fnError } = await supabase.functions.invoke(
-    "send-contact-email",
-    { body: { id: inserted.id } },
-  );
-
-  if (fnError) {
+  const notifyFailed = async (detail: string) => {
+    await supabase.rpc("contact_mark_email_delivery", {
+      p_id: inserted.id,
+      p_sent: false,
+      p_error: detail,
+    });
     if (process.env.NODE_ENV !== "production") {
-      console.error("[contact] send-contact-email:", fnError.message, fnData);
+      console.error("[contact] notify:", detail);
     }
     return {
       error:
         "Mesajul a fost înregistrat, dar notificarea prin email a eșuat. Te contactăm manual — mulțumim pentru răbdare.",
       values: parsed.values,
-    };
-  }
+    } as const;
+  };
 
-  const fnBody = fnData as { error?: string } | null;
-  if (fnBody && typeof fnBody === "object" && "error" in fnBody && fnBody.error) {
-    if (process.env.NODE_ENV !== "production") {
-      console.error("[contact] send-contact-email body:", fnBody);
+  if (process.env.RESEND_API_KEY) {
+    const { sendContactNotificationEmail } = await import("@/lib/contact-notify-email");
+    const sent = await sendContactNotificationEmail({
+      id: inserted.id,
+      nume: parsed.values.nume,
+      email: parsed.values.email,
+      mesaj: parsed.values.mesaj,
+    });
+    if (!sent.ok) {
+      return notifyFailed(sent.detail);
     }
-    return {
-      error:
-        "Mesajul a fost înregistrat, dar notificarea prin email a eșuat. Te contactăm manual — mulțumim pentru răbdare.",
-      values: parsed.values,
-    };
+    await supabase.rpc("contact_mark_email_delivery", {
+      p_id: inserted.id,
+      p_sent: true,
+    });
+  } else {
+    const { data: fnData, error: fnError } = await supabase.functions.invoke(
+      "send-contact-email",
+      { body: { id: inserted.id } },
+    );
+
+    if (fnError) {
+      return notifyFailed(fnError.message);
+    }
+
+    const fnBody = fnData as { error?: string } | null;
+    if (fnBody && typeof fnBody === "object" && "error" in fnBody && fnBody.error) {
+      return notifyFailed(fnBody.error);
+    }
   }
 
   return { success: true };

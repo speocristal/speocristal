@@ -33,7 +33,7 @@ function respond(body: ApiBody, status = 200) {
 function siteOrigin() {
   const url = Deno.env.get("SITE_URL") ?? Deno.env.get("NEXT_PUBLIC_SITE_URL");
   if (!url) {
-    return "https://galdaniel.online";
+    return "https://speocristal.ro";
   }
   return url.startsWith("http") ? url : `https://${url}`;
 }

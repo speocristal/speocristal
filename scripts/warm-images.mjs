@@ -2,10 +2,10 @@
  * Pre-generează variantele `/_next/image` după deploy, ca primul vizitator să nu
  * aștepte optimizarea pe server (cache-ul din `.next/cache/images` pornește gol).
  *
- * Utilizare: npm run warm:images -- https://galdaniel.online
+ * Utilizare: npm run warm:images -- https://speocristal.ro
  */
 
-const base = new URL(process.argv[2] || process.env.SITE_URL || "https://galdaniel.online");
+const base = new URL(process.argv[2] || process.env.SITE_URL || "https://speocristal.ro");
 const ACCEPT = "image/webp,image/*,*/*;q=0.8";
 const CONCURRENCY = 4;
 
