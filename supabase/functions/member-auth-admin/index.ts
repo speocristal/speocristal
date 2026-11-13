@@ -30,12 +30,21 @@ function respond(body: ApiBody, status = 200) {
   });
 }
 
+const DEFAULT_SITE_ORIGIN = "https://speocristal.ro";
+
 function siteOrigin() {
-  const url = Deno.env.get("SITE_URL") ?? Deno.env.get("NEXT_PUBLIC_SITE_URL");
-  if (!url) {
-    return "https://speocristal.ro";
+  const raw = Deno.env.get("SITE_URL") ?? Deno.env.get("NEXT_PUBLIC_SITE_URL");
+  if (!raw?.trim()) {
+    return DEFAULT_SITE_ORIGIN;
   }
-  return url.startsWith("http") ? url : `https://${url}`;
+
+  const withScheme = raw.trim().startsWith("http") ? raw.trim() : `https://${raw.trim()}`;
+
+  try {
+    return new URL(withScheme).origin;
+  } catch {
+    return DEFAULT_SITE_ORIGIN;
+  }
 }
 
 function inviteCallbackUrl() {
