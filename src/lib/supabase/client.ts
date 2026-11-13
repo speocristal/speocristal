@@ -10,7 +10,12 @@ let client: ReturnType<typeof createBrowserClient<Database>> | undefined;
 export function createClient() {
   if (!client) {
     const { url, key } = getSupabaseEnv();
-    client = createBrowserClient<Database>(url, key);
+    client = createBrowserClient<Database>(url, key, {
+      auth: {
+        // Sesiunea din invite/recovery e setată explicit în ConfirmAuthClient.
+        detectSessionInUrl: false,
+      },
+    });
   }
 
   return client;

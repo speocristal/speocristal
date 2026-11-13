@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import { ClubSocialProvider } from "@/app/_components/ClubSocialProvider";
 import { SupabaseAuthHashRedirect } from "@/app/_components/SupabaseAuthHashRedirect";
+import { SupabaseAuthHashRedirectScript } from "@/lib/supabase/auth-hash-redirect-script";
 import { SiteNavProvider } from "@/app/_components/SiteNavProvider";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { contactWhatsAppForProvider, getContactPublicInfo } from "@/lib/contact-data";
@@ -78,6 +79,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${fraunces.variable} ${manrope.variable} h-full antialiased`}
     >
       <head>
+        <SupabaseAuthHashRedirectScript />
         <AdminThemeBlockingScript />
       </head>
       <body className="min-h-full flex flex-col font-sans">
