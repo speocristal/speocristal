@@ -15,7 +15,7 @@ import {
   findMembruProfileByUserId,
   type MembruProfileLookups,
 } from "@/lib/member/profile-lookup";
-import { parseParticipantNames } from "@/lib/member/picker";
+import { normalizeParticipantKey, parseParticipantNames } from "@/lib/member/picker";
 import {
   raportTuraCompletareGalerieUrls,
   raportTuraGalerieUrls,
@@ -35,6 +35,8 @@ type RaportTuraDetailProps = {
   completari?: RaportTuraCompletareRow[];
   membriLookups: MembruProfileLookups;
   membruProfileHref: (membruId: string) => string;
+  /** Dacă lipsește, numele fără profil activ nu sunt link (ex. panou membru). */
+  inactiveMembruProfileHref?: (name: string) => string;
 };
 
 function resolveMembruProfile(
@@ -107,12 +109,30 @@ function EmptyValue() {
   return <span className="text-muted-foreground">—</span>;
 }
 
+function membruLinksForRaportName(
+  name: string,
+  profile: ReturnType<typeof findMembruProfileByName>,
+  membruProfileHref: (membruId: string) => string,
+  inactiveMembruProfileHref?: (name: string) => string,
+) {
+  const key = normalizeParticipantKey(name);
+  return {
+    profile,
+    profileHref: profile ? membruProfileHref(profile.id) : null,
+    inactiveProfileHref:
+      !profile && inactiveMembruProfileHref && key.length >= 2
+        ? inactiveMembruProfileHref(name)
+        : null,
+  };
+}
+
 export function RaportTuraDetail({
   entry,
   pesteriClub = [],
   completari = [],
   membriLookups,
   membruProfileHref,
+  inactiveMembruProfileHref,
 }: RaportTuraDetailProps) {
   const galerieUrls = raportTuraGalerieUrls(entry);
   const galerieVideo = galerieVideoFromDb(entry.videouri_youtube);
@@ -175,8 +195,12 @@ export function RaportTuraDetail({
         <DetailField label="Întocmit">
           <RaportMembruInline
             displayName={entry.intocmit}
-            profile={intocmitProfile}
-            profileHref={intocmitProfile ? membruProfileHref(intocmitProfile.id) : null}
+            {...membruLinksForRaportName(
+              entry.intocmit,
+              intocmitProfile,
+              membruProfileHref,
+              inactiveMembruProfileHref,
+            )}
           />
         </DetailField>
 
@@ -193,8 +217,12 @@ export function RaportTuraDetail({
                   <RaportMembruInline
                     key={c.id}
                     displayName={name}
-                    profile={profile}
-                    profileHref={profile ? membruProfileHref(profile.id) : null}
+                    {...membruLinksForRaportName(
+                      name,
+                      profile,
+                      membruProfileHref,
+                      inactiveMembruProfileHref,
+                    )}
                   />
                 );
               })}
@@ -214,11 +242,17 @@ export function RaportTuraDetail({
               {participantNames.map((name, index) => {
                 const profile = findMembruProfileByName(name, membriLookups);
                 return (
-                  <li key={`${index}-${name}`} className="rounded-xl border border-border/50 bg-muted/25 px-3 py-2.5">
+                  <li key={`${index}-${name}`} className="overflow-hidden rounded-xl border border-border/50 bg-muted/25">
                     <RaportMembruInline
                       displayName={name}
-                      profile={profile}
-                      profileHref={profile ? membruProfileHref(profile.id) : null}
+                      fillCard
+                      className="px-3 py-2.5 hover:bg-muted/50"
+                      {...membruLinksForRaportName(
+                        name,
+                        profile,
+                        membruProfileHref,
+                        inactiveMembruProfileHref,
+                      )}
                     />
                   </li>
                 );
@@ -259,9 +293,13 @@ export function RaportTuraDetail({
               <div className="mt-3">
                 <RaportMembruInline
                   displayName={autor}
-                  profile={profile}
-                  profileHref={profile ? membruProfileHref(profile.id) : null}
                   className="font-medium text-foreground"
+                  {...membruLinksForRaportName(
+                    autor,
+                    profile,
+                    membruProfileHref,
+                    inactiveMembruProfileHref,
+                  )}
                 />
               </div>
               {hasText ? (

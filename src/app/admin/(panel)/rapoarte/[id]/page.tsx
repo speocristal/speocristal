@@ -21,7 +21,8 @@ import {
   RAPOARTE_TURA_ADMIN_PATH,
 } from "@/lib/rapoarte-tura";
 import { getMembriForAdmin } from "@/lib/member/data";
-import { adminMembruProfilePath } from "@/lib/member/paths";
+import { normalizeParticipantKey } from "@/lib/member/picker";
+import { adminMembruInactivProfilePath, adminMembruProfilePath } from "@/lib/member/paths";
 import { buildMembruProfileLookups } from "@/lib/member/profile-lookup";
 import { getPesteriClubForRaport } from "@/lib/rapoarte-tura-pesteri-club-data";
 import { getRaportTuraEntryById } from "@/lib/rapoarte-tura-data";
@@ -113,6 +114,9 @@ export default async function RaportTuraDetailPage({
         completari={completari}
         membriLookups={membriLookups}
         membruProfileHref={adminMembruProfilePath}
+        inactiveMembruProfileHref={(name) =>
+          adminMembruInactivProfilePath(normalizeParticipantKey(name))
+        }
       />
     </AdminShell>
   );

@@ -117,11 +117,11 @@ export function MembriListPanel({
 
               return (
                 <li key={row.id}>
-                  <Link
-                    href={adminMembruProfilePath(row.id)}
-                    className="block px-4 py-4 sm:px-5"
-                  >
-                    <div className="flex min-w-0 items-start gap-3">
+                  <div className="px-4 py-4 sm:px-5">
+                    <Link
+                      href={adminMembruProfilePath(row.id)}
+                      className="flex min-w-0 items-start gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
                       <UserAvatar
                         email={row.email}
                         prenume={row.prenume}
@@ -130,28 +130,31 @@ export function MembriListPanel({
                         className="size-11 text-sm"
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="font-medium leading-snug text-foreground">
+                        <p className="font-medium leading-snug text-foreground underline-offset-4 hover:underline">
                           {displayMembruName(row)}
                         </p>
                         <p className="text-sm text-muted-foreground">
                           {statusMembruLabel(row.status)}
                         </p>
                       </div>
-                    </div>
+                    </Link>
                     <div className="mt-3 space-y-1.5 pl-14 text-sm">
                       <p>
                         <TelefonLink telefon={row.telefon} className="text-muted-foreground" />
                       </p>
                       <p className="text-muted-foreground">
-                        <span className="font-medium text-foreground">
+                        <Link
+                          href={adminMembruProfilePath(row.id)}
+                          className="font-medium text-foreground underline-offset-4 hover:underline"
+                        >
                           {rapoarteLabel(raportCount)}
-                        </span>
+                        </Link>
                         {tureYear != null ? (
                           <span>{` · ${tureAn} ${tureAn === 1 ? "tură" : "ture"} în ${tureYear}`}</span>
                         ) : null}
                       </p>
                     </div>
-                  </Link>
+                  </div>
                 </li>
               );
             })}

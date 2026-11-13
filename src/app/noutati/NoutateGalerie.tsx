@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { PublicStorageImage } from "@/app/_components/PublicStorageImage";
 import { Dialog } from "@/components/ui/dialog";
@@ -38,27 +39,17 @@ function Lightbox({
   return (
     <>
       <Dialog.Backdrop className="bg-[#101812]/90" />
-      <Dialog.Popup className="inset-0 flex h-dvh w-full max-w-none translate-x-0 translate-y-0 flex-col rounded-none border-0 bg-[#dfe3d8] p-0 text-[#283025] sm:inset-auto sm:top-1/2 sm:left-1/2 sm:h-auto sm:w-[calc(100%-1.5rem)] sm:max-w-6xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:border sm:bg-paper-50 sm:p-5 sm:text-ink-900">
-        <div className="mb-3 hidden shrink-0 items-center justify-between gap-3 px-1 sm:flex">
-          <Dialog.Title className="text-base text-[#283025] sm:text-lg sm:text-ink-900">
-            {index + 1} / {urls.length}
-          </Dialog.Title>
-          <Dialog.Close
-            aria-label="Închide galeria"
-            className="border-[#283025]/15 bg-white/45 text-[#283025] hover:bg-white/70 sm:border-ink-900/10 sm:bg-paper-100 sm:text-ink-900 sm:hover:bg-paper-200"
-          >
-            <span aria-hidden className="text-xl leading-none">
-              ×
-            </span>
-          </Dialog.Close>
-        </div>
+      <Dialog.Popup className="inset-0 flex h-dvh w-full max-w-none translate-x-0 translate-y-0 flex-col rounded-none border-0 bg-[#101812] p-0 text-white">
+        <Dialog.Title className="sr-only">
+          {index + 1} / {urls.length}
+        </Dialog.Title>
         <Dialog.Description className="sr-only">{label}</Dialog.Description>
         <div
           {...swipeHandlers}
-          className="relative mx-auto h-[min(72dvh,820px)] min-h-[min(56dvh,480px)] w-full shrink-0 touch-pan-y overflow-hidden bg-[#cfd5c9] sm:h-[min(75vh,900px)] sm:rounded-xl sm:bg-ink-900/5"
+          className="relative mx-auto min-h-0 w-full flex-1 touch-pan-y overflow-hidden bg-[#1a2018]"
         >
           {isOptimizableMediaImageUrl(url) ? (
-            <div className="absolute inset-0 sm:hidden" aria-hidden>
+            <div className="absolute inset-0" aria-hidden>
               <PublicStorageImage
                 src={url}
                 alt=""
@@ -72,7 +63,7 @@ function Lightbox({
               src={url}
               alt=""
               aria-hidden
-              className="absolute inset-0 size-full scale-110 object-cover opacity-70 blur-xl saturate-125 sm:hidden"
+              className="absolute inset-0 size-full scale-110 object-cover opacity-70 blur-xl saturate-125"
             />
           )}
           {isOptimizableMediaImageUrl(url) ? (
@@ -99,23 +90,23 @@ function Lightbox({
                 onClick={onPrev}
                 onPointerDown={(event) => event.stopPropagation()}
                 aria-label="Imaginea anterioară"
-                className="absolute left-3 top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/35 bg-ink-900/55 text-2xl text-white shadow-card backdrop-blur-md sm:hidden"
+                className="absolute top-1/2 left-3 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/35 bg-ink-900/55 text-white shadow-card backdrop-blur-md transition-colors hover:bg-ink-900/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:left-5 sm:size-12"
               >
-                <span aria-hidden>‹</span>
+                <ChevronLeft aria-hidden className="size-6" strokeWidth={2.25} />
               </button>
               <button
                 type="button"
                 onClick={onNext}
                 onPointerDown={(event) => event.stopPropagation()}
                 aria-label="Imaginea următoare"
-                className="absolute right-3 top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/35 bg-ink-900/55 text-2xl text-white shadow-card backdrop-blur-md sm:hidden"
+                className="absolute top-1/2 right-3 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/35 bg-ink-900/55 text-white shadow-card backdrop-blur-md transition-colors hover:bg-ink-900/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:right-5 sm:size-12"
               >
-                <span aria-hidden>›</span>
+                <ChevronRight aria-hidden className="size-6" strokeWidth={2.25} />
               </button>
             </>
           ) : null}
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between bg-gradient-to-b from-black/45 to-transparent p-4 sm:hidden">
-            <span className="text-sm font-semibold text-white drop-shadow">
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between bg-gradient-to-b from-black/50 to-transparent p-4 sm:p-5">
+            <span className="text-sm font-semibold text-white drop-shadow sm:text-base">
               {index + 1} / {urls.length}
             </span>
             <Dialog.Close
@@ -128,24 +119,6 @@ function Lightbox({
             </Dialog.Close>
           </div>
         </div>
-        {urls.length > 1 ? (
-          <div className="mt-3 hidden shrink-0 items-center justify-between sm:flex">
-            <button
-              type="button"
-              onClick={onPrev}
-              className="rounded-full border border-[#283025]/20 bg-white/25 px-4 py-2 text-sm text-[#283025] transition-colors hover:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#283025] sm:border-ink-900/15 sm:bg-transparent sm:text-ink-900 sm:hover:bg-paper-100 sm:focus-visible:ring-ink-900"
-            >
-              Anterior
-            </button>
-            <button
-              type="button"
-              onClick={onNext}
-              className="rounded-full border border-[#283025]/20 bg-white/25 px-4 py-2 text-sm text-[#283025] transition-colors hover:bg-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#283025] sm:border-ink-900/15 sm:bg-transparent sm:text-ink-900 sm:hover:bg-paper-100 sm:focus-visible:ring-ink-900"
-            >
-              Următor
-            </button>
-          </div>
-        ) : null}
       </Dialog.Popup>
     </>
   );
