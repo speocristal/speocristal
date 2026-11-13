@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { resolveRequestOrigin } from "@/lib/request-origin";
 import { createRouteHandlerClient } from "@/lib/supabase/route-handler";
 
 function resolvePostExchangePath(
@@ -19,7 +20,8 @@ function resolvePostExchangePath(
 
 /** Schimb codul din link (reset parolă, confirmare, invitație PKCE) în sesiune. */
 export async function GET(request: NextRequest) {
-  const { searchParams, origin } = new URL(request.url);
+  const origin = resolveRequestOrigin(request);
+  const { searchParams } = request.nextUrl;
   const code = searchParams.get("code");
   const next = searchParams.get("next");
   const type = searchParams.get("type");
