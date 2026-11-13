@@ -55,15 +55,17 @@ function Lightbox({
         <Dialog.Description className="sr-only">{label}</Dialog.Description>
         <div
           {...swipeHandlers}
-          className="relative mx-auto min-h-0 w-full flex-1 touch-pan-y overflow-hidden bg-[#cfd5c9] sm:h-[min(75vh,900px)] sm:flex-none sm:rounded-xl sm:bg-ink-900/5"
+          className="relative mx-auto h-[min(72dvh,820px)] min-h-[min(56dvh,480px)] w-full shrink-0 touch-pan-y overflow-hidden bg-[#cfd5c9] sm:h-[min(75vh,900px)] sm:rounded-xl sm:bg-ink-900/5"
         >
           {isOptimizableMediaImageUrl(url) ? (
-            <PublicStorageImage
-              src={url}
-              alt=""
-              sizes="100vw"
-              className="scale-110 object-cover opacity-70 blur-xl saturate-125 sm:hidden"
-            />
+            <div className="absolute inset-0 sm:hidden" aria-hidden>
+              <PublicStorageImage
+                src={url}
+                alt=""
+                sizes="100vw"
+                className="scale-110 object-cover opacity-70 blur-xl saturate-125"
+              />
+            </div>
           ) : (
             // eslint-disable-next-line @next/next/no-img-element -- fundal blurat pentru URL extern
             <img
@@ -74,18 +76,20 @@ function Lightbox({
             />
           )}
           {isOptimizableMediaImageUrl(url) ? (
-            <PublicStorageImage
-              src={url}
-              alt={label}
-              sizes="(max-width: 1024px) 92vw, 900px"
-              className="z-[1] object-contain"
-            />
+            <div className="absolute inset-0 z-[1]">
+              <PublicStorageImage
+                src={url}
+                alt={label}
+                sizes="(max-width: 1024px) 92vw, 900px"
+                className="object-contain"
+              />
+            </div>
           ) : (
             // eslint-disable-next-line @next/next/no-img-element -- URL extern
             <img
               src={url}
               alt={label}
-              className="relative z-[1] mx-auto size-full object-contain sm:max-h-[min(75vh,900px)]"
+              className="absolute inset-0 z-[1] size-full object-contain"
             />
           )}
           {urls.length > 1 ? (
