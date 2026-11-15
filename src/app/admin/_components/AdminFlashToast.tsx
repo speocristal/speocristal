@@ -120,6 +120,26 @@ const FLASH_TOASTS: Record<string, ToastInput & { variant?: "success" }> = {
     description: "Perioada a fost eliminată de pe site.",
     variant: "success",
   },
+  "aviz-created": {
+    title: "Aviz adăugat",
+    description: "Cavitatea apare în registru.",
+    variant: "success",
+  },
+  "aviz-saved": {
+    title: "Aviz salvat",
+    description: "Modificările au fost înregistrate.",
+    variant: "success",
+  },
+  "aviz-deleted": {
+    title: "Aviz șters",
+    description: "Intrarea a fost eliminată din registru.",
+    variant: "success",
+  },
+  "aviz-an-created": {
+    title: "An adăugat",
+    description: "Poți introduce cavitățile pentru noul an.",
+    variant: "success",
+  },
 };
 
 function AdminFlashToastInner() {

@@ -170,6 +170,71 @@ export type Database = {
         };
         Relationships: [];
       };
+      avize_ani: {
+        Row: {
+          an: number;
+          created_at: string;
+        };
+        Insert: {
+          an: number;
+          created_at?: string;
+        };
+        Update: {
+          an?: number;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      avize_cavitati: {
+        Row: {
+          an: number;
+          aria_naturala_protejata: string;
+          created_at: string;
+          denumire_cavitate: string;
+          id: number;
+          intrari_ramase: number;
+          nr_intrari: number;
+          nr_inventar: string;
+          nr_pers: number;
+          ordine: number;
+          updated_at: string;
+        };
+        Insert: {
+          an: number;
+          aria_naturala_protejata: string;
+          created_at?: string;
+          denumire_cavitate: string;
+          id?: never;
+          intrari_ramase: number;
+          nr_intrari: number;
+          nr_inventar: string;
+          nr_pers: number;
+          ordine?: number;
+          updated_at?: string;
+        };
+        Update: {
+          an?: number;
+          aria_naturala_protejata?: string;
+          created_at?: string;
+          denumire_cavitate?: string;
+          id?: never;
+          intrari_ramase?: number;
+          nr_intrari?: number;
+          nr_inventar?: string;
+          nr_pers?: number;
+          ordine?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "avize_cavitati_an_fkey";
+            columns: ["an"];
+            isOneToOne: false;
+            referencedRelation: "avize_ani";
+            referencedColumns: ["an"];
+          },
+        ];
+      };
       membri: {
         Row: {
           id: string;

@@ -1,34 +1,60 @@
 import type { Metadata } from "next";
-import { FileCheckIcon } from "lucide-react";
-import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
+import Link from "next/link";
+import { FileCheckIcon, PlusIcon } from "lucide-react";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
+import { Button } from "@/components/admin-ui/button";
 import { requireAdministrator } from "@/lib/admin/auth";
+import { avizeNouHref, parseAvizAnParam, resolveAvizListAn } from "@/lib/avize";
+import {
+  getAvizeAniValues,
+  getAvizeCavitati,
+  getAvizeCountsByAn,
+} from "@/lib/avize-data";
+import { AddAvizAnDialog } from "./AddAvizAnDialog";
+import { AvizeListPanel } from "./AvizeListPanel";
 
 export const metadata: Metadata = { title: "Avize" };
 
-export default async function AdminAvizePage() {
+type PageProps = {
+  searchParams: Promise<{ an?: string }>;
+};
+
+export default async function AdminAvizePage({ searchParams }: PageProps) {
   await requireAdministrator();
+  const { an: anParam } = await searchParams;
+  const years = await getAvizeAniValues();
+  const activeAn = resolveAvizListAn(parseAvizAnParam(anParam), years);
+
+  const [entries, countsByAn] = await Promise.all([
+    getAvizeCavitati(activeAn),
+    getAvizeCountsByAn(years),
+  ]);
 
   return (
-    <AdminShell>
+    <AdminShell
+      toolbar={
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          <AddAvizAnDialog />
+          <Button nativeButton={false} render={<Link href={avizeNouHref(activeAn)} />}>
+            <PlusIcon />
+            Adaugă
+          </Button>
+        </div>
+      }
+    >
       <AdminPageIntro
         title="Avize"
-        description="Gestionarea avizelor clubului. Secțiune în lucru — vizibilă doar administratorilor."
+        icon={<FileCheckIcon className="size-5" aria-hidden />}
+        description="Registru CPS pe ani — filtrează anul și caută după denumirea cavității."
       />
 
-      <AdminBentoTile className="flex flex-col items-center gap-4 p-8 text-center sm:p-12">
-        <span className="flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-          <FileCheckIcon className="size-7" aria-hidden />
-        </span>
-        <div>
-          <p className="text-base font-medium text-foreground">În curând</p>
-          <p className="mt-2 max-w-md text-sm text-muted-foreground">
-            Aici vei putea urmări și arhiva avizele (expedieri, termene, documente). Momentan nu
-            există încă listă sau formulare — doar accesul la secțiune.
-          </p>
-        </div>
-      </AdminBentoTile>
+      <AvizeListPanel
+        entries={entries}
+        years={years}
+        activeAn={activeAn}
+        countsByAn={countsByAn}
+      />
     </AdminShell>
   );
 }
