@@ -21,9 +21,9 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-// Pagina e servită din cache și regenerată la salvare din admin
-// (revalidatePath) sau cel târziu o dată pe oră.
-export const revalidate = 3600;
+// Pe Hostinger, la salvare din admin cache-ul ISR (revalidatePath) nu se invalidează
+// mereu imediat — pagina rămânea cu conținut vechi până la 1h. Regenerare la cerere.
+export const dynamic = "force-dynamic";
 
 export default async function IstoriePage() {
   let entries: IstorieEntry[] = [];
