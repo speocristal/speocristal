@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useMemo, useState } from "react";
+import { useActionState, useEffect, useMemo, useRef, useState } from "react";
 import { RapoarteListFilterMultiSelect } from "@/app/admin/(panel)/rapoarte/RapoarteListFilterMultiSelect";
 import {
   buildAvizCerereMesajDefault,
@@ -20,6 +20,17 @@ import {
   XIcon,
 } from "lucide-react";
 import { Button } from "@/components/admin-ui/button";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogMedia,
+  AlertDialogTitle,
+} from "@/components/admin-ui/alert-dialog";
 import {
   Dialog,
   DialogClose,
@@ -109,6 +120,8 @@ export function AvizeCerereEmailDialog({
   const [contactMembruIds, setContactMembruIds] = useState<string[]>([]);
   const [selectedAvizIds, setSelectedAvizIds] = useState<number[]>([]);
   const [formKey, setFormKey] = useState(0);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
 
   const avizSelectOptions = useMemo(
     () =>
@@ -243,13 +256,15 @@ export function AvizeCerereEmailDialog({
                     {dialogTitle}
                   </DialogTitle>
                   <DialogDescription className="text-left">
-                    Pregătește și verifică solicitarea înainte de expedierea către CPS.
+                    Pregătește și verifică solicitarea. Emailul va fi trimis la
+                    speocristal@gmail.com.
                   </DialogDescription>
                 </div>
               </div>
             </DialogHeader>
 
             <form
+              ref={formRef}
               key={autorFormKey}
               action={formAction}
               className="flex min-h-0 flex-1 flex-col overflow-hidden"
@@ -384,7 +399,7 @@ export function AvizeCerereEmailDialog({
                     Închide
                   </DialogClose>
                   <Button
-                    type="submit"
+                    type="button"
                     disabled={
                       pending ||
                       contactMembruIds.length === 0 ||
@@ -392,6 +407,7 @@ export function AvizeCerereEmailDialog({
                       selectedAvizIds.length === 0
                     }
                     className="h-10 w-full shadow-sm"
+                    onClick={() => setConfirmOpen(true)}
                   >
                     <SendIcon className="size-4" aria-hidden />
                     {pending ? "Se trimite…" : "Trimite email"}
@@ -399,6 +415,34 @@ export function AvizeCerereEmailDialog({
                 </div>
               </DialogFooter>
             </form>
+
+            <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
+              <AlertDialogContent size="sm">
+                <AlertDialogHeader>
+                  <AlertDialogMedia>
+                    <SendIcon aria-hidden />
+                  </AlertDialogMedia>
+                  <AlertDialogTitle>Ești sigur?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    Cererea va fi trimisă la speocristal@gmail.com și nu mai poate fi retrasă.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel disabled={pending}>Înapoi</AlertDialogCancel>
+                  <AlertDialogAction
+                    type="button"
+                    disabled={pending}
+                    onClick={() => {
+                      setConfirmOpen(false);
+                      formRef.current?.requestSubmit();
+                    }}
+                  >
+                    <SendIcon className="size-4" aria-hidden />
+                    Da, trimite
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
           </>
         ) : null}
       </DialogContent>

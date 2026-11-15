@@ -2,6 +2,8 @@ import "server-only";
 
 import type { AvizCavitate } from "@/lib/avize";
 
+const AVIZE_CERERE_TO_EMAIL = "speocristal@gmail.com";
+
 function escapeHtml(value: string) {
   return value
     .replace(/&/g, "&amp;")
@@ -26,15 +28,14 @@ export async function sendAvizCerereEmail(
     return { ok: false, detail: "RESEND_API_KEY nu este configurat." };
   }
 
-  const toEmail =
-    process.env.AVIZE_CERERE_TO_EMAIL ??
-    process.env.CONTACT_TO_EMAIL ??
-    "speocristal@gmail.com";
   const fromEmail =
     process.env.CONTACT_FROM_EMAIL ??
     "Clubul de Speologie Cristal Oradea <onboarding@resend.dev>";
 
   const subject = `[Aviz CPS ${payload.entry.an}] Cerere intrare — ${payload.entry.denumire_cavitate}`;
+  const senderEmail = payload.trimisDeEmail.trim();
+  const cc =
+    senderEmail.toLowerCase() === AVIZE_CERERE_TO_EMAIL.toLowerCase() ? undefined : [senderEmail];
   const html = `
     <p><strong>Cerere aviz CPS</strong> — trimisă din panoul de administrare Cristal.</p>
     <p><strong>Cavitate:</strong> ${escapeHtml(payload.entry.denumire_cavitate)}<br/>
@@ -64,8 +65,9 @@ export async function sendAvizCerereEmail(
     },
     body: JSON.stringify({
       from: fromEmail,
-      to: [toEmail],
-      reply_to: payload.trimisDeEmail,
+      to: [AVIZE_CERERE_TO_EMAIL],
+      cc,
+      reply_to: senderEmail,
       subject,
       html,
       text,
