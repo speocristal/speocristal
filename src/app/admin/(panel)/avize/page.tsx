@@ -6,6 +6,12 @@ import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { Button } from "@/components/admin-ui/button";
 import { requireAdministrator } from "@/lib/admin/auth";
 import { avizeNouHref, parseAvizAnParam, resolveAvizListAn } from "@/lib/avize";
+import { getMembriForRapoartePicker } from "@/lib/member/data";
+import {
+  defaultIntocmitForEmail,
+  membriToContactPickerOptions,
+  membriToPickerOptions,
+} from "@/lib/member/picker";
 import {
   getAvizeAniValues,
   getAvizeCavitati,
@@ -21,15 +27,19 @@ type PageProps = {
 };
 
 export default async function AdminAvizePage({ searchParams }: PageProps) {
-  await requireAdministrator();
+  const session = await requireAdministrator();
   const { an: anParam } = await searchParams;
   const years = await getAvizeAniValues();
   const activeAn = resolveAvizListAn(parseAvizAnParam(anParam), years);
 
-  const [entries, countsByAn] = await Promise.all([
+  const [entries, countsByAn, membri] = await Promise.all([
     getAvizeCavitati(activeAn),
     getAvizeCountsByAn(years),
+    getMembriForRapoartePicker(),
   ]);
+  const membriOptions = membriToPickerOptions(membri);
+  const membriContactOptions = membriToContactPickerOptions(membri);
+  const defaultAutor = defaultIntocmitForEmail(session.email, membri);
 
   return (
     <AdminShell
@@ -54,6 +64,9 @@ export default async function AdminAvizePage({ searchParams }: PageProps) {
         years={years}
         activeAn={activeAn}
         countsByAn={countsByAn}
+        membriOptions={membriOptions}
+        membriContactOptions={membriContactOptions}
+        defaultAutor={defaultAutor}
       />
     </AdminShell>
   );

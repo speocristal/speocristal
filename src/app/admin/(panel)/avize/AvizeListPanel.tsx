@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { SearchIcon } from "lucide-react";
 import { useMemo, useState } from "react";
+import type { MembruContactPickerOption, MembruPickerOption } from "@/lib/member/picker";
 import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
 import { Input } from "@/components/admin-ui/input";
 import {
@@ -14,6 +15,7 @@ import {
 } from "@/components/admin-ui/table";
 import type { AvizCavitate } from "@/lib/avize";
 import { avizCavitateMatchesSearch, avizeListHref } from "@/lib/avize";
+import { AvizeCerereEmailDialog } from "./AvizeCerereEmailDialog";
 import { AvizeMobileList } from "./AvizeMobileList";
 import { AvizeTableRow } from "./AvizeTableRow";
 
@@ -25,6 +27,9 @@ type AvizeListPanelProps = {
   years: number[];
   activeAn: number;
   countsByAn: Record<number, number>;
+  membriOptions: MembruPickerOption[];
+  membriContactOptions: MembruContactPickerOption[];
+  defaultAutor: string;
 };
 
 export function AvizeListPanel({
@@ -32,15 +37,25 @@ export function AvizeListPanel({
   years,
   activeAn,
   countsByAn,
+  membriOptions,
+  membriContactOptions,
+  defaultAutor,
 }: AvizeListPanelProps) {
   const router = useRouter();
   const [query, setQuery] = useState("");
+  const [cerereEntry, setCerereEntry] = useState<AvizCavitate | null>(null);
+  const [cerereOpen, setCerereOpen] = useState(false);
   const trimmed = query.trim();
 
   const filtered = useMemo(
     () => entries.filter((entry) => avizCavitateMatchesSearch(entry, query)),
     [entries, query],
   );
+
+  const openCerere = (entry: AvizCavitate) => {
+    setCerereEntry(entry);
+    setCerereOpen(true);
+  };
 
   if (entries.length === 0 && years.length === 0) {
     return (
@@ -52,6 +67,15 @@ export function AvizeListPanel({
 
   return (
     <div className="flex flex-col gap-4">
+      <AvizeCerereEmailDialog
+        triggerEntry={cerereEntry}
+        avizEntries={entries}
+        open={cerereOpen}
+        onOpenChange={setCerereOpen}
+        membriOptions={membriOptions}
+        membriContactOptions={membriContactOptions}
+        defaultAutor={defaultAutor}
+      />
       <AdminBentoTile className="gap-3 p-4 sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:gap-4">
           <div className="w-full sm:w-auto sm:min-w-[9rem]">
@@ -119,7 +143,7 @@ export function AvizeListPanel({
         </AdminBentoTile>
       ) : (
         <AdminBentoTile className="gap-0 overflow-hidden p-0 sm:p-0">
-          <AvizeMobileList entries={filtered} />
+          <AvizeMobileList entries={filtered} onCerere={openCerere} />
           <div className="hidden overflow-x-auto md:block">
             <Table className="admin-bento-table">
               <TableHeader>
@@ -130,13 +154,13 @@ export function AvizeListPanel({
                   <TableHead className="px-4 text-right">Rămase</TableHead>
                   <TableHead className="px-4 text-right">Pers.</TableHead>
                   <TableHead className="w-12 px-4 text-right">
-                    <span className="sr-only">Acțiuni</span>
+                    <span className="sr-only">Cerere email</span>
                   </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {filtered.map((entry) => (
-                  <AvizeTableRow key={entry.id} entry={entry} />
+                  <AvizeTableRow key={entry.id} entry={entry} onCerere={openCerere} />
                 ))}
               </TableBody>
             </Table>

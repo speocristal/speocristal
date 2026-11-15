@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { PencilIcon } from "lucide-react";
+import { MailIcon } from "lucide-react";
 import { Badge } from "@/components/admin-ui/badge";
 import { Button } from "@/components/admin-ui/button";
 import { TableCell, TableRow } from "@/components/admin-ui/table";
@@ -11,12 +10,12 @@ import { AVIZE_ADMIN_PATH } from "@/lib/avize";
 
 type AvizeTableRowProps = {
   entry: AvizCavitate;
+  onCerere: (entry: AvizCavitate) => void;
 };
 
-export function AvizeTableRow({ entry }: AvizeTableRowProps) {
+export function AvizeTableRow({ entry, onCerere }: AvizeTableRowProps) {
   const router = useRouter();
   const detailHref = `${AVIZE_ADMIN_PATH}/${entry.id}`;
-  const editHref = `${detailHref}/edit`;
 
   const epuizat = entry.intrari_ramase === 0;
   const partial = entry.intrari_ramase < entry.nr_intrari && !epuizat;
@@ -54,13 +53,16 @@ export function AvizeTableRow({ entry }: AvizeTableRowProps) {
       <TableCell className="px-4 text-right tabular-nums">{entry.nr_pers}</TableCell>
       <TableCell className="px-4 text-right">
         <Button
-          nativeButton={false}
+          type="button"
           variant="ghost"
           size="icon-sm"
-          render={<Link href={editHref} onClick={(event) => event.stopPropagation()} />}
-          aria-label={`Editează ${entry.denumire_cavitate}`}
+          aria-label={`Cerere email pentru ${entry.denumire_cavitate}`}
+          onClick={(event) => {
+            event.stopPropagation();
+            onCerere(entry);
+          }}
         >
-          <PencilIcon />
+          <MailIcon />
         </Button>
       </TableCell>
     </TableRow>

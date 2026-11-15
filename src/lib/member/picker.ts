@@ -5,6 +5,11 @@ export type MembruPickerOption = {
   label: string;
 };
 
+export type MembruContactPickerOption = MembruPickerOption & {
+  email: string;
+  telefon: string | null;
+};
+
 export function membriPickerLabel(row: Pick<MembruRow, "nume" | "prenume" | "email">) {
   if (row.prenume?.trim() && row.nume?.trim()) {
     return `${row.prenume.trim()} ${row.nume.trim()}`;
@@ -34,6 +39,18 @@ export function membriToPickerOptions(rows: MembruRow[]): MembruPickerOption[] {
     .map((row) => ({
       id: row.id,
       label: membriPickerLabel(row),
+    }))
+    .sort((a, b) => a.label.localeCompare(b.label, "ro"));
+}
+
+export function membriToContactPickerOptions(rows: MembruRow[]): MembruContactPickerOption[] {
+  return rows
+    .filter((row) => RAPORT_MEMBRU_STATUSES.has(row.status))
+    .map((row) => ({
+      id: row.id,
+      label: membriPickerLabel(row),
+      email: row.email,
+      telefon: row.telefon,
     }))
     .sort((a, b) => a.label.localeCompare(b.label, "ro"));
 }

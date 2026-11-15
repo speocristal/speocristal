@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { PencilIcon } from "lucide-react";
+import { MailIcon } from "lucide-react";
 import { Badge } from "@/components/admin-ui/badge";
 import { Button } from "@/components/admin-ui/button";
 import type { AvizCavitate } from "@/lib/avize";
@@ -10,16 +9,16 @@ import { AVIZE_ADMIN_PATH } from "@/lib/avize";
 
 type AvizeMobileListProps = {
   entries: AvizCavitate[];
+  onCerere: (entry: AvizCavitate) => void;
 };
 
-export function AvizeMobileList({ entries }: AvizeMobileListProps) {
+export function AvizeMobileList({ entries, onCerere }: AvizeMobileListProps) {
   const router = useRouter();
 
   return (
     <ul className="divide-y divide-border/60 md:hidden">
       {entries.map((entry) => {
         const detailHref = `${AVIZE_ADMIN_PATH}/${entry.id}`;
-        const editHref = `${detailHref}/edit`;
         const epuizat = entry.intrari_ramase === 0;
         const partial = entry.intrari_ramase < entry.nr_intrari && !epuizat;
 
@@ -61,14 +60,17 @@ export function AvizeMobileList({ entries }: AvizeMobileListProps) {
                   </span>
                 )}
                 <Button
-                  nativeButton={false}
+                  type="button"
                   variant="ghost"
                   size="icon-sm"
                   className="size-8 shrink-0"
-                  render={<Link href={editHref} onClick={(event) => event.stopPropagation()} />}
-                  aria-label={`Editează ${entry.denumire_cavitate}`}
+                  aria-label={`Cerere email pentru ${entry.denumire_cavitate}`}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onCerere(entry);
+                  }}
                 >
-                  <PencilIcon className="size-3.5" />
+                  <MailIcon className="size-3.5" />
                 </Button>
               </div>
             </div>
