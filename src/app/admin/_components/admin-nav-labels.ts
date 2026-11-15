@@ -19,6 +19,7 @@ export const ADMIN_NAV_LABELS: Record<string, string> = {
   edit: "Editează",
   invita: "Invită",
   inactivi: "Inactivi",
+  avize: "Avize",
 };
 
 export function adminNavLabelFor(segment: string) {

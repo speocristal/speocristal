@@ -113,6 +113,7 @@ export function UserProfilePanel({
           description="Câteva cuvinte despre tine. Vizibilă în lista membrilor clubului."
         />
         <UserProfileDescriereForm
+          key={[member?.id ?? session.email, member?.descriere ?? ""].join("|")}
           formKey={[member?.id ?? session.email, member?.descriere ?? ""].join("|")}
           descriere={member?.descriere ?? ""}
           canEdit={canEditContact}

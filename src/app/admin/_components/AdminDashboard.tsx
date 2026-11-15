@@ -4,10 +4,12 @@ import {
   BookOpenIcon,
   ClipboardListIcon,
   ExternalLinkIcon,
+  FileCheckIcon,
   MailIcon,
   MountainIcon,
   NewspaperIcon,
 } from "lucide-react";
+import { AVIZE_ADMIN_PATH } from "@/lib/avize";
 import { Button } from "@/components/admin-ui/button";
 import { AdminShell } from "./AdminShell";
 
@@ -32,7 +34,13 @@ const MAIN_ACTIONS = [
   },
 ] as const;
 
-export function AdminDashboard({ showSiteContent = true }: { showSiteContent?: boolean }) {
+export function AdminDashboard({
+  showSiteContent = true,
+  showAvize = false,
+}: {
+  showSiteContent?: boolean;
+  showAvize?: boolean;
+}) {
   return (
     <AdminShell>
       <div className="flex flex-wrap items-center justify-between gap-4 pb-2">
@@ -102,6 +110,37 @@ export function AdminDashboard({ showSiteContent = true }: { showSiteContent?: b
           </Link>
         </div>
       </section>
+
+      {showAvize ? (
+        <section aria-labelledby="avize-dashboard-heading" className="space-y-4">
+          <div>
+            <h2 id="avize-dashboard-heading" className="text-lg font-semibold tracking-tight">
+              Avize
+            </h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Doar administratori — documente și termene de avizare.
+            </p>
+          </div>
+          <Link
+            href={AVIZE_ADMIN_PATH}
+            className="admin-bento-tile group flex items-center gap-4 p-5 transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:p-6 motion-reduce:transform-none"
+          >
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+              <FileCheckIcon className="size-5" aria-hidden="true" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-base font-semibold">Avize</span>
+              <span className="mt-1 block text-sm leading-5 text-muted-foreground">
+                Secțiune nouă — listă și formulare în curând.
+              </span>
+            </span>
+            <ArrowRightIcon
+              className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground"
+              aria-hidden="true"
+            />
+          </Link>
+        </section>
+      ) : null}
 
       {showSiteContent ? (
         <nav aria-label="Acțiuni principale" className="grid gap-4 sm:grid-cols-2">

@@ -1,0 +1,1 @@
+export const AVIZE_ADMIN_PATH = "/admin/avize";

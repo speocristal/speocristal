@@ -7,6 +7,7 @@ import {
   CalendarIcon,
   HomeIcon,
   ClipboardListIcon,
+  FileCheckIcon,
   LayoutDashboardIcon,
   LogOutIcon,
   MailIcon,
@@ -36,6 +37,7 @@ import {
 import type { ProfileAvatarSource } from "@/lib/account/avatar";
 import { UserAvatar } from "@/app/admin/_components/UserAvatar";
 import type { AdminRole } from "@/lib/admin/auth";
+import { AVIZE_ADMIN_PATH } from "@/lib/avize";
 import { logout } from "../actions";
 
 type AdminContentCounts = {
@@ -146,6 +148,7 @@ export function AdminSidebar({
   counts,
   showSiteContent = true,
   showMembri = false,
+  showAvize = false,
   pendingMembriCount = 0,
   panelRole = "admin",
 }: {
@@ -155,6 +158,8 @@ export function AdminSidebar({
   /** false pentru editor club — ascunde „Conținut site”. */
   showSiteContent?: boolean;
   showMembri?: boolean;
+  /** true doar pentru administrator — secțiunea Avize. */
+  showAvize?: boolean;
   pendingMembriCount?: number;
   panelRole?: AdminRole;
 }) {
@@ -312,6 +317,29 @@ export function AdminSidebar({
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
+
+        {showAvize ? (
+          <>
+            <SidebarSeparator className="mx-0" />
+            <SidebarGroup>
+              <SidebarGroupLabel>Administrare</SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton
+                      isActive={sidebarLinkActive(pathname, AVIZE_ADMIN_PATH, false)}
+                      tooltip="Avize"
+                      render={<Link href={AVIZE_ADMIN_PATH} onClick={closeMobile} />}
+                    >
+                      <FileCheckIcon />
+                      <span>Avize</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+          </>
+        ) : null}
 
         {showMembri ? (
           <>

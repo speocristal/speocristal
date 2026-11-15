@@ -67,6 +67,7 @@ export default async function AdminPanelLayout({
               counts={counts}
               showSiteContent={session.canManageSiteContent}
               showMembri
+              showAvize={session.isAdministrator}
               pendingMembriCount={pendingMembriCount}
               panelRole={session.role}
             />
