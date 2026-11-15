@@ -248,7 +248,7 @@ export function AvizeCerereEmailDialog({
                   </DialogTitle>
                   <DialogDescription className="text-left">
                     Pregătește și verifică solicitarea. Emailul va fi trimis la
-                    speocristal@gmail.com.
+                    galdaniel9620@gmail.com, cu Speo Cristal în CC.
                   </DialogDescription>
                 </div>
               </div>
@@ -426,7 +426,8 @@ export function AvizeCerereEmailDialog({
                   </AlertDialogMedia>
                   <AlertDialogTitle>Ești sigur?</AlertDialogTitle>
                   <AlertDialogDescription>
-                    Cererea va fi trimisă la speocristal@gmail.com și nu mai poate fi retrasă.
+                    Cererea va fi trimisă la galdaniel9620@gmail.com, cu speocristal@gmail.com în
+                    CC, și nu mai poate fi retrasă.
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>

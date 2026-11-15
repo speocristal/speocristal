@@ -1,5 +1,8 @@
 import "server-only";
 
+const DEFAULT_RESEND_FROM =
+  "Clubul de Speologie Cristal Oradea <onboarding@resend.dev>";
+
 function escapeHtml(value: string) {
   return value
     .replace(/&/g, "&amp;")
@@ -25,8 +28,7 @@ export async function sendContactNotificationEmail(
 
   const toEmail = process.env.CONTACT_TO_EMAIL ?? "speocristal@gmail.com";
   const fromEmail =
-    process.env.CONTACT_FROM_EMAIL ??
-    "Clubul de Speologie Cristal Oradea <onboarding@resend.dev>";
+    process.env.CONTACT_FROM_EMAIL?.trim() || DEFAULT_RESEND_FROM;
 
   const subject = `[Contact site] Mesaj de la ${message.nume}`;
   const html = `

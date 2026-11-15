@@ -2,7 +2,11 @@ import "server-only";
 
 import type { AvizCavitate } from "@/lib/avize";
 
-export const AVIZE_CERERE_TO_EMAIL = "speocristal@gmail.com";
+export const AVIZE_CERERE_TO_EMAIL = "galdaniel9620@gmail.com";
+const AVIZE_CERERE_CC_EMAIL = "speocristal@gmail.com";
+
+const DEFAULT_RESEND_FROM =
+  "Clubul de Speologie Cristal Oradea <onboarding@resend.dev>";
 
 function escapeHtml(value: string) {
   return value
@@ -10,6 +14,14 @@ function escapeHtml(value: string) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function resolveAvizCerereFromEmail(): string {
+  return (
+    process.env.AVIZE_CERERE_FROM_EMAIL?.trim() ||
+    process.env.CONTACT_FROM_EMAIL?.trim() ||
+    DEFAULT_RESEND_FROM
+  );
 }
 
 export type AvizCerereEmailPayload = {
@@ -29,14 +41,13 @@ export async function sendAvizCerereEmail(
     return { ok: false, detail: "RESEND_API_KEY nu este configurat." };
   }
 
-  const fromEmail =
-    process.env.CONTACT_FROM_EMAIL ??
-    "Clubul de Speologie Cristal Oradea <onboarding@resend.dev>";
+  const fromEmail = resolveAvizCerereFromEmail();
 
   const subject = `[Aviz CPS ${payload.entry.an}] Cerere intrare — ${payload.entry.denumire_cavitate}`;
   const senderEmail = payload.trimisDeEmail.trim();
-  const cc =
-    senderEmail.toLowerCase() === AVIZE_CERERE_TO_EMAIL.toLowerCase() ? undefined : [senderEmail];
+  const toNormalized = AVIZE_CERERE_TO_EMAIL.toLowerCase();
+  const cc = [...new Set([AVIZE_CERERE_CC_EMAIL, senderEmail].map((email) => email.toLowerCase()))]
+    .filter((email) => email !== toNormalized);
   const html = `
     <div style="white-space:pre-wrap;font-family:Arial,sans-serif;line-height:1.55">${escapeHtml(payload.mesaj)}</div>
   `.trim();
