@@ -215,6 +215,12 @@ export function AvizeCerereEmailDialog({
           "sm:h-[80vh] sm:max-h-[80vh] sm:max-w-3xl",
         )}
       >
+        {confirmOpen ? (
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 z-40 bg-black/50"
+          />
+        ) : null}
         {open ? (
           <>
             <DialogHeader className="relative sticky top-0 z-10 shrink-0 border-b border-border/60 bg-gradient-to-br from-primary/10 via-popover to-popover px-5 py-5 pr-14 sm:px-6 sm:py-6 sm:pr-16">
@@ -412,7 +418,7 @@ export function AvizeCerereEmailDialog({
             <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
               <AlertDialogContent
                 size="sm"
-                overlayClassName="!bg-black/70 !backdrop-blur-md"
+                overlayClassName="!bg-black/50 !backdrop-blur-none"
               >
                 <AlertDialogHeader>
                   <AlertDialogMedia>
