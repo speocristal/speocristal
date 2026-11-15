@@ -166,7 +166,7 @@ function validate(slug: PaginaHeroSectionSlug, values: PaginaHeroFormValues) {
 }
 
 function revalidateAfterSave(slug: PaginaHeroSectionSlug) {
-  revalidatePath(PAGINA_HERO_PUBLIC_PATHS[slug]);
+  revalidatePath(PAGINA_HERO_PUBLIC_PATHS[slug], "page");
   revalidatePath("/", "layout");
   revalidatePath(PAGINA_HERO_PUBLIC_PATHS[slug], "layout");
   revalidatePath(PAGINA_HERO_SECTION_LIST_PATHS[slug], "layout");

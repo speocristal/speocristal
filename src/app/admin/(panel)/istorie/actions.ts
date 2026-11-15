@@ -73,7 +73,9 @@ function parseIstorieForm(formData: FormData) {
 }
 
 function revalidateIstorie() {
-  revalidatePath(ISTORIE_PUBLIC_PATH);
+  // Aliniat cu noutăți/evenimente: `layout` + `page` — altfel ISR (revalidate=3600) poate rămâne vechi pe producție.
+  revalidatePath(ISTORIE_PUBLIC_PATH, "layout");
+  revalidatePath(ISTORIE_PUBLIC_PATH, "page");
   revalidatePath(ISTORIE_ADMIN_PATH, "layout");
   revalidatePath("/admin");
 }
