@@ -60,6 +60,7 @@ type AvizeCerereEmailDialogProps = {
   /** Toate cavitățile din avizul anului curent. */
   avizEntries: AvizCavitate[];
   avizAn: number;
+  requestToken: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   membriOptions: MembruPickerOption[];
@@ -103,23 +104,39 @@ export function AvizeCerereEmailDialog({
   triggerEntry,
   avizEntries,
   avizAn,
+  requestToken,
   open,
   onOpenChange,
   membriOptions,
   membriContactOptions,
   defaultAutor,
 }: AvizeCerereEmailDialogProps) {
+  const initialAvizIds = triggerEntry ? [triggerEntry.id] : [];
+  const initialRows = avizEntries.filter((row) => initialAvizIds.includes(row.id));
+  const defaultContact = membriContactOptions.find(
+    (option) => normalizePickerLabel(option.label) === "alina pitic",
+  );
+  const initialContacts = defaultContact ? [contactFromMembruOption(defaultContact)] : [];
+
   const { toast } = useAdminToast();
   const [state, formAction, pending] = useActionState(
     sendAvizCerereEmailAction,
     undefined as AvizCerereFormState,
   );
-  const [mesaj, setMesaj] = useState("");
+  const [mesaj, setMesaj] = useState(() =>
+    upsertAvizCerereContactInMesaj(
+      buildAvizCerereMesajDefault(initialRows),
+      initialContacts,
+    ),
+  );
   const [autor, setAutor] = useState(defaultAutor);
-  const [autorOptionId, setAutorOptionId] = useState("");
-  const [contactMembruIds, setContactMembruIds] = useState<string[]>([]);
-  const [selectedAvizIds, setSelectedAvizIds] = useState<number[]>([]);
-  const [formKey, setFormKey] = useState(0);
+  const [autorOptionId, setAutorOptionId] = useState(() =>
+    autorOptionIdForLabel(defaultAutor, membriOptions),
+  );
+  const [contactMembruIds, setContactMembruIds] = useState<string[]>(
+    defaultContact ? [defaultContact.id] : [],
+  );
+  const [selectedAvizIds, setSelectedAvizIds] = useState<number[]>(initialAvizIds);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -131,36 +148,6 @@ export function AvizeCerereEmailDialog({
       })),
     [avizEntries],
   );
-
-  useEffect(() => {
-    if (open) {
-      const initialIds = triggerEntry ? [triggerEntry.id] : [];
-      const initialRows = avizEntries.filter((row) => initialIds.includes(row.id));
-      const defaultContact = membriContactOptions.find(
-        (option) => normalizePickerLabel(option.label) === "alina pitic",
-      );
-      const initialContacts = defaultContact ? [contactFromMembruOption(defaultContact)] : [];
-      setSelectedAvizIds(initialIds);
-      setMesaj(
-        upsertAvizCerereContactInMesaj(
-          buildAvizCerereMesajDefault(initialRows),
-          initialContacts,
-        ),
-      );
-      setAutor(defaultAutor);
-      setAutorOptionId(autorOptionIdForLabel(defaultAutor, membriOptions));
-      setContactMembruIds(defaultContact ? [defaultContact.id] : []);
-      setFormKey((k) => k + 1);
-    }
-  }, [
-    open,
-    triggerEntry?.id,
-    triggerEntry,
-    avizEntries,
-    defaultAutor,
-    membriOptions,
-    membriContactOptions,
-  ]);
 
   useEffect(() => {
     if (state?.error) {
@@ -175,8 +162,8 @@ export function AvizeCerereEmailDialog({
     if (state?.success) {
       toast({
         title: "Cerere trimisă",
-        description: "Emailul a fost expediat.",
-        variant: "success",
+        description: state.warning ?? "Emailul a fost expediat, iar intrările au fost actualizate.",
+        variant: state.warning ? "error" : "success",
       });
       onOpenChange(false);
     }
@@ -218,8 +205,6 @@ export function AvizeCerereEmailDialog({
   }, [avizAn, selectedRows]);
 
   const primaryAvizId = selectedAvizIds[0] ?? triggerEntry?.id ?? 0;
-  const autorFormKey = `${triggerEntry?.id ?? "new"}-${formKey}-${defaultAutor}`;
-
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
@@ -265,13 +250,20 @@ export function AvizeCerereEmailDialog({
 
             <form
               ref={formRef}
-              key={autorFormKey}
               action={formAction}
               className="flex min-h-0 flex-1 flex-col overflow-hidden"
             >
               <input type="hidden" name="avizId" value={primaryAvizId} readOnly />
+              <input type="hidden" name="avizIds" value={JSON.stringify(selectedAvizIds)} readOnly />
               <input type="hidden" name="autor" value={autor} required readOnly />
               <input type="hidden" name="contactUrgent" value={contactUrgentSummary} readOnly />
+              <input
+                type="hidden"
+                name="contacteJson"
+                value={JSON.stringify(selectedContactOptions.map(contactFromMembruOption))}
+                readOnly
+              />
+              <input type="hidden" name="requestToken" value={requestToken} readOnly />
 
               <div className="min-h-0 flex-1 space-y-4 overflow-y-auto bg-muted/20 px-4 py-4 sm:px-6 sm:py-5">
                 <section className="rounded-xl border border-border/60 bg-background p-4 shadow-xs">
@@ -404,7 +396,8 @@ export function AvizeCerereEmailDialog({
                       pending ||
                       contactMembruIds.length === 0 ||
                       !autor.trim() ||
-                      selectedAvizIds.length === 0
+                      selectedAvizIds.length === 0 ||
+                      !requestToken
                     }
                     className="h-10 w-full shadow-sm"
                     onClick={() => setConfirmOpen(true)}
@@ -417,7 +410,10 @@ export function AvizeCerereEmailDialog({
             </form>
 
             <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
-              <AlertDialogContent size="sm">
+              <AlertDialogContent
+                size="sm"
+                overlayClassName="!bg-black/70 !backdrop-blur-md"
+              >
                 <AlertDialogHeader>
                   <AlertDialogMedia>
                     <SendIcon aria-hidden />

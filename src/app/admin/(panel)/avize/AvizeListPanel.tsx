@@ -45,6 +45,7 @@ export function AvizeListPanel({
   const [query, setQuery] = useState("");
   const [cerereEntry, setCerereEntry] = useState<AvizCavitate | null>(null);
   const [cerereOpen, setCerereOpen] = useState(false);
+  const [cerereRequestToken, setCerereRequestToken] = useState("");
   const trimmed = query.trim();
 
   const filtered = useMemo(
@@ -54,12 +55,14 @@ export function AvizeListPanel({
 
   const openCerere = (entry: AvizCavitate) => {
     setCerereEntry(entry);
+    setCerereRequestToken(crypto.randomUUID());
     setCerereOpen(true);
   };
 
   useEffect(() => {
     const openNewCerere = () => {
       setCerereEntry(null);
+      setCerereRequestToken(crypto.randomUUID());
       setCerereOpen(true);
     };
     window.addEventListener("avize:open-cerere", openNewCerere);
@@ -76,16 +79,20 @@ export function AvizeListPanel({
 
   return (
     <div className="flex flex-col gap-4">
-      <AvizeCerereEmailDialog
-        triggerEntry={cerereEntry}
-        avizEntries={entries}
-        avizAn={activeAn}
-        open={cerereOpen}
-        onOpenChange={setCerereOpen}
-        membriOptions={membriOptions}
-        membriContactOptions={membriContactOptions}
-        defaultAutor={defaultAutor}
-      />
+      {cerereOpen ? (
+        <AvizeCerereEmailDialog
+          key={cerereRequestToken}
+          triggerEntry={cerereEntry}
+          avizEntries={entries}
+          avizAn={activeAn}
+          requestToken={cerereRequestToken}
+          open
+          onOpenChange={setCerereOpen}
+          membriOptions={membriOptions}
+          membriContactOptions={membriContactOptions}
+          defaultAutor={defaultAutor}
+        />
+      ) : null}
       <AdminBentoTile className="gap-3 p-4 sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:gap-4">
           <div className="w-full sm:w-auto sm:min-w-[9rem]">

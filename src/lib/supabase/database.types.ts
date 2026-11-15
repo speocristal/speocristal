@@ -235,6 +235,95 @@ export type Database = {
           },
         ];
       };
+      avize_cereri: {
+        Row: {
+          an: number;
+          autor: string;
+          contacte: Json;
+          destinatar: string;
+          id: number;
+          mesaj: string;
+          request_token: string;
+          resend_id: string | null;
+          trimisa_de_email: string;
+          trimisa_la: string;
+        };
+        Insert: {
+          an: number;
+          autor: string;
+          contacte?: Json;
+          destinatar: string;
+          id?: never;
+          mesaj: string;
+          request_token: string;
+          resend_id?: string | null;
+          trimisa_de_email: string;
+          trimisa_la?: string;
+        };
+        Update: {
+          an?: number;
+          autor?: string;
+          contacte?: Json;
+          destinatar?: string;
+          id?: never;
+          mesaj?: string;
+          request_token?: string;
+          resend_id?: string | null;
+          trimisa_de_email?: string;
+          trimisa_la?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "avize_cereri_an_fkey";
+            columns: ["an"];
+            isOneToOne: false;
+            referencedRelation: "avize_ani";
+            referencedColumns: ["an"];
+          },
+        ];
+      };
+      avize_cereri_cavitati: {
+        Row: {
+          aviz_cavitate_id: number;
+          cerere_id: number;
+          denumire_cavitate: string;
+          intrari_dupa: number;
+          intrari_inainte: number;
+          nr_inventar: string;
+        };
+        Insert: {
+          aviz_cavitate_id: number;
+          cerere_id: number;
+          denumire_cavitate: string;
+          intrari_dupa: number;
+          intrari_inainte: number;
+          nr_inventar: string;
+        };
+        Update: {
+          aviz_cavitate_id?: number;
+          cerere_id?: number;
+          denumire_cavitate?: string;
+          intrari_dupa?: number;
+          intrari_inainte?: number;
+          nr_inventar?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "avize_cereri_cavitati_aviz_cavitate_id_fkey";
+            columns: ["aviz_cavitate_id"];
+            isOneToOne: false;
+            referencedRelation: "avize_cavitati";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "avize_cereri_cavitati_cerere_id_fkey";
+            columns: ["cerere_id"];
+            isOneToOne: false;
+            referencedRelation: "avize_cereri";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       membri: {
         Row: {
           id: string;
@@ -795,6 +884,19 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      aviz_cerere_inregistreaza: {
+        Args: {
+          p_autor: string;
+          p_aviz_ids: number[];
+          p_contacte: Json;
+          p_destinatar: string;
+          p_mesaj: string;
+          p_request_token: string;
+          p_resend_id?: string | null;
+          p_trimisa_de_email: string;
+        };
+        Returns: number;
+      };
       contact_mark_email_delivery: {
         Args: { p_id: number; p_sent: boolean; p_error?: string | null };
         Returns: undefined;

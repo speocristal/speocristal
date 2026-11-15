@@ -2,7 +2,7 @@ import "server-only";
 
 import type { AvizCavitate } from "@/lib/avize";
 
-const AVIZE_CERERE_TO_EMAIL = "speocristal@gmail.com";
+export const AVIZE_CERERE_TO_EMAIL = "speocristal@gmail.com";
 
 function escapeHtml(value: string) {
   return value
@@ -18,11 +18,12 @@ export type AvizCerereEmailPayload = {
   contactUrgent: string;
   mesaj: string;
   trimisDeEmail: string;
+  requestToken: string;
 };
 
 export async function sendAvizCerereEmail(
   payload: AvizCerereEmailPayload,
-): Promise<{ ok: true } | { ok: false; detail: string }> {
+): Promise<{ ok: true; id: string | null } | { ok: false; detail: string }> {
   const resendKey = process.env.RESEND_API_KEY;
   if (!resendKey) {
     return { ok: false, detail: "RESEND_API_KEY nu este configurat." };
@@ -37,31 +38,17 @@ export async function sendAvizCerereEmail(
   const cc =
     senderEmail.toLowerCase() === AVIZE_CERERE_TO_EMAIL.toLowerCase() ? undefined : [senderEmail];
   const html = `
-    <p><strong>Cerere aviz CPS</strong> — trimisă din panoul de administrare Cristal.</p>
-    <p><strong>Cavitate:</strong> ${escapeHtml(payload.entry.denumire_cavitate)}<br/>
-    <strong>Inventar:</strong> ${escapeHtml(payload.entry.nr_inventar)}<br/>
-    <strong>An aviz:</strong> ${payload.entry.an}</p>
-    <p><strong>Autor cerere:</strong> ${escapeHtml(payload.autor)} (${escapeHtml(payload.trimisDeEmail)})<br/>
-    <strong>Contact urgență:</strong> ${escapeHtml(payload.contactUrgent)}</p>
-    <p><strong>Mesaj:</strong></p>
-    <p style="white-space:pre-wrap">${escapeHtml(payload.mesaj)}</p>
+    <div style="white-space:pre-wrap;font-family:Arial,sans-serif;line-height:1.55">${escapeHtml(payload.mesaj)}</div>
   `.trim();
 
-  const text = [
-    `Cerere aviz CPS ${payload.entry.an}`,
-    `Cavitate: ${payload.entry.denumire_cavitate}`,
-    `Inventar: ${payload.entry.nr_inventar}`,
-    `Autor: ${payload.autor} (${payload.trimisDeEmail})`,
-    `Contact urgență: ${payload.contactUrgent}`,
-    "",
-    payload.mesaj,
-  ].join("\n");
+  const text = payload.mesaj;
 
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${resendKey}`,
       "Content-Type": "application/json",
+      "Idempotency-Key": `aviz-cerere/${payload.requestToken}`,
     },
     body: JSON.stringify({
       from: fromEmail,
@@ -79,5 +66,6 @@ export async function sendAvizCerereEmail(
     return { ok: false, detail: detail.slice(0, 500) };
   }
 
-  return { ok: true };
+  const response = (await res.json()) as { id?: unknown };
+  return { ok: true, id: typeof response.id === "string" ? response.id : null };
 }

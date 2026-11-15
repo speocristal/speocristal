@@ -44,10 +44,10 @@ export function AvizeTableRow({ entry, onCerere }: AvizeTableRowProps) {
       <TableCell className="px-4 text-right tabular-nums">
         {partial || epuizat ? (
           <Badge variant={epuizat ? "destructive" : "secondary"} className="rounded-full tabular-nums">
-            {entry.intrari_ramase}
+            {entry.intrari_ramase}/{entry.nr_intrari}
           </Badge>
         ) : (
-          entry.intrari_ramase
+          `${entry.intrari_ramase}/${entry.nr_intrari}`
         )}
       </TableCell>
       <TableCell className="px-4 text-right tabular-nums">{entry.nr_pers}</TableCell>
