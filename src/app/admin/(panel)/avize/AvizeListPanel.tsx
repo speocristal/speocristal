@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { SearchIcon } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { MembruContactPickerOption, MembruPickerOption } from "@/lib/member/picker";
 import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
 import { Input } from "@/components/admin-ui/input";
@@ -57,6 +57,15 @@ export function AvizeListPanel({
     setCerereOpen(true);
   };
 
+  useEffect(() => {
+    const openNewCerere = () => {
+      setCerereEntry(null);
+      setCerereOpen(true);
+    };
+    window.addEventListener("avize:open-cerere", openNewCerere);
+    return () => window.removeEventListener("avize:open-cerere", openNewCerere);
+  }, []);
+
   if (entries.length === 0 && years.length === 0) {
     return (
       <AdminBentoTile className="items-center py-16 text-center text-sm text-muted-foreground">
@@ -70,6 +79,7 @@ export function AvizeListPanel({
       <AvizeCerereEmailDialog
         triggerEntry={cerereEntry}
         avizEntries={entries}
+        avizAn={activeAn}
         open={cerereOpen}
         onOpenChange={setCerereOpen}
         membriOptions={membriOptions}

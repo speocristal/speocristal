@@ -11,7 +11,14 @@ import {
 } from "@/lib/avize-cerere";
 import { AdminSearchableSingleSelect } from "@/app/admin/_components/AdminSearchableSingleSelect";
 import { useAdminToast } from "@/app/admin/_components/AdminToast";
-import { XIcon } from "lucide-react";
+import {
+  CheckCircle2Icon,
+  MailIcon,
+  MapPinIcon,
+  MessageSquareTextIcon,
+  SendIcon,
+  XIcon,
+} from "lucide-react";
 import { Button } from "@/components/admin-ui/button";
 import {
   Dialog,
@@ -24,7 +31,6 @@ import {
 } from "@/components/admin-ui/dialog";
 import {
   Field,
-  FieldDescription,
   FieldError,
   FieldLabel,
 } from "@/components/admin-ui/field";
@@ -42,6 +48,7 @@ type AvizeCerereEmailDialogProps = {
   triggerEntry: AvizCavitate | null;
   /** Toate cavitățile din avizul anului curent. */
   avizEntries: AvizCavitate[];
+  avizAn: number;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   membriOptions: MembruPickerOption[];
@@ -49,31 +56,34 @@ type AvizeCerereEmailDialogProps = {
   defaultAutor: string;
 };
 
-function formatContactUrgentSummary(option: MembruContactPickerOption): string {
-  const tel = option.telefon?.trim() || "—";
-  return `${option.label} · ${tel} · ${option.email}`;
+function formatContactUrgentSummary(options: MembruContactPickerOption[]): string {
+  return options
+    .map((option) => {
+      const tel = option.telefon?.trim() || "—";
+      return `${option.label} · ${tel} · ${option.email}`;
+    })
+    .join("; ");
+}
+
+function normalizePickerLabel(value: string): string {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
 }
 
 function autorOptionIdForLabel(
   label: string,
   options: MembruPickerOption[],
 ): string {
-  const normalized = label
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .trim();
+  const normalized = normalizePickerLabel(label);
   if (!normalized) {
     return "";
   }
   return (
     options.find(
-      (option) =>
-        option.label
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "")
-          .toLowerCase()
-          .trim() === normalized,
+      (option) => normalizePickerLabel(option.label) === normalized,
     )?.id ?? ""
   );
 }
@@ -81,6 +91,7 @@ function autorOptionIdForLabel(
 export function AvizeCerereEmailDialog({
   triggerEntry,
   avizEntries,
+  avizAn,
   open,
   onOpenChange,
   membriOptions,
@@ -95,8 +106,7 @@ export function AvizeCerereEmailDialog({
   const [mesaj, setMesaj] = useState("");
   const [autor, setAutor] = useState(defaultAutor);
   const [autorOptionId, setAutorOptionId] = useState("");
-  const [contactMembruId, setContactMembruId] = useState("");
-  const [contactUrgentSummary, setContactUrgentSummary] = useState("");
+  const [contactMembruIds, setContactMembruIds] = useState<string[]>([]);
   const [selectedAvizIds, setSelectedAvizIds] = useState<number[]>([]);
   const [formKey, setFormKey] = useState(0);
 
@@ -110,18 +120,34 @@ export function AvizeCerereEmailDialog({
   );
 
   useEffect(() => {
-    if (open && triggerEntry) {
-      const initialIds = [triggerEntry.id];
+    if (open) {
+      const initialIds = triggerEntry ? [triggerEntry.id] : [];
       const initialRows = avizEntries.filter((row) => initialIds.includes(row.id));
+      const defaultContact = membriContactOptions.find(
+        (option) => normalizePickerLabel(option.label) === "alina pitic",
+      );
+      const initialContacts = defaultContact ? [contactFromMembruOption(defaultContact)] : [];
       setSelectedAvizIds(initialIds);
-      setMesaj(buildAvizCerereMesajDefault(initialRows));
+      setMesaj(
+        upsertAvizCerereContactInMesaj(
+          buildAvizCerereMesajDefault(initialRows),
+          initialContacts,
+        ),
+      );
       setAutor(defaultAutor);
       setAutorOptionId(autorOptionIdForLabel(defaultAutor, membriOptions));
-      setContactMembruId("");
-      setContactUrgentSummary("");
+      setContactMembruIds(defaultContact ? [defaultContact.id] : []);
       setFormKey((k) => k + 1);
     }
-  }, [open, triggerEntry?.id, triggerEntry, avizEntries, defaultAutor, membriOptions]);
+  }, [
+    open,
+    triggerEntry?.id,
+    triggerEntry,
+    avizEntries,
+    defaultAutor,
+    membriOptions,
+    membriContactOptions,
+  ]);
 
   useEffect(() => {
     if (state?.error) {
@@ -143,17 +169,11 @@ export function AvizeCerereEmailDialog({
     }
   }, [state, toast, onOpenChange]);
 
-  const handleContactChange = (membruId: string) => {
-    setContactMembruId(membruId);
-    const option = membriContactOptions.find((o) => o.id === membruId);
-    if (!option) {
-      setContactUrgentSummary("");
-      setMesaj((current) => upsertAvizCerereContactInMesaj(current, null));
-      return;
-    }
-    setContactUrgentSummary(formatContactUrgentSummary(option));
-    const contact = contactFromMembruOption(option);
-    setMesaj((current) => upsertAvizCerereContactInMesaj(current, contact));
+  const handleContactsChange = (ids: string[]) => {
+    setContactMembruIds(ids);
+    const options = membriContactOptions.filter((option) => ids.includes(option.id));
+    const contacts = options.map(contactFromMembruOption);
+    setMesaj((current) => upsertAvizCerereContactInMesaj(current, contacts));
   };
 
   const handleAvizSelectionChange = (ids: string[]) => {
@@ -167,20 +187,25 @@ export function AvizeCerereEmailDialog({
     () => avizEntries.filter((row) => selectedAvizIds.includes(row.id)),
     [avizEntries, selectedAvizIds],
   );
+  const selectedContactOptions = useMemo(
+    () => membriContactOptions.filter((option) => contactMembruIds.includes(option.id)),
+    [membriContactOptions, contactMembruIds],
+  );
+  const contactUrgentSummary = formatContactUrgentSummary(selectedContactOptions);
 
   const dialogTitle = useMemo(() => {
-    if (!triggerEntry) {
-      return "Cerere email";
+    if (selectedRows.length === 0) {
+      return "Cerere email nouă";
     }
-    if (selectedRows.length <= 1) {
-      const name = selectedRows[0]?.denumire_cavitate ?? triggerEntry.denumire_cavitate;
+    if (selectedRows.length === 1) {
+      const name = selectedRows[0].denumire_cavitate;
       return `Cerere email — ${name}`;
     }
-    return `Cerere email — ${selectedRows.length} peșteri (aviz ${triggerEntry.an})`;
-  }, [triggerEntry, selectedRows]);
+    return `Cerere email — ${selectedRows.length} peșteri (aviz ${avizAn})`;
+  }, [avizAn, selectedRows]);
 
   const primaryAvizId = selectedAvizIds[0] ?? triggerEntry?.id ?? 0;
-  const autorFormKey = triggerEntry ? `${triggerEntry.id}-${formKey}-${defaultAutor}` : "closed";
+  const autorFormKey = `${triggerEntry?.id ?? "new"}-${formKey}-${defaultAutor}`;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -189,12 +214,12 @@ export function AvizeCerereEmailDialog({
         className={cn(
           "flex flex-col gap-0 overflow-hidden p-0",
           "max-sm:fixed max-sm:inset-0 max-sm:top-0 max-sm:left-0 max-sm:h-dvh max-sm:max-h-dvh max-sm:w-full max-sm:max-w-none max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rounded-none max-sm:ring-0",
-          "sm:h-[80vh] sm:max-h-[80vh] sm:max-w-2xl",
+          "sm:h-[80vh] sm:max-h-[80vh] sm:max-w-3xl",
         )}
       >
-        {triggerEntry ? (
+        {open ? (
           <>
-            <DialogHeader className="relative sticky top-0 z-10 shrink-0 border-b border-border/60 bg-popover px-4 py-4 pr-14">
+            <DialogHeader className="relative sticky top-0 z-10 shrink-0 border-b border-border/60 bg-gradient-to-br from-primary/10 via-popover to-popover px-5 py-5 pr-14 sm:px-6 sm:py-6 sm:pr-16">
               <DialogClose
                 render={
                   <Button
@@ -209,11 +234,19 @@ export function AvizeCerereEmailDialog({
               >
                 <XIcon className="size-4" aria-hidden />
               </DialogClose>
-              <DialogTitle className="text-left leading-snug">{dialogTitle}</DialogTitle>
-              <DialogDescription className="text-left">
-                Trimite cererea către CPS (email din configurarea site-ului). Verifică mesajul înainte
-                de trimitere.
-              </DialogDescription>
+              <div className="flex items-start gap-3.5 text-left">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
+                  <MailIcon className="size-5" aria-hidden />
+                </div>
+                <div className="min-w-0 space-y-1">
+                  <DialogTitle className="text-left text-base leading-snug sm:text-lg">
+                    {dialogTitle}
+                  </DialogTitle>
+                  <DialogDescription className="text-left">
+                    Pregătește și verifică solicitarea înainte de expedierea către CPS.
+                  </DialogDescription>
+                </div>
+              </div>
             </DialogHeader>
 
             <form
@@ -225,118 +258,145 @@ export function AvizeCerereEmailDialog({
               <input type="hidden" name="autor" value={autor} required readOnly />
               <input type="hidden" name="contactUrgent" value={contactUrgentSummary} readOnly />
 
-              <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-4 py-4">
-              <Field>
-                <RapoarteListFilterMultiSelect
-                  id="aviz-cerere-pesteri"
-                  label="Peșteri din aviz"
-                  emptyLabel="Nicio peșteră selectată"
-                  searchPlaceholder="Caută peșteră…"
-                  options={avizSelectOptions}
-                  value={selectedAvizIds.map(String)}
-                  onChange={handleAvizSelectionChange}
-                />
-                <FieldDescription>
-                  Precompletată peștera de pe rândul unde ai apăsat email. Poți bifa și alte cavități
-                  din avizul {triggerEntry.an}; mesajul se actualizează automat.
-                </FieldDescription>
-              </Field>
+              <div className="min-h-0 flex-1 space-y-4 overflow-y-auto bg-muted/20 px-4 py-4 sm:px-6 sm:py-5">
+                <section className="rounded-xl border border-border/60 bg-background p-4 shadow-xs">
+                  <div className="mb-3 flex items-center gap-3">
+                    <div className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                      <MapPinIcon className="size-4" aria-hidden />
+                    </div>
+                    <div>
+                      <h3 className="font-medium">Detaliile solicitării</h3>
+                      <p className="text-xs text-muted-foreground">
+                        Alege peșterile și persoanele responsabile.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="grid gap-5">
+                    <Field>
+                      <RapoarteListFilterMultiSelect
+                        id="aviz-cerere-pesteri"
+                        label="Peșteri din aviz"
+                        emptyLabel="Nicio peșteră selectată"
+                        searchPlaceholder="Caută peșteră…"
+                        options={avizSelectOptions}
+                        value={selectedAvizIds.map(String)}
+                        onChange={handleAvizSelectionChange}
+                      />
+                    </Field>
 
-              <Field data-invalid={Boolean(state?.fieldErrors?.autor) || undefined}>
-                <FieldLabel htmlFor="aviz-cerere-autor">Autor cerere</FieldLabel>
-                <AdminSearchableSingleSelect
-                  id="aviz-cerere-autor"
-                  options={membriOptions}
-                  selectedOptionId={autorOptionId}
-                  displayValue={autor}
-                  placeholder="Alege sau caută membru…"
-                  disabled={pending}
-                  invalid={Boolean(state?.fieldErrors?.autor)}
-                  allowCustomFromSearch
-                  searchPlaceholder="Caută membru…"
-                  onSelectedOptionIdChange={(id) => {
-                    setAutorOptionId(id);
-                    const option = membriOptions.find((item) => item.id === id);
-                    if (option) {
-                      setAutor(option.label.slice(0, AUTOR_MAX));
-                    }
-                  }}
-                  onCustomPick={(text) => {
-                    setAutor(text.slice(0, AUTOR_MAX));
-                    setAutorOptionId("");
-                  }}
-                />
-                <FieldDescription>
-                  La fel ca la „An aviz”: listă cu căutare. Poți și „Folosește …” pentru un nume
-                  neînregistrat.
-                </FieldDescription>
-                <FieldError>{state?.fieldErrors?.autor}</FieldError>
-              </Field>
+                    <Field data-invalid={Boolean(state?.fieldErrors?.autor) || undefined}>
+                      <FieldLabel htmlFor="aviz-cerere-autor">Autor cerere</FieldLabel>
+                      <AdminSearchableSingleSelect
+                        id="aviz-cerere-autor"
+                        options={membriOptions}
+                        selectedOptionId={autorOptionId}
+                        displayValue={autor}
+                        placeholder="Alege sau caută membru…"
+                        disabled={pending}
+                        invalid={Boolean(state?.fieldErrors?.autor)}
+                        allowCustomFromSearch
+                        searchPlaceholder="Caută membru…"
+                        onSelectedOptionIdChange={(id) => {
+                          setAutorOptionId(id);
+                          const option = membriOptions.find((item) => item.id === id);
+                          if (option) {
+                            setAutor(option.label.slice(0, AUTOR_MAX));
+                          }
+                        }}
+                        onCustomPick={(text) => {
+                          setAutor(text.slice(0, AUTOR_MAX));
+                          setAutorOptionId("");
+                        }}
+                      />
+                      <FieldError>{state?.fieldErrors?.autor}</FieldError>
+                    </Field>
 
-              <Field data-invalid={Boolean(state?.fieldErrors?.contactUrgent) || undefined}>
-                <FieldLabel htmlFor="aviz-cerere-contact">Persoană contact urgență</FieldLabel>
-                <AdminSearchableSingleSelect
-                  id="aviz-cerere-contact"
-                  options={membriContactOptions}
-                  selectedOptionId={contactMembruId}
-                  displayValue={
-                    membriContactOptions.find((option) => option.id === contactMembruId)?.label ??
-                    ""
-                  }
-                  placeholder="Alege din membrii clubului…"
-                  disabled={pending}
-                  invalid={Boolean(state?.fieldErrors?.contactUrgent)}
-                  searchPlaceholder="Caută membru…"
-                  onSelectedOptionIdChange={handleContactChange}
-                />
-                <FieldDescription>
-                  La selectare, numele complet, telefonul și emailul apar automat în mesaj.
-                </FieldDescription>
-                <FieldError>{state?.fieldErrors?.contactUrgent}</FieldError>
-              </Field>
+                    <Field data-invalid={Boolean(state?.fieldErrors?.contactUrgent) || undefined}>
+                      <RapoarteListFilterMultiSelect
+                        id="aviz-cerere-contact"
+                        label="Contacte urgență"
+                        emptyLabel="Alege din membrii clubului…"
+                        searchPlaceholder="Caută membru…"
+                        options={membriContactOptions}
+                        value={contactMembruIds}
+                        onChange={handleContactsChange}
+                      />
+                      <FieldError>{state?.fieldErrors?.contactUrgent}</FieldError>
+                    </Field>
+                  </div>
+                </section>
 
-              <Field
-                className="flex min-h-0 flex-1 flex-col"
-                data-invalid={Boolean(state?.fieldErrors?.mesaj) || undefined}
-              >
-                <FieldLabel htmlFor="aviz-cerere-mesaj">Mesaj</FieldLabel>
-                <Textarea
-                  id="aviz-cerere-mesaj"
-                  name="mesaj"
-                  rows={10}
-                  maxLength={MESAJ_MAX}
-                  required
-                  disabled={pending}
-                  value={mesaj}
-                  onChange={(event) => setMesaj(event.target.value)}
-                  className="min-h-[11rem] flex-1 max-sm:min-h-[9rem] sm:min-h-[14rem]"
-                />
-                <FieldError>{state?.fieldErrors?.mesaj}</FieldError>
-              </Field>
+                <section className="rounded-xl border border-border/60 bg-background p-4 shadow-xs">
+                  <div className="mb-3 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <div className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                        <MessageSquareTextIcon className="size-4" aria-hidden />
+                      </div>
+                      <div>
+                        <h3 className="font-medium">Mesajul emailului</h3>
+                        <p className="text-xs text-muted-foreground">
+                          Conținutul poate fi editat înainte de trimitere.
+                        </p>
+                      </div>
+                    </div>
+                    {contactMembruIds.length > 0 && selectedAvizIds.length > 0 ? (
+                      <span className="hidden items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-700 sm:inline-flex dark:text-emerald-400">
+                        <CheckCircle2Icon className="size-3.5" aria-hidden />
+                        Complet
+                      </span>
+                    ) : null}
+                  </div>
+                  <Field
+                    className="flex min-h-0 flex-1 flex-col"
+                    data-invalid={Boolean(state?.fieldErrors?.mesaj) || undefined}
+                  >
+                    <FieldLabel htmlFor="aviz-cerere-mesaj" className="sr-only">
+                      Mesaj
+                    </FieldLabel>
+                    <Textarea
+                      id="aviz-cerere-mesaj"
+                      name="mesaj"
+                      rows={10}
+                      maxLength={MESAJ_MAX}
+                      required
+                      disabled={pending}
+                      value={mesaj}
+                      onChange={(event) => setMesaj(event.target.value)}
+                      className="min-h-[13rem] flex-1 resize-y bg-muted/15 leading-relaxed sm:min-h-[16rem]"
+                    />
+                    <FieldError>{state?.fieldErrors?.mesaj}</FieldError>
+                  </Field>
+                </section>
               </div>
 
-              <DialogFooter className="sticky bottom-0 z-10 -mx-0 -mb-0 shrink-0 gap-2 rounded-none border-t border-border/60 bg-popover px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:justify-end">
-                <DialogClose
-                  render={
-                    <Button
-                      type="button"
-                      variant="outline"
-                      disabled={pending}
-                      className="h-10 w-full sm:min-w-[8.5rem] sm:w-auto"
-                    />
-                  }
-                >
-                  Închide
-                </DialogClose>
-                <Button
-                  type="submit"
-                  disabled={
-                    pending || !contactMembruId || !autor.trim() || selectedAvizIds.length === 0
-                  }
-                  className="h-10 w-full sm:min-w-[8.5rem] sm:w-auto"
-                >
-                  {pending ? "Se trimite…" : "Trimite email"}
-                </Button>
+              <DialogFooter className="sticky bottom-0 z-10 -mx-0 -mb-0 shrink-0 rounded-none border-t border-border/60 bg-background/95 px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur sm:px-6">
+                <div className="grid w-full grid-cols-2 gap-3">
+                  <DialogClose
+                    render={
+                      <Button
+                        type="button"
+                        variant="outline"
+                        disabled={pending}
+                        className="h-10 w-full"
+                      />
+                    }
+                  >
+                    Închide
+                  </DialogClose>
+                  <Button
+                    type="submit"
+                    disabled={
+                      pending ||
+                      contactMembruIds.length === 0 ||
+                      !autor.trim() ||
+                      selectedAvizIds.length === 0
+                    }
+                    className="h-10 w-full shadow-sm"
+                  >
+                    <SendIcon className="size-4" aria-hidden />
+                    {pending ? "Se trimite…" : "Trimite email"}
+                  </Button>
+                </div>
               </DialogFooter>
             </form>
           </>

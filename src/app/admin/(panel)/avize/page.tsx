@@ -19,6 +19,7 @@ import {
 } from "@/lib/avize-data";
 import { AddAvizAnDialog } from "./AddAvizAnDialog";
 import { AvizeListPanel } from "./AvizeListPanel";
+import { OpenAvizCerereButton } from "./OpenAvizCerereButton";
 
 export const metadata: Metadata = { title: "Avize" };
 
@@ -46,6 +47,7 @@ export default async function AdminAvizePage({ searchParams }: PageProps) {
       toolbar={
         <div className="flex flex-wrap items-center justify-end gap-2">
           <AddAvizAnDialog />
+          <OpenAvizCerereButton disabled={entries.length === 0} />
           <Button nativeButton={false} render={<Link href={avizeNouHref(activeAn)} />}>
             <PlusIcon />
             Adaugă

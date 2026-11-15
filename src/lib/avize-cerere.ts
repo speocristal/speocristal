@@ -1,6 +1,6 @@
 import type { AvizCavitate } from "@/lib/avize";
 
-export const AVIZ_CERERE_CONTACT_HEADER = "Persoană de contact pentru urgențe:";
+export const AVIZ_CERERE_CONTACT_HEADER = "Persoane de contact pentru urgențe:";
 
 export type AvizCerereContactInfo = {
   numeComplet: string;
@@ -8,36 +8,41 @@ export type AvizCerereContactInfo = {
   email: string;
 };
 
-export function formatAvizCerereContactBlock(contact: AvizCerereContactInfo | null): string {
-  if (!contact) {
-    return `${AVIZ_CERERE_CONTACT_HEADER}\n• (selectează persoana din formular)`;
+export function formatAvizCerereContactBlock(contacts: AvizCerereContactInfo[]): string {
+  if (contacts.length === 0) {
+    return `${AVIZ_CERERE_CONTACT_HEADER}\n• (selectează persoanele din formular)`;
   }
-
-  const telefon = contact.telefon?.trim() || "—";
 
   return [
     AVIZ_CERERE_CONTACT_HEADER,
-    `• Nume: ${contact.numeComplet}`,
-    `• Telefon: ${telefon}`,
-    `• Email: ${contact.email}`,
+    contacts
+      .map((contact, index) => {
+        const telefon = contact.telefon?.trim() || "—";
+        return [
+          `${index + 1}. ${contact.numeComplet}`,
+          `   Telefon: ${telefon}`,
+          `   Email: ${contact.email}`,
+        ].join("\n");
+      })
+      .join("\n\n"),
   ].join("\n");
 }
 
-/** Înlocuiește doar blocul de contact din mesaj, păstrând restul editărilor utilizatorului. */
+/** Înlocuiește doar blocul contactelor din mesaj, păstrând restul editărilor utilizatorului. */
 export function upsertAvizCerereContactInMesaj(
   mesaj: string,
-  contact: AvizCerereContactInfo | null,
+  contacts: AvizCerereContactInfo[],
 ): string {
-  const newBlock = formatAvizCerereContactBlock(contact);
+  const newBlock = formatAvizCerereContactBlock(contacts);
   const header = AVIZ_CERERE_CONTACT_HEADER;
 
   if (mesaj.includes(header)) {
     const start = mesaj.indexOf(header);
-    const afterHeader = start + header.length;
-    const rest = mesaj.slice(afterHeader);
-    const bulletLines = rest.match(/^\n(?:•[^\n]*\n?)*/);
-    const consumed = bulletLines ? bulletLines[0].length : 0;
-    return mesaj.slice(0, start) + newBlock + mesaj.slice(afterHeader + consumed);
+    const marker = "\n\nCu stimă,";
+    const markerIndex = mesaj.indexOf(marker, start);
+    if (markerIndex >= 0) {
+      return mesaj.slice(0, start) + newBlock + mesaj.slice(markerIndex);
+    }
   }
 
   const marker = "\nCu stimă,";
@@ -51,9 +56,6 @@ export function upsertAvizCerereContactInMesaj(
 
 export const AVIZ_CERERE_CAVITATI_INTRO =
   "solicită utilizarea intrărilor din avizul în vigoare pentru:";
-
-export const AVIZ_CERERE_CONFIRMARE =
-  "Vă rugăm să ne confirmați posibilitatea efectuării unei intrări conform datelor de mai sus.";
 
 export function sortAvizCerereEntries(entries: AvizCavitate[]): AvizCavitate[] {
   return [...entries].sort((a, b) => a.ordine - b.ordine || a.id - b.id);
@@ -88,12 +90,12 @@ export function upsertAvizCerereCavitatiInMesaj(
   }
   const afterIntro = introIdx + intro.length;
   const tail = mesaj.slice(afterIntro);
-  const confirmNeedle = `\n\n${AVIZ_CERERE_CONFIRMARE}`;
-  const confirmIdx = tail.indexOf(confirmNeedle);
-  if (confirmIdx < 0) {
+  const contactNeedle = `\n\n${AVIZ_CERERE_CONTACT_HEADER}`;
+  const contactIdx = tail.indexOf(contactNeedle);
+  if (contactIdx < 0) {
     return mesaj;
   }
-  return mesaj.slice(0, afterIntro) + `\n\n${newBlock}` + tail.slice(confirmIdx);
+  return mesaj.slice(0, afterIntro) + `\n\n${newBlock}` + tail.slice(contactIdx);
 }
 
 export function buildAvizCerereMesajDefault(entries: AvizCavitate[]): string {
@@ -104,9 +106,7 @@ export function buildAvizCerereMesajDefault(entries: AvizCavitate[]): string {
     "",
     formatAvizCerereCavitatiBlock(entries),
     "",
-    AVIZ_CERERE_CONFIRMARE,
-    "",
-    formatAvizCerereContactBlock(null),
+    formatAvizCerereContactBlock([]),
     "",
     "Cu stimă,",
     "Clubul de Speologie Cristal Oradea",
