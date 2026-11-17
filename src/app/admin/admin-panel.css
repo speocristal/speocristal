@@ -878,6 +878,79 @@
   border-color: color-mix(in oklch, var(--foreground) 10%, transparent);
 }
 
+/* Discuții: compozitor opac și conversație full-bleed pe telefon. */
+.admin-app .discussion-composer {
+  background: transparent !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.admin-app .admin-bento-tile.discussion-composer-card {
+  background: var(--admin-glass) !important;
+  -webkit-backdrop-filter: var(--admin-glass-blur-card);
+  backdrop-filter: var(--admin-glass-blur-card);
+}
+
+@media (max-width: 639px) {
+  .admin-app .discussion-detail-shell {
+    margin-inline: -1rem;
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .admin-app .discussion-detail-shell > .admin-shell-toolbar {
+    padding-inline: 1rem;
+  }
+
+  .admin-app .discussion-detail-page {
+    margin-inline: 0;
+    background: transparent;
+  }
+
+  .admin-app .discussion-thread {
+    margin-inline: 0;
+  }
+
+  .admin-app .discussion-composer-spacer {
+    background: transparent;
+  }
+
+  .admin-app .admin-bento-tile.discussion-detail-intro,
+  .admin-app .admin-bento-tile.discussion-messages {
+    background: transparent !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .admin-app .admin-bento-tile.discussion-detail-intro,
+  .admin-app .admin-bento-tile.discussion-messages,
+  .admin-app .admin-bento-tile.discussion-composer-card {
+    border: 0 !important;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .admin-app .admin-bento-tile.discussion-detail-intro::after,
+  .admin-app .admin-bento-tile.discussion-messages::after,
+  .admin-app .admin-bento-tile.discussion-composer-card::after {
+    display: none;
+  }
+
+  .admin-app .discussion-composer {
+    border: 0;
+    background: var(--admin-glass-strong) !important;
+    -webkit-backdrop-filter: var(--admin-glass-blur);
+    backdrop-filter: var(--admin-glass-blur);
+  }
+
+  .admin-app .admin-bento-tile.discussion-composer-card {
+    background: transparent !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 .admin-app .raport-detail-header > div {
   flex-direction: column;
   align-items: stretch;

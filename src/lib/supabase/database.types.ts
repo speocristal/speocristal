@@ -170,6 +170,65 @@ export type Database = {
         };
         Relationships: [];
       };
+      discutii_comentarii: {
+        Row: {
+          continut: string;
+          created_at: string;
+          creat_de: string;
+          id: number;
+          tema_id: number;
+        };
+        Insert: {
+          continut: string;
+          created_at?: string;
+          creat_de: string;
+          id?: never;
+          tema_id: number;
+        };
+        Update: {
+          continut?: string;
+          created_at?: string;
+          creat_de?: string;
+          id?: never;
+          tema_id?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "discutii_comentarii_tema_id_fkey";
+            columns: ["tema_id"];
+            isOneToOne: false;
+            referencedRelation: "discutii_teme";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      discutii_teme: {
+        Row: {
+          created_at: string;
+          creat_de: string;
+          descriere: string;
+          id: number;
+          titlu: string;
+          ultimul_comentariu_la: string;
+        };
+        Insert: {
+          created_at?: string;
+          creat_de: string;
+          descriere?: string;
+          id?: never;
+          titlu: string;
+          ultimul_comentariu_la?: string;
+        };
+        Update: {
+          created_at?: string;
+          creat_de?: string;
+          descriere?: string;
+          id?: never;
+          titlu?: string;
+          ultimul_comentariu_la?: string;
+        };
+        Relationships: [];
+      };
       articole_membru: {
         Row: {
           continut: string;

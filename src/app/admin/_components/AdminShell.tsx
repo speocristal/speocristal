@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { PaginaHeroSectionSlug } from "@/lib/pagini-hero";
+import { cn } from "@/lib/utils";
 import { AdminSectionTabs } from "./AdminSectionTabs";
 
 type AdminShellProps = {
@@ -9,11 +10,18 @@ type AdminShellProps = {
   toolbarStart?: ReactNode;
   /** Afișează sub-tab-urile Conținut / Header pagină în secțiunea respectivă. */
   section?: PaginaHeroSectionSlug;
+  className?: string;
 };
 
-export function AdminShell({ children, toolbar, toolbarStart, section }: AdminShellProps) {
+export function AdminShell({
+  children,
+  toolbar,
+  toolbarStart,
+  section,
+  className,
+}: AdminShellProps) {
   return (
-    <div className="admin-dashboard space-y-3 sm:space-y-4">
+    <div className={cn("admin-dashboard space-y-3 sm:space-y-4", className)}>
       {section || toolbar || toolbarStart ? (
         <div className="admin-shell-toolbar flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pb-2">
           {section ? (
