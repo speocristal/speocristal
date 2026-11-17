@@ -170,6 +170,81 @@ export type Database = {
         };
         Relationships: [];
       };
+      articole_membru: {
+        Row: {
+          continut: string;
+          created_at: string;
+          creat_de: string;
+          data_articol: string;
+          galerie: string[];
+          id: number;
+          intocmit: string;
+          referinte_text: string;
+          sters_la: string | null;
+          titlu: string;
+          updated_at: string;
+          videouri_youtube: Json;
+        };
+        Insert: {
+          continut?: string;
+          created_at?: string;
+          creat_de: string;
+          data_articol: string;
+          galerie?: string[];
+          id?: never;
+          intocmit: string;
+          referinte_text?: string;
+          sters_la?: string | null;
+          titlu: string;
+          updated_at?: string;
+          videouri_youtube?: Json;
+        };
+        Update: {
+          continut?: string;
+          created_at?: string;
+          creat_de?: string;
+          data_articol?: string;
+          galerie?: string[];
+          id?: never;
+          intocmit?: string;
+          referinte_text?: string;
+          sters_la?: string | null;
+          titlu?: string;
+          updated_at?: string;
+          videouri_youtube?: Json;
+        };
+        Relationships: [];
+      };
+      articole_membru_pesteri_club: {
+        Row: {
+          articol_id: number;
+          pestera_club_id: number;
+        };
+        Insert: {
+          articol_id: number;
+          pestera_club_id: number;
+        };
+        Update: {
+          articol_id?: number;
+          pestera_club_id?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "articole_membru_pesteri_club_articol_id_fkey";
+            columns: ["articol_id"];
+            isOneToOne: false;
+            referencedRelation: "articole_membru";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "articole_membru_pesteri_club_pestera_club_id_fkey";
+            columns: ["pestera_club_id"];
+            isOneToOne: false;
+            referencedRelation: "pesteri_club";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       avize_ani: {
         Row: {
           an: number;

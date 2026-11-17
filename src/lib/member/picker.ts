@@ -49,6 +49,20 @@ export function membriToPickerOptions(rows: MembruRow[]): MembruPickerOption[] {
     .sort((a, b) => a.label.localeCompare(b.label, "ro"));
 }
 
+/** Id opțiune pentru un nume afișat (ex. la editare articol / aviz). */
+export function membruPickerOptionIdForLabel(
+  label: string,
+  options: MembruPickerOption[],
+): string {
+  const normalized = normalizeParticipantKey(label);
+  if (!normalized) {
+    return "";
+  }
+  return (
+    options.find((option) => normalizeParticipantKey(option.label) === normalized)?.id ?? ""
+  );
+}
+
 export function membriToContactPickerOptions(rows: MembruRow[]): MembruContactPickerOption[] {
   return rows
     .filter((row) => RAPORT_MEMBRU_STATUSES.has(row.status))

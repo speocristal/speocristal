@@ -8,6 +8,7 @@ import {
   HomeIcon,
   ClipboardListIcon,
   FileCheckIcon,
+  FileTextIcon,
   LayoutDashboardIcon,
   LogOutIcon,
   MailIcon,
@@ -47,6 +48,7 @@ type AdminContentCounts = {
   evenimente: number;
   istorie: number;
   rapoarteTura: number;
+  articoleMembru: number;
 };
 
 const DASHBOARD_LINK = {
@@ -108,6 +110,14 @@ const CLUB_LINKS = [
     exact: false,
     action: { href: "/admin/rapoarte/nou", label: "Adaugă raport" },
     countKey: "rapoarteTura" as const,
+  },
+  {
+    href: "/admin/articole",
+    label: "Articole",
+    Icon: FileTextIcon,
+    exact: false,
+    action: { href: "/admin/articole/nou", label: "Articol nou" },
+    countKey: "articoleMembru" as const,
   },
   {
     href: "/admin/pesteri-club",

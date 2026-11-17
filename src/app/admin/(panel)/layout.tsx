@@ -10,6 +10,7 @@ import { getPesteriEntries } from "@/lib/pesteri-data";
 import { sidebarProfileFromMember } from "@/lib/account/sidebar-profile";
 import { getCurrentMemberProfile } from "@/lib/member/auth";
 import { getMembriForAdmin } from "@/lib/member/data";
+import { getArticoleMembruEntries } from "@/lib/articol-membru-data";
 import { getRapoarteTuraEntries } from "@/lib/rapoarte-tura-data";
 import { AdminSidebar } from "../_components/AdminSidebar";
 import { AdminThemeProvider } from "../_components/AdminThemeProvider";
@@ -27,9 +28,10 @@ export default async function AdminPanelLayout({
   // Fiecare pagină/acțiune își face propria verificare; aici doar pentru sidebar.
   const session = await requireAdmin();
   const cookieStore = await cookies();
-  const [rapoarteTura, pesteriClub, membriRows, noutati, evenimente, istorie, pesteri, memberProfile] =
+  const [rapoarteTura, articoleMembru, pesteriClub, membriRows, noutati, evenimente, istorie, pesteri, memberProfile] =
     await Promise.all([
       getRapoarteTuraEntries(),
+      getArticoleMembruEntries(),
       getPesteriClubEntries(),
       getMembriForAdmin(),
       getNoutatiEntriesAdmin(),
@@ -51,6 +53,7 @@ export default async function AdminPanelLayout({
     evenimente: evenimente.length,
     istorie: istorie.length,
     rapoarteTura: rapoarteTura.length,
+    articoleMembru: articoleMembru.length,
   };
 
   return (
