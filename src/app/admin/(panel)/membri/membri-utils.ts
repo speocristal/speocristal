@@ -1,6 +1,6 @@
 import type { AdminRole } from "@/lib/admin/auth";
 import type { MembruRow } from "@/lib/member/data";
-import { normalizeParticipantKey } from "@/lib/member/picker";
+import { membriNameFieldsMatchSearch } from "@/lib/member/picker";
 
 export function formatMembruDate(iso: string) {
   return new Intl.DateTimeFormat("ro-RO", {
@@ -18,25 +18,7 @@ export function displayMembruName(row: MembruRow) {
 
 /** Filtrare client — nume (inclusiv ordine inversă) sau email. */
 export function membriRowMatchesNameSearch(row: MembruRow, query: string) {
-  const q = normalizeParticipantKey(query);
-  if (!q) {
-    return true;
-  }
-
-  const prenume = row.prenume?.trim() ?? "";
-  const nume = row.nume?.trim() ?? "";
-  const labels = [
-    displayMembruName(row),
-    prenume,
-    nume,
-    prenume && nume ? `${prenume} ${nume}` : "",
-    prenume && nume ? `${nume} ${prenume}` : "",
-    row.email,
-  ]
-    .map((value) => normalizeParticipantKey(value))
-    .filter(Boolean);
-
-  return labels.some((label) => label.includes(q));
+  return membriNameFieldsMatchSearch(row, query);
 }
 
 export function isPendingInvite(status: MembruRow["status"]) {

@@ -3,6 +3,9 @@ import type { MembruRow } from "@/lib/member/data";
 export type MembruPickerOption = {
   id: string;
   label: string;
+  prenume: string | null;
+  nume: string | null;
+  email: string;
 };
 
 export type MembruContactPickerOption = MembruPickerOption & {
@@ -39,6 +42,9 @@ export function membriToPickerOptions(rows: MembruRow[]): MembruPickerOption[] {
     .map((row) => ({
       id: row.id,
       label: membriPickerLabel(row),
+      prenume: row.prenume,
+      nume: row.nume,
+      email: row.email,
     }))
     .sort((a, b) => a.label.localeCompare(b.label, "ro"));
 }
@@ -49,6 +55,8 @@ export function membriToContactPickerOptions(rows: MembruRow[]): MembruContactPi
     .map((row) => ({
       id: row.id,
       label: membriPickerLabel(row),
+      prenume: row.prenume,
+      nume: row.nume,
       email: row.email,
       telefon: row.telefon,
     }))
@@ -61,6 +69,33 @@ export function normalizeParticipantKey(value: string) {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .trim();
+}
+
+export type MembruNameSearchFields = Pick<MembruRow, "prenume" | "nume" | "email">;
+
+/** Filtrare client — nume (inclusiv ordine inversă) sau email. */
+export function membriNameFieldsMatchSearch(row: MembruNameSearchFields, query: string) {
+  const q = normalizeParticipantKey(query);
+  if (!q) {
+    return true;
+  }
+
+  const prenume = row.prenume?.trim() ?? "";
+  const nume = row.nume?.trim() ?? "";
+  const displayName =
+    prenume && nume ? `${prenume} ${nume}` : prenume || nume || "—";
+  const labels = [
+    displayName,
+    prenume,
+    nume,
+    prenume && nume ? `${prenume} ${nume}` : "",
+    prenume && nume ? `${nume} ${prenume}` : "",
+    row.email,
+  ]
+    .map((value) => normalizeParticipantKey(value))
+    .filter(Boolean);
+
+  return labels.some((label) => label.includes(q));
 }
 
 /** Extrage numele din textarea (cu sau fără numerotare „1. …”). */

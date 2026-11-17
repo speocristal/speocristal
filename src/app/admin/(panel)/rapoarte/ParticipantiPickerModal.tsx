@@ -16,18 +16,11 @@ import { Input } from "@/components/admin-ui/input";
 import type { MembruPickerOption } from "@/lib/member/picker";
 import {
   formatParticipantNames,
+  membriNameFieldsMatchSearch,
   normalizeParticipantKey,
   parseParticipantNames,
 } from "@/lib/member/picker";
 import { cn } from "@/lib/utils";
-
-function normalizeSearch(value: string) {
-  return value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .trim();
-}
 
 type ParticipantiPickerModalProps = {
   open: boolean;
@@ -63,13 +56,10 @@ export function ParticipantiPickerModal({
     [options],
   );
 
-  const filteredOptions = useMemo(() => {
-    const q = normalizeSearch(search);
-    if (!q) {
-      return options;
-    }
-    return options.filter((option) => normalizeSearch(option.label).includes(q));
-  }, [options, search]);
+  const filteredOptions = useMemo(
+    () => options.filter((option) => membriNameFieldsMatchSearch(option, search)),
+    [options, search],
+  );
 
   const customSelected = useMemo(
     () =>
