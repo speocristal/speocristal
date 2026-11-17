@@ -10,7 +10,7 @@ import { RaportTuraCompletareDialog } from "@/app/admin/(panel)/rapoarte/RaportT
 import { RaportTuraDriveLinkButton } from "@/app/admin/(panel)/rapoarte/RaportTuraDriveLinkButton";
 import { requireApprovedMember } from "@/lib/member/auth";
 import { canUserCompleteRaport } from "@/lib/rapoarte-tura-intocmit";
-import { MEMBER_RAPOARTE_PATH } from "@/lib/member/auth";
+import { MEMBER_PESTERI_CLUB_PATH, MEMBER_RAPOARTE_PATH } from "@/lib/member/auth";
 import {
   findRaportTuraCompletareForUser,
   getRaportTuraCompletari,
@@ -111,6 +111,7 @@ export default async function MemberRaportDetailPage({ params }: PageParams) {
         completari={completari}
         membriLookups={membriLookups}
         membruProfileHref={memberMembruProfilePath}
+        pesteraLinkBase={MEMBER_PESTERI_CLUB_PATH}
       />
     </AdminShell>
   );

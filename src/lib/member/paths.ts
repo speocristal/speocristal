@@ -2,6 +2,7 @@ export const ADMIN_PROFILE_PATH = "/admin/profil";
 export const MEMBER_HOME_PATH = "/admin/membru";
 export const MEMBER_RAPOARTE_PATH = "/admin/membru/rapoarte";
 export const MEMBER_ARTICOLE_PATH = "/admin/membru/articole";
+export const MEMBER_PESTERI_CLUB_PATH = "/admin/membru/pesteri-club";
 export const MEMBER_DIRECTORY_PATH = "/admin/membru/membri";
 
 export function adminMembruProfilePath(id: string) {

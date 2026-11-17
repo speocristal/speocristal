@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PencilIcon } from "lucide-react";
+import { CalendarDaysIcon, PencilIcon } from "lucide-react";
 import { AdminToolbarBack } from "@/app/admin/_components/AdminToolbarBack";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { Button } from "@/components/admin-ui/button";
 import { ArticolMembruDetail } from "@/app/admin/(panel)/articole/ArticolMembruDetail";
-import { articolMembruListTitle } from "@/lib/articol-membru";
+import { articolMembruDataLabel, articolMembruListTitle } from "@/lib/articol-membru";
 import { getArticolMembruById } from "@/lib/articol-membru-data";
 import { getPesteriClubForArticol } from "@/lib/articol-membru-pesteri-club-data";
 import { requireApprovedMember } from "@/lib/member/auth";
+import { getMembriDirectorClub } from "@/lib/member/data";
+import { memberMembruProfilePath } from "@/lib/member/paths";
+import { buildMembruProfileLookups } from "@/lib/member/profile-lookup";
 import { canManageArticolMembruAsMember } from "@/lib/articol-membru-permissions";
 import { DeleteArticolMembruButton } from "@/app/admin/(panel)/articole/DeleteArticolMembruButton";
-import { MEMBER_ARTICOLE_PATH } from "@/lib/member/paths";
+import { MEMBER_ARTICOLE_PATH, MEMBER_PESTERI_CLUB_PATH } from "@/lib/member/paths";
 
 function parseId(raw: string) {
   const id = Number(raw);
@@ -39,10 +42,21 @@ export default async function MemberArticolDetailPage({
     notFound();
   }
 
-  const [entry, pesteriClub] = await Promise.all([
+  const [entry, pesteriClub, director] = await Promise.all([
     getArticolMembruById(parsed),
     getPesteriClubForArticol(parsed),
+    getMembriDirectorClub(),
   ]);
+  const membriLookups = buildMembruProfileLookups(
+    director.map((row) => ({
+      id: row.id,
+      userId: row.userId,
+      email: row.email,
+      prenume: row.prenume,
+      nume: row.nume,
+      avatarUrl: row.avatarUrl,
+    })),
+  );
   if (!entry) {
     notFound();
   }
@@ -55,6 +69,13 @@ export default async function MemberArticolDetailPage({
     <AdminShell toolbarStart={<AdminToolbarBack href={MEMBER_ARTICOLE_PATH} />}>
       <AdminPageIntro
         title={title}
+        className="raport-detail-header"
+        description={
+          <span className="inline-flex items-center gap-2">
+            <CalendarDaysIcon className="size-4" aria-hidden />
+            {articolMembruDataLabel(entry.data_articol)}
+          </span>
+        }
         actions={
           canManage ? (
             <div className="flex flex-wrap items-center gap-2">
@@ -67,7 +88,13 @@ export default async function MemberArticolDetailPage({
           ) : undefined
         }
       />
-      <ArticolMembruDetail entry={entry} pesteriClub={pesteriClub} pesteraLinkBase={null} />
+      <ArticolMembruDetail
+        entry={entry}
+        pesteriClub={pesteriClub}
+        pesteraLinkBase={MEMBER_PESTERI_CLUB_PATH}
+        membriLookups={membriLookups}
+        membruProfileHref={memberMembruProfilePath}
+      />
     </AdminShell>
   );
 }

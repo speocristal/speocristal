@@ -25,9 +25,13 @@ import { DeletePesteraClubButton } from "./DeletePesteraClubButton";
 export function PesteriClubListPanel({
   entries,
   canDelete,
+  basePath = PESTERI_CLUB_ADMIN_PATH,
+  readOnly = false,
 }: {
   entries: PesteraClubEntry[];
   canDelete: boolean;
+  basePath?: string;
+  readOnly?: boolean;
 }) {
   const [query, setQuery] = useState("");
   const trimmed = query.trim();
@@ -39,7 +43,9 @@ export function PesteriClubListPanel({
   if (entries.length === 0) {
     return (
       <AdminBentoTile className="items-center py-16 text-center text-sm text-muted-foreground">
-        Registrul este gol. Adaugă prima peșteră.
+        {readOnly
+          ? "Registrul nu conține încă peșteri."
+          : "Registrul este gol. Adaugă prima peșteră."}
       </AdminBentoTile>
     );
   }
@@ -87,9 +93,11 @@ export function PesteriClubListPanel({
             <TableHeader>
               <TableRow className="hover:bg-transparent">
                 <TableHead className="h-11 px-5">Nume</TableHead>
-                <TableHead className="w-28 px-5 text-right">
-                  <span className="sr-only">Acțiuni</span>
-                </TableHead>
+                {readOnly ? null : (
+                  <TableHead className="w-28 px-5 text-right">
+                    <span className="sr-only">Acțiuni</span>
+                  </TableHead>
+                )}
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -99,40 +107,40 @@ export function PesteriClubListPanel({
                   <TableRow key={entry.id} className="hover:bg-muted/30">
                     <TableCell className="max-w-xl px-5 whitespace-normal">
                       <Link
-                        href={`${PESTERI_CLUB_ADMIN_PATH}/${entry.id}`}
+                        href={`${basePath}/${entry.id}`}
                         className="font-medium hover:underline"
                         title="Detalii și rapoarte"
                       >
                         {title}
                       </Link>
                     </TableCell>
-                    <TableCell className="px-5 text-right">
-                      <div className="flex items-center justify-end gap-1">
-                        <Button
-                          variant="ghost"
-                          size="icon-sm"
-                          aria-label={`Deschide ${title}`}
-                          nativeButton={false}
-                          render={<Link href={`${PESTERI_CLUB_ADMIN_PATH}/${entry.id}`} />}
-                        >
-                          <ExternalLinkIcon />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon-sm"
-                          aria-label={`Editează ${title}`}
-                          nativeButton={false}
-                          render={
-                            <Link href={`${PESTERI_CLUB_ADMIN_PATH}/${entry.id}/edit`} />
-                          }
-                        >
-                          <PencilIcon />
-                        </Button>
-                        {canDelete ? (
-                          <DeletePesteraClubButton id={entry.id} label={title} />
-                        ) : null}
-                      </div>
-                    </TableCell>
+                    {readOnly ? null : (
+                      <TableCell className="px-5 text-right">
+                        <div className="flex items-center justify-end gap-1">
+                          <Button
+                            variant="ghost"
+                            size="icon-sm"
+                            aria-label={`Deschide ${title}`}
+                            nativeButton={false}
+                            render={<Link href={`${basePath}/${entry.id}`} />}
+                          >
+                            <ExternalLinkIcon />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="icon-sm"
+                            aria-label={`Editează ${title}`}
+                            nativeButton={false}
+                            render={<Link href={`${basePath}/${entry.id}/edit`} />}
+                          >
+                            <PencilIcon />
+                          </Button>
+                          {canDelete ? (
+                            <DeletePesteraClubButton id={entry.id} label={title} />
+                          ) : null}
+                        </div>
+                      </TableCell>
+                    )}
                   </TableRow>
                 );
               })}

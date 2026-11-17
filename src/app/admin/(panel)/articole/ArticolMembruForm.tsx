@@ -201,7 +201,10 @@ export function ArticolMembruForm({
         </Field>
 
         <Field data-invalid={Boolean(errors?.galerie) || undefined}>
-          <FieldLabel>Imagini</FieldLabel>
+          <FieldLabel>Galerie foto</FieldLabel>
+          <FieldDescription>
+            Imagini pentru articol (max. {ARTICOLE_MEMBRU_LIMITS.galerie}).
+          </FieldDescription>
           <GalerieUploader
             name="galerie"
             defaultValue={values.galerie}
@@ -211,7 +214,7 @@ export function ArticolMembruForm({
         </Field>
 
         <Field data-invalid={Boolean(errors?.videouriYoutube) || undefined}>
-          <FieldLabel>Video</FieldLabel>
+          <FieldLabel>Galerie video</FieldLabel>
           <YoutubeGalerieEditor
             key={`video-${fieldsKey}`}
             defaultValue={values.videouriYoutube}

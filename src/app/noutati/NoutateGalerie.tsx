@@ -14,6 +14,8 @@ type NoutateGalerieProps = {
   showTitle?: boolean;
   className?: string;
   layout?: "mosaic" | "timeline";
+  /** În admin — mosaic mai redus (rapoarte / articole). */
+  compact?: boolean;
 };
 
 function Lightbox({
@@ -182,16 +184,25 @@ function seeAllLabel(count: number) {
 }
 
 /** Mosaic tip Airbnb: previzualizare + lightbox la click. */
+const MOSAIC_GRID_HEIGHT = "sm:h-[min(52vh,440px)]";
+const MOSAIC_GRID_HEIGHT_COMPACT = "sm:h-[480px]";
+const MOSAIC_PAIR_HEIGHT = "sm:h-[min(52vh,420px)]";
+const MOSAIC_PAIR_HEIGHT_COMPACT = "sm:h-[480px]";
+
 function GalleryMosaic({
   urls,
   titlu,
   onOpen,
+  compact = false,
 }: {
   urls: string[];
   titlu: string;
   onOpen: (index: number) => void;
+  compact?: boolean;
 }) {
   const count = urls.length;
+  const gridHeight = compact ? MOSAIC_GRID_HEIGHT_COMPACT : MOSAIC_GRID_HEIGHT;
+  const pairHeight = compact ? MOSAIC_PAIR_HEIGHT_COMPACT : MOSAIC_PAIR_HEIGHT;
   const [mobileIndex, setMobileIndex] = useState(0);
   const alt = (index: number) => `${titlu} – imagine ${index + 1}`;
   const moreThanPreview = count > 4;
@@ -202,7 +213,11 @@ function GalleryMosaic({
       <MosaicTile
         url={urls[0]}
         alt={alt(0)}
-        className="aspect-[4/3] w-full rounded-xl sm:aspect-[16/10]"
+        className={
+          compact
+            ? "aspect-[4/3] max-h-[280px] w-full rounded-xl sm:aspect-[16/10] sm:max-h-[480px]"
+            : "aspect-[4/3] w-full rounded-xl sm:aspect-[16/10]"
+        }
         onClick={() => onOpen(0)}
       />
     );
@@ -210,7 +225,7 @@ function GalleryMosaic({
 
   if (count === 2) {
     return (
-      <div className="grid grid-cols-2 gap-2 sm:h-[min(52vh,420px)]">
+      <div className={`grid grid-cols-2 gap-2 ${pairHeight}`}>
         {urls.map((url, index) => (
           <MosaicTile
             key={url}
@@ -280,7 +295,7 @@ function GalleryMosaic({
 
       {/* Desktop: mosaic 3 / 4+ */}
       <div
-        className={`hidden gap-2 sm:grid sm:h-[min(52vh,440px)] ${
+        className={`hidden gap-2 sm:grid ${gridHeight} ${
           count === 3 ? "sm:grid-cols-4 sm:grid-rows-2" : "sm:grid-cols-4 sm:grid-rows-2"
         }`}
       >
@@ -345,6 +360,7 @@ export function NoutateGalerie({
   showTitle = true,
   className = "",
   layout = "mosaic",
+  compact = false,
 }: NoutateGalerieProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
@@ -421,7 +437,12 @@ export function NoutateGalerie({
         </div>
       ) : (
         <div className={`overflow-hidden rounded-xl ${showTitle ? "mt-5" : ""}`.trim()}>
-          <GalleryMosaic urls={urls} titlu={titlu} onOpen={setActiveIndex} />
+          <GalleryMosaic
+            urls={urls}
+            titlu={titlu}
+            onOpen={setActiveIndex}
+            compact={compact}
+          />
         </div>
       )}
 

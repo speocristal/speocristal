@@ -6,9 +6,12 @@ import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { Button } from "@/components/admin-ui/button";
 import { requireAdmin } from "@/lib/admin/auth";
 import { ARTICOLE_MEMBRU_ADMIN_PATH } from "@/lib/articol-membru";
+import { getPesteriClubMapForArticole } from "@/lib/articol-membru-pesteri-club-data";
+import { pesteriByArticolToRecord } from "@/lib/articole-membru-list-filters";
+import { PESTERI_CLUB_ADMIN_PATH } from "@/lib/pesteri-club";
 import { getArticoleMembruEntries, getArticoleMembruSterse } from "@/lib/articol-membru-data";
 import { ArticoleMembruTabs } from "./ArticoleMembruTabs";
-import { ArticolMembruListPanel } from "./ArticolMembruListPanel";
+import { ArticoleMembruListWithFilters } from "./ArticoleMembruListWithFilters";
 
 export const metadata: Metadata = { title: "Articole" };
 
@@ -18,6 +21,10 @@ export default async function AdminArticolePage() {
     getArticoleMembruEntries(),
     getArticoleMembruSterse(),
   ]);
+  const pesteriMap =
+    entries.length > 0
+      ? await getPesteriClubMapForArticole(entries.map((e) => e.id))
+      : new Map();
 
   return (
     <AdminShell
@@ -36,13 +43,21 @@ export default async function AdminArticolePage() {
     >
       <AdminPageIntro
         title="Articole"
-        description={`${entries.length} ${entries.length === 1 ? "articol" : "articole"} — varianta simplificată față de rapoartele de tură.`}
+        description={
+          <>
+            {entries.length} {entries.length === 1 ? "articol" : "articole"} · acces în admin
+          </>
+        }
       />
-      <ArticolMembruListPanel
+      <ArticoleMembruListWithFilters
         entries={entries}
+        pesteriByArticolRecord={pesteriByArticolToRecord(pesteriMap)}
         basePath={ARTICOLE_MEMBRU_ADMIN_PATH}
-        canCreate
-        createHref={`${ARTICOLE_MEMBRU_ADMIN_PATH}/nou`}
+        sessionUserId={session.userId}
+        listContext="panel"
+        canModerate={session.canDeleteClubEntries}
+        pesteriLinkBasePath={PESTERI_CLUB_ADMIN_PATH}
+        emptyHint="Nu există încă articole. Adaugă primul articol."
       />
     </AdminShell>
   );

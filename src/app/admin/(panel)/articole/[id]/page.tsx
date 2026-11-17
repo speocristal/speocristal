@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PencilIcon } from "lucide-react";
+import { CalendarDaysIcon, PencilIcon } from "lucide-react";
 import { AdminToolbarBack } from "@/app/admin/_components/AdminToolbarBack";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
@@ -11,8 +11,13 @@ import { canManageArticolMembruOnPanel } from "@/lib/articol-membru-permissions"
 import { DeleteArticolMembruButton } from "../DeleteArticolMembruButton";
 import {
   ARTICOLE_MEMBRU_ADMIN_PATH,
+  articolMembruDataLabel,
   articolMembruListTitle,
 } from "@/lib/articol-membru";
+import { getMembriForAdmin } from "@/lib/member/data";
+import { normalizeParticipantKey } from "@/lib/member/picker";
+import { adminMembruInactivProfilePath, adminMembruProfilePath } from "@/lib/member/paths";
+import { buildMembruProfileLookups } from "@/lib/member/profile-lookup";
 import { getArticolMembruById } from "@/lib/articol-membru-data";
 import { getPesteriClubForArticol } from "@/lib/articol-membru-pesteri-club-data";
 import { ArticolMembruDetail } from "../ArticolMembruDetail";
@@ -41,10 +46,12 @@ export default async function AdminArticolDetailPage({
     notFound();
   }
 
-  const [entry, pesteriClub] = await Promise.all([
+  const [entry, pesteriClub, membri] = await Promise.all([
     getArticolMembruById(parsed),
     getPesteriClubForArticol(parsed),
+    getMembriForAdmin(),
   ]);
+  const membriLookups = buildMembruProfileLookups(membri);
   if (!entry) {
     notFound();
   }
@@ -57,6 +64,13 @@ export default async function AdminArticolDetailPage({
     <AdminShell toolbarStart={<AdminToolbarBack href={ARTICOLE_MEMBRU_ADMIN_PATH} />}>
       <AdminPageIntro
         title={title}
+        className="raport-detail-header"
+        description={
+          <span className="inline-flex items-center gap-2">
+            <CalendarDaysIcon className="size-4" aria-hidden />
+            {articolMembruDataLabel(entry.data_articol)}
+          </span>
+        }
         actions={
           canManage ? (
             <div className="flex flex-wrap items-center gap-2">
@@ -69,7 +83,15 @@ export default async function AdminArticolDetailPage({
           ) : undefined
         }
       />
-      <ArticolMembruDetail entry={entry} pesteriClub={pesteriClub} />
+      <ArticolMembruDetail
+        entry={entry}
+        pesteriClub={pesteriClub}
+        membriLookups={membriLookups}
+        membruProfileHref={adminMembruProfilePath}
+        inactiveMembruProfileHref={(name) =>
+          adminMembruInactivProfilePath(normalizeParticipantKey(name))
+        }
+      />
     </AdminShell>
   );
 }

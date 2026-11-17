@@ -35,6 +35,7 @@ type RaportTuraDetailProps = {
   completari?: RaportTuraCompletareRow[];
   membriLookups: MembruProfileLookups;
   membruProfileHref: (membruId: string) => string;
+  pesteraLinkBase?: string;
   /** Dacă lipsește, numele fără profil activ nu sunt link (ex. panou membru). */
   inactiveMembruProfileHref?: (name: string) => string;
 };
@@ -132,6 +133,7 @@ export function RaportTuraDetail({
   completari = [],
   membriLookups,
   membruProfileHref,
+  pesteraLinkBase = PESTERI_CLUB_ADMIN_PATH,
   inactiveMembruProfileHref,
 }: RaportTuraDetailProps) {
   const galerieUrls = raportTuraGalerieUrls(entry);
@@ -171,7 +173,7 @@ export function RaportTuraDetail({
               {pesteriClub.map((pestera) => (
                 <li key={pestera.id}>
                   <Link
-                    href={`${PESTERI_CLUB_ADMIN_PATH}/${pestera.id}`}
+                    href={`${pesteraLinkBase}/${pestera.id}`}
                     className="inline-flex rounded-lg border border-primary/10 bg-primary/5 px-2.5 py-1 text-sm font-medium text-primary underline-offset-4 transition-colors hover:bg-primary/10 hover:underline"
                   >
                     {pestera.nume}
@@ -315,6 +317,7 @@ export function RaportTuraDetail({
                     titlu={`${title} — completare ${autor}`}
                     layout="mosaic"
                     showTitle={false}
+                    compact
                   />
                 </div>
               ) : null}
@@ -367,6 +370,7 @@ export function RaportTuraDetail({
                 titlu={title}
                 layout="mosaic"
                 showTitle={false}
+                compact
               />
             ) : null}
           </section>
@@ -382,6 +386,7 @@ export function RaportTuraDetail({
               titlu={`${title} — ședință`}
               layout="mosaic"
               showTitle={false}
+              compact
             />
           </section>
         ) : null}

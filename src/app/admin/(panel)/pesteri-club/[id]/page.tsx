@@ -1,46 +1,31 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ExternalLinkIcon, PencilIcon } from "lucide-react";
+import { PencilIcon } from "lucide-react";
 import { AdminToolbarBack } from "@/app/admin/_components/AdminToolbarBack";
-import { PesteraClubFileGallery } from "../PesteraClubFileGallery";
-import { AdminBentoTile } from "@/app/admin/_components/AdminBentoTile";
+import { PesteraClubMetaSection } from "../PesteraClubMetaSection";
 import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { Button } from "@/components/admin-ui/button";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/admin-ui/table";
 import { requireAdmin } from "@/lib/admin/auth";
 import {
-  raportTuraNumeList,
-  raportTuraPerioadaLabel,
-  RAPOARTE_TURA_ADMIN_PATH,
-  type RaportTuraEntry,
-} from "@/lib/rapoarte-tura";
+  getArticoleForPesteraClub,
+  getPesteriClubMapForArticole,
+  type PesteraClubLinkSummary,
+} from "@/lib/articol-membru-pesteri-club-data";
 import {
   getPesteriClubMapForRapoarte,
   getRapoarteForPesteraClub,
-  type PesteraClubLinkSummary,
 } from "@/lib/rapoarte-tura-pesteri-club-data";
-import { pesteraClubFisaEchipareUrls, pesteraClubHartaUrls } from "@/lib/pesteri-club-fisa";
-import {
-  pesteraClubHasLocation,
-  pesteraClubLocationView,
-} from "@/lib/pesteri-club-maps";
-import {
-  pesteraClubListTitle,
-  PESTERI_CLUB_ADMIN_PATH,
-  type PesteraClubEntry,
-} from "@/lib/pesteri-club";
+import { PesteraClubRapoarteArticoleTabs } from "../PesteraClubRapoarteArticoleTabs";
+import { pesteraClubListTitle, PESTERI_CLUB_ADMIN_PATH } from "@/lib/pesteri-club";
 import { getPesteraClubEntryById } from "@/lib/pesteri-club-data";
 
-const mobileInlineLabelClassName = "font-medium text-muted-foreground";
+function mapToRecord(
+  map: Map<number, PesteraClubLinkSummary[]>,
+): Record<number, PesteraClubLinkSummary[]> {
+  return Object.fromEntries(map) as Record<number, PesteraClubLinkSummary[]>;
+}
 
 function parseId(raw: string) {
   const id = Number(raw);
@@ -76,11 +61,18 @@ export default async function PesteraClubDetailPage({
 
   const title = pesteraClubListTitle(entry);
   const editHref = `${PESTERI_CLUB_ADMIN_PATH}/${id}/edit`;
-  const rapoarte = await getRapoarteForPesteraClub(id);
-  const pesteriByRaport =
+  const [rapoarte, articole] = await Promise.all([
+    getRapoarteForPesteraClub(id),
+    getArticoleForPesteraClub(id),
+  ]);
+  const [pesteriByRaport, pesteriByArticol] = await Promise.all([
     rapoarte.length > 0
-      ? await getPesteriClubMapForRapoarte(rapoarte.map((raport) => raport.id))
-      : new Map<number, PesteraClubLinkSummary[]>();
+      ? getPesteriClubMapForRapoarte(rapoarte.map((raport) => raport.id))
+      : Promise.resolve(new Map()),
+    articole.length > 0
+      ? getPesteriClubMapForArticole(articole.map((articol) => articol.id))
+      : Promise.resolve(new Map()),
+  ]);
 
   return (
     <AdminShell
@@ -88,7 +80,7 @@ export default async function PesteraClubDetailPage({
     >
       <AdminPageIntro
         title={title}
-        description="Registru intern — rapoartele de tură asociate apar mai jos."
+        description="Registru intern — rapoarte de tură și articole legate de această peșteră."
         actions={
           <Button nativeButton={false} render={<Link href={editHref} />}>
             <PencilIcon />
@@ -99,200 +91,14 @@ export default async function PesteraClubDetailPage({
 
       <div className="flex flex-col gap-6">
         <PesteraClubMetaSection entry={entry} />
-        <PesteraClubRapoarteSection rapoarte={rapoarte} pesteriByRaport={pesteriByRaport} />
+        <PesteraClubRapoarteArticoleTabs
+          rapoarte={rapoarte}
+          pesteriByRaport={mapToRecord(pesteriByRaport)}
+          articole={articole}
+          pesteriByArticol={mapToRecord(pesteriByArticol)}
+        />
       </div>
     </AdminShell>
   );
 }
 
-function PesteraClubMetaSection({ entry }: { entry: PesteraClubEntry }) {
-  const fisaUrls = pesteraClubFisaEchipareUrls(entry.fisa_echipare);
-  const hartaUrls = pesteraClubHartaUrls(entry.harta);
-  const hasFisa = fisaUrls.length > 0;
-  const hasHarta = hartaUrls.length > 0;
-  const hasLocation = pesteraClubHasLocation(entry);
-  const location = pesteraClubLocationView(entry);
-
-  if (!hasFisa && !hasHarta && !hasLocation) {
-    return null;
-  }
-
-  return (
-    <AdminBentoTile className="mb-6 gap-0 p-4 sm:p-6">
-      <dl className="space-y-8">
-        {hasLocation ? (
-          <div>
-            <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-              Locație
-            </dt>
-            <dd className="mt-1.5 space-y-3 text-sm">
-              {location.lat != null && location.lng != null ? (
-                <p className="tabular-nums text-muted-foreground">
-                  {location.lat}, {location.lng}
-                </p>
-              ) : null}
-              {location.openUrl ? (
-                <a
-                  href={location.openUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-medium text-primary underline-offset-4 hover:underline"
-                >
-                  Deschide în Google Maps
-                  <ExternalLinkIcon className="size-3.5" />
-                </a>
-              ) : null}
-              {location.embedUrl ? (
-                <div className="w-full overflow-hidden rounded-md border bg-muted">
-                  <iframe
-                    title="Previzualizare Google Maps"
-                    src={location.embedUrl}
-                    className="aspect-[14/3] w-full border-0"
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    allowFullScreen
-                  />
-                </div>
-              ) : null}
-            </dd>
-          </div>
-        ) : null}
-
-        {hasHarta ? (
-          <div>
-            <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-              Hartă peșteră
-            </dt>
-            <dd className="mt-1.5">
-              <PesteraClubFileGallery urls={hartaUrls} downloadBasename="harta" />
-            </dd>
-          </div>
-        ) : null}
-
-        {hasFisa ? (
-          <div>
-            <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-              Fișă de echipare
-            </dt>
-            <dd className="mt-1.5">
-              <PesteraClubFileGallery urls={fisaUrls} downloadBasename="fisa-echipare" />
-            </dd>
-          </div>
-        ) : null}
-      </dl>
-    </AdminBentoTile>
-  );
-}
-
-function RaportPesteriLinks({ pesteri }: { pesteri: PesteraClubLinkSummary[] }) {
-  if (pesteri.length === 0) {
-    return <span className="text-muted-foreground">—</span>;
-  }
-
-  return (
-    <span className="inline text-foreground">
-      {pesteri.map((pestera, index) => (
-        <span key={pestera.id}>
-          {index > 0 ? ", " : null}
-          <Link
-            href={`${PESTERI_CLUB_ADMIN_PATH}/${pestera.id}`}
-            className="font-medium text-primary underline decoration-primary/35 underline-offset-[3px] transition-colors hover:decoration-primary"
-          >
-            {pestera.nume}
-          </Link>
-        </span>
-      ))}
-    </span>
-  );
-}
-
-function PesteraClubRapoarteSection({
-  rapoarte,
-  pesteriByRaport,
-}: {
-  rapoarte: RaportTuraEntry[];
-  pesteriByRaport: Map<number, PesteraClubLinkSummary[]>;
-}) {
-  return (
-    <AdminBentoTile className="gap-0 overflow-hidden p-0 sm:p-0">
-      <div className="border-b border-border/60 px-4 py-3 sm:px-5 sm:py-4">
-        <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-          Rapoarte de tură
-        </h2>
-        <p className="mt-0.5 text-sm text-muted-foreground">
-          {rapoarte.length}{" "}
-          {rapoarte.length === 1 ? "raport asociat" : "rapoarte asociate"} cu această peșteră.
-        </p>
-      </div>
-
-      {rapoarte.length === 0 ? (
-        <p className="px-4 py-5 text-sm text-muted-foreground sm:px-5">
-          Niciun raport nu menționează încă această peșteră. Le legi din formularul raportului.
-        </p>
-      ) : (
-        <>
-          <ul className="divide-y divide-border/60 md:hidden">
-            {rapoarte.map((raport) => {
-              const pesteri = pesteriByRaport.get(raport.id) ?? [];
-              return (
-                <li key={raport.id} className="px-4 py-3 sm:px-5">
-                  <Link
-                    href={`${RAPOARTE_TURA_ADMIN_PATH}/${raport.id}`}
-                    className="font-medium leading-snug hover:underline"
-                  >
-                    {raportTuraNumeList(raport)}
-                  </Link>
-                  <div className="mt-1.5 space-y-0.5 text-sm text-muted-foreground">
-                    <p>
-                      <span className={mobileInlineLabelClassName}>Data: </span>
-                      <span className="tabular-nums text-foreground">
-                        {raportTuraPerioadaLabel(raport)}
-                      </span>
-                    </p>
-                    <p className="min-w-0">
-                      <span className={mobileInlineLabelClassName}>Peșteră: </span>
-                      <RaportPesteriLinks pesteri={pesteri} />
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-
-          <Table className="admin-bento-table hidden md:table">
-            <TableHeader>
-              <TableRow className="hover:bg-transparent">
-                <TableHead className="h-11 px-5">Nume</TableHead>
-                <TableHead className="px-5">Data / perioada</TableHead>
-                <TableHead className="px-5">Peșteră</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {rapoarte.map((raport) => {
-                const pesteri = pesteriByRaport.get(raport.id) ?? [];
-                return (
-                  <TableRow key={raport.id} className="hover:bg-muted/30">
-                    <TableCell className="max-w-xs px-5 whitespace-normal">
-                      <Link
-                        href={`${RAPOARTE_TURA_ADMIN_PATH}/${raport.id}`}
-                        className="font-medium hover:underline"
-                      >
-                        {raportTuraNumeList(raport)}
-                      </Link>
-                    </TableCell>
-                    <TableCell className="px-5 tabular-nums whitespace-normal text-muted-foreground">
-                      {raportTuraPerioadaLabel(raport)}
-                    </TableCell>
-                    <TableCell className="max-w-md px-5 whitespace-normal">
-                      <RaportPesteriLinks pesteri={pesteri} />
-                    </TableCell>
-                  </TableRow>
-                );
-              })}
-            </TableBody>
-          </Table>
-        </>
-      )}
-    </AdminBentoTile>
-  );
-}
