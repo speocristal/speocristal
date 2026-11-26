@@ -11,6 +11,7 @@ import {
 
 type MembriClubTabsProps = {
   showInviteTab?: boolean;
+  membriCount?: number;
   pendingInviteCount?: number;
   inactiviCount?: number;
   className?: string;
@@ -18,6 +19,7 @@ type MembriClubTabsProps = {
 
 export function MembriClubTabs({
   showInviteTab = true,
+  membriCount,
   pendingInviteCount = 0,
   inactiviCount,
   className,
@@ -35,6 +37,7 @@ export function MembriClubTabs({
       href: MEMBRI_ADMIN_PATH,
       label: "Membri",
       active: !onInvita && !onInactivi,
+      badge: membriCount != null && membriCount > 0 ? membriCount : undefined,
     },
     {
       href: MEMBRI_INACTIVI_ADMIN_PATH,

@@ -32,6 +32,7 @@ export default async function AdminMembriPage() {
       toolbarStart={
         <MembriClubTabs
           showInviteTab={session.isAdministrator}
+          membriCount={listRows.length}
           pendingInviteCount={pendingInviteCount}
           inactiviCount={inactiviCount}
         />

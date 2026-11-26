@@ -6,7 +6,7 @@ import { getMembriForAdmin } from "@/lib/member/data";
 import { listMembriInactiviDinRapoarte } from "@/lib/membri-inactivi-rapoarte";
 import { getRapoarteTuraEntries } from "@/lib/rapoarte-tura-data";
 import { MembriClubTabs } from "../MembriClubTabs";
-import { isPendingInvite } from "../membri-utils";
+import { isMembruInClubList, isPendingInvite } from "../membri-utils";
 import { MembriInactiviPanel } from "./MembriInactiviPanel";
 
 export const metadata: Metadata = { title: "Membri inactivi" };
@@ -19,6 +19,7 @@ export default async function AdminMembriInactiviPage() {
   ]);
 
   const pendingInviteCount = membri.filter((r) => isPendingInvite(r.status)).length;
+  const membriCount = membri.filter((r) => isMembruInClubList(r.status)).length;
   const inactivi = listMembriInactiviDinRapoarte(membri, rapoarte);
 
   return (
@@ -26,6 +27,7 @@ export default async function AdminMembriInactiviPage() {
       toolbarStart={
         <MembriClubTabs
           showInviteTab={session.isAdministrator}
+          membriCount={membriCount}
           pendingInviteCount={pendingInviteCount}
           inactiviCount={inactivi.length}
         />
