@@ -10,6 +10,8 @@ import type { PesteraClubLinkSummary } from "@/lib/rapoarte-tura-pesteri-club-da
 export type RapoarteTuraListFilters = {
   /** Gol = toți anii; altfel rapoarte din anii selectați. */
   years: string[];
+  /** Gol = toate lunile; altfel „01”–„12”, luna din data de început. */
+  months: string[];
   pesteraIds: string[];
   participantIds: string[];
   /** Chei normalizate din câmpul întocmit (autor raport). */
@@ -22,6 +24,7 @@ export function defaultRapoarteTuraListFilters(
 ): RapoarteTuraListFilters {
   return {
     years: [String(referenceDate.getFullYear())],
+    months: [],
     pesteraIds: [],
     participantIds: [],
     intocmitKeys: [],
@@ -122,6 +125,7 @@ export function filterRapoarteTuraEntries(
   membriForParticipant: Pick<MembruRow, "id" | "email" | "nume" | "prenume">[],
 ): RaportTuraEntry[] {
   const yearSet = new Set(filters.years.map((y) => y.trim()).filter(Boolean));
+  const monthSet = new Set(filters.months.map((m) => m.trim()).filter(Boolean));
 
   const pesteraIdSet = new Set(
     filters.pesteraIds
@@ -138,6 +142,11 @@ export function filterRapoarteTuraEntries(
 
   return entries.filter((entry) => {
     if (yearSet.size > 0 && !yearSet.has(String(raportTuraEntryYear(entry)))) {
+      return false;
+    }
+
+    // shortcut: only data_inceput month, same as the year filter; match data_sfarsit too if a tour that crosses months should appear in both.
+    if (monthSet.size > 0 && !monthSet.has(entry.data_inceput.slice(5, 7))) {
       return false;
     }
 
@@ -169,6 +178,7 @@ export function filterRapoarteTuraEntries(
 export function rapoarteTuraListFiltersActive(filters: RapoarteTuraListFilters): boolean {
   return Boolean(
     filters.years.length > 0 ||
+      filters.months.length > 0 ||
       filters.pesteraIds.length > 0 ||
       filters.participantIds.length > 0 ||
       filters.intocmitKeys.length > 0,

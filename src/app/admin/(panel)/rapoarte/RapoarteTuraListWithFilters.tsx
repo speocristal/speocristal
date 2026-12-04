@@ -20,6 +20,21 @@ import {
 import { RapoarteListFilterMultiSelect } from "./RapoarteListFilterMultiSelect";
 import { RapoarteTuraListPanel } from "./RapoarteTuraListPanel";
 
+const MONTH_OPTIONS = [
+  { id: "01", label: "Ianuarie" },
+  { id: "02", label: "Februarie" },
+  { id: "03", label: "Martie" },
+  { id: "04", label: "Aprilie" },
+  { id: "05", label: "Mai" },
+  { id: "06", label: "Iunie" },
+  { id: "07", label: "Iulie" },
+  { id: "08", label: "August" },
+  { id: "09", label: "Septembrie" },
+  { id: "10", label: "Octombrie" },
+  { id: "11", label: "Noiembrie" },
+  { id: "12", label: "Decembrie" },
+];
+
 type RapoarteTuraListWithFiltersProps = {
   entries: RaportTuraEntry[];
   pesteriByRaportRecord: Record<number, PesteraClubLinkSummary[]>;
@@ -105,7 +120,7 @@ export function RapoarteTuraListWithFilters({
   return (
     <div className="space-y-4">
       <AdminBentoTile className="rapoarte-filters relative z-20 gap-4 overflow-visible p-4 sm:p-5">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[0.55fr_1fr_1fr_1fr]">
+        <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <RapoarteListFilterMultiSelect
             id="rapoarte-filter-year"
             label="An"
@@ -114,6 +129,18 @@ export function RapoarteTuraListWithFilters({
             options={yearOptions}
             value={filters.years}
             onChange={(yearsSelected) => setFilters((f) => ({ ...f, years: yearsSelected }))}
+            className="min-w-0 w-full"
+          />
+
+          <RapoarteListFilterMultiSelect
+            id="rapoarte-filter-month"
+            label="Lună"
+            emptyLabel="Toate lunile"
+            allOptionLabel="Toate lunile"
+            options={MONTH_OPTIONS}
+            value={filters.months}
+            onChange={(months) => setFilters((f) => ({ ...f, months }))}
+            searchable={false}
             className="min-w-0 w-full"
           />
 

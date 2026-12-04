@@ -27,6 +27,7 @@ import {
 } from "@/lib/rapoarte-tura";
 import { cn } from "@/lib/utils";
 import { RaportMembruInline } from "./RaportMembruInline";
+import { RaportTuraCompletareManageButtons } from "./RaportTuraCompletareManageButtons";
 import { RaportTuraDriveLinkButton } from "./RaportTuraDriveLinkButton";
 
 type RaportTuraDetailProps = {
@@ -34,6 +35,9 @@ type RaportTuraDetailProps = {
   pesteriClub?: PesteraClubLinkSummary[];
   completari?: RaportTuraCompletareRow[];
   membriLookups: MembruProfileLookups;
+  viewerUserId?: string | null;
+  completareRevalidatePath?: string;
+  canAddCompletare?: boolean;
   membruProfileHref: (membruId: string) => string;
   pesteraLinkBase?: string;
   /** Dacă lipsește, numele fără profil activ nu sunt link (ex. panou membru). */
@@ -132,6 +136,9 @@ export function RaportTuraDetail({
   pesteriClub = [],
   completari = [],
   membriLookups,
+  viewerUserId,
+  completareRevalidatePath,
+  canAddCompletare = false,
   membruProfileHref,
   pesteraLinkBase = PESTERI_CLUB_ADMIN_PATH,
   inactiveMembruProfileHref,
@@ -287,11 +294,28 @@ export function RaportTuraDetail({
           });
           const completareGalerie = raportTuraCompletareGalerieUrls(c);
           const hasText = !isEmptyNoutateHtml(c.completare);
+          const isOwnCompletare =
+            Boolean(viewerUserId?.trim()) && c.user_id === viewerUserId?.trim();
+          const showManage = isOwnCompletare && Boolean(completareRevalidatePath);
+
           return (
             <section key={c.id} className="border-t border-border/60 pt-6">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-                Completare
-              </h2>
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                  Completare
+                </h2>
+                {showManage ? (
+                  <RaportTuraCompletareManageButtons
+                    raportId={entry.id}
+                    revalidatePath={completareRevalidatePath}
+                    defaultValue={c.completare}
+                    defaultGalerie={completareGalerie}
+                    hasUserCompletare
+                    canAddCompletare={canAddCompletare}
+                    formKey={`${entry.id}:${c.updated_at}:${c.user_id}`}
+                  />
+                ) : null}
+              </div>
               <div className="mt-3">
                 <RaportMembruInline
                   displayName={autor}

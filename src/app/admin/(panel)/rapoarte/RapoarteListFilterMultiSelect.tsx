@@ -10,28 +10,53 @@ import { cn } from "@/lib/utils";
 export type RapoarteListFilterOption = { id: string; label: string };
 
 const VIEWPORT_MENU_MARGIN = 12;
+/** Tailwind sm — meniu lat pe desktop, nu doar cât trigger-ul din grid. */
+const DESKTOP_MENU_MIN_WIDTH = 300;
+const DESKTOP_MENU_MEDIA = "(min-width: 640px)";
 
 const triggerClassName =
-  "flex h-9 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-md border border-input bg-background px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-w-[9rem]";
+  "flex h-9 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-md border border-input bg-background px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
 
 function computeFilterMenuRect(trigger: HTMLElement) {
   const rect = trigger.getBoundingClientRect();
   const viewportWidth = window.innerWidth;
   const maxWidth = Math.max(0, viewportWidth - VIEWPORT_MENU_MARGIN * 2);
+  const desktop = window.matchMedia(DESKTOP_MENU_MEDIA).matches;
 
-  const width = Math.min(maxWidth, rect.width);
-  let left = rect.left;
-  if (left + width > viewportWidth - VIEWPORT_MENU_MARGIN) {
-    left = viewportWidth - VIEWPORT_MENU_MARGIN - width;
+  let width = desktop
+    ? Math.max(DESKTOP_MENU_MIN_WIDTH, rect.width)
+    : Math.min(maxWidth, rect.width);
+  width = Math.min(width, maxWidth);
+
+  const fitsAnchoredLeft = rect.left + width <= viewportWidth - VIEWPORT_MENU_MARGIN;
+  const fitsAnchoredRight = rect.right - width >= VIEWPORT_MENU_MARGIN;
+
+  let left: number;
+  if (fitsAnchoredLeft) {
+    left = rect.left;
+  } else if (fitsAnchoredRight) {
+    left = rect.right - width;
+  } else {
+    const roomRight = viewportWidth - VIEWPORT_MENU_MARGIN - rect.left;
+    const roomLeft = rect.right - VIEWPORT_MENU_MARGIN;
+    if (roomRight >= roomLeft) {
+      left = rect.left;
+      width = Math.min(width, roomRight);
+    } else {
+      width = Math.min(width, roomLeft);
+      left = rect.right - width;
+    }
   }
+
   if (left < VIEWPORT_MENU_MARGIN) {
     left = VIEWPORT_MENU_MARGIN;
   }
+  width = Math.min(width, viewportWidth - VIEWPORT_MENU_MARGIN - left);
 
   return {
     top: rect.bottom + 4,
     left,
-    width: Math.min(width, viewportWidth - left - VIEWPORT_MENU_MARGIN),
+    width,
   };
 }
 
@@ -165,7 +190,7 @@ export function RapoarteListFilterMultiSelect({
       <span id={`${id}-label`} className="text-xs font-medium text-muted-foreground">
         {label}
       </span>
-      <div className="relative">
+      <div className="relative min-w-0">
         <button
           ref={triggerRef}
           type="button"

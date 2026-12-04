@@ -1067,6 +1067,10 @@ export type Database = {
         Args: { p_raport_id: number; p_completare: string; p_galerie?: string[] };
         Returns: undefined;
       };
+      raport_tura_sterge_completare: {
+        Args: { p_raport_id: number };
+        Returns: undefined;
+      };
       membri_director_club: {
         Args: never;
         Returns: {

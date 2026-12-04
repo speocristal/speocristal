@@ -2,12 +2,16 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronDownIcon, UserIcon, UserPlusIcon } from "lucide-react";
+import { ChevronDownIcon, UserIcon, UserPlusIcon, XIcon } from "lucide-react";
 import { Button } from "@/components/admin-ui/button";
 import { FieldDescription, FieldError } from "@/components/admin-ui/field";
 import { Input } from "@/components/admin-ui/input";
 import type { MembruPickerOption } from "@/lib/member/picker";
-import { parseParticipantNames } from "@/lib/member/picker";
+import {
+  formatParticipantNames,
+  normalizeParticipantKey,
+  parseParticipantNames,
+} from "@/lib/member/picker";
 import { cn } from "@/lib/utils";
 import { ParticipantiPickerModal } from "./ParticipantiPickerModal";
 
@@ -204,6 +208,15 @@ export function ParticipantiMembriPicker({
   const [modalOpen, setModalOpen] = useState(false);
   const participants = useMemo(() => parseParticipantNames(value), [value]);
 
+  const removeParticipant = (nameToRemove: string) => {
+    const key = normalizeParticipantKey(nameToRemove);
+    setValue(
+      formatParticipantNames(
+        participants.filter((name) => normalizeParticipantKey(name) !== key),
+      ),
+    );
+  };
+
   return (
     <div className="grid gap-2">
       <input type="hidden" name={name} value={value} required={required} />
@@ -232,7 +245,9 @@ export function ParticipantiMembriPicker({
         maxLength={maxLength}
         onConfirm={setValue}
       />
-      <FieldDescription>Gestionezi lista din modal — mai jos doar previzualizare.</FieldDescription>
+      <FieldDescription>
+        Adaugă din modal sau scoate un participant direct din listă (salvezi raportul la final).
+      </FieldDescription>
       <ol
         id={id}
         aria-invalid={invalid}
@@ -253,6 +268,16 @@ export function ParticipantiMembriPicker({
               <span className="w-6 shrink-0 tabular-nums text-muted-foreground">{index + 1}.</span>
               <UserIcon className="size-4 shrink-0 opacity-60" aria-hidden />
               <span className="min-w-0 flex-1">{participant}</span>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="size-8 shrink-0 text-muted-foreground hover:text-destructive"
+                aria-label={`Scoate ${participant}`}
+                onClick={() => removeParticipant(participant)}
+              >
+                <XIcon className="size-4" aria-hidden />
+              </Button>
             </li>
           ))
         )}

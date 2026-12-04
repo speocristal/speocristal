@@ -6,7 +6,7 @@ import { AdminPageIntro } from "@/app/admin/_components/AdminPageIntro";
 import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { Button } from "@/components/admin-ui/button";
 import { RaportTuraDetail } from "@/app/admin/(panel)/rapoarte/RaportTuraDetail";
-import { RaportTuraCompletareDialog } from "@/app/admin/(panel)/rapoarte/RaportTuraCompletareDialog";
+import { RaportTuraCompletareManageButtons } from "@/app/admin/(panel)/rapoarte/RaportTuraCompletareManageButtons";
 import { RaportTuraDriveLinkButton } from "@/app/admin/(panel)/rapoarte/RaportTuraDriveLinkButton";
 import { requireApprovedMember } from "@/lib/member/auth";
 import { canUserCompleteRaport } from "@/lib/rapoarte-tura-intocmit";
@@ -92,12 +92,13 @@ export default async function MemberRaportDetailPage({ params }: PageParams) {
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <RaportTuraDriveLinkButton entry={entry} />
-            {canComplete ? (
-              <RaportTuraCompletareDialog
+            {canComplete || myCompletare ? (
+              <RaportTuraCompletareManageButtons
                 raportId={entry.id}
                 defaultValue={myCompletare?.completare ?? ""}
                 defaultGalerie={raportTuraCompletareGalerieUrls(myCompletare ?? { galerie: [] })}
                 hasUserCompletare={raportTuraUserHasCompletareRow(myCompletare)}
+                canAddCompletare={canComplete}
                 formKey={`${entry.id}:${myCompletare?.updated_at ?? "new"}:${viewerUserId}`}
                 revalidatePath={detailPath}
               />
@@ -110,6 +111,9 @@ export default async function MemberRaportDetailPage({ params }: PageParams) {
         pesteriClub={pesteriClub}
         completari={completari}
         membriLookups={membriLookups}
+        viewerUserId={viewerUserId}
+        completareRevalidatePath={detailPath}
+        canAddCompletare={canComplete}
         membruProfileHref={memberMembruProfilePath}
         pesteraLinkBase={MEMBER_PESTERI_CLUB_PATH}
       />

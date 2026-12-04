@@ -8,7 +8,7 @@ import { AdminShell } from "@/app/admin/_components/AdminShell";
 import { Button } from "@/components/admin-ui/button";
 import { requireAdmin } from "@/lib/admin/auth";
 import { canUserCompleteRaport } from "@/lib/rapoarte-tura-intocmit";
-import { RaportTuraCompletareDialog } from "../RaportTuraCompletareDialog";
+import { RaportTuraCompletareManageButtons } from "../RaportTuraCompletareManageButtons";
 import {
   findRaportTuraCompletareForUser,
   getRaportTuraCompletari,
@@ -91,12 +91,13 @@ export default async function RaportTuraDetailPage({
           <div className="flex flex-wrap items-center gap-2">
             <DownloadRaportTuraButton raportId={entry.id} />
             <RaportTuraDriveLinkButton entry={entry} />
-            {canComplete ? (
-              <RaportTuraCompletareDialog
+            {canComplete || myCompletare ? (
+              <RaportTuraCompletareManageButtons
                 raportId={entry.id}
                 defaultValue={myCompletare?.completare ?? ""}
                 defaultGalerie={raportTuraCompletareGalerieUrls(myCompletare ?? { galerie: [] })}
                 hasUserCompletare={raportTuraUserHasCompletareRow(myCompletare)}
+                canAddCompletare={canComplete}
                 formKey={`${entry.id}:${myCompletare?.updated_at ?? "new"}:${session.userId}`}
                 revalidatePath={detailPath}
               />
@@ -113,6 +114,9 @@ export default async function RaportTuraDetailPage({
         pesteriClub={pesteriClub}
         completari={completari}
         membriLookups={membriLookups}
+        viewerUserId={session.userId}
+        completareRevalidatePath={detailPath}
+        canAddCompletare={canComplete}
         membruProfileHref={adminMembruProfilePath}
         inactiveMembruProfileHref={(name) =>
           adminMembruInactivProfilePath(normalizeParticipantKey(name))

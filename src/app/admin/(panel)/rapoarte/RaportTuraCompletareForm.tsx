@@ -7,6 +7,7 @@ import { DialogClose } from "@/components/admin-ui/dialog";
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/admin-ui/field";
 import { useAdminToast } from "@/app/admin/_components/AdminToast";
 import { saveRaportTuraCompletare, type RaportCompletareState } from "./completare-actions";
+import { DeleteRaportTuraCompletareButton } from "./DeleteRaportTuraCompletareButton";
 import { GalerieUploader } from "./GalerieUploader";
 import { RichTextEditor } from "./RichTextEditor";
 import { RAPOARTE_TURA_LIMITS } from "@/lib/rapoarte-tura";
@@ -103,13 +104,23 @@ export function RaportTuraCompletareForm({
         <div className="min-h-0 flex-1 space-y-6 overflow-y-auto overscroll-contain px-4 py-4">
           {fields}
         </div>
-        <footer className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-border/60 bg-muted/50 px-4 py-3">
-          <DialogClose render={<Button type="button" variant="outline" disabled={pending} />}>
-            Anulează
-          </DialogClose>
-          <Button type="submit" disabled={pending}>
-            {submitLabel}
-          </Button>
+        <footer className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-border/60 bg-muted/50 px-4 py-3">
+          {hasExisting ? (
+            <DeleteRaportTuraCompletareButton
+              raportId={raportId}
+              revalidatePath={revalidatePath}
+            />
+          ) : (
+            <span />
+          )}
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            <DialogClose render={<Button type="button" variant="outline" disabled={pending} />}>
+              Anulează
+            </DialogClose>
+            <Button type="submit" disabled={pending}>
+              {submitLabel}
+            </Button>
+          </div>
         </footer>
       </form>
     );

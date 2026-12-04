@@ -86,3 +86,35 @@ export async function saveRaportTuraCompletare(
   revalidatePath("/admin/rapoarte");
   return { success: "Completare salvată." };
 }
+
+export async function deleteRaportTuraCompletare(raportId: number, detailPath: string) {
+  await assertCanContributeToRaport();
+
+  const session = await getAdminSession();
+  if (!session) {
+    throw new Error("Nu ești autentificat.");
+  }
+
+  if (!Number.isInteger(raportId) || raportId <= 0) {
+    throw new Error("Raport invalid.");
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("raport_tura_sterge_completare", {
+    p_raport_id: raportId,
+  });
+
+  if (error) {
+    const msg = error.message ?? "";
+    if (msg.includes("Completarea nu există")) {
+      throw new Error("Completarea nu există sau nu ți se aparține.");
+    }
+    if (msg.includes("Acces interzis")) {
+      throw new Error("Nu ai drepturi să modifici această completare.");
+    }
+    throw new Error(msg || "Nu s-a putut șterge completarea.");
+  }
+
+  revalidatePath(detailPath);
+  revalidatePath("/admin/rapoarte");
+}
