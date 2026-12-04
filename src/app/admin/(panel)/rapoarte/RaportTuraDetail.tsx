@@ -296,7 +296,8 @@ export function RaportTuraDetail({
           const hasText = !isEmptyNoutateHtml(c.completare);
           const isOwnCompletare =
             Boolean(viewerUserId?.trim()) && c.user_id === viewerUserId?.trim();
-          const showManage = isOwnCompletare && Boolean(completareRevalidatePath);
+          const manageRevalidatePath =
+            isOwnCompletare && completareRevalidatePath ? completareRevalidatePath : undefined;
 
           return (
             <section key={c.id} className="border-t border-border/60 pt-6">
@@ -304,10 +305,10 @@ export function RaportTuraDetail({
                 <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                   Completare
                 </h2>
-                {showManage ? (
+                {manageRevalidatePath ? (
                   <RaportTuraCompletareManageButtons
                     raportId={entry.id}
-                    revalidatePath={completareRevalidatePath}
+                    revalidatePath={manageRevalidatePath}
                     defaultValue={c.completare}
                     defaultGalerie={completareGalerie}
                     hasUserCompletare
