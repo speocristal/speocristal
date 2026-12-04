@@ -74,7 +74,8 @@ export function RaportTuraCompletareForm({
       <Field>
         <FieldLabel>Galerie foto</FieldLabel>
         <FieldDescription>
-          Doar imaginile tale la această completare (max. {RAPOARTE_TURA_LIMITS.completareGalerie}).
+          Doar imaginile tale la această completare (max. {RAPOARTE_TURA_LIMITS.completareGalerie}
+          ). Cu 2+ imagini, tragi pozele pentru ordine.
         </FieldDescription>
         <GalerieUploader
           name="galerie"

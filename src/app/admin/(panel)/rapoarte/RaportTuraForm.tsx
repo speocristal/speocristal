@@ -401,7 +401,8 @@ export function RaportTuraForm({
         <Field data-invalid={Boolean(errors?.galerie) || undefined}>
           <FieldLabel>Galerie foto</FieldLabel>
           <FieldDescription>
-            Imagini suplimentare din tură (max. {RAPOARTE_TURA_LIMITS.galerie}).
+            Imagini suplimentare din tură (max. {RAPOARTE_TURA_LIMITS.galerie}). Cu 2+ imagini,
+            tragi pozele pentru ordinea din galeria raportului.
           </FieldDescription>
           <GalerieUploader
             name="galerie"
@@ -415,7 +416,8 @@ export function RaportTuraForm({
           <FieldLabel>Raport ședință</FieldLabel>
           <FieldDescription>
             Opțional — fotografii de la ședința de raport (max.{" "}
-            {RAPOARTE_TURA_LIMITS.galerieSedinta}).
+            {RAPOARTE_TURA_LIMITS.galerieSedinta}). Ordinea se schimbă prin tragere, ca la galeria
+            foto.
           </FieldDescription>
           <GalerieSedintaUploader
             name="galerieSedinta"
